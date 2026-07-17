@@ -69,6 +69,11 @@ and FFXIclopedia's [Limbus archive](https://ffxiclopedia.fandom.com/wiki/Limbus/
 claims guide test cases; packet captures and reproducible server behavior remain the standard
 for exact event parameters, message IDs, probabilities, and timing.
 
+The entry NPC event-update payload is packet-validated at its first work word: historical
+captures show `0x05C` word 0 carrying zone `38` for Sentinel Column and zone `37` for the
+Scanning Device. The module sends those zone IDs rather than the inherited zero placeholder;
+the remaining occupancy/timer words stay under evidence review.
+
 BG Wiki's [current Limbus category](https://www.bg-wiki.com/ffxi/Category:Limbus) describes the
 2025 replacement and is not used as evidence for level-75 mechanics.
 

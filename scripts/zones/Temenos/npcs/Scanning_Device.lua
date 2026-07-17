@@ -49,7 +49,7 @@ entity.onEventUpdate = function(player, csid, option, npc)
         return
     end
 
-    player:updateEvent(0, GetServerVariable(timeVarNames[option]), 0, 0, 0, 0, 0, 0)
+    player:updateEvent(player:getZoneID(), GetServerVariable(timeVarNames[option]), 0, 0, 0, 0, 0, 0)
 end
 
 return entity

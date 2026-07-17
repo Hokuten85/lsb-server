@@ -32,7 +32,7 @@ entity.onEventUpdate = function(player, csid, option, npc)
     end
 
     player:updateEvent(
-        0,
+        player:getZoneID(),
         GetServerVariable('[SW_APOLLYON]Time'),      -- SW Apollyon
         GetServerVariable('[NW_APOLLYON]Time'),      -- NW Apollyon
         GetServerVariable('[SE_APOLLYON]Time'),      -- SE Apollyon
