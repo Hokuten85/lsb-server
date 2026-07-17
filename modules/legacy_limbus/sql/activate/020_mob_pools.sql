@@ -140,7 +140,7 @@ INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10610,'Temenos_Aern_smn','Te
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10611,'Aerns_Elemental_T','Aerns_Elemental',100,0x00000F0000000000000000000000000000000000,8,5,7,240,100,0,0,0,0,24,0,0,0,131,16,0,5,0,256,100,100,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10612,'Aerns_Avatar','Aerns_Avatar',34,0x00001D0300000000000000000000000000000000,4,4,7,240,100,0,0,0,1,16,0,0,0,3,0,0,0,0,0,34,34,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10613,'Temenos_Aern_drk','Temenos_Aern',3,0x00005A0500000000000000000000000000000000,8,8,3,360,100,0,1,1,1,16,0,0,1,133,5,0,5,0,256,441,3,NULL,NULL);
-INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10614,'Temenos_Ghrah','Temenos_Ghrah',122,0x0600900400000000000000000000000000000000,4,1,7,220,100,0,1,1,0,16,6166,2,0,671,1,0,0,0,0,124,123,NULL,NULL);
+INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10614,'Temenos_Ghrah','Temenos_Ghrah',122,0x0600900400000000000000000000000000000000,4,1,7,220,100,0,1,1,0,16,6166,2,0,671,1,0,65020,0,0,124,123,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10677,'Armoury_Crate','Armoury_Crate',183,0x0000C00300000000000000000000000000000000,1,1,0,240,100,1024,0,0,0,80,0,0,0,131,8,0,0,0,0,0,183,1,12);
 
 -- ------------------------------------------------------------

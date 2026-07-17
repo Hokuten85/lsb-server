@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[3]
 ACTIVATE = ROOT / "modules/legacy_limbus/sql/activate"
 MOB_SKILL_LIST = ACTIVATE / "015_mob_skill_lists.sql"
 MOB_SKILLS = ACTIVATE / "016_mob_skills.sql"
+MOB_SPELL_LIST = ACTIVATE / "014_mob_spell_lists.sql"
 DROP_LIST = ACTIVATE / "025_mob_droplist.sql"
 DATASETS = {
     "species": (ACTIVATE / "010_mob_species_system.sql", 23, 9),
@@ -66,6 +67,15 @@ def main() -> None:
     group_keys = {(int(row[2]), int(row[0])) for row in rows["groups"]}
     drop_rows = sql_rows(DROP_LIST)
     mob_skill_rows = sql_rows(MOB_SKILL_LIST)
+    mob_spell_rows = sql_rows(MOB_SPELL_LIST)
+    expected_ghrah_spells = {
+        "147", "152", "157", "162", "167", "172", "176", "181", "186", "191",
+        "196", "201", "259", "274",
+    }
+    if {row[2] for row in mob_spell_rows if row[1] == "65020"} != expected_ghrah_spells:
+        fail("Temenos Ghrah packet-derived spell profile changed")
+    if any(row[3:] != ["0", "255"] for row in mob_spell_rows if row[1] == "65020"):
+        fail("Temenos Ghrah packet-derived spells must remain available at its staged level")
     if [row for row in mob_skill_rows if row[1] == "34"] != [
         ["Avatar-Carbuncle", "34", "908"],
         ["Avatar-Carbuncle", "34", "909"],
@@ -107,6 +117,8 @@ def main() -> None:
         fail(f"packet-derived Limbus pool skill lists changed: {actual_pool_skill_lists}")
     if pools_by_id["10614"][5:7] != ["4", "1"]:
         fail("Temenos Ghrah must retain packet-observed Manafont through its BLM/WAR job profile")
+    if pools_by_id["10614"][21] != "65020":
+        fail("Temenos Ghrah must retain its packet-observed module spell list")
     if len(drop_rows) != 12 or any(len(row) != 6 for row in drop_rows):
         fail("module drop list must contain twelve six-column rows")
     if {row[0] for row in drop_rows} != {"65000", "65001", "65002"}:
@@ -249,6 +261,7 @@ def main() -> None:
     expected_sql = sorted(path.relative_to(ROOT).as_posix() for path, _, _ in DATASETS.values())
     expected_sql.append(MOB_SKILL_LIST.relative_to(ROOT).as_posix())
     expected_sql.append(MOB_SKILLS.relative_to(ROOT).as_posix())
+    expected_sql.append(MOB_SPELL_LIST.relative_to(ROOT).as_posix())
     expected_sql.append(DROP_LIST.relative_to(ROOT).as_posix())
     expected_sql.append("modules/legacy_limbus/sql/activate/090_swap_profile.sql")
     if visible_sql != sorted(expected_sql):
