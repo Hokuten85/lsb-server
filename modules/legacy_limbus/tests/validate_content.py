@@ -61,15 +61,52 @@ def main() -> None:
             fail(f"{name}: duplicate primary keys: {duplicates[:10]}")
 
     pool_ids = {row[0] for row in rows["pools"]}
+    pools_by_id = {row[0]: row for row in rows["pools"]}
     species_ids = {row[0] for row in rows["species"]}
     group_keys = {(int(row[2]), int(row[0])) for row in rows["groups"]}
     drop_rows = sql_rows(DROP_LIST)
     mob_skill_rows = sql_rows(MOB_SKILL_LIST)
-    if mob_skill_rows != [["Avatar-Carbuncle", "34", "908"], ["Avatar-Carbuncle", "34", "909"]]:
+    if [row for row in mob_skill_rows if row[1] == "34"] != [
+        ["Avatar-Carbuncle", "34", "908"],
+        ["Avatar-Carbuncle", "34", "909"],
+    ]:
         fail("legacy Carbuncle skill override must add Shining Ruby and Glittering Ruby")
+    expected_packet_skill_lists = {
+        "65010": {"590", "591", "592", "1081"},
+        "65011": {"662", "664", "665", "667", "658"},
+        "65012": {"771", "774", "777", "780", "770"},
+        "65013": {"559", "560", "563", "1148", "1149", "564"},
+        "65015": {"605", "606", "607", "608", "609", "1066", "766"},
+        "65017": {"662", "664", "665", "666", "663"},
+    }
+    actual_packet_skill_lists = {
+        list_id: {row[2] for row in mob_skill_rows if row[1] == list_id}
+        for list_id in expected_packet_skill_lists
+    }
+    if actual_packet_skill_lists != expected_packet_skill_lists:
+        fail(f"packet-derived legacy Limbus skill lists changed: {actual_packet_skill_lists}")
     restored_mob_skills = sql_rows(MOB_SKILLS)
-    if len(restored_mob_skills) != 1 or restored_mob_skills[0][:3] != ["1893", "438", "spirit_surge"]:
-        fail("legacy mob-skill override must restore packet-observed Spirit Surge action 1893")
+    restored_skill_headers = {row[0]: row[:3] for row in restored_mob_skills}
+    if restored_skill_headers != {
+        "564": ["564", "311", "condemnation"],
+        "1893": ["1893", "438", "spirit_surge"],
+    }:
+        fail(f"legacy mob-skill overrides changed: {restored_skill_headers}")
+    expected_pool_skill_lists = {
+        "10501": "65010",
+        "10003": "65011",
+        "10507": "65012",
+        "10512": "65013",
+        "10550": "2089",
+        "10078": "65015",
+        "10614": "124",
+        "10659": "65017",
+    }
+    actual_pool_skill_lists = {pool_id: pools_by_id[pool_id][24] for pool_id in expected_pool_skill_lists}
+    if actual_pool_skill_lists != expected_pool_skill_lists:
+        fail(f"packet-derived Limbus pool skill lists changed: {actual_pool_skill_lists}")
+    if pools_by_id["10614"][5:7] != ["4", "1"]:
+        fail("Temenos Ghrah must retain packet-observed Manafont through its BLM/WAR job profile")
     if len(drop_rows) != 12 or any(len(row) != 6 for row in drop_rows):
         fail("module drop list must contain twelve six-column rows")
     if {row[0] for row in drop_rows} != {"65000", "65001", "65002"}:
@@ -164,6 +201,13 @@ def main() -> None:
     id_files = [ROOT / "scripts/zones/Apollyon/IDs.lua", ROOT / "scripts/zones/Temenos/IDs.lua"]
     ids_text = "\n".join(path.read_text(encoding="utf-8-sig") for path in id_files)
     battlefield_text = "\n".join(path.read_text(encoding="utf-8-sig") for path in battlefield_files)
+    basement_text = (ROOT / "scripts/battlefields/Temenos/central_temenos_basement.lua").read_text(encoding="utf-8-sig")
+    if not re.search(
+        r"mobs\s*=\s*\{\s*'Temenos_Ghrah'\s*\}.*?mixins\s*=\s*\{\s*require\('scripts/mixins/job_special'\)\s*\}",
+        basement_text,
+        re.S,
+    ):
+        fail("Temenos Ghrah must receive the job-special mixin that drives packet-observed Manafont")
 
     entity_ids = {int(row[0]) for row in rows["spawns"] + rows["npcs"]}
     entity_names = (
@@ -214,10 +258,13 @@ def main() -> None:
     lua_files += sorted((ROOT / "scripts/zones/Apollyon/mobs").glob("*.lua"))
     lua_files += sorted((ROOT / "scripts/zones/Temenos/mobs").glob("*.lua"))
     lua_files += [ROOT / "scripts/globals/limbus.lua"]
+    lua_files += [ROOT / "scripts/actions/mobskills/condemnation.lua"]
     lua_files += [ROOT / "scripts/actions/mobskills/spirit_surge.lua"]
     mob_script_text = "\n".join(path.read_text(encoding="utf-8-sig") for path in lua_files)
     if "xi.jsa." in mob_script_text:
         fail("legacy Limbus references undefined xi.jsa constants; use xi.mobSkill job-special IDs")
+    if "zone == xi.zone.TEMENOS" not in (ROOT / "scripts/actions/mobskills/condemnation.lua").read_text(encoding="utf-8"):
+        fail("packet-observed Temenos Condemnation must pass its mob-skill zone gate")
     used_mob_skills = set(re.findall(r"xi\.mobSkill\.([A-Z][A-Z0-9_]*)", mob_script_text))
     if missing := sorted(used_mob_skills - enum_names(ROOT / "scripts/enum/mob_skill.lua")):
         fail(f"legacy Limbus references missing mob-skill constants: {missing}")
@@ -236,6 +283,7 @@ def main() -> None:
             "intermediate_item_crate_material_packet_smoke.lua.test",
             "proto_ultima_packet_smoke.lua.test",
             "spirit_surge_packet_smoke.lua.test",
+            "condemnation_packet_smoke.lua.test",
             "final_crate_packet_smoke.lua.test",
         ):
             subprocess.run(

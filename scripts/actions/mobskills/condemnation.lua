@@ -12,7 +12,8 @@ mobskillObject.onMobSkillCheck = function(target, mob, skill)
 
     if
         mob:isInDynamis() or
-        zone == xi.zone.ULEGUERAND_RANGE
+        zone == xi.zone.ULEGUERAND_RANGE or
+        zone == xi.zone.TEMENOS
     then
         return 0
     end

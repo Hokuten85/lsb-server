@@ -1,0 +1,28 @@
+xi =
+{
+    zone =
+    {
+        TEMENOS          = 37,
+        ULEGUERAND_RANGE = 5,
+    },
+}
+
+local skill = dofile('scripts/actions/mobskills/condemnation.lua')
+
+local function mockMob(zoneId, dynamis)
+    return
+    {
+        getZoneID = function()
+            return zoneId
+        end,
+
+        isInDynamis = function()
+            return dynamis
+        end,
+    }
+end
+
+assert(skill.onMobSkillCheck(nil, mockMob(xi.zone.TEMENOS, false), nil) == 0)
+assert(skill.onMobSkillCheck(nil, mockMob(100, false), nil) == 1)
+
+print('condemnation_packet_gate=passed')

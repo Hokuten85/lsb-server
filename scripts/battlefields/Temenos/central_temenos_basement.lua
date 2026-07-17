@@ -112,6 +112,7 @@ content.groups =
     {
         mobs    = { 'Temenos_Ghrah' },
         spawned = false,
+        mixins  = { require('scripts/mixins/job_special') },
         death   = function(battlefield, mob, count)
             npcUtil.showCrate(GetNPCByID(ID.npc.CB_LOOT_CRATE))
         end,
