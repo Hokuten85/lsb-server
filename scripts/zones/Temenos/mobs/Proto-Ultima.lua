@@ -21,6 +21,21 @@ local citadelBusterTimers =
     [9] = 500,
 }
 
+-- Across five packet captures, 27 of 29 Nuclear Waste uses were followed by
+-- one of these elemental attacks.  The other two crossed a phase boundary:
+-- Dissipation fired first and the elemental attack followed afterward.  The
+-- observed delay was 17-158 seconds, so retail queues the elemental attack as
+-- the next normal TP move instead of firing it on a fixed four-second timer.
+local nuclearWasteFollowupSkills =
+{
+    1262, -- Flame Thrower
+    1263, -- Cryo Jet
+    1264, -- Turbofan
+    1265, -- Smoke Discharger
+    1266, -- High-Tension Discharger
+    1267, -- Hydro Cannon
+}
+
 local function sendMessageToList(playerList, messageID)
     for _, member in pairs(playerList) do
         member:messageSpecial(messageID)
@@ -131,6 +146,21 @@ entity.onMobFight = function(mob, target)
         }
         utils.drawIn(target, citadelBusterDrawInTable)
         executeCitadelBusterState(mob)
+    end
+end
+
+entity.onMobMobskillChoose = function(mob, target, skillId)
+    if mob:getLocalVar('nuclearWasteFollowupPending') == 1 then
+        mob:setLocalVar('nuclearWasteFollowupPending', 0)
+        return nuclearWasteFollowupSkills[math.random(1, #nuclearWasteFollowupSkills)]
+    end
+
+    return skillId
+end
+
+entity.onMobWeaponSkill = function(mob, target, skill)
+    if skill:getID() == 1268 then -- Nuclear Waste
+        mob:setLocalVar('nuclearWasteFollowupPending', 1)
     end
 end
 
