@@ -1,0 +1,84 @@
+# Legacy level-75 Limbus module
+
+This module restores the original Chains of Promathia-era Apollyon and Temenos system. It
+contains complete battlefield registration, entry NPCs, floor progression, mob mechanics,
+portals, item/time/recovery crates, linked-crate rules, boss crates, and reward tables for
+all 14 original areas.
+
+## Activation
+
+`modules/init.txt` is the only runtime switch. The module is enabled when it contains:
+
+```text
+legacy_limbus/
+```
+
+There is no second settings flag and no compiled runtime database gate. The Lua bootstrap
+sets the module-active state before battlefield containers and zone scripts are loaded.
+
+Run `python tools/dbtool.py` through the normal server database workflow after enabling the
+module. dbtool discovers these six module SQL files and executes them after the base schema:
+
+1. `sql/activate/010_mob_species_system.sql`
+2. `sql/activate/020_mob_pools.sql`
+3. `sql/activate/030_mob_groups.sql`
+4. `sql/activate/040_mob_spawn_points.sql`
+5. `sql/activate/050_npc_list.sql`
+6. `sql/activate/090_swap_profile.sql`
+
+The first five files populate staging tables. The last file backs up colliding base rows and
+installs 9 species, 179 pools, 211 groups, 537 mob/crate spawns, and 193 NPC rows. A completed
+install is idempotent, so later dbtool runs leave the original backup intact. If a database
+failure interrupts the non-transactional entity swap, the install state fails closed and
+requires rollback before dbtool is run again.
+
+## Deactivation and rollback
+
+Removing or commenting `legacy_limbus/` in `modules/init.txt` disables all legacy battlefield,
+entry-NPC, and zone-trigger registration on the next restart. SQL changes are intentionally
+not reversed merely by editing the module list.
+
+To restore the replaced base rows, stop every map process, remove the module from `init.txt`,
+back up the database, then apply:
+
+```text
+modules/legacy_limbus/sql/rollback/090_restore_profile.sql.rollback
+```
+
+The rollback suffix is intentional. dbtool recursively imports every `.sql` file beneath an
+enabled module, so the rollback must not have a `.sql` extension. It removes the staged legacy
+rows, restores every colliding row captured during activation, and drops the module's staging,
+backup, and install-state tables.
+
+## Gameplay coverage
+
+The registered battlefields are SW, NW, SE, NE, Central, and CS Apollyon; the Northern,
+Eastern, and Western Temenos towers; Central Temenos floors 1-4; and the Central Temenos
+basement. The implementation includes Cosmo-Cleanse/card requirements, chip trades, alliance
+entry, occupancy timers, floor gates and teleporters, randomized crates, recovery and time
+extensions, Ancient Beastcoin/AF-upgrade material loot, advanced-area chips, Proto-Omega,
+Proto-Ultima, and their Homam/Nashira component rewards.
+
+## Evidence and client assets
+
+The implementation is based on LandSandBoat's preserved historical Limbus tree, the playable
+local restoration derived from pinned Phoenix work, historical packet captures, and community
+documentation. Useful behavior guidance includes BG Wiki's
+[Original Limbus overview](https://www.bg-wiki.com/index.php?title=Category:Limbus/Original&oldid=749871)
+and FFXIclopedia's [Limbus archive](https://ffxiclopedia.fandom.com/wiki/Limbus/Archive). Wiki
+claims guide test cases; packet captures and reproducible server behavior remain the standard
+for exact event parameters, message IDs, probabilities, and timing.
+
+BG Wiki's [current Limbus category](https://www.bg-wiki.com/ffxi/Category:Limbus) describes the
+2025 replacement and is not used as evidence for level-75 mechanics.
+
+No Square Enix DAT, extracted asset, or client hook binary belongs in this repository. A retail
+client whose current DATs have removed original Limbus still needs an operator-supplied
+mixed-era routing solution. Sagheera emits route profile `501` while this module is active;
+that route must be configured in the client-side DAT router. Server logic and SQL can be tested
+without those assets, but actual entry cutscenes and zone presentation cannot be called
+client-playable until the historical DAT route is installed.
+
+Run `python modules/legacy_limbus/tests/validate_content.py` from the repository root to check
+SQL row shapes and references, entity/ID coverage, reward constants, Lua syntax, and all 14
+battlefield constructors without connecting to a live game database.
