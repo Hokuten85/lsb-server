@@ -464,6 +464,7 @@ content.loot =
             { itemId = xi.item.SQUARE_OF_SUPPLE_SKIN,     weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SQUARE_OF_SMALT_LEATHER,   weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SQUARE_OF_BRILLIANTINE,    weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.PANTIN_WIRE,               weight = xi.loot.weight.NORMAL }, -- Packet-observed
         },
     },
 
@@ -485,6 +486,7 @@ content.loot =
             { itemId = xi.item.PLAITED_CORD,             weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SPOOL_OF_GLITTERING_YARN, weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SPOOL_OF_SILKWORM_THREAD, weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.DARK_ORICHALCUM_INGOT,    weight = xi.loot.weight.NORMAL }, -- Packet-observed
         },
     },
 
@@ -527,6 +529,7 @@ content.loot =
             { itemId = xi.item.SPOOL_OF_COILED_YARN,    weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SPOOL_OF_SCARLET_ODOSHI, weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.PANTIN_WIRE,             weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.SQUARE_OF_FILET_LACE,    weight = xi.loot.weight.NORMAL }, -- Packet-observed
         },
 
         {
@@ -535,6 +538,7 @@ content.loot =
             { itemId = xi.item.CHUNK_OF_SNOWY_CERMET,    weight = xi.loot.weight.LOW       },
             { itemId = xi.item.SQUARE_OF_SMALT_LEATHER,  weight = xi.loot.weight.LOW       },
             { itemId = xi.item.SPOOL_OF_LUMINIAN_THREAD, weight = xi.loot.weight.LOW       },
+            { itemId = xi.item.SPOOL_OF_SILKWORM_THREAD, weight = xi.loot.weight.LOW       }, -- Packet-observed
         },
     },
 
@@ -556,6 +560,7 @@ content.loot =
             { itemId = xi.item.CHUNK_OF_SNOWY_CERMET,    weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SPOOL_OF_CHAMELEON_YARN,  weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SPOOL_OF_LUMINIAN_THREAD, weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.DARK_ORICHALCUM_INGOT,    weight = xi.loot.weight.NORMAL }, -- Packet-observed
         },
 
         {

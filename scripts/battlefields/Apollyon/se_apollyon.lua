@@ -299,6 +299,8 @@ content.loot =
             { itemId = xi.item.SHEET_OF_KUROGANE,         weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.POT_OF_EBONY_LACQUER,      weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SQUARE_OF_FLAMESHUN_CLOTH, weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.SQUARE_OF_CARDINAL_CLOTH,  weight = xi.loot.weight.NORMAL }, -- Packet-observed
+            { itemId = xi.item.BLACK_RIVET,               weight = xi.loot.weight.NORMAL }, -- Packet-observed
         },
         {
             { itemId = xi.item.NONE,                      weight = xi.loot.weight.VERY_HIGH },
@@ -306,6 +308,8 @@ content.loot =
             { itemId = xi.item.SPOOL_OF_BENEDICT_YARN,    weight = xi.loot.weight.LOW       },
             { itemId = xi.item.SQUARE_OF_BROWN_DOESKIN,   weight = xi.loot.weight.LOW       },
             { itemId = xi.item.SQUARE_OF_CANVAS_TOILE,    weight = xi.loot.weight.LOW       },
+            { itemId = xi.item.SQUARE_OF_CARDINAL_CLOTH,  weight = xi.loot.weight.LOW       }, -- Packet-observed
+            { itemId = xi.item.GOLD_STUD,                 weight = xi.loot.weight.LOW       }, -- Packet-observed
         },
 
     },
@@ -321,6 +325,8 @@ content.loot =
             { itemId = xi.item.ANCIENT_BRASS_INGOT,       weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SQUARE_OF_CARDINAL_CLOTH,  weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SQUARE_OF_BROWN_DOESKIN,   weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.FETID_LANOLIN_CUBE,        weight = xi.loot.weight.NORMAL }, -- Packet-observed
+            { itemId = xi.item.SQUARE_OF_CORDUROY_CLOTH,  weight = xi.loot.weight.NORMAL }, -- Packet-observed
             -- { itemId = xi.item.ELECTRUM_STUD,             weight = xi.loot.weight.NORMAL },
         },
 
@@ -345,6 +351,7 @@ content.loot =
             { itemId = xi.item.ARGYRO_RIVET,              weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SPOOL_OF_DIABOLIC_YARN,    weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SQUARE_OF_ASTRAL_LEATHER,  weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.ANCIENT_BRASS_INGOT,       weight = xi.loot.weight.NORMAL }, -- Packet-observed
             -- { itemId = xi.item.GOLD_STUD,                 weight = xi.loot.weight.NORMAL },
         },
 

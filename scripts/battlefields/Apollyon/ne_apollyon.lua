@@ -372,6 +372,7 @@ content.loot =
             { itemId = xi.item.SPOOL_OF_LIGHT_FILAMENT, weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.BLUE_RIVET,              weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.ELECTRUM_STUD,           weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.GOLD_STUD,               weight = xi.loot.weight.NORMAL }, -- Packet-observed
         },
 
         {
@@ -422,6 +423,7 @@ content.loot =
             { itemId = xi.item.SPOOL_OF_LIGHT_FILAMENT, weight = xi.loot.weight.LOW       },
             { itemId = xi.item.BLUE_RIVET,              weight = xi.loot.weight.LOW       },
             { itemId = xi.item.GOLD_STUD,               weight = xi.loot.weight.LOW       },
+            { itemId = xi.item.SQUARE_OF_CHARCOAL_COTTON, weight = xi.loot.weight.LOW     }, -- Packet-observed
         },
     },
 
