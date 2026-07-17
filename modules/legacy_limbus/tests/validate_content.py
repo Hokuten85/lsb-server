@@ -133,6 +133,7 @@ def main() -> None:
             "battlefield_constructor_smoke.lua.test",
             "entry_event_packet_smoke.lua.test",
             "lifecycle_packet_smoke.lua.test",
+            "central_temenos_4th_floor_packet_smoke.lua.test",
         ):
             subprocess.run(
                 [lua, str(ROOT / "modules/legacy_limbus/tests" / smoke_test)],

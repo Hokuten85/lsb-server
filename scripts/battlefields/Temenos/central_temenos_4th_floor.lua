@@ -160,7 +160,11 @@ content.loot =
         },
 
         {
-            quantity = 2,
+            -- Retail packet capture d0e8e203... emitted eight separate
+            -- Ancient Beastcoin treasure-pool entries from crate 16928982.
+            -- Keep the existing five guaranteed rolls, but allow the third
+            -- optional roll required to reproduce that observed result.
+            quantity = 3,
             { itemId = xi.item.NONE,                       weight =  5000 },
             { itemId = xi.item.ANCIENT_BEASTCOIN,          weight =  5000 },
         },
