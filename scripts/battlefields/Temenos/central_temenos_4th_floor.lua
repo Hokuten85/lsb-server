@@ -197,7 +197,9 @@ content.loot =
     [ID.npc.C4_LOOT_CRATE] =
     {
         {
-            quantity = 7,
+            -- Five independent retail clears each emitted four Beastcoins
+            -- from the Proto-Ultima completion crate.
+            quantity = 4,
             { itemId = xi.item.ANCIENT_BEASTCOIN,          weight = 10000 },
         },
 

@@ -10,8 +10,10 @@ local source     = sourceFile:read('*a')
 sourceFile:close()
 
 local coinSection = assert(source:match("content%.loot%s*=%s*%{(.-)%[ID%.npc%.C4_LOOT_CRATE%]"))
+local finalSection = assert(source:match("%[ID%.npc%.C4_LOOT_CRATE%]%s*=%s*%{(.*)"))
 
 assert(coinSection:find('quantity%s*=%s*5'), 'expected five guaranteed Ancient Beastcoin rolls')
 assert(coinSection:find('quantity%s*=%s*3'), 'expected three optional Ancient Beastcoin rolls')
+assert(finalSection:find('quantity%s*=%s*4'), 'expected four final-crate Ancient Beastcoin rolls')
 
 return true
