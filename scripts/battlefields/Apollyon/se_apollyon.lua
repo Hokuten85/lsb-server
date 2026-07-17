@@ -289,22 +289,17 @@ content.loot =
     [ID.SE_APOLLYON.npc.ITEM_CRATES[1]] =
     {
         {
-            quantity = 5,
+            -- Two retail captures and the archived community guide identify
+            -- four Beastcoins in each of the first three item crates.
+            quantity = 4,
             { itemId = xi.item.ANCIENT_BEASTCOIN,         weight = xi.loot.weight.NORMAL },
         },
-
-        {
-            { itemId = xi.item.NONE,                      weight = xi.loot.weight.NORMAL },
-            { itemId = xi.item.ANCIENT_BEASTCOIN,         weight = xi.loot.weight.NORMAL },
-        },
-
         {
             { itemId = xi.item.SPOOL_OF_BENEDICT_YARN,    weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SHEET_OF_KUROGANE,         weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.POT_OF_EBONY_LACQUER,      weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SQUARE_OF_FLAMESHUN_CLOTH, weight = xi.loot.weight.NORMAL },
         },
-
         {
             { itemId = xi.item.NONE,                      weight = xi.loot.weight.VERY_HIGH },
             { itemId = xi.item.ARGYRO_RIVET,              weight = xi.loot.weight.LOW       },
@@ -313,21 +308,12 @@ content.loot =
             { itemId = xi.item.SQUARE_OF_CANVAS_TOILE,    weight = xi.loot.weight.LOW       },
         },
 
-        {
-            { itemId = xi.item.NONE,                      weight = xi.loot.weight.NORMAL },
-            { itemId = xi.item.ANCIENT_BEASTCOIN,         weight = xi.loot.weight.NORMAL },
-        },
     },
 
     [ID.SE_APOLLYON.npc.ITEM_CRATES[2]] =
     {
         {
-            quantity = 5,
-            { itemId = xi.item.ANCIENT_BEASTCOIN,         weight = xi.loot.weight.NORMAL },
-        },
-
-        {
-            { itemId = xi.item.NONE,                      weight = xi.loot.weight.NORMAL },
+            quantity = 4,
             { itemId = xi.item.ANCIENT_BEASTCOIN,         weight = xi.loot.weight.NORMAL },
         },
 
@@ -346,22 +332,12 @@ content.loot =
             { itemId = xi.item.SQUARE_OF_FLAMESHUN_CLOTH, weight = xi.loot.weight.LOW       },
         },
 
-        {
-            { itemId = xi.item.NONE,                      weight = xi.loot.weight.NORMAL },
-            { itemId = xi.item.ANCIENT_BEASTCOIN,         weight = xi.loot.weight.NORMAL },
-        },
     },
 
     [ID.SE_APOLLYON.npc.ITEM_CRATES[3]] =
     {
         {
-            quantity = 5,
-            { itemId = xi.item.ANCIENT_BEASTCOIN,         weight = xi.loot.weight.NORMAL },
-        },
-
-        {
-            quantity = 2,
-            { itemId = xi.item.NONE,                      weight = xi.loot.weight.NORMAL },
+            quantity = 4,
             { itemId = xi.item.ANCIENT_BEASTCOIN,         weight = xi.loot.weight.NORMAL },
         },
 
