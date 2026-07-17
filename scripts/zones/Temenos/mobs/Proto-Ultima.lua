@@ -47,8 +47,10 @@ executeCitadelBusterState = function(mob)
         mob:setMagicCastingEnabled(true)
         mob:setAutoAttackEnabled(true)
         mob:setMobAbilityEnabled(true)
-        -- Use Citadel Buster at a regular interval
-        mob:setLocalVar('citadelBusterTime', GetSystemTime() + math.random(90, 100))
+        -- Retail packet captures place uninterrupted Citadel Buster completions
+        -- 90-110 seconds apart.  The countdown itself takes 30 seconds, so the
+        -- next countdown starts after a 60-70 second post-cast delay.
+        mob:setLocalVar('citadelBusterTime', GetSystemTime() + math.random(60, 70))
         return
     end
 
@@ -129,16 +131,6 @@ entity.onMobFight = function(mob, target)
         }
         utils.drawIn(target, citadelBusterDrawInTable)
         executeCitadelBusterState(mob)
-    end
-end
-
-entity.onMobWeaponSkill = function(target, mob, skill)
-    -- After using Nuclear Waste use a random elemental conal attack
-    if skill:getID() == 1268 then
-        mob:timer(4000, function(mobArg)
-            local ability = math.random(1262, 1267)
-            mob:useMobAbility(ability)
-        end)
     end
 end
 
