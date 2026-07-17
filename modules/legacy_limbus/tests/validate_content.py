@@ -18,7 +18,7 @@ DROP_LIST = ACTIVATE / "025_mob_droplist.sql"
 DATASETS = {
     "species": (ACTIVATE / "010_mob_species_system.sql", 23, 9),
     "pools": (ACTIVATE / "020_mob_pools.sql", 28, 179),
-    "groups": (ACTIVATE / "030_mob_groups.sql", 11, 212),
+    "groups": (ACTIVATE / "030_mob_groups.sql", 11, 217),
     "spawns": (ACTIVATE / "040_mob_spawn_points.sql", 13, 537),
     "npcs": (ACTIVATE / "050_npc_list.sql", 19, 193),
 }
@@ -105,7 +105,7 @@ def main() -> None:
         **{entity_id: 240 for entity_id in range(16928885, 16928889)},
         16928889: 241,
         16928894: 243,
-        **{entity_id: 327 for entity_id in range(16928991, 16928997)},
+        **{entity_id: 327 + entity_id - 16928991 for entity_id in range(16928991, 16928997)},
         16929039: 259,
         16929040: 261,
         16929041: 263,
@@ -123,8 +123,10 @@ def main() -> None:
     if len(central_third_groups) != 17:
         fail(f"Central Temenos 3F expected 17 normal-mob groups on drop list 65000, found {len(central_third_groups)}")
     central_fourth_avatar_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "65001"]
-    if len(central_fourth_avatar_groups) != 1 or central_fourth_avatar_groups[0][0] != "327":
-        fail("Central Temenos 4F Mystic Avatars must use dedicated group 327/drop list 65001")
+    if len(central_fourth_avatar_groups) != 6 or [row[0] for row in central_fourth_avatar_groups] != [
+        "327", "328", "329", "330", "331", "332"
+    ]:
+        fail("Central Temenos 4F Mystic Avatars must use elemental groups 327-332/drop list 65001")
     central_apollyon_groups = [row for row in rows["groups"] if row[2] == "38" and row[6] == "65002"]
     if len(central_apollyon_groups) != 21:
         fail(f"Central Apollyon expected 21 normal-mob groups on drop list 65002, found {len(central_apollyon_groups)}")

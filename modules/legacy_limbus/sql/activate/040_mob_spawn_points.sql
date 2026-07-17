@@ -226,11 +226,11 @@ INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928988,0,'Koo_Buzu_
 INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928989,0,'Yagudos_Elemental','Yagudo\'s Elemental',292,76,76,1.000,1.000,1.000,1,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928990,0,'Yagudos_Avatar','Yagudo\'s Avatar',293,78,78,1.000,1.000,1.000,1,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928991,0,'Mystic_Avatar_Ifrit','Mystic Avatar',327,81,82,1.000,1.000,1.000,1,NULL,NULL);
-INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928992,0,'Mystic_Avatar_Shiva','Mystic Avatar',327,81,82,1.000,1.000,1.000,1,NULL,NULL);
-INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928993,0,'Mystic_Avatar_Garuda','Mystic Avatar',327,81,82,1.000,1.000,1.000,1,NULL,NULL);
-INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928994,0,'Mystic_Avatar_Titan','Mystic Avatar',327,81,82,1.000,1.000,1.000,1,NULL,NULL);
-INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928995,0,'Mystic_Avatar_Ramuh','Mystic Avatar',327,81,82,1.000,1.000,1.000,1,NULL,NULL);
-INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928996,0,'Mystic_Avatar_Leviathan','Mystic Avatar',327,81,82,1.000,1.000,1.000,1,NULL,NULL);
+INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928992,0,'Mystic_Avatar_Shiva','Mystic Avatar',328,81,82,1.000,1.000,1.000,1,NULL,NULL);
+INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928993,0,'Mystic_Avatar_Garuda','Mystic Avatar',329,81,82,1.000,1.000,1.000,1,NULL,NULL);
+INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928994,0,'Mystic_Avatar_Titan','Mystic Avatar',330,81,82,1.000,1.000,1.000,1,NULL,NULL);
+INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928995,0,'Mystic_Avatar_Ramuh','Mystic Avatar',331,81,82,1.000,1.000,1.000,1,NULL,NULL);
+INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928996,0,'Mystic_Avatar_Leviathan','Mystic Avatar',332,81,82,1.000,1.000,1.000,1,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928997,0,'Enhanced_Koenigstiger','Enhanced Koenigstiger',297,79,80,1.000,1.000,1.000,1,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928998,0,'Enhanced_Pygmaioi','Enhanced Pygmaioi',299,79,80,1.000,1.000,1.000,1,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_spawn_points` VALUES (16928999,0,'Enhanced_Kettenkaefer','Enhanced Kettenkaefer',296,79,80,1.000,1.000,1.000,1,NULL,NULL);
