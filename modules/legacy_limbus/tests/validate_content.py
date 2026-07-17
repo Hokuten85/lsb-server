@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 ACTIVATE = ROOT / "modules/legacy_limbus/sql/activate"
 MOB_SKILL_LIST = ACTIVATE / "015_mob_skill_lists.sql"
+MOB_SKILLS = ACTIVATE / "016_mob_skills.sql"
 DROP_LIST = ACTIVATE / "025_mob_droplist.sql"
 DATASETS = {
     "species": (ACTIVATE / "010_mob_species_system.sql", 23, 9),
@@ -66,6 +67,9 @@ def main() -> None:
     mob_skill_rows = sql_rows(MOB_SKILL_LIST)
     if mob_skill_rows != [["Avatar-Carbuncle", "34", "908"], ["Avatar-Carbuncle", "34", "909"]]:
         fail("legacy Carbuncle skill override must add Shining Ruby and Glittering Ruby")
+    restored_mob_skills = sql_rows(MOB_SKILLS)
+    if len(restored_mob_skills) != 1 or restored_mob_skills[0][:3] != ["1893", "438", "spirit_surge"]:
+        fail("legacy mob-skill override must restore packet-observed Spirit Surge action 1893")
     if len(drop_rows) != 12 or any(len(row) != 6 for row in drop_rows):
         fail("module drop list must contain twelve six-column rows")
     if {row[0] for row in drop_rows} != {"65000", "65001", "65002"}:
@@ -123,6 +127,20 @@ def main() -> None:
         if spawn_group.get(entity_id) != group_id
     }:
         fail(f"packet-validated Eastern/Central Temenos group mappings changed: {mismatched}")
+    expected_aern_groups = {
+        16929053: 313, 16929054: 314, 16929055: 308, 16929057: 319, 16929058: 317,
+        16929060: 320, 16929061: 307, 16929062: 324, 16929063: 316, 16929064: 311,
+        16929065: 310, 16929066: 321, 16929069: 308, 16929071: 319, 16929072: 311,
+        16929073: 317, 16929075: 316, 16929076: 314, 16929077: 315, 16929078: 306,
+        16929079: 321, 16929082: 320, 16929083: 312, 16929084: 313, 16929085: 324,
+        16929086: 307, 16929087: 310,
+    }
+    if mismatched := {
+        entity_id: (spawn_group.get(entity_id), group_id)
+        for entity_id, group_id in expected_aern_groups.items()
+        if spawn_group.get(entity_id) != group_id
+    }:
+        fail(f"packet-derived Central Basement Aern job mappings changed: {mismatched}")
     central_third_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "65000"]
     if len(central_third_groups) != 17:
         fail(f"Central Temenos 3F expected 17 normal-mob groups on drop list 65000, found {len(central_third_groups)}")
@@ -186,6 +204,7 @@ def main() -> None:
     visible_sql = sorted(path.relative_to(ROOT).as_posix() for path in (ROOT / "modules/legacy_limbus").rglob("*.sql"))
     expected_sql = sorted(path.relative_to(ROOT).as_posix() for path, _, _ in DATASETS.values())
     expected_sql.append(MOB_SKILL_LIST.relative_to(ROOT).as_posix())
+    expected_sql.append(MOB_SKILLS.relative_to(ROOT).as_posix())
     expected_sql.append(DROP_LIST.relative_to(ROOT).as_posix())
     expected_sql.append("modules/legacy_limbus/sql/activate/090_swap_profile.sql")
     if visible_sql != sorted(expected_sql):
@@ -195,6 +214,7 @@ def main() -> None:
     lua_files += sorted((ROOT / "scripts/zones/Apollyon/mobs").glob("*.lua"))
     lua_files += sorted((ROOT / "scripts/zones/Temenos/mobs").glob("*.lua"))
     lua_files += [ROOT / "scripts/globals/limbus.lua"]
+    lua_files += [ROOT / "scripts/actions/mobskills/spirit_surge.lua"]
     mob_script_text = "\n".join(path.read_text(encoding="utf-8-sig") for path in lua_files)
     if "xi.jsa." in mob_script_text:
         fail("legacy Limbus references undefined xi.jsa constants; use xi.mobSkill job-special IDs")
@@ -215,6 +235,7 @@ def main() -> None:
             "temenos_western_item_crate_packet_smoke.lua.test",
             "intermediate_item_crate_material_packet_smoke.lua.test",
             "proto_ultima_packet_smoke.lua.test",
+            "spirit_surge_packet_smoke.lua.test",
             "final_crate_packet_smoke.lua.test",
         ):
             subprocess.run(
