@@ -62,9 +62,9 @@ def main() -> None:
     species_ids = {row[0] for row in rows["species"]}
     group_keys = {(int(row[2]), int(row[0])) for row in rows["groups"]}
     drop_rows = sql_rows(DROP_LIST)
-    if len(drop_rows) != 5 or any(len(row) != 6 for row in drop_rows):
-        fail("module drop list must contain five six-column rows")
-    if {row[0] for row in drop_rows} != {"65000", "65001"}:
+    if len(drop_rows) != 12 or any(len(row) != 6 for row in drop_rows):
+        fail("module drop list must contain twelve six-column rows")
+    if {row[0] for row in drop_rows} != {"65000", "65001", "65002"}:
         fail("module drop-list IDs must remain in the reserved legacy_limbus range")
     central_third_drops = [row for row in drop_rows if row[0] == "65000"]
     if any(row[4] != "1875" or row[5] != "240" for row in central_third_drops):
@@ -74,8 +74,13 @@ def main() -> None:
         row[4] != "1875" or row[5] != "1000" for row in central_fourth_avatar_drops
     ):
         fail("Central Temenos 4F Mystic Avatars must have exactly three guaranteed Beastcoins")
+    central_apollyon_drops = [row for row in drop_rows if row[0] == "65002"]
+    if [row[5] for row in central_apollyon_drops] != ["1000", "1000", "1000", "100", "100", "100", "100"]:
+        fail("Central Apollyon normal mobs must have three guaranteed plus four optional Beastcoin rolls")
     if any(row[6] in {"65000", "65001"} for row in rows["groups"] if int(row[2]) != 37):
         fail("module-owned Central Temenos drop lists leaked outside zone 37")
+    if any(row[6] == "65002" for row in rows["groups"] if int(row[2]) != 38):
+        fail("module-owned Central Apollyon drop list leaked outside zone 38")
     if missing := sorted({row[1] for row in rows["groups"] if row[1] not in pool_ids}):
         fail(f"groups reference missing pools: {missing}")
     if missing := sorted({row[3] for row in rows["pools"] if int(row[3]) >= 10000 and row[3] not in species_ids}):
@@ -120,6 +125,12 @@ def main() -> None:
     central_fourth_avatar_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "65001"]
     if len(central_fourth_avatar_groups) != 1 or central_fourth_avatar_groups[0][0] != "327":
         fail("Central Temenos 4F Mystic Avatars must use dedicated group 327/drop list 65001")
+    central_apollyon_groups = [row for row in rows["groups"] if row[2] == "38" and row[6] == "65002"]
+    if len(central_apollyon_groups) != 21:
+        fail(f"Central Apollyon expected 21 normal-mob groups on drop list 65002, found {len(central_apollyon_groups)}")
+    sw_elemental_groups = [row for row in rows["groups"] if row[2] == "38" and 215 <= int(row[0]) <= 222]
+    if len(sw_elemental_groups) != 8 or any(row[6] != "2856" for row in sw_elemental_groups):
+        fail("SW Apollyon elementals must use the optional one-coin drop list 2856")
 
     battlefield_files = sorted((ROOT / "scripts/battlefields/Apollyon").glob("*.lua"))
     battlefield_files += sorted((ROOT / "scripts/battlefields/Temenos").glob("*.lua"))

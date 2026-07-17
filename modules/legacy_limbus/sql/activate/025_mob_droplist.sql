@@ -16,3 +16,14 @@ INSERT INTO `mob_droplist` VALUES (65000,0,0,1000,1875,240); -- Ancient Beastcoi
 INSERT INTO `mob_droplist` VALUES (65001,0,0,1000,1875,1000); -- Ancient Beastcoin, guaranteed
 INSERT INTO `mob_droplist` VALUES (65001,0,0,1000,1875,1000); -- Ancient Beastcoin, guaranteed
 INSERT INTO `mob_droplist` VALUES (65001,0,0,1000,1875,1000); -- Ancient Beastcoin, guaranteed
+
+-- Central Apollyon normal mobs have a packet-observed 3-7 range. Preserve the
+-- inherited three guaranteed and 10% optional rolls, adding the fourth
+-- optional roll required by the observed seven-coin kill.
+INSERT INTO `mob_droplist` VALUES (65002,0,0,1000,1875,1000); -- Ancient Beastcoin, guaranteed
+INSERT INTO `mob_droplist` VALUES (65002,0,0,1000,1875,1000); -- Ancient Beastcoin, guaranteed
+INSERT INTO `mob_droplist` VALUES (65002,0,0,1000,1875,1000); -- Ancient Beastcoin, guaranteed
+INSERT INTO `mob_droplist` VALUES (65002,0,0,1000,1875,100);  -- Ancient Beastcoin, Uncommon 10%
+INSERT INTO `mob_droplist` VALUES (65002,0,0,1000,1875,100);  -- Ancient Beastcoin, Uncommon 10%
+INSERT INTO `mob_droplist` VALUES (65002,0,0,1000,1875,100);  -- Ancient Beastcoin, Uncommon 10%
+INSERT INTO `mob_droplist` VALUES (65002,0,0,1000,1875,100);  -- Ancient Beastcoin, Uncommon 10%
