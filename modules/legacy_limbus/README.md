@@ -74,6 +74,10 @@ captures show `0x05C` word 0 carrying zone `38` for Sentinel Column and zone `37
 Scanning Device. The module sends those zone IDs rather than the inherited zero placeholder;
 the remaining occupancy/timer words stay under evidence review.
 
+The original win event is also packet-validated: event `32001` word 2 carries the remaining
+battlefield time in seconds. The Limbus lifecycle override now supplies that value alongside
+the already-correct exit location, zone, and zero-based battlefield area.
+
 BG Wiki's [current Limbus category](https://www.bg-wiki.com/ffxi/Category:Limbus) describes the
 2025 replacement and is not used as evidence for level-75 mechanics.
 

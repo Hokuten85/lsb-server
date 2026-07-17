@@ -232,7 +232,12 @@ end
 
 ---@diagnostic disable-next-line: duplicate-set-field
 function Limbus:onBattlefieldWin(player, battlefield)
-    player:startEvent(32001, { [0] = self.exitLocation, [4] = self.zoneId, [5] = battlefield:getArea() - 1 })
+    player:startEvent(32001, {
+        [0] = self.exitLocation,
+        [2] = battlefield:getRemainingTime(),
+        [4] = self.zoneId,
+        [5] = battlefield:getArea() - 1,
+    })
 end
 
 ---@diagnostic disable-next-line: duplicate-set-field
