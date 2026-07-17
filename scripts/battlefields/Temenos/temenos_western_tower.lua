@@ -455,6 +455,7 @@ content.loot =
             { itemId = xi.item.CHUNK_OF_SNOWY_CERMET,    weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.SPOOL_OF_GLITTERING_YARN, weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.PANTIN_WIRE,              weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.SPOOL_OF_COILED_YARN,     weight = xi.loot.weight.NORMAL }, -- Packet-observed
         },
 
         {

@@ -67,5 +67,6 @@ expect(numberedSection(west, 3), 'SPOOL_OF_COILED_YARN')
 expect(numberedSection(west, 4), 'SPOOL_OF_SCARLET_ODOSHI')
 expect(numberedSection(west, 5), 'SQUARE_OF_ECARLATE_CLOTH')
 expect(numberedSection(west, 6, '%[ID%.npc%.W_LOOT_CRATE%]'), 'UTOPIAN_GOLD_THREAD')
+expect(numberedSection(west, 6, '%[ID%.npc%.W_LOOT_CRATE%]'), 'SPOOL_OF_COILED_YARN')
 
 return true
