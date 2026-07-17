@@ -33,6 +33,7 @@ INSERT INTO `mob_spell_lists` SELECT 'Legacy-Limbus-Elemental-Water',65024,`spel
 INSERT INTO `mob_spell_lists` SELECT 'Legacy-Limbus-Elemental-Thunder',65025,`spell_id`,`min_level`,`max_level` FROM `mob_spell_lists` WHERE `spell_list_id`=16;
 INSERT INTO `mob_spell_lists` SELECT 'Legacy-Limbus-Elemental-Fire',65026,`spell_id`,`min_level`,`max_level` FROM `mob_spell_lists` WHERE `spell_list_id`=17;
 INSERT INTO `mob_spell_lists` SELECT 'Legacy-Limbus-Elemental-Light',65027,`spell_id`,`min_level`,`max_level` FROM `mob_spell_lists` WHERE `spell_list_id`=19;
+INSERT INTO `mob_spell_lists` SELECT 'Legacy-Limbus-Elemental-Dark',65039,`spell_id`,`min_level`,`max_level` FROM `mob_spell_lists` WHERE `spell_list_id`=18;
 
 UPDATE `mob_spell_lists` SET `max_level`=255 WHERE `spell_list_id`=65021 AND `spell_id` IN (237);      -- Choke
 UPDATE `mob_spell_lists` SET `max_level`=255 WHERE `spell_list_id`=65022 AND `spell_id` IN (56,238);   -- Slow, Rasp

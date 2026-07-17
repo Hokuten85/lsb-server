@@ -1,0 +1,45 @@
+utils = {}
+
+local chosenIndex = 1
+utils.randomEntry = function(entries)
+    return entries[chosenIndex]
+end
+
+local expectedProfiles =
+{
+    Aerns_Elemental =
+    {
+        { 15, 65039, 1 }, { 14, 65027, 7 }, { 12, 65024, 8 },
+        { 8, 65026, 2 }, { 13, 65025, 6 }, { 10, 65021, 3 },
+    },
+    Kindreds_Elemental =
+    {
+        { 15, 65039, 1 }, { 9, 65023, 5 }, { 13, 65025, 6 },
+    },
+    Yagudos_Elemental =
+    {
+        { 8, 65026, 2 }, { 10, 65021, 3 }, { 11, 65022, 4 },
+    },
+}
+
+for mobName, expected in pairs(expectedProfiles) do
+    local script = assert(loadfile('scripts/zones/Temenos/mobs/' .. mobName .. '.lua'))()
+
+    for index, profile in ipairs(expected) do
+        local actual = {}
+        local mob =
+        {
+            setModelId = function(_, value) actual.model = value end,
+            setSpellList = function(_, value) actual.spellList = value end,
+            setLocalVar = function(_, name, value) actual[name] = value end,
+        }
+
+        chosenIndex = index
+        script.onMobSpawn(mob)
+        assert(actual.model == profile[1], mobName .. ' selected the wrong model')
+        assert(actual.spellList == profile[2], mobName .. ' selected the wrong spell list')
+        assert(actual.legacyLimbusElement == profile[3], mobName .. ' did not expose its selected element')
+    end
+end
+
+print('elemental_pet_profiles=passed')

@@ -85,7 +85,7 @@ def main() -> None:
     spell_sql = MOB_SPELL_LIST.read_text(encoding="utf-8-sig")
     expected_elemental_remaps = {
         "12": "65021", "13": "65022", "14": "65023", "15": "65024",
-        "16": "65025", "17": "65026", "19": "65027",
+        "16": "65025", "17": "65026", "19": "65027", "18": "65039",
         "2": "65028", "3": "65029", "4": "65030", "5": "65031",
         "6": "65032", "7": "65033", "11": "65034", "20": "65035",
         "28": "65036", "36": "65037", "42": "65038",
@@ -94,8 +94,24 @@ def main() -> None:
     for base_id, module_id in expected_elemental_remaps.items():
         if f"WHERE `spell_list_id`={base_id};" not in spell_sql:
             fail(f"module spell list {module_id} no longer clones base list {base_id}")
-        if f"SET `spellList`={module_id} WHERE `spellList`={base_id};" not in pool_sql:
+        if base_id != "18" and f"SET `spellList`={module_id} WHERE `spellList`={base_id};" not in pool_sql:
             fail(f"legacy pools no longer remap spell list {base_id} to module list {module_id}")
+    if "SET `spellList`=65039 WHERE `spellList`=18;" in pool_sql:
+        fail("Dark Elemental list must be selected by the three runtime pet profiles, not remapped globally")
+
+    elemental_pet_profiles = {
+        "Aerns_Elemental.lua": {(15, 65039), (14, 65027), (12, 65024), (8, 65026), (13, 65025), (10, 65021)},
+        "Kindreds_Elemental.lua": {(15, 65039), (9, 65023), (13, 65025)},
+        "Yagudos_Elemental.lua": {(8, 65026), (10, 65021), (11, 65022)},
+    }
+    for filename, expected_profiles in elemental_pet_profiles.items():
+        pet_text = (ROOT / "scripts/zones/Temenos/mobs" / filename).read_text(encoding="utf-8-sig")
+        actual_profiles = {
+            (int(model), int(spell_list))
+            for model, spell_list in re.findall(r"model\s*=\s*(\d+),\s*spellList\s*=\s*(\d+)", pet_text)
+        }
+        if actual_profiles != expected_profiles:
+            fail(f"{filename} runtime elemental profiles changed: {actual_profiles}")
     expected_packet_spell_overrides = {
         "65024": {"226"},
         "65028": {"147", "152", "157", "167", "172", "176", "186", "196", "214", "226", "231", "235", "236", "240", "245", "247", "249", "250", "252", "253", "254", "258", "259", "273", "274"},
@@ -337,6 +353,7 @@ def main() -> None:
             "proto_ultima_packet_smoke.lua.test",
             "spirit_surge_packet_smoke.lua.test",
             "condemnation_packet_smoke.lua.test",
+            "elemental_pet_packet_smoke.lua.test",
             "final_crate_packet_smoke.lua.test",
         ):
             subprocess.run(
