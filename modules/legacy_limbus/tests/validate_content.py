@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 ACTIVATE = ROOT / "modules/legacy_limbus/sql/activate"
+MOB_SKILL_LIST = ACTIVATE / "015_mob_skill_lists.sql"
 DROP_LIST = ACTIVATE / "025_mob_droplist.sql"
 DATASETS = {
     "species": (ACTIVATE / "010_mob_species_system.sql", 23, 9),
@@ -62,6 +63,9 @@ def main() -> None:
     species_ids = {row[0] for row in rows["species"]}
     group_keys = {(int(row[2]), int(row[0])) for row in rows["groups"]}
     drop_rows = sql_rows(DROP_LIST)
+    mob_skill_rows = sql_rows(MOB_SKILL_LIST)
+    if mob_skill_rows != [["Avatar-Carbuncle", "34", "908"], ["Avatar-Carbuncle", "34", "909"]]:
+        fail("legacy Carbuncle skill override must add Shining Ruby and Glittering Ruby")
     if len(drop_rows) != 12 or any(len(row) != 6 for row in drop_rows):
         fail("module drop list must contain twelve six-column rows")
     if {row[0] for row in drop_rows} != {"65000", "65001", "65002"}:
@@ -181,6 +185,7 @@ def main() -> None:
 
     visible_sql = sorted(path.relative_to(ROOT).as_posix() for path in (ROOT / "modules/legacy_limbus").rglob("*.sql"))
     expected_sql = sorted(path.relative_to(ROOT).as_posix() for path, _, _ in DATASETS.values())
+    expected_sql.append(MOB_SKILL_LIST.relative_to(ROOT).as_posix())
     expected_sql.append(DROP_LIST.relative_to(ROOT).as_posix())
     expected_sql.append("modules/legacy_limbus/sql/activate/090_swap_profile.sql")
     if visible_sql != sorted(expected_sql):
