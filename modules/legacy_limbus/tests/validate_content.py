@@ -70,6 +70,9 @@ def main() -> None:
     restored_mob_skills = sql_rows(MOB_SKILLS)
     if len(restored_mob_skills) != 1 or restored_mob_skills[0][:3] != ["1893", "438", "spirit_surge"]:
         fail("legacy mob-skill override must restore packet-observed Spirit Surge action 1893")
+    aern_avatar_script = (ROOT / "scripts/zones/Temenos/mobs/Aerns_Avatar.lua").read_text(encoding="utf-8")
+    if "require('scripts/mixins/families/avatar')" not in aern_avatar_script:
+        fail("Aern's Avatar must randomize its model and execute the matching packet-observed Astral Flow skill")
     if len(drop_rows) != 12 or any(len(row) != 6 for row in drop_rows):
         fail("module drop list must contain twelve six-column rows")
     if {row[0] for row in drop_rows} != {"65000", "65001", "65002"}:

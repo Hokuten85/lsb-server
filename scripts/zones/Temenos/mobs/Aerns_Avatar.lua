@@ -2,6 +2,8 @@
 -- Area: Temenos
 --  Mob: Aerns_Avatar
 -----------------------------------
+mixins = { require('scripts/mixins/families/avatar') }
+-----------------------------------
 ---@type TMobEntity
 local entity = {}
 
