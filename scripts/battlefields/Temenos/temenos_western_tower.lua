@@ -339,7 +339,10 @@ content.loot =
     [2] =
     {
         {
-            quantity = 5,
+            -- Separate retail sessions on 2019-12-09 and 2019-12-31 both
+            -- produced four coins.  This packet evidence contradicts the
+            -- archived community guide's stated five-coin minimum.
+            quantity = 4,
             { itemId = xi.item.ANCIENT_BEASTCOIN, weight = xi.loot.weight.NORMAL },
         },
 

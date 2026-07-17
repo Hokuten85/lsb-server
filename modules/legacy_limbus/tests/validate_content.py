@@ -135,6 +135,7 @@ def main() -> None:
             "lifecycle_packet_smoke.lua.test",
             "central_temenos_4th_floor_packet_smoke.lua.test",
             "se_apollyon_item_crate_packet_smoke.lua.test",
+            "temenos_western_item_crate_packet_smoke.lua.test",
             "proto_ultima_packet_smoke.lua.test",
             "final_crate_packet_smoke.lua.test",
         ):

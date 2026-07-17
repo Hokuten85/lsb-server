@@ -1,0 +1,18 @@
+-- Packet-backed static check for the Temenos Western Tower floor-2 item crate.
+-- Independent source artifact SHA-256 values:
+--   a6fa2ebec9a7b8d948ef5203356ecfca9f42a393693e794c0e3ef8ad888b82e0
+--   b5a5411a1b0a615ae746837d20a23b02f37cd8357c8a609a7979177f43cd9daa
+-- Both retail sessions produced four Ancient Beastcoins.  The smallest
+-- source correction is four guaranteed plus the existing two optional rolls.
+
+local sourcePath = 'scripts/battlefields/Temenos/temenos_western_tower.lua'
+local sourceFile = assert(io.open(sourcePath, 'r'))
+local source     = sourceFile:read('*a')
+sourceFile:close()
+
+local floorTwo = assert(source:match('content%.loot%s*=%s*%{.-%[2%]%s*=%s*%{(.-)%[3%]'))
+assert(floorTwo:find('quantity%s*=%s*4'), 'floor 2 must allow the observed four-coin minimum')
+assert(floorTwo:find('quantity%s*=%s*2'), 'floor 2 must retain two optional coin rolls')
+assert(not floorTwo:find('quantity%s*=%s*5'), 'floor 2 cannot require five coins')
+
+return true
