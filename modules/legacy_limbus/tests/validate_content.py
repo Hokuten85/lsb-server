@@ -34,7 +34,7 @@ def fail(message: str) -> None:
 def sql_rows(path: Path) -> list[list[str]]:
     rows: list[list[str]] = []
     for line in path.read_text(encoding="utf-8-sig").splitlines():
-        if not line.startswith("INSERT"):
+        if not line.startswith("INSERT") or " VALUES " not in line:
             continue
         values = line[line.index("(") + 1 : line.rindex(")")]
         rows.append(next(csv.reader(io.StringIO(values), quotechar="'", skipinitialspace=True)))
@@ -76,6 +76,20 @@ def main() -> None:
         fail("Temenos Ghrah packet-derived spell profile changed")
     if any(row[3:] != ["0", "255"] for row in mob_spell_rows if row[1] == "65020"):
         fail("Temenos Ghrah packet-derived spells must remain available at its staged level")
+    expected_light_additions = {"34", "53", "54", "55", "57"}
+    if {row[2] for row in mob_spell_rows if row[1] == "65027"} != expected_light_additions:
+        fail("legacy Light Elemental packet-derived spell additions changed")
+    spell_sql = MOB_SPELL_LIST.read_text(encoding="utf-8-sig")
+    expected_elemental_remaps = {
+        "12": "65021", "13": "65022", "14": "65023", "15": "65024",
+        "16": "65025", "17": "65026", "19": "65027",
+    }
+    pool_sql = (ACTIVATE / "020_mob_pools.sql").read_text(encoding="utf-8-sig")
+    for base_id, module_id in expected_elemental_remaps.items():
+        if f"WHERE `spell_list_id`={base_id};" not in spell_sql:
+            fail(f"module spell list {module_id} no longer clones base list {base_id}")
+        if f"SET `spellList`={module_id} WHERE `spellList`={base_id};" not in pool_sql:
+            fail(f"legacy pools no longer remap elemental spell list {base_id} to {module_id}")
     if [row for row in mob_skill_rows if row[1] == "34"] != [
         ["Avatar-Carbuncle", "34", "908"],
         ["Avatar-Carbuncle", "34", "909"],

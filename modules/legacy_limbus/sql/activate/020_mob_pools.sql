@@ -222,3 +222,12 @@ INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10673,'NaQba_Chirurgeon','Na
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10674,'Carnagechief_Jackbodokk','Carnagechief_Jackbodokk',189,0x00007A0200000000000000000000000000000000,7,7,3,240,100,0,3,1,1,18,6166,32,0,159,0,0,4,0,256,334,334,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10675,'Dee_Wapa_the_Desolator','Dee_Wapa_the_Desolator',270,0x0000540200000000000000000000000000000000,15,15,6,240,100,0,3,1,1,18,6166,32,0,159,0,0,30,0,256,360,360,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10676,'Orcs_Wyvern_A','Orcs_Wyvern_A',193,0x0000180000000000000000000000000000000000,1,1,7,200,100,0,0,0,0,24,0,0,0,131,0,0,0,0,256,714,193,NULL,NULL);
+
+-- Isolate packet-corrected elemental spell availability to the legacy profile.
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65021 WHERE `spellList`=12;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65022 WHERE `spellList`=13;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65023 WHERE `spellList`=14;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65024 WHERE `spellList`=15;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65025 WHERE `spellList`=16;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65026 WHERE `spellList`=17;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65027 WHERE `spellList`=19;
