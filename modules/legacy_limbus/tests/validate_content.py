@@ -71,6 +71,21 @@ def main() -> None:
     drop_rows = sql_rows(DROP_LIST)
     mob_skill_rows = sql_rows(MOB_SKILL_LIST)
     mob_spell_rows = sql_rows(MOB_SPELL_LIST)
+    base_mob_skill_rows = {
+        row[0]: row
+        for row in sql_rows(ROOT / "sql/mob_skills.sql")
+    }
+    expected_packet_aoe_types = {
+        "550": ("hypnosis", "4"),
+        "1269": ("chemical_bomb", "1"),
+        "1536": ("target_analysis", "1"),
+    }
+    actual_packet_aoe_types = {
+        skill_id: (base_mob_skill_rows[skill_id][2], base_mob_skill_rows[skill_id][3])
+        for skill_id in expected_packet_aoe_types
+    }
+    if actual_packet_aoe_types != expected_packet_aoe_types:
+        fail(f"packet-derived multi-target mob-skill declarations changed: {actual_packet_aoe_types}")
     expected_ghrah_spells = {
         "147", "152", "157", "162", "167", "172", "176", "181", "186", "191",
         "196", "201", "259", "274",
