@@ -1,6 +1,8 @@
 -- Remove exactly the rows selected by the legacy staging tables, then restore the current
 -- rows captured by activation. Stop all map processes before applying this script.
 
+DELETE FROM `mob_droplist` WHERE `dropId` BETWEEN 65000 AND 65099;
+
 DELETE current_rows
 FROM `npc_list` AS current_rows
 INNER JOIN `legacy_limbus_stage_npc_list` AS legacy_rows

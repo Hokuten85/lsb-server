@@ -91,25 +91,25 @@ INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (268,10540,37,'Water_Element
 INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (269,10541,37,'Mystic_Avatar',0,128,3234,6500,4000,0,NULL); -- leviathan
 
 -- Central 3rd Floor
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (270,10559,37,'Grognard_Footsoldier',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (271,10560,37,'Grognard_Mesmerizer',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (272,10561,37,'Grognard_Predator',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (273,10562,37,'Yagudo_Archpriest',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (274,10563,37,'Yagudo_Disciplinant',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (275,10564,37,'Yagudo_Eradicator',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (276,10565,37,'Yagudo_Kapellmeister',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (277,10566,37,'Yagudo_Knight_Templar',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (278,10567,37,'Yagudo_Prelatess',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (279,10568,37,'Grognard_Grappler',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (280,10569,37,'Grognard_Impaler',0,128,3236,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (270,10559,37,'Grognard_Footsoldier',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (271,10560,37,'Grognard_Mesmerizer',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (272,10561,37,'Grognard_Predator',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (273,10562,37,'Yagudo_Archpriest',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (274,10563,37,'Yagudo_Disciplinant',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (275,10564,37,'Yagudo_Eradicator',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (276,10565,37,'Yagudo_Kapellmeister',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (277,10566,37,'Yagudo_Knight_Templar',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (278,10567,37,'Yagudo_Prelatess',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (279,10568,37,'Grognard_Grappler',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (280,10569,37,'Grognard_Impaler',0,128,65000,0,0,0,NULL);
 INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (281,10570,37,'Orcs_Wyvern',0,128,0,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (282,10571,37,'Grognard_Neckchopper',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (283,10572,37,'Lightsteel_Quadav',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (284,10573,37,'Star_Sapphire_Quadav',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (285,10574,37,'Wootz_Quadav',0,128,3236,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (282,10571,37,'Grognard_Neckchopper',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (283,10572,37,'Lightsteel_Quadav',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (284,10573,37,'Star_Sapphire_Quadav',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (285,10574,37,'Wootz_Quadav',0,128,65000,0,0,0,NULL);
 INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (286,10575,37,'Fossil_Quadav',0,128,0,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (287,10576,37,'Star_Ruby_Quadav',0,128,3236,0,0,0,NULL);
-INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (288,10577,37,'Whitegold_Quadav',0,128,3236,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (287,10576,37,'Star_Ruby_Quadav',0,128,65000,0,0,0,NULL);
+INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (288,10577,37,'Whitegold_Quadav',0,128,65000,0,0,0,NULL);
 INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (289,10078,37,'Abyssdweller_Jhabdebb',0,128,3235,22000,0,0,NULL);
 INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (290,10579,37,'Orichalcum_Quadav',0,128,3235,22000,0,0,NULL);
 INSERT INTO `legacy_limbus_stage_mob_groups` VALUES (291,10580,37,'Pee_Qoho_the_Python',0,128,3235,22000,0,0,NULL);

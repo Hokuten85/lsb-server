@@ -17,16 +17,18 @@ There is no second settings flag and no compiled runtime database gate. The Lua 
 sets the module-active state before battlefield containers and zone scripts are loaded.
 
 Run `python tools/dbtool.py` through the normal server database workflow after enabling the
-module. dbtool discovers these six module SQL files and executes them after the base schema:
+module. dbtool discovers these seven module SQL files and executes them after the base schema:
 
 1. `sql/activate/010_mob_species_system.sql`
 2. `sql/activate/020_mob_pools.sql`
-3. `sql/activate/030_mob_groups.sql`
-4. `sql/activate/040_mob_spawn_points.sql`
-5. `sql/activate/050_npc_list.sql`
-6. `sql/activate/090_swap_profile.sql`
+3. `sql/activate/025_mob_droplist.sql`
+4. `sql/activate/030_mob_groups.sql`
+5. `sql/activate/040_mob_spawn_points.sql`
+6. `sql/activate/050_npc_list.sql`
+7. `sql/activate/090_swap_profile.sql`
 
-The first five files populate staging tables. The last file backs up colliding base rows and
+The species, pool, group, spawn, and NPC files populate staging tables. The drop-list file
+installs module-owned Ancient Beastcoin rolls, and the last file backs up colliding base rows and
 installs 9 species, 179 pools, 211 groups, 537 mob/crate spawns, and 193 NPC rows. A completed
 install is idempotent, so later dbtool runs leave the original backup intact. If a database
 failure interrupts the non-transactional entity swap, the install state fails closed and

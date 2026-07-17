@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 ACTIVATE = ROOT / "modules/legacy_limbus/sql/activate"
+DROP_LIST = ACTIVATE / "025_mob_droplist.sql"
 DATASETS = {
     "species": (ACTIVATE / "010_mob_species_system.sql", 23, 9),
     "pools": (ACTIVATE / "020_mob_pools.sql", 28, 179),
@@ -60,6 +61,15 @@ def main() -> None:
     pool_ids = {row[0] for row in rows["pools"]}
     species_ids = {row[0] for row in rows["species"]}
     group_keys = {(int(row[2]), int(row[0])) for row in rows["groups"]}
+    drop_rows = sql_rows(DROP_LIST)
+    if len(drop_rows) != 2 or any(len(row) != 6 for row in drop_rows):
+        fail("module drop list must contain two six-column rows")
+    if {row[0] for row in drop_rows} != {"65000"}:
+        fail("module drop-list IDs must remain in the reserved legacy_limbus range")
+    if any(row[4] != "1875" or row[5] != "240" for row in drop_rows):
+        fail("Central Temenos 3F drop list must contain two optional Ancient Beastcoin rolls")
+    if any(row[6] == "65000" for row in rows["groups"] if int(row[2]) != 37):
+        fail("module-owned Central Temenos drop list leaked outside zone 37")
     if missing := sorted({row[1] for row in rows["groups"] if row[1] not in pool_ids}):
         fail(f"groups reference missing pools: {missing}")
     if missing := sorted({row[3] for row in rows["pools"] if int(row[3]) >= 10000 and row[3] not in species_ids}):
@@ -68,6 +78,38 @@ def main() -> None:
         zone_id = (int(row[0]) >> 12) & 0xFF
         if (zone_id, int(row[4])) not in group_keys:
             fail(f"spawn {row[0]} references missing zone/group {zone_id}/{row[4]}")
+
+    spawn_group = {int(row[0]): int(row[4]) for row in rows["spawns"]}
+    expected_temenos_groups = {
+        **{entity_id: 230 for entity_id in range(16928840, 16928844)},
+        16928844: 231,
+        **{entity_id: 232 for entity_id in range(16928849, 16928853)},
+        16928853: 233,
+        **{entity_id: 234 for entity_id in range(16928858, 16928862)},
+        16928862: 235,
+        **{entity_id: 236 for entity_id in range(16928867, 16928871)},
+        16928871: 237,
+        **{entity_id: 238 for entity_id in range(16928876, 16928880)},
+        16928880: 239,
+        **{entity_id: 240 for entity_id in range(16928885, 16928889)},
+        16928889: 241,
+        16928894: 243,
+        16929039: 259,
+        16929040: 261,
+        16929041: 263,
+        16929042: 265,
+        16929043: 267,
+        16929044: 269,
+    }
+    if mismatched := {
+        entity_id: (spawn_group.get(entity_id), group_id)
+        for entity_id, group_id in expected_temenos_groups.items()
+        if spawn_group.get(entity_id) != group_id
+    }:
+        fail(f"packet-validated Eastern/Central Temenos group mappings changed: {mismatched}")
+    central_third_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "65000"]
+    if len(central_third_groups) != 17:
+        fail(f"Central Temenos 3F expected 17 normal-mob groups on drop list 65000, found {len(central_third_groups)}")
 
     battlefield_files = sorted((ROOT / "scripts/battlefields/Apollyon").glob("*.lua"))
     battlefield_files += sorted((ROOT / "scripts/battlefields/Temenos").glob("*.lua"))
@@ -116,6 +158,7 @@ def main() -> None:
 
     visible_sql = sorted(path.relative_to(ROOT).as_posix() for path in (ROOT / "modules/legacy_limbus").rglob("*.sql"))
     expected_sql = sorted(path.relative_to(ROOT).as_posix() for path, _, _ in DATASETS.values())
+    expected_sql.append(DROP_LIST.relative_to(ROOT).as_posix())
     expected_sql.append("modules/legacy_limbus/sql/activate/090_swap_profile.sql")
     if visible_sql != sorted(expected_sql):
         fail(f"unexpected dbtool-visible SQL files: {visible_sql}")
