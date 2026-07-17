@@ -100,7 +100,7 @@ def main() -> None:
         fail("Dark Elemental list must be selected by the three runtime pet profiles, not remapped globally")
 
     elemental_pet_profiles = {
-        "Aerns_Elemental.lua": {(15, 65039), (14, 65027), (12, 65024), (8, 65026), (13, 65025), (10, 65021)},
+        "Aerns_Elemental.lua": {(15, 65039), (14, 65027), (12, 65024), (8, 65026), (13, 65025), (10, 65021), (11, 65022)},
         "Kindreds_Elemental.lua": {(15, 65039), (9, 65023), (13, 65025)},
         "Yagudos_Elemental.lua": {(8, 65026), (10, 65021), (11, 65022)},
     }
