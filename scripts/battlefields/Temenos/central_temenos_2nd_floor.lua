@@ -308,6 +308,12 @@ content.loot =
             { itemId = xi.item.ANCIENT_BEASTCOIN, weight = xi.loot.weight.NORMAL },
         },
 
+        -- Three retail clears produced six, six, and seven Beastcoins.
+        {
+            { itemId = xi.item.NONE,              weight = xi.loot.weight.NORMAL },
+            { itemId = xi.item.ANCIENT_BEASTCOIN, weight = xi.loot.weight.NORMAL },
+        },
+
         {
             { itemId = xi.item.SQUARE_OF_ECARLATE_CLOTH, weight = xi.loot.weight.NORMAL },
             { itemId = xi.item.DARK_ORICHALCUM_INGOT,    weight = xi.loot.weight.NORMAL },

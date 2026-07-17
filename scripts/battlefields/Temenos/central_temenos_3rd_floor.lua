@@ -172,7 +172,8 @@ content.loot =
     [ID.npc.C3_LOOT_CRATE] =
     {
         {
-            quantity = 4,
+            -- The retail completion crate emitted seven Beastcoin entries.
+            quantity = 7,
             { itemId = xi.item.ANCIENT_BEASTCOIN, weight = xi.loot.weight.NORMAL },
         },
 

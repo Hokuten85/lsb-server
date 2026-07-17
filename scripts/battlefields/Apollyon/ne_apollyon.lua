@@ -428,7 +428,9 @@ content.loot =
     [ID.npc.NE_LOOT_CRATE] =
     {
         {
-            quantity = 6,
+            -- Retail capture and the archived community guide both identify
+            -- seven Beastcoins in the fifth-floor completion crate.
+            quantity = 7,
             { itemId = xi.item.ANCIENT_BEASTCOIN, weight = xi.loot.weight.NORMAL },
         },
 
