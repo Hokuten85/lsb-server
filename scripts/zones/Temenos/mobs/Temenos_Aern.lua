@@ -2,6 +2,8 @@
 -- Area: Temenos Northern Tower
 --  Mob: Temenos Aern
 -----------------------------------
+mixins = { require('scripts/mixins/job_special') }
+-----------------------------------
 ---@type TMobEntity
 local entity = {}
 
