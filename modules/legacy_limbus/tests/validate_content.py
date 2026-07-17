@@ -18,7 +18,7 @@ DROP_LIST = ACTIVATE / "025_mob_droplist.sql"
 DATASETS = {
     "species": (ACTIVATE / "010_mob_species_system.sql", 23, 9),
     "pools": (ACTIVATE / "020_mob_pools.sql", 28, 179),
-    "groups": (ACTIVATE / "030_mob_groups.sql", 11, 211),
+    "groups": (ACTIVATE / "030_mob_groups.sql", 11, 212),
     "spawns": (ACTIVATE / "040_mob_spawn_points.sql", 13, 537),
     "npcs": (ACTIVATE / "050_npc_list.sql", 19, 193),
 }
@@ -62,14 +62,20 @@ def main() -> None:
     species_ids = {row[0] for row in rows["species"]}
     group_keys = {(int(row[2]), int(row[0])) for row in rows["groups"]}
     drop_rows = sql_rows(DROP_LIST)
-    if len(drop_rows) != 2 or any(len(row) != 6 for row in drop_rows):
-        fail("module drop list must contain two six-column rows")
-    if {row[0] for row in drop_rows} != {"65000"}:
+    if len(drop_rows) != 5 or any(len(row) != 6 for row in drop_rows):
+        fail("module drop list must contain five six-column rows")
+    if {row[0] for row in drop_rows} != {"65000", "65001"}:
         fail("module drop-list IDs must remain in the reserved legacy_limbus range")
-    if any(row[4] != "1875" or row[5] != "240" for row in drop_rows):
+    central_third_drops = [row for row in drop_rows if row[0] == "65000"]
+    if any(row[4] != "1875" or row[5] != "240" for row in central_third_drops):
         fail("Central Temenos 3F drop list must contain two optional Ancient Beastcoin rolls")
-    if any(row[6] == "65000" for row in rows["groups"] if int(row[2]) != 37):
-        fail("module-owned Central Temenos drop list leaked outside zone 37")
+    central_fourth_avatar_drops = [row for row in drop_rows if row[0] == "65001"]
+    if len(central_fourth_avatar_drops) != 3 or any(
+        row[4] != "1875" or row[5] != "1000" for row in central_fourth_avatar_drops
+    ):
+        fail("Central Temenos 4F Mystic Avatars must have exactly three guaranteed Beastcoins")
+    if any(row[6] in {"65000", "65001"} for row in rows["groups"] if int(row[2]) != 37):
+        fail("module-owned Central Temenos drop lists leaked outside zone 37")
     if missing := sorted({row[1] for row in rows["groups"] if row[1] not in pool_ids}):
         fail(f"groups reference missing pools: {missing}")
     if missing := sorted({row[3] for row in rows["pools"] if int(row[3]) >= 10000 and row[3] not in species_ids}):
@@ -94,6 +100,7 @@ def main() -> None:
         **{entity_id: 240 for entity_id in range(16928885, 16928889)},
         16928889: 241,
         16928894: 243,
+        **{entity_id: 327 for entity_id in range(16928991, 16928997)},
         16929039: 259,
         16929040: 261,
         16929041: 263,
@@ -110,6 +117,9 @@ def main() -> None:
     central_third_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "65000"]
     if len(central_third_groups) != 17:
         fail(f"Central Temenos 3F expected 17 normal-mob groups on drop list 65000, found {len(central_third_groups)}")
+    central_fourth_avatar_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "65001"]
+    if len(central_fourth_avatar_groups) != 1 or central_fourth_avatar_groups[0][0] != "327":
+        fail("Central Temenos 4F Mystic Avatars must use dedicated group 327/drop list 65001")
 
     battlefield_files = sorted((ROOT / "scripts/battlefields/Apollyon").glob("*.lua"))
     battlefield_files += sorted((ROOT / "scripts/battlefields/Temenos").glob("*.lua"))

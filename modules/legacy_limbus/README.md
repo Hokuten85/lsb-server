@@ -29,7 +29,7 @@ module. dbtool discovers these seven module SQL files and executes them after th
 
 The species, pool, group, spawn, and NPC files populate staging tables. The drop-list file
 installs module-owned Ancient Beastcoin rolls, and the last file backs up colliding base rows and
-installs 9 species, 179 pools, 211 groups, 537 mob/crate spawns, and 193 NPC rows. A completed
+installs 9 species, 179 pools, 212 groups, 537 mob/crate spawns, and 193 NPC rows. A completed
 install is idempotent, so later dbtool runs leave the original backup intact. If a database
 failure interrupts the non-transactional entity swap, the install state fails closed and
 requires rollback before dbtool is run again.
