@@ -36,7 +36,10 @@ def sql_rows(path: Path) -> list[list[str]]:
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         if not line.startswith("INSERT") or " VALUES " not in line:
             continue
-        values = line[line.index("(") + 1 : line.rindex(")")]
+        match = re.search(r"\bVALUES\s*\((.*?)\)(?:\s+ON\s+DUPLICATE\s+KEY\s+UPDATE|\s*;)", line, re.I)
+        if not match:
+            fail(f"unable to parse SQL values row: {line}")
+        values = match.group(1)
         rows.append(next(csv.reader(io.StringIO(values), quotechar="'", skipinitialspace=True)))
     return rows
 
@@ -83,13 +86,36 @@ def main() -> None:
     expected_elemental_remaps = {
         "12": "65021", "13": "65022", "14": "65023", "15": "65024",
         "16": "65025", "17": "65026", "19": "65027",
+        "2": "65028", "3": "65029", "4": "65030", "5": "65031",
+        "6": "65032", "7": "65033", "11": "65034", "20": "65035",
+        "28": "65036", "36": "65037", "42": "65038",
     }
     pool_sql = (ACTIVATE / "020_mob_pools.sql").read_text(encoding="utf-8-sig")
     for base_id, module_id in expected_elemental_remaps.items():
         if f"WHERE `spell_list_id`={base_id};" not in spell_sql:
             fail(f"module spell list {module_id} no longer clones base list {base_id}")
         if f"SET `spellList`={module_id} WHERE `spellList`={base_id};" not in pool_sql:
-            fail(f"legacy pools no longer remap elemental spell list {base_id} to {module_id}")
+            fail(f"legacy pools no longer remap spell list {base_id} to module list {module_id}")
+    expected_packet_spell_overrides = {
+        "65024": {"226"},
+        "65028": {"147", "152", "157", "167", "172", "176", "186", "196", "214", "226", "231", "235", "236", "240", "245", "247", "249", "250", "252", "253", "254", "258", "259", "273", "274"},
+        "65029": {"24", "34", "46", "108", "253"},
+        "65030": {"29"},
+        "65031": {"145", "150", "155", "170", "220"},
+        "65032": {"421", "423"},
+        "65033": {"321", "324", "327", "330", "333", "336", "339", "345", "348", "351"},
+        "65034": {"152", "235", "237", "247", "259", "273"},
+        "65035": {"5", "10", "24", "30", "34", "46"},
+        "65036": {"172", "236", "237", "238"},
+        "65037": {"237", "240", "253"},
+        "65038": {"34", "221", "254", "258"},
+    }
+    actual_packet_spell_overrides = {
+        list_id: {row[2] for row in mob_spell_rows if row[1] == list_id}
+        for list_id in expected_packet_spell_overrides
+    }
+    if actual_packet_spell_overrides != expected_packet_spell_overrides:
+        fail(f"packet-derived Limbus spell overrides changed: {actual_packet_spell_overrides}")
     if [row for row in mob_skill_rows if row[1] == "34"] != [
         ["Avatar-Carbuncle", "34", "908"],
         ["Avatar-Carbuncle", "34", "909"],

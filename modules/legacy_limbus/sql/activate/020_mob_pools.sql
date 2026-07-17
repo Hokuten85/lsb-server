@@ -231,3 +231,14 @@ UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65024 WHERE `spellList`=1
 UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65025 WHERE `spellList`=16;
 UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65026 WHERE `spellList`=17;
 UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65027 WHERE `spellList`=19;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65028 WHERE `spellList`=2;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65029 WHERE `spellList`=3;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65030 WHERE `spellList`=4;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65031 WHERE `spellList`=5;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65032 WHERE `spellList`=6;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65033 WHERE `spellList`=7;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65034 WHERE `spellList`=11;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65035 WHERE `spellList`=20;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65036 WHERE `spellList`=28;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65037 WHERE `spellList`=36;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65038 WHERE `spellList`=42;
