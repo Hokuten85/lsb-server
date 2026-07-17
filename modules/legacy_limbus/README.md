@@ -17,19 +17,22 @@ There is no second settings flag and no compiled runtime database gate. The Lua 
 sets the module-active state before battlefield containers and zone scripts are loaded.
 
 Run `python tools/dbtool.py` through the normal server database workflow after enabling the
-module. dbtool discovers these seven module SQL files and executes them after the base schema:
+module. dbtool discovers these ten module SQL files and executes them after the base schema:
 
 1. `sql/activate/010_mob_species_system.sql`
-2. `sql/activate/020_mob_pools.sql`
-3. `sql/activate/025_mob_droplist.sql`
-4. `sql/activate/030_mob_groups.sql`
-5. `sql/activate/040_mob_spawn_points.sql`
-6. `sql/activate/050_npc_list.sql`
-7. `sql/activate/090_swap_profile.sql`
+2. `sql/activate/014_mob_spell_lists.sql`
+3. `sql/activate/015_mob_skill_lists.sql`
+4. `sql/activate/016_mob_skills.sql`
+5. `sql/activate/020_mob_pools.sql`
+6. `sql/activate/025_mob_droplist.sql`
+7. `sql/activate/030_mob_groups.sql`
+8. `sql/activate/040_mob_spawn_points.sql`
+9. `sql/activate/050_npc_list.sql`
+10. `sql/activate/090_swap_profile.sql`
 
 The species, pool, group, spawn, and NPC files populate staging tables. The drop-list file
 installs module-owned Ancient Beastcoin rolls, and the last file backs up colliding base rows and
-installs 9 species, 179 pools, 212 groups, 537 mob/crate spawns, and 193 NPC rows. A completed
+installs 23 species, 179 pools, 217 groups, 537 mob/crate spawns, and 193 NPC rows. A completed
 install is idempotent, so later dbtool runs leave the original backup intact. If a database
 failure interrupts the non-transactional entity swap, the install state fails closed and
 requires rollback before dbtool is run again.
@@ -86,6 +89,19 @@ the already-correct exit location, zone, and zero-based battlefield area.
 
 BG Wiki's [current Limbus category](https://www.bg-wiki.com/ffxi/Category:Limbus) describes the
 2025 replacement and is not used as evidence for level-75 mechanics.
+
+The combat profile is also packet-audited. Across 26 historical Discord artifacts, 22,040
+mob-authored action packets now have no observed spell completion outside the pinned SQL and
+runtime Lua spell profiles. Reused Yagudo, Kindred, and Aern elemental-pet entities choose a
+matching model and module-owned elemental spell list on every spawn. The eligible sets follow
+historical community rosters except that Temenos captures directly establish Earth magic for
+Aern pets; that zone-specific packet evidence takes precedence over the usual six-element list.
+The captures establish eligible elements but not their selection probabilities, so the current
+uniform selection remains provisional pending model-bearing summon trials.
+
+Packet target counts additionally correct Hypnosis to conal targeting and Chemical Bomb and
+Target Analysis to radial AoE. Multiple packet targets disprove the former single-target SQL
+rows; the captures do not by themselves establish an exact radius.
 
 No Square Enix DAT, extracted asset, or client hook binary belongs in this repository. A retail
 client whose current DATs have removed original Limbus still needs an operator-supplied
