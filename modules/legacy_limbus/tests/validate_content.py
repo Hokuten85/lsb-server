@@ -188,6 +188,12 @@ def main() -> None:
     lua_files += sorted((ROOT / "scripts/zones/Apollyon/mobs").glob("*.lua"))
     lua_files += sorted((ROOT / "scripts/zones/Temenos/mobs").glob("*.lua"))
     lua_files += [ROOT / "scripts/globals/limbus.lua"]
+    mob_script_text = "\n".join(path.read_text(encoding="utf-8-sig") for path in lua_files)
+    if "xi.jsa." in mob_script_text:
+        fail("legacy Limbus references undefined xi.jsa constants; use xi.mobSkill job-special IDs")
+    used_mob_skills = set(re.findall(r"xi\.mobSkill\.([A-Z][A-Z0-9_]*)", mob_script_text))
+    if missing := sorted(used_mob_skills - enum_names(ROOT / "scripts/enum/mob_skill.lua")):
+        fail(f"legacy Limbus references missing mob-skill constants: {missing}")
     if luac := shutil.which("luac"):
         for path in lua_files:
             subprocess.run([luac, "-p", str(path)], cwd=ROOT, check=True)
