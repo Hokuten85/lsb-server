@@ -73,6 +73,32 @@ BEGIN
     END IF;
 
     -- Reapply staging on ordinary dbtool updates, but never overwrite the original backup.
+    -- These cross-table backups also run when upgrading an already-swapped v1 database,
+    -- because the prior installer left the conflicting current-era rows active.
+    INSERT IGNORE INTO `legacy_limbus_backup_mob_spawn_points`
+    SELECT current_rows.*
+    FROM `mob_spawn_points` AS current_rows
+    INNER JOIN `legacy_limbus_stage_npc_list` AS legacy_rows
+        ON legacy_rows.`npcid` = current_rows.`mobid`;
+
+    INSERT IGNORE INTO `legacy_limbus_backup_npc_list`
+    SELECT current_rows.*
+    FROM `npc_list` AS current_rows
+    INNER JOIN `legacy_limbus_stage_mob_spawn_points` AS legacy_rows
+        ON legacy_rows.`mobid` = current_rows.`npcid`;
+
+    -- Remove cross-table ID collisions before inserting the selected legacy profile;
+    -- otherwise the zone loader's later mob insertion shadows a same-ID legacy NPC.
+    DELETE current_rows
+    FROM `mob_spawn_points` AS current_rows
+    INNER JOIN `legacy_limbus_stage_npc_list` AS legacy_rows
+        ON legacy_rows.`npcid` = current_rows.`mobid`;
+
+    DELETE current_rows
+    FROM `npc_list` AS current_rows
+    INNER JOIN `legacy_limbus_stage_mob_spawn_points` AS legacy_rows
+        ON legacy_rows.`mobid` = current_rows.`npcid`;
+
     REPLACE INTO `mob_species_system` SELECT * FROM `legacy_limbus_stage_mob_species_system`;
     REPLACE INTO `mob_pools` SELECT * FROM `legacy_limbus_stage_mob_pools`;
     REPLACE INTO `mob_groups` SELECT * FROM `legacy_limbus_stage_mob_groups`;

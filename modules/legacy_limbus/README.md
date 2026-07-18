@@ -71,6 +71,17 @@ install is idempotent, so later dbtool runs leave the original backup intact. If
 failure interrupts the non-transactional entity swap, the install state fails closed and
 requires rollback before dbtool is run again.
 
+The swap also treats mob and NPC IDs as one runtime namespace. It backs up and removes a
+current-era mob whose ID is reused by a legacy NPC (and the inverse) before loading the selected
+profile, preventing the later-loaded entity from silently shadowing the intended one.
+
+Module-owned spell profiles reserve IDs `4920` through `4939`. This range fits the base
+`mob_pools.spellList` column and the map runtime's exclusive `5000` spell-list limit. Module-owned
+drop lists reserve `4990` through `4999`, also below the runtime's exclusive `5000` drop-list
+limit. Descriptive spell-list labels stay within the base `mob_spell_lists.spell_list_name`
+30-character limit. The content validator enforces these schema/runtime boundaries and rejects
+collisions with base SQL before dbtool is run.
+
 ## Deactivation and rollback
 
 Removing or commenting `legacy_limbus/` in `modules/init.txt` disables all legacy battlefield,

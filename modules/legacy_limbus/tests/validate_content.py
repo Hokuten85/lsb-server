@@ -20,6 +20,7 @@ MOB_SKILL_LIST = ACTIVATE / "015_mob_skill_lists.sql"
 MOB_SKILLS = ACTIVATE / "016_mob_skills.sql"
 MOB_SPELL_LIST = ACTIVATE / "014_mob_spell_lists.sql"
 DROP_LIST = ACTIVATE / "025_mob_droplist.sql"
+SWAP_PROFILE = ACTIVATE / "090_swap_profile.sql"
 DATASETS = {
     "species": (ACTIVATE / "010_mob_species_system.sql", 23, 9),
     "pools": (ACTIVATE / "020_mob_pools.sql", 28, 179),
@@ -73,6 +74,22 @@ def main() -> None:
     drop_rows = sql_rows(DROP_LIST)
     mob_skill_rows = sql_rows(MOB_SKILL_LIST)
     mob_spell_rows = sql_rows(MOB_SPELL_LIST)
+    # dbtool imports these rows into a varchar(30), and the map only loads IDs below 5000.
+    overlong_spell_list_names = sorted({row[0] for row in mob_spell_rows if len(row[0]) > 30})
+    if overlong_spell_list_names:
+        fail(f"mob spell-list names exceed the base schema width: {overlong_spell_list_names}")
+    spell_sql = MOB_SPELL_LIST.read_text(encoding="utf-8-sig")
+    referenced_module_spell_list_ids = {
+        int(value)
+        for value in re.findall(r"\b49[23][0-9]\b", spell_sql)
+    }
+    if referenced_module_spell_list_ids != set(range(4920, 4940)):
+        fail(f"module spell-list ID reservation changed: {sorted(referenced_module_spell_list_ids)}")
+    if max(referenced_module_spell_list_ids) >= 5000:
+        fail("module spell-list IDs exceed the map runtime's exclusive 5000 limit")
+    base_spell_list_ids = {int(row[1]) for row in sql_rows(ROOT / "sql/mob_spell_lists.sql")}
+    if collisions := sorted(referenced_module_spell_list_ids & base_spell_list_ids):
+        fail(f"module spell-list IDs collide with the base SQL: {collisions}")
     base_mob_skill_rows = {
         row[0]: row
         for row in sql_rows(ROOT / "sql/mob_skills.sql")
@@ -92,20 +109,19 @@ def main() -> None:
         "147", "152", "157", "162", "167", "172", "176", "181", "186", "191",
         "196", "201", "259", "274",
     }
-    if {row[2] for row in mob_spell_rows if row[1] == "65020"} != expected_ghrah_spells:
+    if {row[2] for row in mob_spell_rows if row[1] == "4920"} != expected_ghrah_spells:
         fail("Temenos Ghrah packet-derived spell profile changed")
-    if any(row[3:] != ["0", "255"] for row in mob_spell_rows if row[1] == "65020"):
+    if any(row[3:] != ["0", "255"] for row in mob_spell_rows if row[1] == "4920"):
         fail("Temenos Ghrah packet-derived spells must remain available at its staged level")
     expected_light_additions = {"34", "53", "54", "55", "57"}
-    if {row[2] for row in mob_spell_rows if row[1] == "65027"} != expected_light_additions:
+    if {row[2] for row in mob_spell_rows if row[1] == "4927"} != expected_light_additions:
         fail("legacy Light Elemental packet-derived spell additions changed")
-    spell_sql = MOB_SPELL_LIST.read_text(encoding="utf-8-sig")
     expected_elemental_remaps = {
-        "12": "65021", "13": "65022", "14": "65023", "15": "65024",
-        "16": "65025", "17": "65026", "19": "65027", "18": "65039",
-        "2": "65028", "3": "65029", "4": "65030", "5": "65031",
-        "6": "65032", "7": "65033", "11": "65034", "20": "65035",
-        "28": "65036", "36": "65037", "42": "65038",
+        "12": "4921", "13": "4922", "14": "4923", "15": "4924",
+        "16": "4925", "17": "4926", "19": "4927", "18": "4939",
+        "2": "4928", "3": "4929", "4": "4930", "5": "4931",
+        "6": "4932", "7": "4933", "11": "4934", "20": "4935",
+        "28": "4936", "36": "4937", "42": "4938",
     }
     pool_sql = (ACTIVATE / "020_mob_pools.sql").read_text(encoding="utf-8-sig")
     for base_id, module_id in expected_elemental_remaps.items():
@@ -113,13 +129,13 @@ def main() -> None:
             fail(f"module spell list {module_id} no longer clones base list {base_id}")
         if base_id != "18" and f"SET `spellList`={module_id} WHERE `spellList`={base_id};" not in pool_sql:
             fail(f"legacy pools no longer remap spell list {base_id} to module list {module_id}")
-    if "SET `spellList`=65039 WHERE `spellList`=18;" in pool_sql:
+    if "SET `spellList`=4939 WHERE `spellList`=18;" in pool_sql:
         fail("Dark Elemental list must be selected by the three runtime pet profiles, not remapped globally")
 
     elemental_pet_profiles = {
-        "Aerns_Elemental.lua": {(15, 65039), (14, 65027), (12, 65024), (8, 65026), (13, 65025), (10, 65021), (11, 65022)},
-        "Kindreds_Elemental.lua": {(15, 65039), (9, 65023), (13, 65025)},
-        "Yagudos_Elemental.lua": {(8, 65026), (10, 65021), (11, 65022)},
+        "Aerns_Elemental.lua": {(15, 4939), (14, 4927), (12, 4924), (8, 4926), (13, 4925), (10, 4921), (11, 4922)},
+        "Kindreds_Elemental.lua": {(15, 4939), (9, 4923), (13, 4925)},
+        "Yagudos_Elemental.lua": {(8, 4926), (10, 4921), (11, 4922)},
     }
     for filename, expected_profiles in elemental_pet_profiles.items():
         pet_text = (ROOT / "scripts/zones/Temenos/mobs" / filename).read_text(encoding="utf-8-sig")
@@ -130,18 +146,18 @@ def main() -> None:
         if actual_profiles != expected_profiles:
             fail(f"{filename} runtime elemental profiles changed: {actual_profiles}")
     expected_packet_spell_overrides = {
-        "65024": {"226"},
-        "65028": {"147", "152", "157", "167", "172", "176", "186", "196", "214", "226", "231", "235", "236", "240", "245", "247", "249", "250", "252", "253", "254", "258", "259", "273", "274"},
-        "65029": {"24", "34", "46", "108", "253"},
-        "65030": {"29"},
-        "65031": {"145", "150", "155", "170", "220"},
-        "65032": {"421", "423"},
-        "65033": {"321", "324", "327", "330", "333", "336", "339", "345", "348", "351"},
-        "65034": {"152", "235", "237", "247", "259", "273"},
-        "65035": {"5", "10", "24", "30", "34", "46"},
-        "65036": {"172", "236", "237", "238"},
-        "65037": {"237", "240", "253"},
-        "65038": {"34", "221", "254", "258"},
+        "4924": {"226"},
+        "4928": {"147", "152", "157", "167", "172", "176", "186", "196", "214", "226", "231", "235", "236", "240", "245", "247", "249", "250", "252", "253", "254", "258", "259", "273", "274"},
+        "4929": {"24", "34", "46", "108", "253"},
+        "4930": {"29"},
+        "4931": {"145", "150", "155", "170", "220"},
+        "4932": {"421", "423"},
+        "4933": {"321", "324", "327", "330", "333", "336", "339", "345", "348", "351"},
+        "4934": {"152", "235", "237", "247", "259", "273"},
+        "4935": {"5", "10", "24", "30", "34", "46"},
+        "4936": {"172", "236", "237", "238"},
+        "4937": {"237", "240", "253"},
+        "4938": {"34", "221", "254", "258"},
     }
     actual_packet_spell_overrides = {
         list_id: {row[2] for row in mob_spell_rows if row[1] == list_id}
@@ -229,26 +245,32 @@ def main() -> None:
         fail(f"packet-derived Limbus pool skill lists changed: {actual_pool_skill_lists}")
     if pools_by_id["10614"][5:7] != ["4", "1"]:
         fail("Temenos Ghrah must retain packet-observed Manafont through its BLM/WAR job profile")
-    if pools_by_id["10614"][21] != "65020":
+    if pools_by_id["10614"][21] != "4920":
         fail("Temenos Ghrah must retain its packet-observed module spell list")
     if len(drop_rows) != 12 or any(len(row) != 6 for row in drop_rows):
         fail("module drop list must contain twelve six-column rows")
-    if {row[0] for row in drop_rows} != {"65000", "65001", "65002"}:
+    if {row[0] for row in drop_rows} != {"4990", "4991", "4992"}:
         fail("module drop-list IDs must remain in the reserved legacy_limbus range")
-    central_third_drops = [row for row in drop_rows if row[0] == "65000"]
+    base_drop_ids = {int(row[0]) for row in sql_rows(ROOT / "sql/mob_droplist.sql")}
+    module_drop_ids = {int(row[0]) for row in drop_rows}
+    if max(module_drop_ids) >= 5000:
+        fail("module drop-list IDs exceed the map runtime's exclusive 5000 limit")
+    if collisions := sorted(module_drop_ids & base_drop_ids):
+        fail(f"module drop-list IDs collide with the base SQL: {collisions}")
+    central_third_drops = [row for row in drop_rows if row[0] == "4990"]
     if any(row[4] != "1875" or row[5] != "240" for row in central_third_drops):
         fail("Central Temenos 3F drop list must contain two optional Ancient Beastcoin rolls")
-    central_fourth_avatar_drops = [row for row in drop_rows if row[0] == "65001"]
+    central_fourth_avatar_drops = [row for row in drop_rows if row[0] == "4991"]
     if len(central_fourth_avatar_drops) != 3 or any(
         row[4] != "1875" or row[5] != "1000" for row in central_fourth_avatar_drops
     ):
         fail("Central Temenos 4F Mystic Avatars must have exactly three guaranteed Beastcoins")
-    central_apollyon_drops = [row for row in drop_rows if row[0] == "65002"]
+    central_apollyon_drops = [row for row in drop_rows if row[0] == "4992"]
     if [row[5] for row in central_apollyon_drops] != ["1000", "1000", "1000", "100", "100", "100", "100"]:
         fail("Central Apollyon normal mobs must have three guaranteed plus four optional Beastcoin rolls")
-    if any(row[6] in {"65000", "65001"} for row in rows["groups"] if int(row[2]) != 37):
+    if any(row[6] in {"4990", "4991"} for row in rows["groups"] if int(row[2]) != 37):
         fail("module-owned Central Temenos drop lists leaked outside zone 37")
-    if any(row[6] == "65002" for row in rows["groups"] if int(row[2]) != 38):
+    if any(row[6] == "4992" for row in rows["groups"] if int(row[2]) != 38):
         fail("module-owned Central Apollyon drop list leaked outside zone 38")
     if missing := sorted({row[1] for row in rows["groups"] if row[1] not in pool_ids}):
         fail(f"groups reference missing pools: {missing}")
@@ -258,6 +280,21 @@ def main() -> None:
         zone_id = (int(row[0]) >> 12) & 0xFF
         if (zone_id, int(row[4])) not in group_keys:
             fail(f"spawn {row[0]} references missing zone/group {zone_id}/{row[4]}")
+
+    staged_mob_ids = {int(row[0]) for row in rows["spawns"]}
+    staged_npc_ids = {int(row[0]) for row in rows["npcs"]}
+    if collisions := sorted(staged_mob_ids & staged_npc_ids):
+        fail(f"legacy mobs and NPCs collide in the shared entity-ID namespace: {collisions[:10]}")
+
+    swap_sql = SWAP_PROFILE.read_text(encoding="utf-8-sig")
+    cross_table_contracts = (
+        r"INNER JOIN `legacy_limbus_stage_npc_list` AS legacy_rows\s+ON legacy_rows\.`npcid` = current_rows\.`mobid`;",
+        r"INNER JOIN `legacy_limbus_stage_mob_spawn_points` AS legacy_rows\s+ON legacy_rows\.`mobid` = current_rows\.`npcid`;",
+    )
+    for contract in cross_table_contracts:
+        # Each join must occur once in backup and once in active-row removal.
+        if len(re.findall(contract, swap_sql)) != 2:
+            fail(f"profile swap lost cross-table entity collision handling: {contract}")
 
     spawn_group = {int(row[0]): int(row[4]) for row in rows["spawns"]}
     expected_temenos_groups = {
@@ -302,17 +339,17 @@ def main() -> None:
         if spawn_group.get(entity_id) != group_id
     }:
         fail(f"packet-derived Central Basement Aern job mappings changed: {mismatched}")
-    central_third_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "65000"]
+    central_third_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "4990"]
     if len(central_third_groups) != 17:
-        fail(f"Central Temenos 3F expected 17 normal-mob groups on drop list 65000, found {len(central_third_groups)}")
-    central_fourth_avatar_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "65001"]
+        fail(f"Central Temenos 3F expected 17 normal-mob groups on drop list 4990, found {len(central_third_groups)}")
+    central_fourth_avatar_groups = [row for row in rows["groups"] if row[2] == "37" and row[6] == "4991"]
     if len(central_fourth_avatar_groups) != 6 or [row[0] for row in central_fourth_avatar_groups] != [
         "327", "328", "329", "330", "331", "332"
     ]:
-        fail("Central Temenos 4F Mystic Avatars must use elemental groups 327-332/drop list 65001")
-    central_apollyon_groups = [row for row in rows["groups"] if row[2] == "38" and row[6] == "65002"]
+        fail("Central Temenos 4F Mystic Avatars must use elemental groups 327-332/drop list 4991")
+    central_apollyon_groups = [row for row in rows["groups"] if row[2] == "38" and row[6] == "4992"]
     if len(central_apollyon_groups) != 21:
-        fail(f"Central Apollyon expected 21 normal-mob groups on drop list 65002, found {len(central_apollyon_groups)}")
+        fail(f"Central Apollyon expected 21 normal-mob groups on drop list 4992, found {len(central_apollyon_groups)}")
     sw_elemental_groups = [row for row in rows["groups"] if row[2] == "38" and 215 <= int(row[0]) <= 222]
     if len(sw_elemental_groups) != 8 or any(row[6] != "2856" for row in sw_elemental_groups):
         fail("SW Apollyon elementals must use the optional one-coin drop list 2856")

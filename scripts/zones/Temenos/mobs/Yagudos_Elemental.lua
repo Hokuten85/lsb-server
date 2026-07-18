@@ -9,9 +9,9 @@
 -- equiprobable pending more model-bearing summon captures.
 local profiles =
 {
-    { element = 2, model = 8,  spellList = 65026 }, -- Fire
-    { element = 3, model = 10, spellList = 65021 }, -- Air
-    { element = 4, model = 11, spellList = 65022 }, -- Earth
+    { element = 2, model = 8,  spellList = 4926 }, -- Fire
+    { element = 3, model = 10, spellList = 4921 }, -- Air
+    { element = 4, model = 11, spellList = 4922 }, -- Earth
 }
 -----------------------------------
 ---@type TMobEntity

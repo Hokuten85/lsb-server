@@ -7,9 +7,9 @@
 -- weights remain a statistical evidence target.
 local profiles =
 {
-    { element = 1, model = 15, spellList = 65039 }, -- Dark
-    { element = 5, model = 9,  spellList = 65023 }, -- Ice
-    { element = 6, model = 13, spellList = 65025 }, -- Thunder
+    { element = 1, model = 15, spellList = 4939 }, -- Dark
+    { element = 5, model = 9,  spellList = 4923 }, -- Ice
+    { element = 6, model = 13, spellList = 4925 }, -- Thunder
 }
 -----------------------------------
 ---@type TMobEntity

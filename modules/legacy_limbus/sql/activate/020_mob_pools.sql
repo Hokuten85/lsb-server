@@ -140,7 +140,7 @@ INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10610,'Temenos_Aern_smn','Te
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10611,'Aerns_Elemental_T','Aerns_Elemental',100,0x00000F0000000000000000000000000000000000,8,5,7,240,100,0,0,0,0,24,0,0,0,131,16,0,5,0,256,100,100,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10612,'Aerns_Avatar','Aerns_Avatar',34,0x00001D0300000000000000000000000000000000,4,4,7,240,100,0,0,0,1,16,0,0,0,3,0,0,0,0,0,34,34,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10613,'Temenos_Aern_drk','Temenos_Aern',3,0x00005A0500000000000000000000000000000000,8,8,3,360,100,0,1,1,1,16,0,0,1,133,5,0,5,0,256,441,3,NULL,NULL);
-INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10614,'Temenos_Ghrah','Temenos_Ghrah',122,0x0600900400000000000000000000000000000000,4,1,7,220,100,0,1,1,0,16,6166,2,0,671,1,0,65020,0,0,124,123,NULL,NULL);
+INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10614,'Temenos_Ghrah','Temenos_Ghrah',122,0x0600900400000000000000000000000000000000,4,1,7,220,100,0,1,1,0,16,6166,2,0,671,1,0,4920,0,0,124,123,NULL,NULL);
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10677,'Armoury_Crate','Armoury_Crate',183,0x0000C00300000000000000000000000000000000,1,1,0,240,100,1024,0,0,0,80,0,0,0,131,8,0,0,0,0,0,183,1,12);
 
 -- ------------------------------------------------------------
@@ -224,21 +224,21 @@ INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10675,'Dee_Wapa_the_Desolato
 INSERT INTO `legacy_limbus_stage_mob_pools` VALUES (10676,'Orcs_Wyvern_A','Orcs_Wyvern_A',193,0x0000180000000000000000000000000000000000,1,1,7,200,100,0,0,0,0,24,0,0,0,131,0,0,0,0,256,714,193,NULL,NULL);
 
 -- Isolate packet-corrected elemental spell availability to the legacy profile.
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65021 WHERE `spellList`=12;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65022 WHERE `spellList`=13;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65023 WHERE `spellList`=14;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65024 WHERE `spellList`=15;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65025 WHERE `spellList`=16;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65026 WHERE `spellList`=17;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65027 WHERE `spellList`=19;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65028 WHERE `spellList`=2;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65029 WHERE `spellList`=3;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65030 WHERE `spellList`=4;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65031 WHERE `spellList`=5;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65032 WHERE `spellList`=6;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65033 WHERE `spellList`=7;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65034 WHERE `spellList`=11;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65035 WHERE `spellList`=20;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65036 WHERE `spellList`=28;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65037 WHERE `spellList`=36;
-UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=65038 WHERE `spellList`=42;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4921 WHERE `spellList`=12;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4922 WHERE `spellList`=13;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4923 WHERE `spellList`=14;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4924 WHERE `spellList`=15;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4925 WHERE `spellList`=16;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4926 WHERE `spellList`=17;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4927 WHERE `spellList`=19;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4928 WHERE `spellList`=2;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4929 WHERE `spellList`=3;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4930 WHERE `spellList`=4;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4931 WHERE `spellList`=5;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4932 WHERE `spellList`=6;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4933 WHERE `spellList`=7;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4934 WHERE `spellList`=11;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4935 WHERE `spellList`=20;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4936 WHERE `spellList`=28;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4937 WHERE `spellList`=36;
+UPDATE `legacy_limbus_stage_mob_pools` SET `spellList`=4938 WHERE `spellList`=42;
