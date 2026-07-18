@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import re
 import shutil
 import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -377,6 +379,29 @@ def main() -> None:
     if visible_sql != sorted(expected_sql):
         fail(f"unexpected dbtool-visible SQL files: {visible_sql}")
 
+    client_dir = ROOT / "modules/legacy_limbus/client"
+    client_manifest = json.loads((client_dir / "manifest.json").read_text(encoding="utf-8"))
+    routing = client_manifest["routing"]
+    allocation = client_manifest["allocation"]
+    if routing["profile"] != 400:
+        fail("managed client manifest must remain aligned with the current-client XIDivert profile 400")
+    if allocation["source_profile"] != 501 or allocation["selected_profile"] != routing["profile"]:
+        fail("client manifest lost the Phoenix source-profile/current-client allocation boundary")
+    retail_audit = allocation["retail_audit"]
+    if retail_audit["source_profile_501"]["classification"] != "incompatible":
+        fail("client manifest must mechanically reject Phoenix profile 501 on the audited retail tables")
+    if retail_audit["selected_profile_400"]["classification"] != "empty":
+        fail("client manifest profile 400 must retain its verified-empty allocation evidence")
+    if routing["event"]["vtable_index"] != routing["profile"] + 57881:
+        fail("managed client event route no longer follows the audited XIDivert formula")
+    if routing["message"]["vtable_index"] != 57945 + routing["profile"]:
+        fail("managed client message route no longer follows the audited XIDivert formula")
+    bootstrap_text = (ROOT / "modules/legacy_limbus/lua/bootstrap.lua").read_text(encoding="utf-8")
+    if not re.search(r"SAGHEERA_LEGACY_MENU\s*=.*?eventId\s*=\s*310,.*?zoneId\s*=\s*246,.*?textTable\s*=\s*400,.*?sourceProfile\s*=\s*501,", bootstrap_text, re.S):
+        fail("server Sagheera route metadata no longer matches the managed client profile")
+    if list(client_dir.rglob("*.DAT")):
+        fail("Square Enix DAT binaries must not be committed inside the server module")
+
     lua_files = battlefield_files + id_files
     lua_files += sorted((ROOT / "scripts/zones/Apollyon/mobs").glob("*.lua"))
     lua_files += sorted((ROOT / "scripts/zones/Temenos/mobs").glob("*.lua"))
@@ -397,6 +422,7 @@ def main() -> None:
     if lua := shutil.which("lua"):
         for smoke_test in (
             "module_activation_smoke.lua.test",
+            "sagheera_client_route_smoke.lua.test",
             "battlefield_constructor_smoke.lua.test",
             "entry_event_packet_smoke.lua.test",
             "lifecycle_packet_smoke.lua.test",
@@ -415,6 +441,12 @@ def main() -> None:
                 cwd=ROOT,
                 check=True,
             )
+
+    subprocess.run(
+        [sys.executable, "-m", "unittest", "modules.legacy_limbus.tests.test_client_router"],
+        cwd=ROOT,
+        check=True,
+    )
 
     print(
         "validated legacy Limbus: "

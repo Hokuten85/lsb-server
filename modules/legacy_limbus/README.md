@@ -16,6 +16,40 @@ legacy_limbus/
 There is no second settings flag and no compiled runtime database gate. The Lua bootstrap
 sets the module-active state before battlefield containers and zone scripts are loaded.
 
+### Install the required client route
+
+Each player must install the historical client assets before the server module is enabled for
+them. No Square Enix DAT is stored in this repository. The managed installer consumes the
+hash-pinned Phoenix Era-DATs revision, patches only the current-client allocation profile 400
+into that player's lookup tables, and backs up every file it replaces. Phoenix used source
+profile 501, but that slot is occupied in the audited July 2026 English retail tables and is
+provenance only.
+
+Obtain the pinned pack and check out its audited revision:
+
+```powershell
+git clone https://github.com/phoenixffxi/Era-DATs.git C:\path\to\Era-DATs
+git -C C:\path\to\Era-DATs checkout 3a9eece69dd801f9fd90ec3d02bc9a9a628aec3b
+```
+
+Install and verify it from an elevated shell when FFXI is beneath `Program Files`:
+
+```powershell
+python modules/legacy_limbus/client/router.py install `
+  --ffxi-root "C:\Program Files (x86)\PlayOnline\SquareEnix\FINAL FANTASY XI" `
+  --pack-root "C:\path\to\Era-DATs"
+
+python modules/legacy_limbus/client/router.py status `
+  --ffxi-root "C:\Program Files (x86)\PlayOnline\SquareEnix\FINAL FANTASY XI"
+```
+
+`status` returns success only for a complete, hash-matching managed installation. The installer
+refuses bad pack hashes, occupied or partially configured profile slots, malformed client tables,
+and conflicting `ROM255` files. It never copies Phoenix's version-specific complete lookup tables
+over the player's client.
+
+### Enable the server module
+
 Run `python tools/dbtool.py` through the normal server database workflow after enabling the
 module. dbtool discovers these ten module SQL files and executes them after the base schema:
 
@@ -54,6 +88,31 @@ The rollback suffix is intentional. dbtool recursively imports every `.sql` file
 enabled module, so the rollback must not have a `.sql` extension. It removes the staged legacy
 rows, restores every colliding row captured during activation, and drops the module's staging,
 backup, and install-state tables.
+
+After the server no longer emits profile 400, restore a managed client with:
+
+```powershell
+python modules/legacy_limbus/client/router.py uninstall `
+  --ffxi-root "C:\Program Files (x86)\PlayOnline\SquareEnix\FINAL FANTASY XI"
+```
+
+If a retail update changes managed files, `status` becomes unhealthy and ordinary uninstall
+fails closed instead of restoring stale pre-update backups. After confirming those changes came
+from a completed retail update, rebase onto them explicitly and verify again:
+
+```powershell
+python modules/legacy_limbus/client/router.py refresh `
+  --adopt-current `
+  --ffxi-root "C:\Program Files (x86)\PlayOnline\SquareEnix\FINAL FANTASY XI" `
+  --pack-root "C:\path\to\Era-DATs"
+
+python modules/legacy_limbus/client/router.py status `
+  --ffxi-root "C:\Program Files (x86)\PlayOnline\SquareEnix\FINAL FANTASY XI"
+```
+
+Refresh preserves unrelated retail changes, reapplies the six profile-routing bytes and pinned
+assets, and makes the adopted retail files the new rollback baseline. Do not use
+`--adopt-current` for unexplained file drift.
 
 ## Gameplay coverage
 
@@ -153,12 +212,13 @@ SQL preserves every displaced base timing in a module backup table, and the expl
 restores those values. Short preparations whose packet-clock intervals still admit more than
 one plausible value remain unchanged.
 
-No Square Enix DAT, extracted asset, or client hook binary belongs in this repository. A retail
-client whose current DATs have removed original Limbus still needs an operator-supplied
-mixed-era routing solution. Sagheera emits route profile `501` while this module is active;
-that route must be configured in the client-side DAT router. Server logic and SQL can be tested
-without those assets, but actual entry cutscenes and zone presentation cannot be called
-client-playable until the historical DAT route is installed.
+No Square Enix DAT, extracted asset, or client hook binary belongs in this repository. Sagheera
+emits named XIDivert route profile `400` while this module is active. Phoenix's original profile
+`501` remains recorded as source provenance but is never written into a current client. The
+managed client tool and hash manifest live in `modules/legacy_limbus/client/`; the external
+historical assets remain a per-client prerequisite. See `client/INTEGRATION_AUDIT.md` for the
+exact lookup formulas, pinned asset hashes, update risks, and English-client play acceptance
+checklist.
 
 Run `python modules/legacy_limbus/tests/validate_content.py` from the repository root to check
 SQL row shapes and references, entity/ID coverage, reward constants, Lua syntax, and all 14
