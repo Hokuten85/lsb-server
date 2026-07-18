@@ -17,20 +17,20 @@ INSERT IGNORE INTO `legacy_limbus_backup_mob_skill_timing` (`mob_skill_id`, `mob
 SELECT `mob_skill_id`, `mob_prepare_time`
 FROM `mob_skills`
 WHERE `mob_skill_id` IN (
-    513, 514, 521, 524, 606, 609, 611, 617, 618, 620, 651,
+    513, 514, 521, 524, 609, 611,
     1259, 1260, 1261, 1262, 1263, 1264, 1265, 1266, 1268, 1269,
-    1378, 1386, 1444, 1521, 1522, 1523, 1524, 1540
+    1386, 1521, 1522, 1523, 1524, 1540
 );
 
 -- Enhanced weapons and rage attacks.
 UPDATE `mob_skills` SET `mob_prepare_time`=2800 WHERE `mob_skill_id` IN (513, 514);
-UPDATE `mob_skills` SET `mob_prepare_time`=3000 WHERE `mob_skill_id` IN (611, 617, 618, 620, 1378);
+UPDATE `mob_skills` SET `mob_prepare_time`=3000 WHERE `mob_skill_id` IN (611);
 
 -- Repeated one-second preparations, including Proto-Ultima's standard weapons and screens.
 UPDATE `mob_skills` SET `mob_prepare_time`=1000 WHERE `mob_skill_id` IN (
-    521, 524, 606, 609, 651, 1259,
+    521, 524, 609, 1259,
     1260, 1261, 1262, 1263, 1264, 1265, 1266, 1268, 1269,
-    1444, 1522, 1523
+    1522, 1523
 );
 
 -- Longer boss preparations and Citadel Buster's post-countdown release.

@@ -105,12 +105,14 @@ rows; the captures do not by themselves establish an exact radius.
 
 Same-actor mob-skill start and finish actions are also timed against the monotonic millisecond
 clock carried by surrounding outgoing client-position packets. Repeated observations from two
-or more independent artifacts correct 29 preparation rows while the module is installed: the
-enhanced-weapon rage pair, five three-second family attacks, repeated one-second attacks and
-Proto-Ultima screens, three two-second boss attacks, and Citadel Buster's immediate release
-after its separate countdown. The activation SQL preserves every displaced base timing in a
-module backup table, and the explicit rollback restores those values. Short preparations whose
-packet-clock intervals still admit more than one plausible value remain unchanged.
+or more independent artifacts correct preparation rows while the module is installed. A
+corpus-wide control pass separates content-specific behavior from shared skill behavior:
+Shoulder Attack, Feather Storm, Double Kick, Sweep, Lodesong, Wing Thrust, and Vorpal Blade
+agree across non-Limbus zones and are corrected in base SQL, while the rage pair, Ore Toss,
+Proto-Ultima profile, and other encounter-specific timings remain module-owned. The activation
+SQL preserves every displaced base timing in a module backup table, and the explicit rollback
+restores those values. Short preparations whose packet-clock intervals still admit more than
+one plausible value remain unchanged.
 
 No Square Enix DAT, extracted asset, or client hook binary belongs in this repository. A retail
 client whose current DATs have removed original Limbus still needs an operator-supplied

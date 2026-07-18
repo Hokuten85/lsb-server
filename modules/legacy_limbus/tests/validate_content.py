@@ -184,12 +184,12 @@ def main() -> None:
             packet_prepare_times[skill_id] = match.group(1)
     expected_packet_prepare_times = {
         **{skill_id: "2800" for skill_id in ("513", "514")},
-        **{skill_id: "3000" for skill_id in ("611", "617", "618", "620", "1378")},
+        "611": "3000",
         **{
             skill_id: "1000"
             for skill_id in (
-                "521", "524", "606", "609", "651", "1259", "1260", "1261", "1262",
-                "1263", "1264", "1265", "1266", "1268", "1269", "1444", "1522", "1523",
+                "521", "524", "609", "1259", "1260", "1261", "1262", "1263",
+                "1264", "1265", "1266", "1268", "1269", "1522", "1523",
             )
         },
         **{skill_id: "2000" for skill_id in ("1386", "1521", "1524")},
@@ -197,6 +197,21 @@ def main() -> None:
     }
     if packet_prepare_times != expected_packet_prepare_times:
         fail(f"packet-derived Limbus prepare times changed: {packet_prepare_times}")
+    expected_global_prepare_times = {
+        "606": "1000",
+        "617": "3000",
+        "618": "3000",
+        "620": "3000",
+        "651": "1000",
+        "1378": "3000",
+        "1444": "1000",
+    }
+    actual_global_prepare_times = {
+        skill_id: base_mob_skill_rows[skill_id][7]
+        for skill_id in expected_global_prepare_times
+    }
+    if actual_global_prepare_times != expected_global_prepare_times:
+        fail(f"cross-zone packet-derived prepare times changed: {actual_global_prepare_times}")
     expected_pool_skill_lists = {
         "10501": "65010",
         "10003": "65011",
