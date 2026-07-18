@@ -173,6 +173,30 @@ def main() -> None:
         "1893": ["1893", "438", "spirit_surge"],
     }:
         fail(f"legacy mob-skill overrides changed: {restored_skill_headers}")
+    timing_sql = MOB_SKILLS.read_text(encoding="utf-8")
+    packet_prepare_times = {}
+    for match in re.finditer(
+        r"SET\s+`mob_prepare_time`\s*=\s*(\d+)\s+WHERE\s+`mob_skill_id`\s+IN\s*\(([^)]+)\)",
+        timing_sql,
+        re.IGNORECASE,
+    ):
+        for skill_id in re.findall(r"\d+", match.group(2)):
+            packet_prepare_times[skill_id] = match.group(1)
+    expected_packet_prepare_times = {
+        **{skill_id: "2800" for skill_id in ("513", "514")},
+        **{skill_id: "3000" for skill_id in ("611", "617", "618", "620", "1378")},
+        **{
+            skill_id: "1000"
+            for skill_id in (
+                "521", "524", "606", "609", "651", "1259", "1260", "1261", "1262",
+                "1263", "1264", "1265", "1266", "1268", "1269", "1444", "1522", "1523",
+            )
+        },
+        **{skill_id: "2000" for skill_id in ("1386", "1521", "1524")},
+        "1540": "0",
+    }
+    if packet_prepare_times != expected_packet_prepare_times:
+        fail(f"packet-derived Limbus prepare times changed: {packet_prepare_times}")
     expected_pool_skill_lists = {
         "10501": "65010",
         "10003": "65011",

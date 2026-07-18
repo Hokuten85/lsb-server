@@ -46,3 +46,9 @@ DROP TABLE IF EXISTS `legacy_limbus_stage_mob_pools`;
 DROP TABLE IF EXISTS `legacy_limbus_stage_mob_species_system`;
 DROP TABLE IF EXISTS `legacy_limbus_install_state`;
 DROP PROCEDURE IF EXISTS `legacy_limbus_apply_profile`;
+UPDATE `mob_skills` AS `current`
+INNER JOIN `legacy_limbus_backup_mob_skill_timing` AS `backup`
+    ON `backup`.`mob_skill_id` = `current`.`mob_skill_id`
+SET `current`.`mob_prepare_time` = `backup`.`mob_prepare_time`;
+
+DROP TABLE IF EXISTS `legacy_limbus_backup_mob_skill_timing`;
