@@ -11,6 +11,9 @@ zoneObject.onInitialize = function(zone)
         return
     end
 
+    -- Historical-implementation baseline: trigger geometry and elevator event IDs come from the
+    -- pinned Phoenix/LSB source audit and archived original Limbus floor structure. They are not
+    -- represented as packet-exact until a corresponding capture is cited in the module README.
     SetServerVariable('[TEMENOS_NORTHERN_TOWER]Time', 0)
     SetServerVariable('[TEMENOS_EASTERN_TOWER]Time', 0)
     SetServerVariable('[TEMENOS_WESTERN_TOWER]Time', 0)

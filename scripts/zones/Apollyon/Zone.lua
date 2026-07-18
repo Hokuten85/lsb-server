@@ -11,6 +11,9 @@ zoneObject.onInitialize = function(zone)
         return
     end
 
+    -- Historical-implementation baseline: trigger geometry and teleporter event IDs come from the
+    -- pinned Phoenix/LSB source audit and archived original Limbus floor structure. They are not
+    -- represented as packet-exact until a corresponding capture is cited in the module README.
     SetServerVariable('[CENTRAL_APOLLYON]Time', 0)
     SetServerVariable('[CS_Apollyon]Time', 0)
     SetServerVariable('[NE_Apollyon]Time', 0)

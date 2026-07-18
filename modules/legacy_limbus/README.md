@@ -74,6 +74,45 @@ and FFXIclopedia's [Limbus archive](https://ffxiclopedia.fandom.com/wiki/Limbus/
 claims guide test cases; packet captures and reproducible server behavior remain the standard
 for exact event parameters, message IDs, probabilities, and timing.
 
+### Pinned evidence index
+
+Comments in pre-existing LSB scripts refer here so that the source stays readable while retaining
+the exact evidence boundary:
+
+- Historical implementation baseline: Phoenix commit
+  `af44cb241ee3a7693881482e3eb3eab8d57e7f84`, audited against LSB baseline
+  `34a92a55ff383c37ccd00c2abba7c21c0b3c1b84`. This is implementation guidance, not retail proof.
+- Original-era community baseline: archived BG Wiki Original Limbus revision `749871` and the
+  FFXIclopedia Limbus archive linked above. These are provisional where packets do not validate the
+  exact value.
+- Mechanical source audit: `legacy-limbus-source-audit-v1.1-20260716.json`, SHA-256
+  `44d5505741c55ffd67a756fbc6da156c568a02a3eb14a7341ee380298c7fcd45`.
+- Entry event audit: `legacy-limbus-entry-event-analysis-v1-20260716.json`, SHA-256
+  `184706344d0ac0c72af7c068570330e69ad023de289232399446f6c750818d5a`.
+- Win event audit: `legacy-limbus-win-event-analysis-v1-20260716.json`, SHA-256
+  `5bc854131873c96eb311f075219e09078232abd5a570c129bc0bb40fa3272e67`.
+- Reward audits: `legacy-limbus-central-temenos-4th-crates-fixed-v2-20260716.json` SHA-256
+  `000e89a45b83a9e828f5ed7a3de35f1ff9d5254015fb62c4dbef41e3c359fde5`;
+  `legacy-limbus-proto-ultima-fixed-v2-20260716.json` SHA-256
+  `2a439d6ace3921fbf238ff6b8a2729d1483f7e8d805a34896663f1baab482e83`;
+  `legacy-limbus-final-crates-fixed-v3-20260716.json` SHA-256
+  `9adf0770c381eea90682ae944a793aa03f12eea2c3f5e1558a3f4a5353762070`; and
+  `legacy-limbus-item-crates-fixed-v7-20260716.json` SHA-256
+  `51b2e3710b3617845cf810562245a40b4fa9e50a9a3de89b707d78cc3f8539f4`.
+- Mob/drop audit: `legacy-limbus-mob-coin-drops-v12-20260716.json`, SHA-256
+  `1a0952ce3b77dd8e16e389f879f861e435f18935c65c921b980872d82ee1c2b0`.
+- Combat availability audit: `legacy-limbus-mob-skills-v8-20260717.json`, SHA-256
+  `f7edc6b4a33e742ce1b8f11231e5dd9f5066af064a75687addf589ede83825df`.
+- Final combat/timing audit: `legacy-limbus-mob-actions-v18-20260717.json`, SHA-256
+  `ae54963e9045880577fd977412823e3218c3f6c00015f3045f389a2f12bd2d70`.
+- Cross-zone timing control: `mob-skill-preparation-controls-v2-20260717.json`, SHA-256
+  `5b24d1329443c822d591c5025303c354ac539faf77daa9591e0bd83a8935672b`.
+
+When changing a pre-existing LSB script, keep a concise comment beside the changed behavior that
+names the applicable item above and its evidence class (`packet-observed`, `wiki-baseline-provisional`,
+or `historical-implementation-baseline`). Do not describe a Phoenix or wiki-derived value as retail
+packet proof.
+
 The entry NPC event-update payload is packet-validated at its first work word: historical
 captures show `0x05C` word 0 carrying zone `38` for Sentinel Column and zone `37` for the
 Scanning Device. The module sends those zone IDs rather than the inherited zero placeholder;

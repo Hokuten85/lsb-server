@@ -427,6 +427,9 @@ entity.onTrigger = function(player, npc)
         end
 
         if xi.limbus.isEnabled() then
+            -- Historical-implementation baseline: Phoenix appends route profile 501 for its
+            -- mixed-era DAT router. This is a server/client routing contract, not retail packet
+            -- behavior; see modules/legacy_limbus/README.md, "Evidence and client assets".
             player:startEvent(310, menu, arg3, arg4, gil, cosmoTime, 1, hasCosmoCleanse, storedABCs, 501)
         else
             player:startEvent(310, menu, arg3, arg4, gil, cosmoTime, 1, hasCosmoCleanse, storedABCs)

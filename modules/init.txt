@@ -38,4 +38,6 @@
 
 custom/commands/
 custom/lua/test_npcs_in_gm_home.lua
+# Operator-approved module selection; this is deployment configuration, not a retail behavior claim.
+# Gameplay evidence and provenance: modules/legacy_limbus/README.md, "Pinned evidence index".
 legacy_limbus/

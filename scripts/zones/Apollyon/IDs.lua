@@ -3,6 +3,9 @@
 -----------------------------------
 zones = zones or {}
 
+-- Legacy tables below use the historical-implementation baseline pinned in
+-- modules/legacy_limbus/README.md. Packet-validated entry/lifecycle and reward deltas are listed
+-- in that README's evidence index; unvalidated IDs/offsets remain provisional baseline data.
 zones[xi.zone.APOLLYON] =
 {
     text =

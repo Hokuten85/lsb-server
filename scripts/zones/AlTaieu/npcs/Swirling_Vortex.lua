@@ -13,6 +13,9 @@ entity.onTrigger = function(player, npc)
         return
     end
 
+    -- Historical-implementation baseline: original Al'Taieu Limbus entry events 159/160 from the
+    -- pinned Phoenix/LSB source audit. Archived original-era wiki corroborates the two entrances;
+    -- exact option semantics remain provisional where the entry packet audit has no matching run.
     local offset = npc:getID() - ID.npc.SWIRLING_VORTEX_OFFSET
     if offset >= 0 and offset <= 1 then
         player:startEvent(159 + offset)
