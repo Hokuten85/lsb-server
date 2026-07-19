@@ -58,8 +58,11 @@ mission.sections =
             return currentMission == mission.missionId
         end,
 
-        -- TODO: Jul 2022 Update will change retry conditions for these minigames.  Not implementing the required
-        -- zoning logic until that time.  Option 2 on event finish is the failure scenario.
+        -- Retail evidence: The Jul. 11, 2022 version update permits an immediate retry after failure without
+        -- leaving the area (https://forum.square-enix.com/ffxi/threads/59693).  Option 2 is the failure path;
+        -- gameOnEventUpdate clears its local timer, so the next interaction can start a fresh attempt.
+        -- The Apr. 3, 2025 update also changed Cait Sith's facing odds and added a visual cue.  Our historical
+        -- captures predate that change, so the current probability remains an evidence lead rather than a guess.
 
         [xi.zone.BEAUCEDINE_GLACIER_S] =
         {
