@@ -150,7 +150,10 @@ mission.sections =
             {
                 onTrigger = function(player, npc)
                     if not mission:isVarBitsSet(player, 'Status', 3) then
-                        return mission:progressEvent(118, player:getCampaignAllegiance(), 19, 6, 0, 0, 0, 8, 0)
+                        -- Retail observation 4241 in normalized SHA
+                        -- 970ab56dff4339d4d198c8db2854c72843a057c91c9b3a0cdcc6b1ea8ff35c73
+                        -- sends event 118 work values (campaign allegiance, 9, 1, 0, 0, 0, 0, 0).
+                        return mission:progressEvent(118, player:getCampaignAllegiance(), 9, 1)
                     end
                 end,
             },
@@ -159,7 +162,9 @@ mission.sections =
             {
                 onTrigger = function(player, npc)
                     if not mission:isVarBitsSet(player, 'Status', 6) then
-                        return mission:progressEvent(116, player:getCampaignAllegiance(), 23, 2964, 32747, 1073741823, 3, 10, 0)
+                        -- Retail observation 5209 in the same capture sends event 116
+                        -- work values (campaign allegiance, 7, 1, 0, 0, 0, 0, 0).
+                        return mission:progressEvent(116, player:getCampaignAllegiance(), 7, 1)
                     end
                 end,
             },
@@ -233,7 +238,9 @@ mission.sections =
             {
                 onTrigger = function(player, npc)
                     if not mission:isVarBitsSet(player, 'Status', 1) then
-                        return mission:progressEvent(115, player:getCampaignAllegiance(), 22)
+                        -- Retail observation 3571 in the same capture sends event 115
+                        -- work values (campaign allegiance, 5, 1, 0, 0, 0, 0, 0).
+                        return mission:progressEvent(115, player:getCampaignAllegiance(), 5, 1)
                     end
                 end,
             },

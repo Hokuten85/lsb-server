@@ -395,6 +395,65 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- Proof of Valor packet source SHA-256:
+    -- 6cb13efd78f0cd5d5a1e11d7892c136c3046b49ae24ede51af78209165b4e823;
+    -- normalized observation SHA-256:
+    -- 970ab56dff4339d4d198c8db2854c72843a057c91c9b3a0cdcc6b1ea8ff35c73.
+    describe('21 - Proof of Valor', function()
+        local function eventParameters()
+            local eventPacket
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 then
+                    eventPacket = packet
+                end
+            end
+
+            assert(eventPacket, 'expected an incoming 0x034 event packet')
+            local parameters = {}
+            for index = 1, 8 do
+                local offset = 8 + (index - 1) * 4
+                local value =
+                    eventPacket.data[offset] +
+                    eventPacket.data[offset + 1] * 0x100 +
+                    eventPacket.data[offset + 2] * 0x10000 +
+                    eventPacket.data[offset + 3] * 0x1000000
+
+                parameters[index] = value >= 0x80000000 and value - 0x100000000 or value
+            end
+
+            return parameters
+        end
+
+        it('uses the three captured free-signature event tuples', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.PROOF_OF_VALOR)
+            player:setCampaignAllegiance(3)
+            player:gotoZone(xi.zone.SOUTHERN_SAN_DORIA_S)
+
+            local interactions =
+            {
+                { name = 'Illeuse',       eventId = 115, second = 5, statusBit = 1 },
+                { name = 'Daigraffeaux',  eventId = 118, second = 9, statusBit = 3 },
+                { name = 'Elnonde',       eventId = 116, second = 7, statusBit = 6 },
+            }
+
+            for count, interaction in ipairs(interactions) do
+                player.packets:clear()
+                player.entities:gotoAndTrigger(interaction.name, { eventId = interaction.eventId, finishOption = 0 })
+
+                local parameters = eventParameters()
+                assert(parameters[1] == 3)
+                assert(parameters[2] == interaction.second)
+                assert(parameters[3] == 1)
+                for index = 4, 8 do
+                    assert(parameters[index] == 0)
+                end
+
+                assert(bit.band(player:getCharVar('Mission[5][20]Status'), bit.lshift(1, interaction.statusBit)) ~= 0)
+                assert(player:getCharVar('Mission[5][20]Option') == count)
+            end
+        end)
+    end)
+
     -- A Sanguinary Prelude packet source SHA-256:
     -- 9897eb7be99882c29536107f3550e86693e78dc8c6f748472596d1fbcaed4626;
     -- normalized observation SHA-256:
