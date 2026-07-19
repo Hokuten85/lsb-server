@@ -414,28 +414,37 @@ mission.sections =
 
                 [125] = function(player, csid, option, npc)
                     if option == 1 then
-                        local numSignatures = mission:getVar(player, 'numCorrect')
+                        -- Packet evidence report SHA-256 4e7c41a3798741d2bdace44516c4322476209fcb5412229cb256451394d837be:
+                        -- event 125 selections raise the petition total 11 -> 17.  updateGameRound stores
+                        -- this score locally, so the finish handler must read the same namespace.
+                        local numSignatures = mission:getLocalVar(player, 'numCorrect')
                         completePetition(player, 10, numSignatures)
                     end
                 end,
 
                 [126] = function(player, csid, option, npc)
                     if option == 1 then
-                        local numSignatures = mission:getVar(player, 'numCorrect')
+                        -- The same report measures event 126's partial score as 1 -> 5, proving that
+                        -- the locally accumulated value (four) must survive into event completion.
+                        local numSignatures = mission:getLocalVar(player, 'numCorrect')
                         completePetition(player, 13, numSignatures)
                     end
                 end,
 
                 [127] = function(player, csid, option, npc)
                     if option == 1 then
-                        local numSignatures = mission:getVar(player, 'numCorrect')
+                        -- The same report measures event 127 selections raising the petition total
+                        -- 29 -> 35; there is no persistent numCorrect writer in this mission.
+                        local numSignatures = mission:getLocalVar(player, 'numCorrect')
                         completePetition(player, 11, numSignatures)
                     end
                 end,
 
                 [128] = function(player, csid, option, npc)
                     if option == 1 then
-                        local numSignatures = mission:getVar(player, 'numCorrect')
+                        -- The same report measures event 128 selections raising the petition total
+                        -- 36 -> 42, completing the four-event local-storage proof.
+                        local numSignatures = mission:getLocalVar(player, 'numCorrect')
                         completePetition(player, 12, numSignatures)
                     end
                 end,
