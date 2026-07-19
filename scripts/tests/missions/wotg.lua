@@ -172,4 +172,102 @@ describe('Wings of the Goddess', function()
             assert(player:hasTitle(xi.title.LIGHT_OF_DAWN))
         end)
     end)
+
+    -- A Forbidden Reunion packet log SHA-256:
+    -- b1e5c840fe3320df78a32431bfba07e9102b02a8353b2fe87f912155371824d4.
+    describe('Epilogue quest - A Forbidden Reunion', function()
+        it('should run the captured quest, ally, enemy pair, and reward flow', function()
+            player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.CHAMPION_OF_THE_DAWN)
+            player:completeQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.CHAMPION_OF_THE_DAWN)
+            player:addKeyItem(xi.ki.SAN_DORIA_TRUST_PERMIT)
+
+            player:gotoZone(xi.zone.WALK_OF_ECHOES)
+            player.events:expect({ eventId = 123, finishOption = 0 })
+            player.assert:hasQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.A_FORBIDDEN_REUNION)
+
+            player.entities:gotoAndTrigger('_521', { eventId = 124, finishOption = 0 })
+            player.assert:hasKI(xi.ki.BUTTERFLY_SHAPED_KEY)
+            assert(player:getCharVar('Quest[7][75]Prog') == 1)
+
+            player:addStatusEffect(xi.effect.PROTECT, { power = 20, duration = 300, origin = player })
+            player.assert:hasEffect(xi.effect.PROTECT)
+            player.bcnm:enter('_521', xi.battlefield.id.A_FORBIDDEN_REUNION)
+
+            local battlefield = player:getBattlefield()
+            local allies      = battlefield:getAllies()
+            local lilisette   = player.entities:get(zones[xi.zone.WALK_OF_ECHOES].mob.LILISETTE_FORBIDDEN)
+            local gloomtalon  = player.entities:get(zones[xi.zone.WALK_OF_ECHOES].mob.GLOOMTALON)
+            local gloomscale  = player.entities:get(zones[xi.zone.WALK_OF_ECHOES].mob.GLOOMSCALE)
+
+            assert(battlefield:getTimeLimit() == 1800)
+            assert(#allies == 1)
+            assert(allies[1]:getID() == lilisette:getID())
+            lilisette.assert:isSpawned()
+            gloomtalon.assert:isSpawned()
+            gloomscale.assert:isSpawned()
+
+            player.assert.no:hasKI(xi.ki.BUTTERFLY_SHAPED_KEY)
+            player.assert.no:hasEffect(xi.effect.PROTECT)
+
+            assert(lilisette:getMainLvl() == 99)
+            assert(lilisette:getModelId() == 0x088F)
+            assert(math.abs(lilisette:getXPos() + 698.380) < 0.001)
+            assert(math.abs(lilisette:getYPos() + 13.849) < 0.001)
+            assert(math.abs(lilisette:getZPos() + 159.276) < 0.001)
+            assert(lilisette:getRotPos() == 197)
+
+            assert(gloomtalon:getMainLvl() == 99)
+            assert(gloomtalon:getMaxHP() == 50078)
+            assert(gloomtalon:getModelId() == 0x080B)
+            assert(gloomtalon:getMobMod(xi.mobMod.SKILL_LIST) == 467)
+            assert(math.abs(gloomtalon:getXPos() + 698.777) < 0.001)
+            assert(math.abs(gloomtalon:getYPos() + 13.270) < 0.001)
+            assert(math.abs(gloomtalon:getZPos() + 155.432) < 0.001)
+            assert(gloomtalon:getRotPos() == 139)
+
+            assert(gloomscale:getMainLvl() == 99)
+            assert(gloomscale:getMaxHP() == 65270)
+            assert(gloomscale:getModelId() == 0x087E)
+            assert(gloomscale:getMobMod(xi.mobMod.SKILL_LIST) == 470)
+            assert(math.abs(gloomscale:getXPos() + 697.382) < 0.001)
+            assert(math.abs(gloomscale:getYPos() + 13.270) < 0.001)
+            assert(math.abs(gloomscale:getZPos() + 152.388) < 0.001)
+            assert(gloomscale:getRotPos() == 253)
+
+            player:claimAndKillMob(gloomtalon)
+            assert(player:getBattlefield() ~= nil)
+            player:claimAndKillMob(gloomscale)
+            player.bcnm:expectWin()
+            assert(player:getCharVar('Quest[7][75]Prog') == 2)
+
+            player:gotoZone(xi.zone.GRAUBERG_S)
+            player:gotoZone(xi.zone.WALK_OF_ECHOES)
+            player.events:expect({ eventId = 127, finishOption = 0 })
+
+            player.assert
+                :hasCompletedQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.A_FORBIDDEN_REUNION)
+                :hasItem(xi.item.CIPHER_OF_LILISETTES_ALTER_EGO)
+
+            assert(player:hasSpell(xi.magic.spell.ATOMOS))
+            assert(player:hasTitle(xi.title.HEIR_OF_ETERNITY))
+        end)
+
+        it('should fail the battlefield if allied Lilisette is defeated', function()
+            -- Lilisette's essential-ally rule is community baseline from permanent
+            -- BG Wiki revision 748994; the one retail capture is a successful run.
+            player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.A_FORBIDDEN_REUNION)
+            player:setCharVar('Quest[7][75]Prog', 1)
+            player:addKeyItem(xi.ki.BUTTERFLY_SHAPED_KEY)
+            player:gotoZone(xi.zone.WALK_OF_ECHOES)
+            player.bcnm:enter('_521', xi.battlefield.id.A_FORBIDDEN_REUNION)
+
+            local battlefield = player:getBattlefield()
+            local lilisette   = player.entities:get(zones[xi.zone.WALK_OF_ECHOES].mob.LILISETTE_FORBIDDEN)
+
+            lilisette:setHP(0)
+            xi.test.world:skipTime(1)
+            xi.test.world:tick()
+            assert(battlefield:getStatus() == xi.battlefield.status.LOST)
+        end)
+    end)
 end)

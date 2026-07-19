@@ -4356,6 +4356,10 @@ xi.item =
     CIPHER_OF_STAR_SIBYLS_ALTER_EGO     = 10134,
     CIPHER_OF_MUMORS_ALTER_EGO          = 10135,
     CIPHER_OF_UKAS_ALTER_EGO            = 10136,
+    -- A Forbidden Reunion retail capture full.log SHA-256
+    -- b1e5c840fe3320df78a32431bfba07e9102b02a8353b2fe87f912155371824d4
+    -- records this cipher at quest completion; item_basic identifies it as item 10137.
+    CIPHER_OF_LILISETTES_ALTER_EGO      = 10137,
     CIPHER_OF_CIDS_ALTER_EGO            = 10138,
     CIPHER_OF_RAHALS_ALTER_EGO          = 10139,
     CIPHER_OF_KORU_MORUS_ALTER_EGO      = 10140,

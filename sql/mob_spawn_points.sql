@@ -68519,11 +68519,15 @@ INSERT INTO `mob_spawn_points` VALUES (17523196,0,'Elemental_Gyves','Elemental G
 INSERT INTO `mob_spawn_points` VALUES (17523197,0,'Cait_Sith','Cait Sith',59,80,80,-701.063,-13.270,-141.693,98,NULL,NULL);
 
 -- A Forbidden Reunion (Quest)
-INSERT INTO `mob_spawn_points` VALUES (17523198,0,'Lilisette','Lilisette',60,90,92,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17523199,0,'Lilisette','Lilisette',63,90,92,0.000,0.000,0.000,0,NULL,NULL);
+-- NPC DB capture SHA-256 2a0bdd9b50670ab57a0f973c6f3b2efc0f0e5c7a60435d3b1e31fa256485508c
+-- proves the initial Lilisette and both enemies at level 99 with these initial
+-- battlefield positions/facings.  The transformed Lilisette packet lacks a level,
+-- so its 99 below is an explicit same-encounter estimate.
+INSERT INTO `mob_spawn_points` VALUES (17523198,0,'Lilisette','Lilisette',60,99,99,-698.380,-13.849,-159.276,197,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17523199,0,'Lilisette','Lilisette',63,99,99,-698.380,-13.849,-159.276,197,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17523200,0,'Lilisette','Lilisette',60,90,92,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17523201,0,'Gloomtalon','Gloomtalon',61,125,125,-707.000,-12.000,-134.000,65,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17523202,0,'Gloomscale','Gloomscale',62,125,125,-692.000,-12.000,-134.000,69,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17523201,0,'Gloomtalon','Gloomtalon',61,99,99,-698.777,-13.270,-155.432,139,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17523202,0,'Gloomscale','Gloomscale',62,99,99,-697.382,-13.270,-152.388,253,NULL,NULL);
 
 -- ------------------------------------------------------------
 -- Maquette Abdhaljs-Legion A (zone 183)

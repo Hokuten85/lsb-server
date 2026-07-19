@@ -783,7 +783,9 @@ xi.quest.id =
         -- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
         CHAMPION_OF_THE_DAWN             = 73, -- + Converted
         THE_DAWN_ALSO_RISES              = 74,
-        A_FORBIDDEN_REUNION              = 75,
+        -- Packet flow proof: full.log SHA-256
+        -- b1e5c840fe3320df78a32431bfba07e9102b02a8353b2fe87f912155371824d4.
+        A_FORBIDDEN_REUNION              = 75, -- + Converted
         GUARDIAN_OF_THE_VOID             = 80,
         DRAFTED_BY_THE_DUCHY             = 81,
         BATTLE_ON_A_NEW_FRONT            = 82,

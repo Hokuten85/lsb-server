@@ -29,11 +29,20 @@ zones[xi.zone.WALK_OF_ECHOES] =
         THE_PARTY_WILL_BE_REMOVED     = 7669, -- If all party members' HP are still zero after # minute[/s], the party will be removed from the battlefield.
         GATHERED_DAWNDROPS_LIGHT      = 7982, -- The gathered dawndrops unleash a brilliant light, melding together to form <keyitem>!
         RETRACED_ALL_JUNCTIONS        = 7983, -- You have retraced all junctions of eventualities. Hasten back to where Cait Sith and Lilisette await.
+        -- A Forbidden Reunion capture full.log SHA-256
+        -- b1e5c840fe3320df78a32431bfba07e9102b02a8353b2fe87f912155371824d4.
+        ATOMOS_UNLOCKED               = 8233, -- You are now able to summon Atomos.
     },
     mob =
     {
         -- NPC DB capture SHA-256 49829dc8c2b7d5fa90608817f763935acc3b6e1ff79ee5be3a430acc36f923ac.
         CAIT_SITH_CHAMPION = 17523197,
+        -- Historical capture NPC DB SHA-256
+        -- 2a0bdd9b50670ab57a0f973c6f3b2efc0f0e5c7a60435d3b1e31fa256485508c.
+        -- Combat actors precede the later client entity-ID shift, so these IDs remain stable.
+        LILISETTE_FORBIDDEN = 17523198,
+        GLOOMTALON          = 17523201,
+        GLOOMSCALE          = 17523202,
     },
     npc =
     {

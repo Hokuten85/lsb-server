@@ -12971,8 +12971,13 @@ INSERT INTO `mob_groups` VALUES (58,1197,182,'Elemental_Gyves',0,128,0,0,0,0,NUL
 -- 22024..22701.  22472 is the integer midpoint estimate, not an exact packet value.
 INSERT INTO `mob_groups` VALUES (59,8169,182,'Cait_Sith',0,128,0,22472,9999,0,NULL);
 INSERT INTO `mob_groups` VALUES (60,2415,182,'Lilisette',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (61,5463,182,'GloomTalon',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (62,5464,182,'GloomScale',0,128,0,0,0,0,NULL);
+-- A Forbidden Reunion HP capture SHA-256
+-- 81ee150d12fd1eb223915ad5e9e34f175d3da10c4bec80bb64454a1b77a5c397 bounds
+-- Gloomtalon to 49364..50792 HP and Gloomscale to 64934..65607 HP.  The values
+-- below produce integer runtime midpoint estimates after LSB's level-99 job HP
+-- contribution (+180); neither midpoint is an exact packet value.
+INSERT INTO `mob_groups` VALUES (61,5463,182,'GloomTalon',0,128,0,49898,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (62,5464,182,'GloomScale',0,128,0,65090,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (63,7294,182,'Lilisette',0,128,0,0,0,0,NULL);
 
 -- ------------------------------------------------------------
