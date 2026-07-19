@@ -247,9 +247,9 @@ def main() -> None:
         fail("Temenos Ghrah must retain packet-observed Manafont through its BLM/WAR job profile")
     if pools_by_id["10614"][21] != "4920":
         fail("Temenos Ghrah must retain its packet-observed module spell list")
-    if len(drop_rows) != 12 or any(len(row) != 6 for row in drop_rows):
-        fail("module drop list must contain twelve six-column rows")
-    if {row[0] for row in drop_rows} != {"4990", "4991", "4992"}:
+    if len(drop_rows) != 14 or any(len(row) != 6 for row in drop_rows):
+        fail("module drop list must contain fourteen six-column rows")
+    if {row[0] for row in drop_rows} != {"4990", "4991", "4992", "4993"}:
         fail("module drop-list IDs must remain in the reserved legacy_limbus range")
     base_drop_ids = {int(row[0]) for row in sql_rows(ROOT / "sql/mob_droplist.sql")}
     module_drop_ids = {int(row[0]) for row in drop_rows}
@@ -268,10 +268,26 @@ def main() -> None:
     central_apollyon_drops = [row for row in drop_rows if row[0] == "4992"]
     if [row[5] for row in central_apollyon_drops] != ["1000", "1000", "1000", "100", "100", "100", "100"]:
         fail("Central Apollyon normal mobs must have three guaranteed plus four optional Beastcoin rolls")
+    eastern_avatar_drops = [row for row in drop_rows if row[0] == "4993"]
+    if [row[4:] for row in eastern_avatar_drops] != [["1875", "1000"], ["1875", "240"]]:
+        fail("Eastern Temenos Mystic Avatars must have one guaranteed plus one provisional 24% Beastcoin roll")
     if any(row[6] in {"4990", "4991"} for row in rows["groups"] if int(row[2]) != 37):
         fail("module-owned Central Temenos drop lists leaked outside zone 37")
     if any(row[6] == "4992" for row in rows["groups"] if int(row[2]) != 38):
         fail("module-owned Central Apollyon drop list leaked outside zone 38")
+    eastern_avatar_group_ids = {"231", "233", "235", "237", "239", "241", "243"}
+    eastern_avatar_groups = [row for row in rows["groups"] if row[2] == "37" and row[0] in eastern_avatar_group_ids]
+    if {row[0] for row in eastern_avatar_groups} != eastern_avatar_group_ids or any(
+        row[6] != "4993" for row in eastern_avatar_groups
+    ):
+        fail("all seven Eastern Temenos Mystic Avatar groups must use module drop list 4993")
+    if any(
+        row[6] == "4993" and (row[2] != "37" or row[0] not in eastern_avatar_group_ids)
+        for row in rows["groups"]
+    ):
+        fail("Eastern Temenos Mystic Avatar drop list 4993 leaked outside its seven groups")
+    if any(row[6] == "2860" for row in eastern_avatar_groups):
+        fail("Eastern Temenos Mystic Avatar groups still use the one-coin base drop list 2860")
     if missing := sorted({row[1] for row in rows["groups"] if row[1] not in pool_ids}):
         fail(f"groups reference missing pools: {missing}")
     if missing := sorted({row[3] for row in rows["pools"] if int(row[3]) >= 10000 and row[3] not in species_ids}):
@@ -415,6 +431,12 @@ def main() -> None:
     expected_sql.append("modules/legacy_limbus/sql/activate/090_swap_profile.sql")
     if visible_sql != sorted(expected_sql):
         fail(f"unexpected dbtool-visible SQL files: {visible_sql}")
+
+    module_init_lines = (ROOT / "modules/init.txt").read_text(encoding="utf-8-sig").splitlines()
+    if "-- legacy_limbus/" not in module_init_lines:
+        fail("legacy_limbus must remain explicitly available but default-off in modules/init.txt")
+    if any(line.strip() == "legacy_limbus/" for line in module_init_lines):
+        fail("legacy_limbus historical content must not be active by default")
 
     client_dir = ROOT / "modules/legacy_limbus/client"
     client_manifest = json.loads((client_dir / "manifest.json").read_text(encoding="utf-8"))

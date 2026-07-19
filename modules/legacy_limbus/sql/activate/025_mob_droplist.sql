@@ -27,3 +27,15 @@ INSERT INTO `mob_droplist` VALUES (4992,0,0,1000,1875,100);  -- Ancient Beastcoi
 INSERT INTO `mob_droplist` VALUES (4992,0,0,1000,1875,100);  -- Ancient Beastcoin, Uncommon 10%
 INSERT INTO `mob_droplist` VALUES (4992,0,0,1000,1875,100);  -- Ancient Beastcoin, Uncommon 10%
 INSERT INTO `mob_droplist` VALUES (4992,0,0,1000,1875,100);  -- Ancient Beastcoin, Uncommon 10%
+
+-- Eastern Temenos Mystic Avatars can drop two Ancient Beastcoins, while base
+-- list 2860 caps them at one. Evidence: replay-filtered analyzer 2.1 SHA-256
+-- 479973f7497bb19a76cd1fc9d3cf4213edde3e7bad6479ce1ad023ade4407395
+-- proves a maximum of at least two. FFXIclopedia Mystic Avatar revision 842687
+-- independently supports a two-coin maximum. Neither source proves the rate or
+-- TH response, so the second standard TH-adjusted roll is a reversible 24%
+-- operational baseline, not a retail-proven probability.
+DELETE FROM `mob_droplist` WHERE `dropId` = 4993;
+
+INSERT INTO `mob_droplist` VALUES (4993,0,0,1000,1875,1000); -- Ancient Beastcoin, guaranteed
+INSERT INTO `mob_droplist` VALUES (4993,0,0,1000,1875,240);  -- Ancient Beastcoin, provisional Very Common 24%
