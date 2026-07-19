@@ -29,9 +29,11 @@ zones[xi.zone.WALK_OF_ECHOES] =
         THE_PARTY_WILL_BE_REMOVED     = 7669, -- If all party members' HP are still zero after # minute[/s], the party will be removed from the battlefield.
         GATHERED_DAWNDROPS_LIGHT      = 7982, -- The gathered dawndrops unleash a brilliant light, melding together to form <keyitem>!
         RETRACED_ALL_JUNCTIONS        = 7983, -- You have retraced all junctions of eventualities. Hasten back to where Cait Sith and Lilisette await.
-        -- A Forbidden Reunion capture full.log SHA-256
-        -- b1e5c840fe3320df78a32431bfba07e9102b02a8353b2fe87f912155371824d4.
-        ATOMOS_UNLOCKED               = 8233, -- You are now able to summon Atomos.
+        -- A Forbidden Reunion's 2021 capture emitted historical dialog ID 8233
+        -- (full.log SHA-256 b1e5c840fe3320df78a32431bfba07e9102b02a8353b2fe87f912155371824d4).
+        -- The July 2026 installed-client dialog table above maps this text to 8257;
+        -- using the historical ID now displays unrelated Cait Sith dialogue.
+        ATOMOS_UNLOCKED               = 8257, -- You are now able to summon Atomos.
     },
     mob =
     {
