@@ -652,6 +652,100 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- A Hawk in Repose packet source SHA-256:
+    -- 556c2c469e77396b73ca82187f0e7ce3251539cd4fdc367f004b382e71a61ead;
+    -- normalized observation SHA-256:
+    -- ba343c899453fe47929401478e61938c128a271b2679534cfae568003fb481bd.
+    describe('29 - A Hawk in Repose', function()
+        local function readUInt16(packet, offset)
+            return packet.data[offset] + packet.data[offset + 1] * 0x100
+        end
+
+        local function readUInt32(packet, offset)
+            return
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+        end
+
+        local function readInt32(packet, offset)
+            local value = readUInt32(packet, offset)
+            return value >= 0x80000000 and value - 0x100000000 or value
+        end
+
+        local function latestEventPacket()
+            local result
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 then
+                    result = packet
+                end
+            end
+
+            assert(result, 'expected incoming 0x034 event packet')
+            return result
+        end
+
+        it('uses both captured gravestone tuples and an atomic trade completion', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_HAWK_IN_REPOSE)
+            player:gotoZone(xi.zone.BATALLIA_DOWNS)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Weathered_Gravestone')
+            local event502 = latestEventPacket()
+            local expected502 = { 105, 0, 0, 0, 0, 0, 0, 0 }
+            for index, value in ipairs(expected502) do
+                assert(readInt32(event502, 8 + (index - 1) * 4) == value)
+            end
+
+            assert(player:getCharVar('Mission[5][28]Status') == 0)
+            player.events:finish(502, 0)
+            assert(player:getCharVar('Mission[5][28]Status') == 1)
+
+            player:addItem(xi.item.LILAC, 2)
+            player.packets:clear()
+            player.actions:tradeNpc('Weathered_Gravestone',
+            {
+                {
+                    itemId = xi.item.LILAC,
+                    quantity = 2,
+                },
+            })
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                assert(packet.type ~= 0x034)
+            end
+            assert(player:getItemCount(xi.item.LILAC) == 2)
+
+            player.actions:tradeNpc('Weathered_Gravestone', { xi.item.LILAC })
+            local event503 = latestEventPacket()
+            local expected503 = { 0, 23, 357819, 8398, -184493, 776, 181221, 0 }
+            for index, value in ipairs(expected503) do
+                assert(readInt32(event503, 8 + (index - 1) * 4) == value)
+            end
+
+            player.packets:clear()
+            player.events:finish(503, 0)
+
+            local missionPackets = {}
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x056 then
+                    table.insert(missionPackets, packet)
+                end
+            end
+
+            assert(#missionPackets == 2)
+            assert(readUInt16(missionPackets[1], 36) == 0x0080)
+            assert(readUInt32(missionPackets[1], 28) == xi.mission.id.wotg.THE_BATTLE_OF_XARCABARD)
+            assert(readUInt16(missionPackets[2], 36) == 0x00D8)
+            assert(bit.band(readUInt32(missionPackets[2], 12), bit.lshift(1, 28)) ~= 0)
+            assert(player:getItemCount(xi.item.LILAC) == 1)
+            assert(player:getCharVar('Mission[5][28]Status') == 0)
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_HAWK_IN_REPOSE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_BATTLE_OF_XARCABARD)
+        end)
+    end)
+
     -- The Battle of Xarcabard is a two-cutscene mission per permanent BG Wiki
     -- revision 667260.  Retail 0x034 observation 3784 in normalized packet SHA
     -- aa87a3a4cadb6ed9ff6a51deff9457cf38755997cb5da97e079b0fe7a7b17abc
