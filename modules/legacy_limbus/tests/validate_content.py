@@ -422,6 +422,29 @@ def main() -> None:
     if missing := sorted(used_key_items - enum_names(ROOT / "scripts/enum/key_item.lua")):
         fail(f"battlefields reference missing key-item constants: {missing}")
 
+    completion_title_expectations = {
+        "scripts/battlefields/Apollyon/central_apollyon.lua": (
+            "title = xi.title.APOLLYON_RAVAGER",
+            "e289397c1abe3326da191879d0e3954e34b4495731899ba31909dc232a8e1716",
+            "ef2a728e165fb4a0b2dd1ef8a868909306a01a8369f82ffee40ee3e7c93669c0",
+        ),
+        "scripts/battlefields/Temenos/central_temenos_4th_floor.lua": (
+            "title = xi.title.TEMENOS_LIBERATOR",
+            "16f7e4d6a97dafebc6be28362709a751daf64538516efc8aec9637f3b7fbe07d",
+            "9fe4db85de4c19a6491776133cba253765ba3c8bfa0576b34a20a4399beb06ea",
+        ),
+    }
+    completion_title_analysis = "34e19e5fb28559aed274246ab97953bb045cb001608b4c2962b86eb9c24c3e61"
+    for relative_path, evidence in completion_title_expectations.items():
+        source_text = (ROOT / relative_path).read_text(encoding="utf-8-sig")
+        for required_fragment in (*evidence, completion_title_analysis):
+            if required_fragment not in source_text:
+                fail(f"{relative_path} lost its packet-backed completion title or provenance: {required_fragment}")
+
+    used_titles = set(re.findall(r"xi\.title\.([A-Z][A-Z0-9_]*)", battlefield_text))
+    if missing := sorted(used_titles - enum_names(ROOT / "scripts/enum/title.lua")):
+        fail(f"battlefields reference missing title constants: {missing}")
+
     visible_sql = sorted(path.relative_to(ROOT).as_posix() for path in (ROOT / "modules/legacy_limbus").rglob("*.sql"))
     expected_sql = sorted(path.relative_to(ROOT).as_posix() for path, _, _ in DATASETS.values())
     expected_sql.append(MOB_SKILL_LIST.relative_to(ROOT).as_posix())
@@ -433,7 +456,7 @@ def main() -> None:
         fail(f"unexpected dbtool-visible SQL files: {visible_sql}")
 
     module_init_lines = (ROOT / "modules/init.txt").read_text(encoding="utf-8-sig").splitlines()
-    if "-- legacy_limbus/" not in module_init_lines:
+    if "# legacy_limbus/" not in module_init_lines:
         fail("legacy_limbus must remain explicitly available but default-off in modules/init.txt")
     if any(line.strip() == "legacy_limbus/" for line in module_init_lines):
         fail("legacy_limbus historical content must not be active by default")

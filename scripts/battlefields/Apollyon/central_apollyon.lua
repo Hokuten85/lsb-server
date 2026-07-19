@@ -24,6 +24,15 @@ local content = Limbus:new({
     requiredItems    = { xi.item.SMALT_CHIP, xi.item.SMOKY_CHIP, xi.item.CHARCOAL_CHIP, xi.item.MAGENTA_CHIP },
     name             = 'CENTRAL_APOLLYON',
     lootCrateId      = ID.npc.CENTRAL_LOOT_CRATE,
+
+    -- Packet analysis legacy-limbus-completion-titles-v3-current-lsb-20260718.json
+    -- (SHA-256 34e19e5fb28559aed274246ab97953bb045cb001608b4c2962b86eb9c24c3e61)
+    -- bounds source artifact e289397c1abe3326da191879d0e3954e34b4495731899ba31909dc232a8e1716
+    -- / observation ef2a728e165fb4a0b2dd1ef8a868909306a01a8369f82ffee40ee3e7c93669c0:
+    -- CLISTATUS changes 467 -> 468 across reward 19039, win 19061, event end 19127,
+    -- and following status 19596.  This uses LSB's completion-scoped title seam; the
+    -- capture does not distinguish boss-death timing from event-finish timing.
+    title = xi.title.APOLLYON_RAVAGER,
 })
 
 function content:onEntryEventUpdate(player, csid, option, npc)

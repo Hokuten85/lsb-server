@@ -25,6 +25,11 @@ xi =
     animationString = constants(1100),
     detects         = constants(1200),
     drop_rate       = constants(1300),
+    title           =
+    {
+        TEMENOS_LIBERATOR = 467,
+        APOLLYON_RAVAGER  = 468,
+    },
     limbus          = {},
 }
 
@@ -125,6 +130,12 @@ local files =
     'scripts/battlefields/Temenos/temenos_western_tower.lua',
 }
 
+local expectedTitles =
+{
+    ['scripts/battlefields/Apollyon/central_apollyon.lua'] = xi.title.APOLLYON_RAVAGER,
+    ['scripts/battlefields/Temenos/central_temenos_4th_floor.lua'] = xi.title.TEMENOS_LIBERATOR,
+}
+
 for _, file in ipairs(files) do
     local chunk, loadError = loadfile(file)
     assert(chunk, file .. ': ' .. tostring(loadError))
@@ -134,6 +145,12 @@ for _, file in ipairs(files) do
     assert(type(content) == 'table', file .. ': registration did not return a table')
     assert(type(content.groups) == 'table', file .. ': missing battlefield groups')
     assert(type(content.loot) == 'table', file .. ': missing loot groups')
+
+    if expectedTitles[file] then
+        assert(content.title == expectedTitles[file], file .. ': missing packet-observed completion title')
+    else
+        assert(content.title == nil, file .. ': ordinary Limbus battlefield inherited a central-boss title')
+    end
 end
 
 print('battlefield_constructor_loads=' .. #files)

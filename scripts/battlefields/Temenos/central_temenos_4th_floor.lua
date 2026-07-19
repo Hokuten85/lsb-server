@@ -23,6 +23,15 @@ local content = Limbus:new({
     requiredItems    = { xi.item.SILVER_CHIP, xi.item.CERULEAN_CHIP, xi.item.ORCHID_CHIP },
     name             = 'CENTRAL_TEMENOS_4TH_FLOOR',
     lootCrateId      = ID.npc.C4_LOOT_CRATE,
+
+    -- Packet analysis legacy-limbus-completion-titles-v3-current-lsb-20260718.json
+    -- (SHA-256 34e19e5fb28559aed274246ab97953bb045cb001608b4c2962b86eb9c24c3e61)
+    -- bounds source artifact 16f7e4d6a97dafebc6be28362709a751daf64538516efc8aec9637f3b7fbe07d
+    -- / observation 9fe4db85de4c19a6491776133cba253765ba3c8bfa0576b34a20a4399beb06ea:
+    -- CLISTATUS changes 473 -> 467 across reward 28102, win 28123, event end 28173,
+    -- and following status 28891.  This uses LSB's completion-scoped title seam; the
+    -- capture does not distinguish boss-death timing from event-finish timing.
+    title = xi.title.TEMENOS_LIBERATOR,
 })
 
 local despawnGroupCrates = function(crateGroup)
