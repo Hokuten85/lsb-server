@@ -152,6 +152,141 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- The Truth Lies Hid packet source SHA-256:
+    -- 78205153f210a54c976ab85c9be08a07e8117b340743f7717d12c5f2dff79ecd;
+    -- normalized observation SHA-256:
+    -- c125a8e81f8ce02ac25a4bec4f70e8fa463054f9d40b3833a981bd6841bb1d34.
+    -- The predecessor wait/rezone baseline is permanent BG Wiki revision 729040.
+    describe('Bastok quest - The Truth Lies Hid', function()
+        local function readInt32(packet, offset)
+            local value =
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+
+            return value >= 0x80000000 and value - 0x100000000 or value
+        end
+
+        local function advanceToScenarioA()
+            while VanadielUniqueDay() % 3 ~= 0 do
+                xi.test.world:skipVanaDays(1)
+            end
+        end
+
+        local function prepareTruthQuest(progress)
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.ADIEU_LILISETTE)
+            player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.THE_TRUTH_LIES_HID)
+            player:setCharVar('Quest[7][58]Prog', progress)
+        end
+
+        it('requires the packet-independent wiki day and rezone gates after its predecessor', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.ADIEU_LILISETTE)
+            player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.WHAT_PRICE_LOYALTY)
+            player:setCharVar('Quest[7][50]Prog', 6)
+            player:gotoZone(xi.zone.BASTOK_MARKETS_S)
+
+            local completionDay = VanadielUniqueDay()
+            player.entities:gotoAndTrigger('Gentle_Tiger', { eventId = 350, finishOption = 0 })
+
+            player.assert:hasCompletedQuest(
+                xi.questLog.CRYSTAL_WAR,
+                xi.quest.id.crystalWar.WHAT_PRICE_LOYALTY)
+            assert(player:getCharVar('Quest[7][58]Timer') == completionDay + 1)
+            assert(player:getCharVar('Quest[7][58]mustZone') == xi.zone.BASTOK_MARKETS_S)
+
+            -- Neither requirement alone starts the successor.  The completed predecessor's
+            -- event 356 remains the active Gentle Tiger interaction until both gates clear.
+            player.entities:gotoAndTrigger('Gentle_Tiger', { eventId = 356, finishOption = 0 })
+            xi.test.world:skipVanaDays(1)
+            player.entities:gotoAndTrigger('Gentle_Tiger', { eventId = 356, finishOption = 0 })
+
+            player:gotoZone(xi.zone.NORTH_GUSTABERG_S)
+            player:gotoZone(xi.zone.BASTOK_MARKETS_S)
+            player.entities:gotoAndTrigger('Gentle_Tiger', { eventId = 211, finishOption = 0 })
+            player.assert:hasQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.THE_TRUTH_LIES_HID)
+        end)
+
+        it('does not install successor gates when a full inventory blocks predecessor completion', function()
+            player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.WHAT_PRICE_LOYALTY)
+            player:setCharVar('Quest[7][50]Prog', 6)
+            player:addItem(xi.item.PILE_OF_CHOCOBO_BEDDING, 80)
+            assert(player:getFreeSlotsCount() == 0)
+            player:gotoZone(xi.zone.BASTOK_MARKETS_S)
+
+            player.entities:gotoAndTrigger('Gentle_Tiger', { eventId = 350, finishOption = 0 })
+
+            player.assert.no:hasCompletedQuest(
+                xi.questLog.CRYSTAL_WAR,
+                xi.quest.id.crystalWar.WHAT_PRICE_LOYALTY)
+            assert(player:getCharVar('Quest[7][58]Timer') == 0)
+            assert(player:getCharVar('Quest[7][58]mustZone') == 0)
+        end)
+
+        it('uses captured imp parameters, retains the Elixir, and completes the puzzle', function()
+            advanceToScenarioA()
+            prepareTruthQuest(1)
+            player:gotoZone(xi.zone.CASTLE_ZVAHL_KEEP_S)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Rikke', { eventId = 9, finishOption = 0 })
+
+            local eventPacket
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 then
+                    eventPacket = packet
+                end
+            end
+
+            assert(eventPacket, 'expected incoming imp 0x034 event')
+            local expected = { 155, 23, 1 }
+            for index, value in ipairs(expected) do
+                assert(readInt32(eventPacket, 8 + (index - 1) * 4) == value)
+            end
+
+            player:addItem(xi.item.ELIXIR)
+            player.actions:tradeNpc('Rakke', { xi.item.ELIXIR }, { eventId = 13 })
+            player.assert:hasItem(xi.item.ELIXIR)
+            assert(player:getCharVar('Quest[7][58]Prog') == 2)
+
+            -- Current npc_list has another zero-position actor named `qm`; pin the quest
+            -- actor's current ID so the test exercises the Displaced Block route.
+            player.entities:gotoAndTrigger(17412778, { eventId = 15, finishOption = 0 })
+            assert(player:getCharVar('Quest[7][58]Prog') == 3)
+            player.entities:gotoAndTrigger('Displaced_Block', { eventId = 16, finishOption = 0 })
+
+            player.assert
+                :hasCompletedQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.THE_TRUTH_LIES_HID)
+                :hasItem(xi.item.SANCTUS_ROSARY)
+                :hasItem(xi.item.ELIXIR)
+        end)
+
+        it('retains and unreserves a failed Elixir and remembers the solved imp across days', function()
+            advanceToScenarioA()
+            prepareTruthQuest(1)
+            player:gotoZone(xi.zone.CASTLE_ZVAHL_KEEP_S)
+            player:addItem(xi.item.ELIXIR)
+
+            -- Rikke lies in scenario A.  Same-day retries are rejected without consuming or
+            -- reserving the item; scenario B on the next day makes Rikke the honest imp.
+            player.actions:tradeNpc('Rikke', { xi.item.ELIXIR }, { eventId = 12 })
+            player.assert:hasItem(xi.item.ELIXIR)
+            assert(player:getCharVar('Quest[7][58]Prog') == 1)
+            player.actions:tradeNpc('Rikke', { xi.item.ELIXIR })
+            player.events:expectNotInEvent()
+
+            xi.test.world:skipVanaDays(1)
+            player.actions:tradeNpc('Rikke', { xi.item.ELIXIR }, { eventId = 12 })
+            player.assert:hasItem(xi.item.ELIXIR)
+            assert(player:getCharVar('Quest[7][58]Prog') == 2)
+
+            -- Scenario C is now active, but the already solved Rikke result must remain stable.
+            xi.test.world:skipVanaDays(1)
+            player.entities:gotoAndTrigger('Rikke', { eventId = 22, finishOption = 0 })
+            player.entities:gotoAndTrigger('Rakke', { eventId = 26, finishOption = 0 })
+        end)
+    end)
+
     describe('01 - Cavernous Maws', function()
         local presentMawZones = {
             ['Batallia Downs']       = xi.zone.BATALLIA_DOWNS,

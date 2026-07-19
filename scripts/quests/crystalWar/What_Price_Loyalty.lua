@@ -210,7 +210,21 @@ quest.sections =
             onEventFinish =
             {
                 [350] = function(player, csid, option, npc)
-                    quest:complete(player)
+                    if quest:complete(player) then
+                        -- Permanent BG Wiki revision 729040 requires both one Vana'diel day
+                        -- and a rezone before The Truth Lies Hid.  Install the successor gates
+                        -- only after the reward/completion transaction succeeds.
+                        xi.quest.setVar(
+                            player,
+                            xi.questLog.CRYSTAL_WAR,
+                            xi.quest.id.crystalWar.THE_TRUTH_LIES_HID,
+                            'Timer',
+                            VanadielUniqueDay() + 1)
+                        xi.quest.setMustZone(
+                            player,
+                            xi.questLog.CRYSTAL_WAR,
+                            xi.quest.id.crystalWar.THE_TRUTH_LIES_HID)
+                    end
                 end,
             },
         },
