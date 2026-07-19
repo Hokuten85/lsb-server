@@ -23,6 +23,11 @@ zones[xi.zone.THRONE_ROOM_S] =
     },
     mob =
     {
+        -- Retail packet evidence: ffxi-evidence/analysis/wotg-bonds-of-mythril-playable-scaffold-v1-20260719.json
+        -- (SHA-256 1fdbed92a6955f0e1266a18e6d7849e45f012bfc88655276c7ee03297e6aab68).
+        -- The capture identifies area-one Klara/Amon/Zeid as 17416214/17416215/17416216;
+        -- the database repeats that contiguous trio for each of the three battlefield areas.
+        BONDS_OF_MYTHRIL_KLARA = 17416214,
     },
     npc =
     {
