@@ -1,0 +1,153 @@
+-- Packet evidence report SHA256:
+-- 99875FDF769E9E3CAF7C4263411CB447672D54284C746EA133E3B2FFF965BD7D
+-- These tests pin entity metadata and manually populated event-2 transport.
+-- Contents, spawning, lifecycle, initial-crate behavior, and floor policy remain leads.
+describe('Silver Sea Remnants packet-observed temporary-item crates', function()
+    local function readInt32(packet, offset)
+        local value =
+            packet.data[offset] +
+            packet.data[offset + 1] * 0x100 +
+            packet.data[offset + 2] * 0x10000 +
+            packet.data[offset + 3] * 0x1000000
+
+        return value >= 0x80000000 and value - 0x100000000 or value
+    end
+
+    local function assertEventParams(player, expected)
+        local eventPacket
+        for _, packet in ipairs(player.packets:getIncoming()) do
+            if packet.type == 0x034 then
+                eventPacket = packet
+            end
+        end
+
+        assert(eventPacket, 'expected an incoming 0x034 event packet')
+        for index, value in ipairs(expected) do
+            -- 0x034 has a four-byte header and actor ID before its eight params.
+            assert(readInt32(eventPacket, 8 + (index - 1) * 4) == value)
+        end
+    end
+
+    local function createRemnants()
+        local player = xi.test.world:spawnPlayer({ zone = xi.zone.BATALLIA_DOWNS_S })
+        player:createInstance(7600)
+        xi.test.world:tick(xi.tick.TIME)
+
+        local instance = player:getInstance()
+        assert(instance and instance:getID() == 7600)
+        xi.test.world:skipTime(5)
+        assert(player:getZoneID() == xi.zone.SILVER_SEA_REMNANTS)
+        player.events:expect({ eventId = 101, finishOption = 0 })
+
+        return player, instance, zones[xi.zone.SILVER_SEA_REMNANTS]
+    end
+
+    local function getCrate(instance, crateID)
+        local crate = GetNPCByID(crateID, instance)
+        assert(crate, string.format('instance-local crate %u is not registered', crateID))
+
+        return crate
+    end
+
+    local function setSlot(crate, slot, itemID, quantity)
+        crate:setLocalVar('itemID_' .. slot, itemID)
+        crate:setLocalVar('itemAmount_' .. slot, quantity)
+    end
+
+    it('loads only packet-proven identity mappings and entity metadata', function()
+        local _, instance, ID = createRemnants()
+
+        assert(ID.text.TEMP_ITEM == 7065)
+        assert(ID.text.HAVE_TEMP_ITEM == 7253)
+        assert(ID.npc.TEMP_BOX_EMPTY_ITEM == 5401)
+        for _, crateID in ipairs(ID.npc.PACKET_OBSERVED_EVENT2_CRATES) do
+            getCrate(instance, crateID)
+        end
+
+        local eventCrate = getCrate(instance, ID.npc.PACKET_OBSERVED_EVENT2_CRATES[1])
+        local eventPos   = eventCrate:getPos()
+        assert(eventPos.x == -352.5)
+        assert(eventPos.y == -1)
+        assert(eventPos.z == -287.5)
+        assert(eventPos.rot == 32)
+        assert(eventCrate:getModelId() == 0x03C5)
+        assert(eventCrate:getSpeed() == 40)
+        assert(eventCrate:getAnimationSub() == 12)
+        assert(eventCrate:getStatus() == xi.status.NORMAL)
+
+        local c1Crate = getCrate(instance, ID.npc.PACKET_OBSERVED_C1_CRATE)
+        local c1Pos   = c1Crate:getPos()
+        assert(c1Pos.x == 340)
+        assert(c1Pos.y == 15.5)
+        assert(c1Pos.z == -220)
+        assert(c1Pos.rot == 192)
+        assert(c1Crate:getModelId() == 0x03C1)
+        assert(c1Crate:getSpeed() == 40)
+        assert(c1Crate:getAnimationSub() == 8)
+        assert(c1Crate:getStatus() == xi.status.NORMAL)
+    end)
+
+    it('replays exact eight-parameter packing, selection, and cancellation', function()
+        local player, instance, ID = createRemnants()
+        local crate                = getCrate(instance, 17088806)
+
+        crate:resetLocalVars()
+        setSlot(crate, 1, xi.item.FLASK_OF_HEALING_POWDER, 1)
+        setSlot(crate, 2, xi.item.DUSTY_ELIXIR, 1)
+        setSlot(crate, 3, xi.item.BOTTLE_OF_VICARS_DRINK, 2)
+        setSlot(crate, 4, xi.item.HI_POTION, 1)
+
+        local expectedBefore =
+        {
+            70858,
+            70969,
+            136511,
+            69652,
+            5401,
+            5401,
+            5401,
+            5401,
+        }
+
+        player.packets:clear()
+        player:startEvent(2, xi.salvage.getTempBoxEventArgs(crate, ID.npc.TEMP_BOX_EMPTY_ITEM))
+        assertEventParams(player, expectedBefore)
+        player.events:finish()
+
+        xi.salvage.tempBoxFinish(player, 2, 1, crate)
+        assert(player:hasItem(xi.item.FLASK_OF_HEALING_POWDER, xi.inventoryLocation.TEMPITEMS))
+        assert(crate:getLocalVar('itemID_1') == xi.item.FLASK_OF_HEALING_POWDER)
+        assert(crate:getLocalVar('itemAmount_1') == 0)
+        assert(crate:getLocalVar('itemAmount_2') == 1)
+        assert(crate:getLocalVar('itemAmount_3') == 2)
+        assert(crate:getLocalVar('itemAmount_4') == 1)
+
+        local expectedAfter =
+        {
+            5322,
+            70969,
+            136511,
+            69652,
+            5401,
+            5401,
+            5401,
+            5401,
+        }
+
+        player.packets:clear()
+        player:startEvent(2, xi.salvage.getTempBoxEventArgs(crate, ID.npc.TEMP_BOX_EMPTY_ITEM))
+        assertEventParams(player, expectedAfter)
+        player.events:finish()
+
+        xi.salvage.tempBoxFinish(player, 2, 0x40000000, crate)
+        assert(crate:getLocalVar('itemID_1') == xi.item.FLASK_OF_HEALING_POWDER)
+        assert(crate:getLocalVar('itemAmount_1') == 0)
+        assert(crate:getLocalVar('itemAmount_2') == 1)
+        assert(crate:getLocalVar('itemAmount_3') == 2)
+        assert(crate:getLocalVar('itemAmount_4') == 1)
+        for slot = 5, 8 do
+            assert(crate:getLocalVar('itemID_' .. slot) == xi.item.CAGE_OF_S_REMNANTS_FIREFLIES)
+            assert(crate:getLocalVar('itemAmount_' .. slot) == 0)
+        end
+    end)
+end)
