@@ -60,11 +60,11 @@ mission.sections =
             onEventFinish =
             {
                 [10000] = function(player, csid, option, npc)
-                    -- TODO: The assumption for this mission script is to catch Event 10000 which is
-                    -- sent once the battlefield has been cleared.  This needs to be verified upon
-                    -- implementation of the instance.
-
-                    mission:setVar(player, 'Status', 1)
+                    -- Retail packet evidence (wotg-distorter-outcome-v1, capture mission-24)
+                    -- records event 10000 after both failure (param 0 = 500) and success
+                    -- (param 0 = 300), with finish option 0 in both cases.  Outcome state is
+                    -- therefore owned by the instance completion/failure callbacks and must
+                    -- never be inferred here from this shared exit event.
                     player:setPos(51.641, -41.230, 98.680, 0, xi.zone.BEAUCEDINE_GLACIER_S)
                 end,
             },
