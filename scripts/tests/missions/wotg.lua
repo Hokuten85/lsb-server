@@ -149,6 +149,115 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- Traitor in the Midst normalized retail packet sources:
+    -- Raguza SHA ac495557db8eb428318f297333664d0e45fbb4cb55421b9e8b2c9954f52aad15;
+    -- Damisha SHA fec14e360c18ea79f5b6013fc07cd0d9384fe6aca4299866fcf230c90f5ef3c6.
+    describe('18 - Traitor in the Midst', function()
+        local function eventParameters()
+            local eventPacket
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 then
+                    eventPacket = packet
+                end
+            end
+
+            assert(eventPacket, 'expected an incoming 0x034 event packet')
+            local parameters = {}
+            for index = 1, 8 do
+                local offset = 8 + (index - 1) * 4
+                local value =
+                    eventPacket.data[offset] +
+                    eventPacket.data[offset + 1] * 0x100 +
+                    eventPacket.data[offset + 2] * 0x10000 +
+                    eventPacket.data[offset + 3] * 0x1000000
+
+                parameters[index] = value >= 0x80000000 and value - 0x100000000 or value
+            end
+
+            return parameters
+        end
+
+        local function prepareMission()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.TRAITOR_IN_THE_MIDST)
+            player:gotoZone(xi.zone.BEAUCEDINE_GLACIER_S)
+        end
+
+        it('sends each captured minigame event input, including Coig work0=1', function()
+            prepareMission()
+
+            local games =
+            {
+                { name = 'Regal_Pawprints_3', eventId =  8, work0 = 0 },
+                { name = 'Regal_Pawprints_4', eventId =  9, work0 = 0 },
+                { name = 'Regal_Pawprints_5', eventId = 10, work0 = 0 },
+                { name = 'Regal_Pawprints_6', eventId = 11, work0 = 1 },
+                { name = 'Regal_Pawprints_7', eventId = 12, work0 = 0 },
+            }
+
+            for _, game in ipairs(games) do
+                player.packets:clear()
+                player.entities:gotoAndTrigger(game.name, { eventId = game.eventId, finishOption = 0 })
+                assert(eventParameters()[1] == game.work0)
+            end
+        end)
+
+        it('permits immediate retries and records only successful minigames', function()
+            prepareMission()
+
+            player.entities:gotoAndTrigger('Regal_Pawprints_3')
+            player.events:update(8, 1)
+            player.events:finish(8, 2)
+            assert(player:getCharVar('Mission[5][17]Status') == 0)
+
+            -- Retail option 2 is a failed attempt and option 0 is a cancel.  Both
+            -- packet traces return immediately to a state where the actor can restart.
+            player.entities:gotoAndTrigger('Regal_Pawprints_3', { eventId = 8, finishOption = 0 })
+            assert(player:getCharVar('Mission[5][17]Status') == 0)
+
+            local games =
+            {
+                { name = 'Regal_Pawprints_3', eventId =  8, wait = true  },
+                { name = 'Regal_Pawprints_4', eventId =  9, wait = true  },
+                { name = 'Regal_Pawprints_5', eventId = 10, wait = true  },
+                { name = 'Regal_Pawprints_6', eventId = 11, wait = false },
+                { name = 'Regal_Pawprints_7', eventId = 12, wait = false },
+            }
+
+            for _, game in ipairs(games) do
+                player.entities:gotoAndTrigger(game.name)
+                player.events:update(game.eventId, 1)
+                if game.wait then
+                    -- The production guard uses wall-clock GetSystemTime rather than
+                    -- simulation time, so place its private start time 21 seconds ago.
+                    player:setLocalVar('Mission[5][17]Timer', GetSystemTime() - 21)
+                end
+
+                player.events:finish(game.eventId, 1)
+            end
+
+            assert(player:getCharVar('Mission[5][17]Status') == 31)
+        end)
+
+        it('uses the player race for the DAT-dependent finale and advances the mission', function()
+            prepareMission()
+            player:setCharVar('Mission[5][17]Status', 31)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Regal_Pawprints_1')
+            local parameters = eventParameters()
+            assert(parameters[1] == 136)
+            assert(parameters[2] == 300)
+            assert(parameters[3] == player:getRace())
+            assert(parameters[4] == 100)
+            assert(parameters[6] == 9306117)
+            player.events:finish(14, 0)
+
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.TRAITOR_IN_THE_MIDST)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.BETRAYAL_AT_BEAUCEDINE)
+        end)
+    end)
+
     -- Betrayal at Beaucedine packet source SHA-256:
     -- 0a64ed1883a617fbf6c0a3018bf247bd344d825abac5e21228c84cbba636f604;
     -- canonical state-rich activity report SHA-256:
