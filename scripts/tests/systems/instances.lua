@@ -79,4 +79,169 @@ describe('Instances', function()
         assert(atomos:isSpawned())
         assert(atomos:getUntargetable())
     end)
+
+    describe('Fire in the Hole packet-backed escort', function()
+        local function readInt32(packet, offset)
+            local value =
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+
+            return value >= 0x80000000 and value - 0x100000000 or value
+        end
+
+        local function assertEventParams(player, expected)
+            local eventPacket
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 then
+                    eventPacket = packet
+                end
+            end
+
+            assert(eventPacket, 'expected an incoming 0x034 event packet')
+            for index, value in ipairs(expected) do
+                -- 0x034 begins with a four-byte packet header and four-byte actor
+                -- ID; its eight signed event parameters begin at byte offset 8.
+                assert(readInt32(eventPacket, 8 + (index - 1) * 4) == value)
+            end
+        end
+
+        local function createQuestAttempt()
+            -- Use a non-entrance source zone, as the instance test helper has no
+            -- Stonehoused Adit event target with which to complete entry event 203.
+            local player = xi.test.world:spawnPlayer({ zone = xi.zone.BATALLIA_DOWNS_S })
+            player:setLevel(99)
+            player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.FIRE_IN_THE_HOLE)
+            player:setCharVar('Quest[7][36]Prog', 1)
+            player:addKeyItem(xi.ki.SILVERMINE_KEY)
+            player:createInstance(9301)
+            xi.test.world:tick(xi.tick.TIME)
+
+            local instance = player:getInstance()
+            assert(instance and instance:getID() == 9301)
+            return player, instance
+        end
+
+        local function mobsById(instance)
+            local mobs = {}
+            for _, mob in pairs(instance:getMobs()) do
+                mobs[mob:getID()] = mob
+            end
+
+            return mobs
+        end
+
+        it('creates exact actors and starts only after Adelheid requests the escort', function()
+            local player, instance = createQuestAttempt()
+            local mobs             = mobsById(instance)
+            local mobBase          = zones[xi.zone.RUHOTZ_SILVERMINES].mob.FIRE_QUADAV_OFFSET
+            local adelheid         = mobs[zones[xi.zone.RUHOTZ_SILVERMINES].mob.FIRE_ADELHEID]
+            local turret           = mobs[zones[xi.zone.RUHOTZ_SILVERMINES].mob.FIRE_QUADAV_TURRET]
+
+            -- Instance API exposes the SQL time-limit unit (minutes).
+            assert(instance:getTimeLimit() == 30)
+            assert(adelheid and adelheid:isSpawned() and adelheid:getMainLvl() == 70)
+            assert(turret and turret:isSpawned() and turret:getMainLvl() == 70)
+            assert(adelheid:getXPos() == 166 and adelheid:getYPos() == -0.5 and adelheid:getZPos() == -60)
+            assert(adelheid:getRotPos() == 128)
+            assert(math.abs(turret:getXPos() - 220.464) < 0.001)
+            assert(math.abs(turret:getYPos() - -15.808) < 0.001)
+            assert(math.abs(turret:getZPos() - -178.445) < 0.001)
+            assert(turret:getRotPos() == 199)
+            assert(instance:getLocalVar('fireMode') == 0)
+
+            -- Every combat entity is instance-bound but dormant before the escort.
+            for offset = 0, 14 do
+                if offset ~= 9 then
+                    assert(mobs[mobBase + offset] and not mobs[mobBase + offset]:isSpawned())
+                end
+            end
+
+            xi.test.world:skipTime(5)
+            assert(player:getZoneID() == xi.zone.RUHOTZ_SILVERMINES)
+            assert(player:getCharVar('Quest[7][36]Prog') == 2)
+            player.assert.no:hasKI(xi.ki.SILVERMINE_KEY)
+            -- The packet test helper resolves a zone-global mob rather than an
+            -- instance clone for Talk actions.  Drive the one-bit state written by
+            -- Adelheid.lua's onTrigger and exercise the instance controller itself.
+            instance:setLocalVar('fireEscortRequested', 1)
+            GetCachedInstanceScript(9301).onInstanceTimeUpdate(instance, 1000)
+            assert(instance:getLocalVar('fireMode') == 1)
+            assert(adelheid:isFollowingPath())
+
+            -- Drive the first arrival synchronously and verify the exact captured
+            -- ID/level/position mapping rather than waiting for the full walk.
+            adelheid:clearPath()
+            instance:setProgress(1)
+            assert(instance:getLocalVar('fireMode') == 2)
+            assert(mobs[mobBase + 0]:isSpawned() and mobs[mobBase + 0]:getMainLvl() == 67)
+            assert(mobs[mobBase + 1]:isSpawned() and mobs[mobBase + 1]:getMainLvl() == 67)
+            assert(mobs[mobBase + 2]:isSpawned() and mobs[mobBase + 2]:getMainLvl() == 67)
+            assert(mobs[mobBase + 3]:isSpawned() and mobs[mobBase + 3]:getMainLvl() == 66)
+            assert(mobs[mobBase + 4]:isSpawned() and mobs[mobBase + 4]:getMainLvl() == 68)
+            assert(math.abs(mobs[mobBase + 4]:getXPos() - 288.47) < 0.001)
+            assert(math.abs(mobs[mobBase + 4]:getZPos() - -61.98) < 0.001)
+            assert(mobs[mobBase + 4]:getRotPos() == 124)
+        end)
+
+        it('recycles entity IDs into the packet-observed delayed subwaves', function()
+            local player, instance = createQuestAttempt()
+            xi.test.world:skipTime(5)
+            instance:setLocalVar('fireEscortRequested', 1)
+            local fireScript = GetCachedInstanceScript(9301)
+            fireScript.onInstanceTimeUpdate(instance, 1000)
+
+            local mobs    = mobsById(instance)
+            local mobBase = zones[xi.zone.RUHOTZ_SILVERMINES].mob.FIRE_QUADAV_OFFSET
+            instance:setProgress(4)
+
+            for offset = 0, 3 do
+                assert(mobs[mobBase + offset]:isSpawned())
+                mobs[mobBase + offset]:takeDamage(999999, player)
+                assert(mobs[mobBase + offset]:isDead())
+            end
+
+            -- The single capture places the next subwave 3-4 seconds after clear;
+            -- the implementation intentionally takes the observed upper bound.
+            fireScript.onInstanceTimeUpdate(instance, 10000)
+            fireScript.onInstanceTimeUpdate(instance, 13000)
+            assert(not mobs[mobBase + 5]:isSpawned())
+            fireScript.onInstanceTimeUpdate(instance, 14000)
+            for offset = 5, 8 do
+                assert(mobs[mobBase + offset]:isSpawned())
+            end
+
+            assert(math.abs(mobs[mobBase + 8]:getXPos() - 227.97) < 0.001)
+            assert(mobs[mobBase + 8]:getRotPos() == 94)
+        end)
+
+        it('advances only the packet-proven success outcome', function()
+            local player, instance = createQuestAttempt()
+            xi.test.world:skipTime(5)
+            player.packets:clear()
+            instance:setProgress(6)
+
+            assert(instance:completed())
+            assert(player:getCharVar('Quest[7][36]Prog') == 3)
+            assertEventParams(player, { 300, -24498, 18895, 650, 0, 0, 0, 0 })
+            player.events:expect({ eventId = 10000, finishOption = 0 })
+            assert(player:getLocalVar('fireInTheHoleExit') == 2)
+            assert(player:isPendingZone())
+        end)
+
+        it('preserves retry progress on Adelheid failure', function()
+            local player, instance = createQuestAttempt()
+            xi.test.world:skipTime(5)
+            player.packets:clear()
+            instance:fail()
+
+            assert(instance:failed())
+            assert(player:getCharVar('Quest[7][36]Prog') == 2)
+            assertEventParams(player, { 500, -24375, 19974, 1675, 0, 0, 0, 0 })
+            player.events:expect({ eventId = 10000, finishOption = 0 })
+            assert(player:getLocalVar('fireInTheHoleExit') == 2)
+            assert(player:isPendingZone())
+        end)
+    end)
 end)

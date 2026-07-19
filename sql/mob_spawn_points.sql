@@ -30483,23 +30483,25 @@ INSERT INTO `mob_spawn_points` VALUES (17158199,0,'Sapphirine_Quadav','Sapphirin
 INSERT INTO `mob_spawn_points` VALUES (17158200,0,'Sapphirine_Quadav','Sapphirine Quadav',4653,60,60,-1.472,0.500,36.907,107,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158201,0,'Sapphire_Quadav','Sapphire Quadav',4652,60,60,-7.613,0.455,35.833,249,NULL,NULL);
 
--- Fire in the hole
-INSERT INTO `mob_spawn_points` VALUES (17158219,0,'Adelheid','Adelheid',0,0,0,166.000,-0.500,-60.000,128,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158220,0,'Quadav_Turret','Quadav Turret',0,0,0,220.460,-15.800,-178.440,199,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158221,0,'Ancient_Quadav','Ancient Quadav',0,0,0,292.660,-24.220,-62.085,127,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158222,0,'Gold_Quadav','Gold Quadav',0,0,0,298.872,-24.366,-75.643,189,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158223,0,'Ancient_Quadav','Ancient Quadav',0,0,0,292.394,-24.855,-68.215,162,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158224,0,'Gold_Quadav','Gold Quadav',0,0,0,292.375,-24.205,-62.596,124,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158225,0,'Iron_Quadav','Iron Quadav',0,0,0,298.529,-24.686,-63.624,130,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158226,0,'Iron_Quadav','Iron Quadav',0,0,0,247.196,-24.593,-17.786,219,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158227,0,'Ancient_Quadav','Ancient Quadav',0,0,0,306.028,-24.231,-22.089,160,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158228,0,'Magnes_Quadav','Magnes Quadav',0,0,0,217.304,-14.600,-80.055,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158229,0,'Gold_Quadav','Gold Quadav',0,0,0,228.757,-15.719,-35.218,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158231,0,'Iron_Quadav','Iron Quadav',0,0,0,222.390,-15.940,-181.430,146,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158232,0,'Iron_Quadav','Iron Quadav',0,0,0,224.410,-16.100,-185.960,220,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158233,0,'Magnes_Quadav','Magnes Quadav',0,0,0,220.180,-16.290,-168.880,190,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158234,0,'Magnes_Quadav','Magnes Quadav',0,0,0,219.420,-16.080,-186.960,245,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158235,0,'Magnes_Quadav','Magnes Quadav',0,0,0,217.840,-16.270,-175.760,237,NULL,NULL);
+-- Fire in the Hole. Levels are the entity-specific stimulated-widescan results in
+-- retail audit e65d42b (artifact fd3fa91c86b5d1a25051a0dd8a53ab8d8c80a4095bef0ef24428d59ebe7da17f);
+-- group models are independently present in server 0x00E packets.
+INSERT INTO `mob_spawn_points` VALUES (17158219,0,'Adelheid','Adelheid',4630,70,70,166.000,-0.500,-60.000,128,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158220,0,'Quadav_Turret','Quadav Turret',4649,70,70,220.460,-15.800,-178.440,199,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158221,0,'Ancient_Quadav','Ancient Quadav',4631,67,67,292.660,-24.220,-62.085,127,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158222,0,'Gold_Quadav','Gold Quadav',4640,67,67,298.872,-24.366,-75.643,189,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158223,0,'Ancient_Quadav','Ancient Quadav',4631,67,67,292.394,-24.855,-68.215,162,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158224,0,'Gold_Quadav','Gold Quadav',4640,66,66,292.375,-24.205,-62.596,124,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158225,0,'Iron_Quadav','Iron Quadav',4642,68,68,298.529,-24.686,-63.624,130,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158226,0,'Iron_Quadav','Iron Quadav',4642,67,67,247.196,-24.593,-17.786,219,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158227,0,'Ancient_Quadav','Ancient Quadav',4631,66,66,306.028,-24.231,-22.089,160,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158228,0,'Magnes_Quadav','Magnes Quadav',4645,66,66,217.304,-14.600,-80.055,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158229,0,'Gold_Quadav','Gold Quadav',4640,67,67,228.757,-15.719,-35.218,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158231,0,'Iron_Quadav','Iron Quadav',4642,68,68,222.390,-15.940,-181.430,146,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158232,0,'Iron_Quadav','Iron Quadav',4642,68,68,224.410,-16.100,-185.960,220,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158233,0,'Magnes_Quadav','Magnes Quadav',4645,67,67,220.180,-16.290,-168.880,190,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158234,0,'Magnes_Quadav','Magnes Quadav',4645,68,68,219.420,-16.080,-186.960,245,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158235,0,'Magnes_Quadav','Magnes Quadav',4645,67,67,217.840,-16.270,-175.760,237,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158145,0,'Quadav_Carrier','Quadav Carrier',4646,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158146,0,'Quadav_Guard','Quadav Guard',4647,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158147,0,'Quadav_Guard','Quadav Guard',4647,0,0,0.000,0.000,0.000,0,NULL,NULL);

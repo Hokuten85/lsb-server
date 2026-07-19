@@ -6555,7 +6555,10 @@ INSERT INTO `mob_groups` VALUES (4626,3,93,'1st_Legionnaire',0,128,0,0,0,0,NULL)
 INSERT INTO `mob_groups` VALUES (4627,7,93,'2nd_Legionnaire',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4628,10,93,'3rd_Legionnaire',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4629,13,93,'8th_Iron_Musketeer',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (4630,50,93,'Adelheid',0,128,0,0,0,0,NULL);
+-- Fire in the Hole HPTrack bounds Adelheid at 2311-2348 HP. 2324 is a provisional
+-- representative pending an exact max-HP observation; level 70 is stimulated widescan
+-- (retail-audit artifact fd3fa91c86b5d1a25051a0dd8a53ab8d8c80a4095bef0ef24428d59ebe7da17f).
+INSERT INTO `mob_groups` VALUES (4630,50,93,'Adelheid',0,128,0,2324,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4631,6233,93,'Ancient_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4632,278,93,'Atomos',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4633,6240,93,'Brass_Quadav',0,128,0,0,0,0,NULL);
@@ -6570,10 +6573,13 @@ INSERT INTO `mob_groups` VALUES (4638,609,93,'Cait_Sith_Ceithir',0,128,0,23000,0
 INSERT INTO `mob_groups` VALUES (4639,907,93,'Darksteel_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4640,1753,93,'Gold_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4641,1841,93,'Guivre',0,128,1251,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (4642,2102,93,'Iron_Quadav',0,128,0,0,0,0,NULL);
+-- Fire in the Hole artifact fd3fa91c86b5d1a25051a0dd8a53ab8d8c80a4095bef0ef24428d59ebe7da17f
+-- proves 0x00E models 0x4F08 (Iron) and 0x9D02 (Magnes).
+-- Pools 6246/6254 exactly match those models and the packet-observed spell families.
+INSERT INTO `mob_groups` VALUES (4642,6246,93,'Iron_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4643,2322,93,'Lambton_Worm',0,128,1481,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4644,2415,93,'Lilisette',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (4645,2486,93,'Magnes_Quadav',0,128,0,0,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (4645,6254,93,'Magnes_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4646,3273,93,'Quadav_Carrier',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4647,3274,93,'Quadav_Guard',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4648,3275,93,'Quadav_Stormer',0,128,0,0,0,0,NULL);

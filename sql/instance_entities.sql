@@ -2561,6 +2561,26 @@ INSERT INTO `instance_entities` VALUES (9300,17158396); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158397); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158398); -- csnpc
 
+-- Fire in the Hole (9301)
+-- Entity IDs are packet-observed in the pinned win/fail captures summarized by
+-- retail-audit artifact fd3fa91c86b5d1a25051a0dd8a53ab8d8c80a4095bef0ef24428d59ebe7da17f.
+INSERT INTO `instance_entities` VALUES (9301,17158219); -- Adelheid
+INSERT INTO `instance_entities` VALUES (9301,17158220); -- Quadav Turret
+INSERT INTO `instance_entities` VALUES (9301,17158221); -- Ancient Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158222); -- Gold Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158223); -- Ancient Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158224); -- Gold Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158225); -- Iron Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158226); -- Iron Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158227); -- Ancient Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158228); -- Magnes Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158229); -- Gold Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158231); -- Iron Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158232); -- Iron Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158233); -- Magnes Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158234); -- Magnes Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158235); -- Magnes Quadav
+
 -- Distorter of Time (9302)
 -- Packet entity IDs are stable across the captured failed and successful attempts.
 INSERT INTO `instance_entities` VALUES (9302,17158293); -- Lilisette
