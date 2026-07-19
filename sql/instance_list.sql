@@ -81,7 +81,10 @@ INSERT INTO `instance_list` VALUES (6000,'the_black_coffin',60,54,NULL,30,0.000,
 INSERT INTO `instance_list` VALUES (6001,'against_all_odds',60,54,NULL,30,-9.000,-22.000,17.000,252,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6002,'scouting_the_ashu_talif',60,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6003,'royal_painter_escort',60,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6004,'targeting_the_captain',60,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+-- Two independent retail 0x00A zone-ins agree on the entry coordinates below.
+-- Full-log SHA-256: 79fee0f8632cef05b36144d51138e0f5a60e239435be72b2ee0456e7f030d8ee
+-- Full-log SHA-256: 980b6b8b096c989289d81dfdb77366d417f1d6a7b5ec36fa21fbe0e55913c889
+INSERT INTO `instance_list` VALUES (6004,'targeting_the_captain',60,54,NULL,30,11.556,-22.000,4.937,0,NULL,NULL,NULL,NULL);
 
 -- LEBROS_CAVERN (zoneID: 63, starting id: 6300)
 INSERT INTO `instance_list` VALUES (6300,'excavation_duty',63,61,NULL,30,124.999,-39.309,19.999,0,NULL,NULL,NULL,NULL);

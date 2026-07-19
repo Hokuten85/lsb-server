@@ -232,6 +232,21 @@ INSERT INTO `instance_entities` VALUES (6000,17022989);
 INSERT INTO `instance_entities` VALUES (6001,17022977);
 INSERT INTO `instance_entities` VALUES (6001,17022978);
 
+-- Targeting the Captain.  The 2019 capture used pre-DAT-shift IDs for the
+-- lockboxes/gate; these are their current npc_list identities.
+-- npcs
+INSERT INTO `instance_entities` VALUES (6004,17023024);
+INSERT INTO `instance_entities` VALUES (6004,17023025);
+INSERT INTO `instance_entities` VALUES (6004,17023040);
+INSERT INTO `instance_entities` VALUES (6004,17023064);
+INSERT INTO `instance_entities` VALUES (6004,17023065);
+INSERT INTO `instance_entities` VALUES (6004,17023066);
+-- mobs
+INSERT INTO `instance_entities` VALUES (6004,17023026);
+INSERT INTO `instance_entities` VALUES (6004,17023027);
+INSERT INTO `instance_entities` VALUES (6004,17023028);
+INSERT INTO `instance_entities` VALUES (6004,17023029);
+
 -- ------------------------------------------------------------
 -- Lebros Cavern (Zone 63)
 -- ------------------------------------------------------------

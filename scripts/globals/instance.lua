@@ -87,7 +87,13 @@ xi.instance.lookup =
         -- Legacy of the Lost (TOAU 35)
         -- Assault: Royal Painter Escort
         -- Assault: Scouting the Ashu Talif
-        -- Assault: Targeting the Captain
+        -- Retail Targeting the Captain 0x034/0x05B capture proves event 221,
+        -- exact leader parameters, and commander option 4.  Parameter seven is
+        -- the dynamic instance name and is replaced by xi.instance.onTrigger.
+        -- No party-member registration event was captured; 222/6 follows the
+        -- two other Ashu Talif instances and remains an explicit recapture lead.
+        -- Packet SHA-256: 79fee0f8632cef05b36144d51138e0f5a60e239435be72b2ee0456e7f030d8ee.
+        { 6004, { 221, 0, -66, 0, -67403777, 6, -1744896001, 2, 0 }, { 221, 4 }, { 222, 6 } }, -- Targeting the Captain
     },
 
     [xi.zone.LEBROS_CAVERN] =

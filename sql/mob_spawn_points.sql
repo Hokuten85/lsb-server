@@ -14102,10 +14102,16 @@ INSERT INTO `mob_spawn_points` VALUES (17023022,0,'Ashu_Talif_Marine','Ashu Tali
 INSERT INTO `mob_spawn_points` VALUES (17023023,0,'Black_Bartholomew','Black Bartholomew',0,0,0,0.000,0.000,0.000,0,NULL,NULL);
 
 -- Targeting the Captain
-INSERT INTO `mob_spawn_points` VALUES (17023026,0,'Windjammer_Imp','Windjammer Imp',0,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17023027,0,'Windjammer_Imp','Windjammer Imp',0,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17023028,0,'Bubbly','Bubbly',0,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17023029,0,'Cutthroat_Kabsalah','Cutthroat Kabsalah',0,0,0,0.000,0.000,0.000,0,NULL,NULL);
+-- Both independent retail entity databases agree exactly on the two Imp and
+-- captain positions/levels.  Bubbly was already roaming at zone-in and differs
+-- between runs, so the first observed in-cabin point is only a conservative home
+-- pending a stationary-spawn capture.  NPC database SHA-256 values:
+-- c577ca8e33e117d81a16ad7b58ddee6d25283e61ab5af9589b3f8a17f713314b
+-- 705b784c96c5924ad1568322ebe6d0f5307b0812ab1a6c70ef371eccafb1ff75
+INSERT INTO `mob_spawn_points` VALUES (17023026,0,'Windjammer_Imp','Windjammer Imp',2026,78,78,3.487,-19.000,-26.214,192,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17023027,0,'Windjammer_Imp','Windjammer Imp',2026,78,78,-1.957,-15.000,-17.822,192,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17023028,0,'Bubbly','Bubbly',2019,80,80,-5.561,-27.249,-69.535,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17023029,0,'Cutthroat_Kabsalah','Cutthroat Kabsalah',2020,80,80,4.146,-27.750,-72.037,55,NULL,NULL);
 -- Peach Power
 INSERT INTO `mob_spawn_points` VALUES (17023032,0,'Flan_Princess','Flan Princess',2027,139,139,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17023033,0,'Flan_Princess','Flan Princess',2027,139,139,0.000,0.000,0.000,0,NULL,NULL);
