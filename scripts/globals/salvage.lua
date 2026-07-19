@@ -489,6 +489,17 @@ xi.salvage.tempBoxTrigger = function(player, npc)
     player:startEvent(2, xi.salvage.getTempBoxEventArgs(npc, emptyItem))
 end
 
+xi.salvage.getArrapagoTempBoxSlotCount = function()
+    -- Packet evidence artifact SHA256:
+    -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+    -- Provisional empirical resampling distribution from the first observed
+    -- menus of seven unique crates (n = 7).  The true distribution remains a
+    -- lead to be refined as independent Arrapago runs are accumulated.
+    local observedSlotCounts = { 3, 3, 3, 3, 1, 2, 5 }
+
+    return observedSlotCounts[math.randomInt(1, #observedSlotCounts)]
+end
+
 xi.salvage.tempBoxPickItems = function(npc)
     local tempBoxItems =
     {
@@ -525,6 +536,20 @@ xi.salvage.tempBoxPickItems = function(npc)
         table.insert(tempBoxItems, { itemID = xi.item.BOTTLE_OF_BODY_BOOST,    amount = 1 })
         table.insert(tempBoxItems, { itemID = xi.item.HERMES_QUENCHER,         amount = math.randomInt(1, 5) })
         table.insert(tempBoxItems, { itemID = xi.item.DUSTY_SCROLL_OF_RERAISE, amount = 1 })
+
+        local slotCount = xi.salvage.getArrapagoTempBoxSlotCount()
+        for slot = 1, slotCount do
+            local item = tempBoxItems[math.randomInt(1, #tempBoxItems)]
+
+            npc:setLocalVar('itemID_' .. slot, item.itemID)
+            npc:setLocalVar('itemAmount_' .. slot, item.amount)
+        end
+
+        -- Packet evidence artifact SHA256:
+        -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+        -- Retail placed Dusty Ether in two independently selectable slots, so
+        -- selections intentionally remain in the candidate pool for later slots.
+        return
     end
 
     local allowDuplicates = npc:getZoneID() == xi.zone.ARRAPAGO_REMNANTS

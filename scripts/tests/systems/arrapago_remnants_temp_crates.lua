@@ -57,6 +57,20 @@ describe('Arrapago Remnants temporary-item crates', function()
         return player, instance
     end
 
+    local function createSilverSeaRemnants()
+        local player = xi.test.world:spawnPlayer({ zone = xi.zone.BATALLIA_DOWNS_S })
+        player:createInstance(7600)
+        xi.test.world:tick(xi.tick.TIME)
+
+        local instance = player:getInstance()
+        assert(instance and instance:getID() == 7600)
+        xi.test.world:skipTime(5)
+        assert(player:getZoneID() == xi.zone.SILVER_SEA_REMNANTS)
+        player.events:expect({ eventId = 101, finishOption = 0 })
+
+        return player, instance
+    end
+
     local function getCrate(instance, crateID)
         local crate = GetNPCByID(crateID, instance)
         assert(crate, string.format('instance-local crate %u is not registered', crateID))
@@ -124,6 +138,56 @@ describe('Arrapago Remnants temporary-item crates', function()
         assert(crate:getLocalVar('itemAmount_3') == 1)
         assert(crate:getLocalVar('itemID_4') == xi.item.HERMES_QUENCHER)
         assert(crate:getStatus() == xi.status.NORMAL)
+    end)
+
+    it('resamples the observed Arrapago count and can generate five duplicate slots', function()
+        local _, instance = createRemnants()
+        local crate       = getCrate(instance, tempCrateIDs[1])
+
+        crate:resetLocalVars()
+        stub('xi.salvage.getArrapagoTempBoxSlotCount', 5)
+        stub('math.randomInt', function(minimum, _)
+            return minimum
+        end)
+
+        xi.salvage.tempBoxPickItems(crate)
+
+        for slot = 1, 5 do
+            assert(crate:getLocalVar('itemID_' .. slot) == xi.item.BOTTLE_OF_BARBARIANS_DRINK)
+            assert(crate:getLocalVar('itemAmount_' .. slot) == 1)
+        end
+
+        for slot = 6, 8 do
+            assert(crate:getLocalVar('itemID_' .. slot) == 0)
+            assert(crate:getLocalVar('itemAmount_' .. slot) == 0)
+        end
+    end)
+
+    it('preserves the non-Arrapago maximum of three unique slots', function()
+        local _, instance = createSilverSeaRemnants()
+        local crate       = getCrate(instance, 17088806)
+
+        crate:resetLocalVars()
+        stub('math.randomInt', function(minimum, maximum)
+            -- Force both optional legacy slots while selecting the first
+            -- remaining candidate after each removal.
+            return maximum == 10 and maximum or minimum
+        end)
+
+        xi.salvage.tempBoxPickItems(crate)
+
+        local generatedItems = {}
+        for slot = 1, 3 do
+            local itemID = crate:getLocalVar('itemID_' .. slot)
+            assert(itemID > 0)
+            assert(not generatedItems[itemID], string.format('duplicate non-Arrapago item %u', itemID))
+            generatedItems[itemID] = true
+        end
+
+        for slot = 4, 8 do
+            assert(crate:getLocalVar('itemID_' .. slot) == 0)
+            assert(crate:getLocalVar('itemAmount_' .. slot) == 0)
+        end
     end)
 
     it('decrements only the selected quantity and retains its item ID', function()
