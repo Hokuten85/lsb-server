@@ -15051,21 +15051,24 @@ INSERT INTO `mob_spawn_points` VALUES (17035308,0,'Crimson_Eruca','Crimson Eruca
 INSERT INTO `mob_spawn_points` VALUES (17035309,0,'Crimson_Eruca','Crimson Eruca',5,77,78,-154.116,-10.063,-279.954,230,NULL,NULL);
 
 -- Troll Fugitives entrance @ -460 -9.981 340
-INSERT INTO `mob_spawn_points` VALUES (17035310,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,77,80,-367.600,-10.530,230.561,18,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035311,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,77,80,-370.700,-10.490,240.790,177,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035312,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,77,80,-348.100,-10.020,232.170,130,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035313,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,77,80,-491.300,-10.570,157.789,74,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035314,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,78,80,-473.500,-10.320,159.927,14,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035315,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,78,80,-488.000,-10.520,158.824,209,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035316,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,78,80,-294.200,-10.600,183.402,142,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035317,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,77,80,-460.700,-10.280,89.837,123,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035318,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,77,80,-431.300,-10.440,-6.488,200,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035319,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,77,80,-442.600,-10.390,5.018,45,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035320,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,77,80,-503.700,-10.130,-17.160,234,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035321,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,77,80,-271.900,-10.090,77.684,221,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035322,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,77,80,-281.800,-10.390,83.448,16,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035323,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,78,80,-273.500,-10.300,77.054,183,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035324,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,77,80,-253.900,-24.060,212.110,218,NULL,NULL);
+-- Retail PacketViewer SHA-256 9be45f96ec4122b0e73d0ecb5bfadb6cea8756f7686a33acf4e6c1b87d81ac
+-- observes per-actor levels 78,78,76,77,76,76,76,77,76,78,78,78,76,78,76.
+-- Keep the community-compatible upper bound while admitting the packet-proven level 76 floor.
+INSERT INTO `mob_spawn_points` VALUES (17035310,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,76,80,-367.600,-10.530,230.561,18,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035311,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,76,80,-370.700,-10.490,240.790,177,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035312,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,76,80,-348.100,-10.020,232.170,130,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035313,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,76,80,-491.300,-10.570,157.789,74,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035314,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,76,80,-473.500,-10.320,159.927,14,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035315,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,76,80,-488.000,-10.520,158.824,209,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035316,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,76,80,-294.200,-10.600,183.402,142,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035317,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,76,80,-460.700,-10.280,89.837,123,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035318,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,76,80,-431.300,-10.440,-6.488,200,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035319,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,76,80,-442.600,-10.390,5.018,45,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035320,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,76,80,-503.700,-10.130,-17.160,234,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035321,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,76,80,-271.900,-10.090,77.684,221,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035322,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,76,80,-281.800,-10.390,83.448,16,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035323,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,76,80,-273.500,-10.300,77.054,183,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035324,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,76,80,-253.900,-24.060,212.110,218,NULL,NULL);
 
 -- Evade and Escape
 INSERT INTO `mob_spawn_points` VALUES (17035325,0,'Dahak','Dahak',10,75,75,0.000,0.000,0.000,0,NULL,NULL);
