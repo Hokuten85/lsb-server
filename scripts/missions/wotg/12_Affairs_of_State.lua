@@ -34,8 +34,12 @@ mission.sections =
             ['Velda-Galda'] =
             {
                 onTrigger = function(player, npc)
-                    -- TODO: What are these args from caps?
-                    return mission:progressEvent(178, 3, 2)
+                    -- Structural retail inference: Event 178's leading value 3 is the Windurst
+                    -- counterpart of the allegiance selector directly proven by event 175 and
+                    -- already used dynamically by sibling event 179.  The reverse route is not
+                    -- present in PacketViewer SHA 5faee0280773f5c23160d634287540e936ddd00474dab3e09a6452af716cf8b7;
+                    -- retain it as a targeted capture lead while avoiding a Windurst-only packet.
+                    return mission:progressEvent(178, player:getCampaignAllegiance(), 2)
                 end,
             },
 
@@ -53,9 +57,14 @@ mission.sections =
             ['Radford'] =
             {
                 onTrigger = function(player, npc)
-                    -- TODO: What are these args from caps?
-                    -- Observed : 175, 1, 7, 0, 324953651, 58062326, 21829264, 4095, 196677
-                    return mission:progressEvent(175, 2, 27, 0, 0, 0, 0, 1, 4095)
+                    -- Retail PacketViewer SHA 5faee0280773f5c23160d634287540e936ddd00474dab3e09a6452af716cf8b7
+                    -- observes event 175 slot 0 as 2 for a character identified in-dialogue as
+                    -- Bastok-aligned.  The earlier tuple below observes 1, disproving hard-coded 2;
+                    -- sibling completion event 179 uses the same Campaign allegiance selector.
+                    -- Slot 1 remains 27 because this capture directly observes it; why the older
+                    -- observation used 7 remains an evidence-segmentation lead.
+                    -- Older observation: 175, 1, 7, 0, 324953651, 58062326, 21829264, 4095, 196677
+                    return mission:progressEvent(175, player:getCampaignAllegiance(), 27, 0, 0, 0, 0, 1, 4095)
                 end,
             },
 

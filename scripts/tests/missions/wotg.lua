@@ -21,6 +21,98 @@ describe('Wings of the Goddess', function()
     -- Missions
     --
 
+    describe('12 - Affairs of State', function()
+        local function eventParameters()
+            local eventPacket
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 then
+                    eventPacket = packet
+                end
+            end
+
+            assert(eventPacket, 'expected an incoming 0x034 event packet')
+            local parameters = {}
+            for index = 1, 8 do
+                local offset = 8 + (index - 1) * 4
+                local value =
+                    eventPacket.data[offset] +
+                    eventPacket.data[offset + 1] * 0x100 +
+                    eventPacket.data[offset + 2] * 0x10000 +
+                    eventPacket.data[offset + 3] * 0x1000000
+
+                parameters[index] = value >= 0x80000000 and value - 0x100000000 or value
+            end
+
+            return parameters
+        end
+
+        it('runs the captured Bastok-first route and reward flow', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.AFFAIRS_OF_STATE)
+            player:setCampaignAllegiance(2)
+            player:gotoZone(xi.zone.BASTOK_MARKETS_S)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Radford', { eventId = 175, finishOption = 0 })
+            local first = eventParameters()
+            -- Retail observation 349 in normalized SHA
+            -- 317b6f6123f02b6667bb4c275283d45c68c4e351488ebb1d934790bbd18d779a.
+            assert(first[1] == 2)
+            assert(first[2] == 27)
+            assert(first[3] == 0)
+            assert(first[7] == 1)
+            assert(first[8] == 4095)
+            assert(player:getMissionStatus(xi.mission.log_id.WOTG) == 1)
+
+            player.packets:clear()
+            player.entities:gotoAndTrigger('Radford', { eventId = 177, finishOption = 0 })
+            local reminder = eventParameters()
+            assert(reminder[1] == 87)
+            assert(reminder[2] == 55)
+            assert(reminder[3] == 0)
+            assert(reminder[7] == 1)
+            assert(reminder[8] == 4095)
+
+            player:gotoZone(xi.zone.WINDURST_WATERS_S)
+            player.entities:gotoAndTrigger('Velda-Galda', { eventId = 179, finishOption = 0 })
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.AFFAIRS_OF_STATE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.BORNE_BY_THE_WIND)
+                :hasKI(xi.ki.COUNT_BORELS_LETTER)
+        end)
+
+        it('uses the current Campaign allegiance in captured event 175', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.AFFAIRS_OF_STATE)
+            player:setCampaignAllegiance(1)
+            player:gotoZone(xi.zone.BASTOK_MARKETS_S)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Radford', { eventId = 175, finishOption = 0 })
+
+            -- Two retail event-175 observations contain leading values 1 and 2; a constant 2
+            -- cannot reproduce both packets.  The captured dialogue identifies value 2 as Bastok.
+            assert(eventParameters()[1] == 1)
+        end)
+
+        it('keeps the wiki-supported Windurst-first route playable', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.AFFAIRS_OF_STATE)
+            player:setCampaignAllegiance(1)
+            player:gotoZone(xi.zone.WINDURST_WATERS_S)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Velda-Galda', { eventId = 178, finishOption = 0 })
+            assert(eventParameters()[1] == 1)
+            assert(player:getMissionStatus(xi.mission.log_id.WOTG) == 1)
+            player.entities:gotoAndTrigger('Velda-Galda', { eventId = 180, finishOption = 0 })
+
+            player:gotoZone(xi.zone.BASTOK_MARKETS_S)
+            player.entities:gotoAndTrigger('Radford', { eventId = 176, finishOption = 0 })
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.AFFAIRS_OF_STATE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.BORNE_BY_THE_WIND)
+                :hasKI(xi.ki.COUNT_BORELS_LETTER)
+        end)
+    end)
+
     -- A Nation on the Brink: 0x034 observations 268/4085/18491/18500 from packet
     -- SHA c33ef97da0f8fc30ca7a10af8f3cd60d0044cc8d080df3d73be13b719e826d9b;
     -- normalized SHA fb0b512b692dfbca81324b3cdd99b66deca2313fa12e929afd7b370114d33286;
