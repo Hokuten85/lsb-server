@@ -153,6 +153,12 @@ end
 function CBattlefield:insertEntity(targid, ally, inBattlefield)
 end
 
+---@param targid integer
+---@param inBattlefield boolean
+---@return CBaseEntity?
+function CBattlefield:insertAllyEntity(targid, inBattlefield)
+end
+
 ---@param cleanup boolean
 ---@return boolean
 function CBattlefield:cleanup(cleanup)

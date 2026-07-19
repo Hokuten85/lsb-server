@@ -16,6 +16,13 @@ zones[xi.zone.THRONE_ROOM_S] =
         LOGIN_CAMPAIGN_UNDERWAY       = 7006, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7007, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7027, -- Your party is unable to participate because certain members' levels are restricted.
+        -- July 2026 installed-client extraction: UpdateExtractor/res_current2/dialog-table-156.xml
+        -- SHA-256 71bb0d45a6b6acf99c7e268cfe5b1eb7fa81cf709ccb281df8174c568afd3f34.
+        -- These messages are emitted by the shared battlefield entry path used by the packet-confirmed
+        -- Bonds of Mythril battlefield; without them, entry raises a Lua type error after registration.
+        MEMBERS_OF_YOUR_PARTY         = 7905, -- Currently, <number> members of your party (including yourself) have clearance to enter the battlefield.
+        TIME_LIMIT_FOR_THIS_BATTLE_IS = 7908, -- The time limit for this battle is <number> minutes.
+        ENTERING_THE_BATTLEFIELD_FOR  = 7970, -- Entering the battlefield for [Fiat Lux/Darkness Descends/Bonds of Mythril/Unafraid of the Dark]!
         PARTY_MEMBERS_HAVE_FALLEN     = 7944, -- All party members have fallen in battle. Now leaving the battlefield.
         THE_PARTY_WILL_BE_REMOVED     = 7951, -- If all party members' HP are still zero after # minute[/s], the party will be removed from the battlefield.
         GATHERED_DAWNDROPS_LIGHT      = 8241, -- The gathered dawndrops unleash a brilliant light, melding together to form <keyitem>!

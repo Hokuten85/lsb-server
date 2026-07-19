@@ -43,8 +43,17 @@ local zeidCoords =
 }
 
 function content:setupBattlefield(battlefield)
-    local zeid    = battlefield:insertEntity(8, true, true)
+    local zeidId  = throneRoomSID.mob.BONDS_OF_MYTHRIL_KLARA + (battlefield:getArea() - 1) * 3 + 2
+    local zeidMob = GetMobByID(zeidId)
+    local zeid    = zeidMob and battlefield:insertAllyEntity(zeidMob:getTargID(), true)
     local zeidPos = zeidCoords[battlefield:getArea()]
+
+    -- The capture identifies Zeid as the static zone entity 17416216 (index 24), not
+    -- a dynamically allocated ally.  Preserve that identity so later captures can
+    -- correlate all of his updates and actions to the database entity mechanically.
+    if not zeid then
+        return
+    end
 
     -- These are the existing LSB database spawn points.  The capture observes actors
     -- after the opening cutscene has moved them, so those deltas are not promoted to
@@ -68,6 +77,21 @@ function content:onEventFinishBattlefield(player, csid, option, npc)
     -- event-finish packet rather than Klara's death packet (sequence 18016).
     if amon and not amon:isSpawned() then
         SpawnMob(amonId)
+    end
+end
+
+function content:onEventFinishWin(player, csid, option, npc)
+    BattlefieldQuest.onEventFinishWin(self, player, csid, option, npc)
+
+    -- Retail sequence 25893 -> 26714 establishes that the quest advances when the
+    -- battlefield victory event finishes.  Keep that transition on the battlefield
+    -- container itself because interaction dispatch selects one handler when both the
+    -- battlefield and quest containers subscribe to event 32001.
+    if
+        player:getLocalVar('battlefieldWin') == xi.battlefield.id.BONDS_OF_MYTHRIL and
+        player:getCharVar('Quest[7][59]Prog') == 4
+    then
+        player:setCharVar('Quest[7][59]Prog', 5)
     end
 end
 

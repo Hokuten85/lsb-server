@@ -61,6 +61,11 @@ describe('Wings of the Goddess', function()
     -- (SHA-256 1fdbed92a6955f0e1266a18e6e7849e45f012bfc88655276c7ee03297e6aab68).
     describe('Bastok quest - Bonds of Mythril', function()
         it('should run Klara and Amon as packet-observed sequential phases', function()
+            local throneText = zones[xi.zone.THRONE_ROOM_S].text
+            assert(throneText.MEMBERS_OF_YOUR_PARTY == 7905)
+            assert(throneText.TIME_LIMIT_FOR_THIS_BATTLE_IS == 7908)
+            assert(throneText.ENTERING_THE_BATTLEFIELD_FOR == 7970)
+
             player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.BONDS_OF_MYTHRIL)
             player:setCharVar('Quest[7][59]Prog', 4)
             player:gotoZone(xi.zone.THRONE_ROOM_S)
@@ -70,10 +75,13 @@ describe('Wings of the Goddess', function()
             local klara   = player.entities:get(mobBase)
             local amon    = player.entities:get(mobBase + 1)
             local zeid    = player.entities:get(mobBase + 2)
+            local allies  = player:getBattlefield():getAllies()
 
             klara.assert:isSpawned()
             amon.assert.no:isSpawned()
             zeid.assert:isSpawned()
+            assert(#allies == 1)
+            assert(allies[1]:getID() == mobBase + 2)
 
             player:claimAndKillMob(klara)
             player.events:expect({ eventId = 32004 })
