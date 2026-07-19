@@ -63,6 +63,9 @@ instanceObject.onInstanceFailure = function(instance)
 end
 
 instanceObject.onTriggerAreaEnter = function(player, triggerArea)
+    -- TODO: Determine packet/video-backed kill and route prerequisites for captured event-300 doors.
+    -- Artifact fc2c96e47728e5a32221c262953b41bcbd733d709dd9485373881b37ad7aa27c
+    -- observes route doors and floor transports, but one run does not resolve each predicate.
 end
 
 -- When something in the instance calls: instance:setProgress(...)

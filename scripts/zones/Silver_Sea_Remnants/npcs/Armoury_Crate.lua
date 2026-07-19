@@ -28,6 +28,9 @@ entity.onTrigger = function(player, npc)
     if npc:getID() == ID.npc.PACKET_OBSERVED_C1_CRATE then
         xi.salvage.onTriggerCrate(player, npc)
     elseif isObservedTempCrate(npc:getID()) then
+        -- TODO: Determine the packet/video-backed mob, floor, and route predicates that expose captured event-2 crates.
+        -- The packet stream proves these actors were visible and usable, but not the lifecycle
+        -- that exposed them; require a replay-aware 0x00E/status timeline or marked video.
         xi.salvage.tempBoxTrigger(player, npc)
     end
 end

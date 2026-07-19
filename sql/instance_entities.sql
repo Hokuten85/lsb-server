@@ -1945,6 +1945,8 @@ INSERT INTO `instance_entities` VALUES (7600,17088822);
 INSERT INTO `instance_entities` VALUES (7600,17088823);
 INSERT INTO `instance_entities` VALUES (7600,17089352);
 INSERT INTO `instance_entities` VALUES (7600,17089353);
+-- The same retail 0x00E evidence bound the usable door sequence to 17089385-17089418;
+-- 17089419 was the displaced duplicate tail and has no corrected npc_list row.
 INSERT INTO `instance_entities` VALUES (7600,17089385);
 INSERT INTO `instance_entities` VALUES (7600,17089386);
 INSERT INTO `instance_entities` VALUES (7600,17089387);
@@ -1979,7 +1981,6 @@ INSERT INTO `instance_entities` VALUES (7600,17089415);
 INSERT INTO `instance_entities` VALUES (7600,17089416);
 INSERT INTO `instance_entities` VALUES (7600,17089417);
 INSERT INTO `instance_entities` VALUES (7600,17089418);
-INSERT INTO `instance_entities` VALUES (7600,17089419);
 INSERT INTO `instance_entities` VALUES (7600,17089421);
 
 -- ------------------------------------------------------------
