@@ -9,8 +9,8 @@
 -----------------------------------
 -- Packet proof: WOTG Epilogue Quest 1 - Champion of the Dawn/full.log
 -- SHA-256 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
--- It proves events 15-18, the three KI IDs/field actors, battlefield 388, victory
--- event 32001, and exit option 2 granting item 28567.
+-- It proves the event-15 finish, events 16-18 thereafter, the three KI IDs/field
+-- actors, battlefield 388, victory event 32001, and exit option 2 granting item 28567.
 --
 -- Baseline only (not packet proof): quests-wotg.yml SHA-256
 -- 300f507d09081f2de67ac0e3c34a016605a35a640957c14d0fabe750ccc40e7e and
@@ -62,6 +62,8 @@ quest.sections =
         [xi.zone.WALK_OF_ECHOES] =
         {
             onZoneIn = function(player, prevZone)
+                -- The capture starts after event 15 has begun.  Starting it on zone entry is
+                -- a provisional quest-flow seam; only its finish is direct packet evidence.
                 return 15
             end,
 
