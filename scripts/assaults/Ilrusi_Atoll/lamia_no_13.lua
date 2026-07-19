@@ -54,6 +54,10 @@ xi.assault.lamiaNo13.tryRemoveCharm = function(target)
     target:setAllegiance(xi.allegiance.PLAYER)
     target:disengage()
 
+    -- TODO: Confirm the exact retail allegiance transition and initial hate
+    -- values with a correlated action/claim/video capture.  The focused packet
+    -- report proves target changes but exposes neither allegiance nor a full
+    -- enmity list; this minimum enmity keeps the released NPC combat-capable.
     local lamia = GetMobByID(lamiaId, target:getInstance())
     if lamia and lamia:isAlive() then
         target:addEnmity(lamia, 0, 1)
