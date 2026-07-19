@@ -15,6 +15,7 @@ zones[xi.zone.ILRUSI_ATOLL] =
         LOGIN_CAMPAIGN_UNDERWAY       = 7006, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7007, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7027, -- Your party is unable to participate because certain members' levels are restricted.
+        ASSAULT_START_OFFSET          = 7436, -- Packet/wiki-bound Assault mission IDs: 41 maps to ASSAULT_41_START (7477).
         ASSAULT_41_START              = 7477, -- Commencing <assault>! Objective: Rescue the agent
         ASSAULT_42_START              = 7478, -- Commencing <assault>! Objective: Destroy the assassins
         ASSAULT_43_START              = 7479, -- Commencing <assault>! Objective: Defeat Sagelord Molaal Ja
