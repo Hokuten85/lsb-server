@@ -148,7 +148,7 @@ quest.sections =
                 -- Retail packet evidence confirms battlefield 354's victory event is 32001 and is emitted
                 -- immediately after Marquis Amon reaches HP 0 (capture sequence 25892 -> 25893).  See
                 -- ffxi-evidence/analysis/wotg-bonds-of-mythril-playable-scaffold-v1-20260719.json,
-                -- SHA-256 1fdbed92a6955f0e1266a18e6d7849e45f012bfc88655276c7ee03297e6aab68.
+                -- SHA-256 1fdbed92a6955f0e1266a18e6e7849e45f012bfc88655276c7ee03297e6aab68.
                 [32001] = function(player, csid, option, npc)
                     if
                         player:getLocalVar('battlefieldWin') == xi.battlefield.id.BONDS_OF_MYTHRIL and

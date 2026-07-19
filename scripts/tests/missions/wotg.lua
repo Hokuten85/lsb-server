@@ -58,7 +58,7 @@ describe('Wings of the Goddess', function()
 
     -- Phase ordering and event 32004 are asserted from the retail capture summarized in
     -- ffxi-evidence/analysis/wotg-bonds-of-mythril-playable-scaffold-v1-20260719.json
-    -- (SHA-256 1fdbed92a6955f0e1266a18e6d7849e45f012bfc88655276c7ee03297e6aab68).
+    -- (SHA-256 1fdbed92a6955f0e1266a18e6e7849e45f012bfc88655276c7ee03297e6aab68).
     describe('Bastok quest - Bonds of Mythril', function()
         it('should run Klara and Amon as packet-observed sequential phases', function()
             player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.BONDS_OF_MYTHRIL)

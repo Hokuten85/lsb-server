@@ -4,7 +4,7 @@
 -----------------------------------
 -- Retail evidence (Discord packet capture, no emulator-derived behavior):
 -- ffxi-evidence/analysis/wotg-bonds-of-mythril-playable-scaffold-v1-20260719.json
--- report SHA-256: 1fdbed92a6955f0e1266a18e6d7849e45f012bfc88655276c7ee03297e6aab68
+-- report SHA-256: 1fdbed92a6955f0e1266a18e6e7849e45f012bfc88655276c7ee03297e6aab68
 -- normalized capture SHA-256: 7ad4363aa546db5c03f100fea6d5b6fc8b0b3efddb82db11c6c55242c82d4729
 -- raw capture SHA-256: f19d279d7baec073e015cb512cfdb5199d961f4e142c59716eeadca7ac56cf82
 -- Community baseline: https://ffxiclopedia.fandom.com/wiki/Bonds_of_Mythril?oldid=1792399

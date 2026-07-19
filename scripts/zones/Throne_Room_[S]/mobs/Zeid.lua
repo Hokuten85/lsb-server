@@ -4,7 +4,7 @@
 -- Ally during Bonds of Mythril
 -----------------------------------
 -- Retail packet evidence: ffxi-evidence/analysis/wotg-bonds-of-mythril-playable-scaffold-v1-20260719.json
--- (SHA-256 1fdbed92a6955f0e1266a18e6d7849e45f012bfc88655276c7ee03297e6aab68).
+-- (SHA-256 1fdbed92a6955f0e1266a18e6e7849e45f012bfc88655276c7ee03297e6aab68).
 -- The retained action stream contains 53 Zeid actions against Klara and none against
 -- Marquis Amon.  The pinned-era wiki independently states that Zeid only joins phase one
 -- and that his death fails the battlefield.
