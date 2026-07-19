@@ -33,7 +33,19 @@ mission.sections =
                         -- Timer var should be set to VanadielUniqueDay() + 1
 
                         return mission:progressEvent(26, 136, 23, 1756)
+                    elseif player:hasKeyItem(xi.ki.UMBRA_BUG) then
+                        -- Retail packet evidence (WotG mission-24 capture, observations 94 and
+                        -- 21167) identifies this Regal Pawprints actor's instance registration
+                        -- as event 24 with numeric arguments 0, 23, 0.
+                        xi.instance.onTrigger(player, npc, xi.zone.RUHOTZ_SILVERMINES)
                     end
+                end,
+            },
+
+            onEventUpdate =
+            {
+                [24] = function(player, csid, option, npc)
+                    xi.instance.onEventUpdate(player, csid, option, npc)
                 end,
             },
 
@@ -47,6 +59,17 @@ mission.sections =
             {
                 [19] = function(player, csid, option, npc)
                     mission:complete(player)
+                end,
+
+                [24] = function(player, csid, option, npc)
+                    if
+                        option == 4 and
+                        player:getLocalVar('INSTANCE_ID') == 9302
+                    then
+                        -- Both captured registrations finish event 24 with option 4 immediately
+                        -- before zoning into Ruhotz Silvermines.
+                        xi.instance.onEventFinish(player, csid, option, npc)
+                    end
                 end,
 
                 [26] = function(player, csid, option, npc)

@@ -5802,7 +5802,19 @@ INSERT INTO `mob_spell_lists` VALUES ('Stormwalker_Frame',566,55,1,255);  -- Aqu
 -- Harlequin_Frame (567)
 INSERT INTO `mob_spell_lists` VALUES ('Harlequin_Frame',567,23,1,255); -- Dia (1~255)
 
--- Next Available: 568
+-- Cait_Sith_Ceithir_Distorter (568)
+-- Incoming 0x028 magic-finish actions from actor 17158294 in the mission-24 capture.
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,59,75,75);  -- Silence
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,147,75,75); -- Fire IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,152,75,75); -- Blizzard IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,172,75,75); -- Water IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,186,75,75); -- Aeroga III
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,196,75,75); -- Thundaga III
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,204,75,75); -- Flare
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,247,75,75); -- Aspir
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,274,75,75); -- Sleepga II
+
+-- Next Available: 569
 
 /*!40000 ALTER TABLE `mob_spell_lists` ENABLE KEYS */;
 UNLOCK TABLES;

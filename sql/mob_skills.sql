@@ -2478,24 +2478,31 @@ INSERT INTO `mob_skills` VALUES (2438,1700,'frozen_mist',1,0.0,18.0,2000,1000,4,
 INSERT INTO `mob_skills` VALUES (2439,1701,'hydro_wave',1,0.0,18.0,2000,1000,4,@SKILLFLAG_ALWAYS_ANIMATE,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2440,2184,'ice_guillotine',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2441,2185,'aqua_cannon',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2442,1714,'thorned_stance',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
+-- FFXIclopedia identifies Thorned Stance, Rousing Samba and Vivifying Waltz as
+-- Lilisette self buffs/healing; their former TARGET_ENEMY flag made them unusable.
+INSERT INTO `mob_skills` VALUES (2442,1714,'thorned_stance',1,0.0,18.0,2000,1000,1,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2443,1715,'sensual_dance',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2444,1712,'dancers_fury',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2445,1713,'whirling_edge',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2446,1716,'rousing_samba',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2447,1717,'vivifying_waltz',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2448,1686,'regal_scratch',1,0.0,18.0,2000,1000,4,64,0,0,4,0,0); -- Scission (4)
+-- Windower's resource table pins these skillchain properties for Lilisette's attacks.
+INSERT INTO `mob_skills` VALUES (2444,1712,'dancers_fury',1,0.0,18.0,2000,1000,4,0,0,0,12,4,0); -- Fragmentation / Scission
+INSERT INTO `mob_skills` VALUES (2445,1713,'whirling_edge',1,0.0,18.0,2000,1000,4,0,0,0,10,5,0); -- Distortion / Reverberation
+INSERT INTO `mob_skills` VALUES (2446,1716,'rousing_samba',1,0.0,18.0,2000,1000,1,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2447,1717,'vivifying_waltz',1,0.0,18.0,2000,1000,1,0,0,0,0,0,0);
+-- The pinned Cait Sith Ceithir page identifies Regal Scratch as single-target and
+-- Distorter's Level ? Holy as a 25-yalm target-centered AoE.
+INSERT INTO `mob_skills` VALUES (2448,1686,'regal_scratch',0,0.0,7.0,2000,1000,4,64,0,0,4,0,0); -- Scission (4)
 INSERT INTO `mob_skills` VALUES (2449,1687,'mewing_lullaby',1,0.0,18.0,2000,1000,4,128,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2450,1688,'eerie_eye',1,0.0,18.0,2000,1000,4,128,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2451,1689,'divine_favor',1,0.0,18.0,2000,1000,1,128,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2452,1690,'level-1-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2453,1691,'level-2-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2454,1692,'level-3-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2455,1693,'level-4-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2456,1694,'level-5-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2457,1695,'level-6-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (2458,2202,'soul_vacuum',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (2459,2203,'soul_infusion',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2452,1690,'level-1-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2453,1691,'level-2-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2454,1692,'level-3-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2455,1693,'level-4-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2456,1694,'level-5-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2457,1695,'level-6-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+-- Mission-24 packet actions prove Soul Vacuum is a 25-yalm hostile AoE (player,
+-- trusts and Lilisette) and Soul Infusion affects both Atomos and allied Cait Sith.
+INSERT INTO `mob_skills` VALUES (2458,2202,'soul_vacuum',2,25.0,25.0,2000,1500,4,4,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2459,2203,'soul_infusion',1,25.0,25.0,2000,1500,1,4,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2460,1696,'',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2461,2205,'mog_bomb',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2462,2206,'mog_shrapnel',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);

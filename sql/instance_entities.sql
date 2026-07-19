@@ -2561,6 +2561,12 @@ INSERT INTO `instance_entities` VALUES (9300,17158396); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158397); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158398); -- csnpc
 
+-- Distorter of Time (9302)
+-- Packet entity IDs are stable across the captured failed and successful attempts.
+INSERT INTO `instance_entities` VALUES (9302,17158293); -- Lilisette
+INSERT INTO `instance_entities` VALUES (9302,17158294); -- Cait Sith Ceithir
+INSERT INTO `instance_entities` VALUES (9302,17158295); -- Atomos
+
 -- ------------------------------------------------------------
 -- Rala Waterways (Zone 258)
 -- ------------------------------------------------------------

@@ -19,6 +19,9 @@ zones[xi.zone.RUHOTZ_SILVERMINES] =
     mob =
     {
         SAPPHIRINE_QUADAV_OFFSET = GetFirstID('Sapphirine_Quadav'),
+        DISTORTER_LILISETTE       = GetFirstID('Lilisette'),
+        DISTORTER_CAIT_SITH       = GetFirstID('Cait_Sith_Ceithir'),
+        DISTORTER_ATOMOS          = GetFirstID('Atomos'),
     },
     npc =
     {

@@ -184,10 +184,14 @@ xi.instance.lookup =
 
     [xi.zone.RUHOTZ_SILVERMINES] =
     {
+        -- Retail packet evidence (WotG mission-24, observations 94/130/199 and
+        -- 21167/21186/21266) supplies event 24 args 0,23,0 and commander option 4.
+        -- No party-member registration was present, so members reuse the same proven
+        -- event while the instance core performs the server-owned entry transition.
+        { 9302, {  24, 0, 23, 0 }, {  24, 4 }, {  24, 0, 23, 0 } }, -- Distorter of Time (WOTG 24)
         { 9300, {   3, 0, 0, 19 }, {   3, 4 }, {   4, 1 } }, -- Light in the Darkness (WOTG Bastok Quest 3)
         { 9301, { 203, 0, 0, 36 }, { 203, 4 }, { 201, 1 } }, -- Fire in the Hole (WOTG Bastok Quest 6)
         -- { 0, { 0,  0, 34 } }, -- Seeing Blood-red (SCH AF3)
-        -- { 0, { 0, 23,  0 } }, -- Distorter of Time
         -- Campaign Ops:
         -- Brave Dawn I (Bastok)
         -- Brave Dawn II (Bastok)
@@ -505,17 +509,28 @@ xi.instance.onEventFinish = function(player, csid, option, npc, instanceInfo)
 
     if instance then
         if not instanceInfo then
-            instanceInfo = xi.instance.lookup[instance:getZone():getID()][1][3]
+            -- Zones can host more than one instance.  Distorter of Time is the third
+            -- implemented Ruhotz battlefield, which exposed that selecting entry [1]
+            -- can apply another battlefield's exit event.  Resolve by the active
+            -- instance ID, as onInstanceCreatedCallback already does above.
+            for _, entry in ipairs(xi.instance.lookup[instance:getZone():getID()]) do
+                if entry[1] == instance:getID() then
+                    instanceInfo = entry[3]
+                    break
+                end
+            end
         end
 
-        local csidEntry, optionEntry = unpack(instanceInfo)
+        if instanceInfo then
+            local csidEntry, optionEntry = unpack(instanceInfo)
 
-        if csid == csidEntry and option == optionEntry then
-            for _, v in ipairs(player:getParty()) do
-                v:setPos(0, 0, 0, 0, instance:getZone():getID())
+            if csid == csidEntry and option == optionEntry then
+                for _, v in ipairs(player:getParty()) do
+                    v:setPos(0, 0, 0, 0, instance:getZone():getID())
+                end
+
+                return true
             end
-
-            return true
         end
     end
 

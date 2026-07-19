@@ -6563,7 +6563,10 @@ INSERT INTO `mob_groups` VALUES (4634,6243,93,'Bronze_Quadav',0,128,0,0,0,0,NULL
 INSERT INTO `mob_groups` VALUES (4635,600,93,'Cadet_Woundpatcher_I',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4636,601,93,'Cadet_Woundpatcher_II',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4637,602,93,'Cadet_Woundpatcher_III',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (4638,609,93,'Cait_Sith_Ceithir',0,128,0,0,0,0,NULL);
+-- FFXIclopedia's Cait Sith Ceithir battle entry bounds Distorter HP at 23,000-24,000;
+-- the successful packet run records 23,105 decoded damage before zero HPP.  Because
+-- some HPP transitions remain unexplained, 23,000 is a provisional combined lead.
+INSERT INTO `mob_groups` VALUES (4638,609,93,'Cait_Sith_Ceithir',0,128,0,23000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4639,907,93,'Darksteel_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4640,1753,93,'Gold_Quadav',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (4641,1841,93,'Guivre',0,128,1251,0,0,0,NULL);

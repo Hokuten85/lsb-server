@@ -506,13 +506,18 @@ bool CTargetFind::validEntity(CBattleEntity* PTarget)
         return false;
     }
 
-    if (m_PTarget == PTarget || PTarget->getZone() != m_zone || PTarget->GetUntargetable() || PTarget->status == xi::Status::Invisible)
+    // An untargetable encounter actor can still be the subject of its own radial
+    // ability.  Distorter packet evidence requires untargetable Atomos to appear as
+    // the primary Soul Infusion target; external attempts must remain rejected.
+    const bool isUntargetableSelf = m_selfCenteredAoE && PTarget == m_PBattleEntity;
+    if (m_PTarget == PTarget || PTarget->getZone() != m_zone ||
+        (PTarget->GetUntargetable() && !isUntargetableSelf) || PTarget->status == xi::Status::Invisible)
     {
         return false;
     }
 
     // Super Jump or otherwise untargetable
-    if (PTarget->PAI->IsUntargetable())
+    if (PTarget->PAI->IsUntargetable() && !isUntargetableSelf)
     {
         return false;
     }

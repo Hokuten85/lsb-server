@@ -30613,9 +30613,11 @@ INSERT INTO `mob_spawn_points` VALUES (17158283,0,'Faulty_Mine','Faulty Mine',46
 INSERT INTO `mob_spawn_points` VALUES (17158284,0,'Faulty_Mine','Faulty Mine',4679,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158285,0,'Faulty_Mine','Faulty Mine',4679,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158286,0,'Faulty_Mine','Faulty Mine',4679,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158293,0,'Lilisette','Lilisette',4644,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158294,0,'Cait_Sith_Ceithir','Cait Sith Ceithir',4638,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158295,0,'Atomos','Atomos',4632,0,0,0.000,0.000,0.000,0,NULL,NULL);
+-- Distorter mission-24 incoming 0x00E packets provide the exact positions/rotations;
+-- level 75 is the community-wiki battlefield baseline pending a packet-derived level claim.
+INSERT INTO `mob_spawn_points` VALUES (17158293,0,'Lilisette','Lilisette',4644,75,75,80.000,0.500,434.000,176,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158294,0,'Cait_Sith_Ceithir','Cait Sith Ceithir',4638,75,75,72.000,0.500,448.000,32,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158295,0,'Atomos','Atomos',4632,75,75,80.000,0.500,440.000,32,NULL,NULL);
 -- Moblin Maze: Sanitization Beta
 INSERT INTO `mob_spawn_points` VALUES (20877313,0,'Maze_Lurker','Maze Lurker',4706,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (20877314,0,'Maze_Lurker','Maze Lurker',4706,0,0,0.000,0.000,0.000,0,NULL,NULL);

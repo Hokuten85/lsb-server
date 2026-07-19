@@ -1206,6 +1206,9 @@ xi.mobSkill =
 
     HYDRO_WAVE                    = 2439,
 
+    SOUL_VACUUM                   = 2458,
+    SOUL_INFUSION                 = 2459,
+
     INFERNO_4                     = 2480, -- Unknown usage.
     TIDAL_WAVE_4                  = 2481, -- Unknown usage.
     EARTHEN_FURY_4                = 2482, -- Unknown usage.

@@ -15,11 +15,11 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     -- https://ffxiclopedia.fandom.com/wiki/Cait_Sith_Ceithir?oldid=1715884
     -- Historical 2021-02-22 action captures confirm skill 2451/animation 1689:
     -- no removable effects use message 189, while 3- and 4-effect removals use
-    -- message 405 with the removed count.  Message 405 has no named LSB enum yet.
+    -- message 405 with the removed count.
     local effectCount = mob:eraseAllStatusEffect()
 
     if effectCount > 0 then
-        skill:setMsg(405)
+        skill:setMsg(xi.msg.basic.SKILL_ERASES_EFFECTS)
     else
         skill:setMsg(xi.msg.basic.SKILL_NO_EFFECT)
     end

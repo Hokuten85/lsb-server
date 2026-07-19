@@ -151,6 +151,8 @@ INSERT INTO `instance_list` VALUES (7704,'nyzul_isle_investigation',77,72,NULL,3
 -- RUHOTZ_SILVERMINES (zoneID: 93, starting id: 9300)
 INSERT INTO `instance_list` VALUES (9300,'light_in_the_darkness',93,90,NULL,0,-22.500,1.600,40.000,192,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (9301,'fire_in_the_hole',93,88,NULL,0,156.000,0.000,-60.000,0,NULL,NULL,NULL,NULL);
+-- Player zone-in 0x00A observations 210 and 21275 agree exactly on this start position.
+INSERT INTO `instance_list` VALUES (9302,'distorter_of_time',93,136,NULL,30,86.000,0.660,434.000,160,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (9301,'doomvoid',93,84,0,382,0,-191,74,NULL,NULL,NULL,NULL);
 
 -- GHOYUS_REVERIE (zoneID: 129, starting id: 12900)
