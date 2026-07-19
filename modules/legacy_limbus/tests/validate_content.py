@@ -21,6 +21,7 @@ MOB_SKILLS = ACTIVATE / "016_mob_skills.sql"
 MOB_SPELL_LIST = ACTIVATE / "014_mob_spell_lists.sql"
 DROP_LIST = ACTIVATE / "025_mob_droplist.sql"
 SWAP_PROFILE = ACTIVATE / "090_swap_profile.sql"
+ROLLBACK_PROFILE = ROOT / "modules/legacy_limbus/sql/rollback/090_restore_profile.sql.rollback"
 DATASETS = {
     "species": (ACTIVATE / "010_mob_species_system.sql", 23, 9),
     "pools": (ACTIVATE / "020_mob_pools.sql", 28, 179),
@@ -73,6 +74,25 @@ def main() -> None:
     group_keys = {(int(row[2]), int(row[0])) for row in rows["groups"]}
     drop_rows = sql_rows(DROP_LIST)
     mob_skill_rows = sql_rows(MOB_SKILL_LIST)
+
+    idempotency_contracts = {
+        MOB_SKILL_LIST: r"DELETE FROM `mob_skill_lists`.*?65010 AND 65099;",
+        MOB_SKILLS: r"DELETE FROM `mob_skills` WHERE `mob_skill_id` IN \(564, 1893\);",
+        DROP_LIST: r"DELETE FROM `mob_droplist` WHERE `dropId` BETWEEN 4990 AND 4999;",
+    }
+    for sql_file, contract in idempotency_contracts.items():
+        if not re.search(contract, sql_file.read_text(encoding="utf-8-sig"), re.S):
+            fail(f"{sql_file}: activation lost its module-owned idempotency cleanup")
+
+    rollback_source = ROLLBACK_PROFILE.read_text(encoding="utf-8-sig")
+    for contract in (
+        r"DELETE FROM `mob_spell_lists` WHERE `spell_list_id` BETWEEN 4920 AND 4939;",
+        r"DELETE FROM `mob_skill_lists`.*?65010 AND 65099;",
+        r"DELETE FROM `mob_skills` WHERE `mob_skill_id` IN \(564, 1893\);",
+        r"DELETE FROM `mob_droplist` WHERE `dropId` BETWEEN 4990 AND 4999;",
+    ):
+        if not re.search(contract, rollback_source, re.S):
+            fail(f"rollback lost module-owned cleanup contract: {contract}")
     mob_spell_rows = sql_rows(MOB_SPELL_LIST)
     # dbtool imports these rows into a varchar(30), and the map only loads IDs below 5000.
     overlong_spell_list_names = sorted({row[0] for row in mob_spell_rows if len(row[0]) > 30})
@@ -376,8 +396,16 @@ def main() -> None:
         fail(f"expected 14 battlefields, found {len(battlefield_files)}")
 
     id_files = [ROOT / "scripts/zones/Apollyon/IDs.lua", ROOT / "scripts/zones/Temenos/IDs.lua"]
+    for id_file in id_files:
+        id_source = id_file.read_text(encoding="utf-8-sig")
+        if "local legacyLimbusGetFirstID = GetFirstIDOrZero" not in id_source or \
+                "return legacyLimbusGetFirstID(name)" not in id_source:
+            fail(f"{id_file}: module-owned ID lookups must fail closed while legacy Limbus is disabled")
+
     ids_text = "\n".join(path.read_text(encoding="utf-8-sig") for path in id_files)
     battlefield_text = "\n".join(path.read_text(encoding="utf-8-sig") for path in battlefield_files)
+    if battlefield_text.count("return xi.limbus.disabledContent(") != len(battlefield_files):
+        fail("every legacy battlefield must fail closed before using module-owned entity IDs")
     basement_text = (ROOT / "scripts/battlefields/Temenos/central_temenos_basement.lua").read_text(encoding="utf-8-sig")
     if not re.search(
         r"mobs\s*=\s*\{\s*'Temenos_Ghrah'\s*\}.*?mixins\s*=\s*\{\s*require\('scripts/mixins/job_special'\)\s*\}",

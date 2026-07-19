@@ -9,6 +9,10 @@
 local ID = zones[xi.zone.APOLLYON]
 -----------------------------------
 
+if not xi.limbus.isEnabled() then
+    return xi.limbus.disabledContent('cs_apollyon')
+end
+
 local content = Limbus:new({
     zoneId           = xi.zone.APOLLYON,
     battlefieldId    = xi.battlefield.id.CS_APOLLYON,

@@ -9,6 +9,10 @@
 local ID = zones[xi.zone.TEMENOS]
 -----------------------------------
 
+if not xi.limbus.isEnabled() then
+    return xi.limbus.disabledContent('central_temenos_2nd_floor')
+end
+
 local content = Limbus:new({
     zoneId           = xi.zone.TEMENOS,
     battlefieldId    = xi.battlefield.id.CENTRAL_TEMENOS_2ND_FLOOR,

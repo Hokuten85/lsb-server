@@ -46,6 +46,16 @@ DROP TABLE IF EXISTS `legacy_limbus_stage_mob_pools`;
 DROP TABLE IF EXISTS `legacy_limbus_stage_mob_species_system`;
 DROP TABLE IF EXISTS `legacy_limbus_install_state`;
 DROP PROCEDURE IF EXISTS `legacy_limbus_apply_profile`;
+
+-- Remove data that is wholly owned by the optional profile.  The validator rejects
+-- collisions with the pinned base SQL, so these rows have no base counterpart to restore.
+DELETE FROM `mob_spell_lists` WHERE `spell_list_id` BETWEEN 4920 AND 4939;
+DELETE FROM `mob_skill_lists`
+WHERE (`skill_list_id` = 34 AND `mob_skill_id` IN (908, 909))
+   OR `skill_list_id` BETWEEN 65010 AND 65099;
+DELETE FROM `mob_skills` WHERE `mob_skill_id` IN (564, 1893);
+DELETE FROM `mob_droplist` WHERE `dropId` BETWEEN 4990 AND 4999;
+
 UPDATE `mob_skills` AS `current`
 INNER JOIN `legacy_limbus_backup_mob_skill_timing` AS `backup`
     ON `backup`.`mob_skill_id` = `current`.`mob_skill_id`

@@ -1,6 +1,12 @@
 -- Original Limbus Carbuncle uses its two ward Blood Pacts.  These rows remain
 -- commented out in the current-retail base dataset, but packet captures contain
 -- 8 Shining Ruby and 14 Glittering Ruby completions from the legacy boss.
+-- Remove only module-owned rows so repeated dbtool runs and rollback/re-enable cycles
+-- cannot duplicate the profile while unrelated family lists remain untouched.
+DELETE FROM `mob_skill_lists`
+WHERE (`skill_list_id` = 34 AND `mob_skill_id` IN (908, 909))
+   OR `skill_list_id` BETWEEN 65010 AND 65099;
+
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Carbuncle',34,908); -- Shining Ruby
 INSERT INTO `mob_skill_lists` VALUES ('Avatar-Carbuncle',34,909); -- Glittering Ruby
 

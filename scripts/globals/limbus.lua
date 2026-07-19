@@ -11,6 +11,17 @@ function xi.limbus.isEnabled()
     return xi.legacyLimbus ~= nil and xi.legacyLimbus.enabled == true
 end
 
+-- Core interaction discovery still reads these battlefield files while the optional
+-- module is disabled.  Return a structurally valid empty container before any legacy
+-- entity IDs are used; enabling modules/legacy_limbus loads the real constructors.
+function xi.limbus.disabledContent(name)
+    return
+    {
+        id       = 'legacy_limbus_disabled_' .. name,
+        sections = {},
+    }
+end
+
 function xi.limbus.enter(player, entrance)
     switch (entrance): caseof
     {

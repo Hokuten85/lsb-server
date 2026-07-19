@@ -40,6 +40,12 @@ describe('Module: legacy_limbus entity resolution', function()
     end
 
     it('loads representative Temenos entry, crate, normal-mob, and Proto-Ultima entities', function()
+        -- Default-off correctness is covered by modules/legacy_limbus.lua; module-owned
+        -- entity rows are intentionally absent until the operator enables and imports it.
+        if not xi.limbus.isEnabled() then
+            return
+        end
+
         local player = xi.test.world:spawnPlayer({ zone = xi.zone.TEMENOS })
 
         local expected =
@@ -56,6 +62,10 @@ describe('Module: legacy_limbus entity resolution', function()
     end)
 
     it('loads representative Apollyon entry, crate, normal-mob, and Proto-Omega entities', function()
+        if not xi.limbus.isEnabled() then
+            return
+        end
+
         local player = xi.test.world:spawnPlayer({ zone = xi.zone.APOLLYON })
 
         local expected =

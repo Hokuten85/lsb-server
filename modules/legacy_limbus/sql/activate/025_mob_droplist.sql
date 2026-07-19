@@ -1,11 +1,12 @@
 -- Module-owned drop lists. IDs 4990-4999 are reserved by legacy_limbus.
 --
+-- Rebuild the reserved range on every activation so dbtool is idempotent.
+DELETE FROM `mob_droplist` WHERE `dropId` BETWEEN 4990 AND 4999;
+
 -- Central Temenos 3rd Floor normal mobs drop 0-2 Ancient Beastcoins. Retail
 -- captures contain both zero- and one-coin kills, so the inherited 3236 list
 -- (one guaranteed plus two optional rows) is impossible for this battlefield.
 -- Keep the two inherited optional roll rates while removing the guaranteed row.
-
-DELETE FROM `mob_droplist` WHERE `dropId` = 4990;
 
 INSERT INTO `mob_droplist` VALUES (4990,0,0,1000,1875,240); -- Ancient Beastcoin, Very Common 24%
 INSERT INTO `mob_droplist` VALUES (4990,0,0,1000,1875,240); -- Ancient Beastcoin, Very Common 24%

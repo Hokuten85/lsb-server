@@ -3,6 +3,13 @@
 -----------------------------------
 zones = zones or {}
 
+-- Module-owned entity rows are absent in the default-off database profile.  Use the
+-- quiet load-time lookup so expected absences do not masquerade as server errors.
+local legacyLimbusGetFirstID = GetFirstIDOrZero
+local function GetFirstID(name)
+    return legacyLimbusGetFirstID(name)
+end
+
 -- Legacy tables below use the historical-implementation baseline pinned in
 -- modules/legacy_limbus/README.md. Packet-validated entry/lifecycle and reward deltas are listed
 -- in that README's evidence index; unvalidated IDs/offsets remain provisional baseline data.

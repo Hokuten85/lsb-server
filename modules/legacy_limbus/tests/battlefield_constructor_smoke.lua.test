@@ -33,6 +33,10 @@ xi =
     limbus          = {},
 }
 
+xi.limbus.isEnabled = function()
+    return true
+end
+
 zones = {}
 local firstIds = {}
 local nextId   = 16900000
@@ -45,6 +49,8 @@ function GetFirstID(name)
 
     return firstIds[name]
 end
+
+GetFirstIDOrZero = GetFirstID
 
 utils =
 {
