@@ -485,6 +485,8 @@ xi.spells.enfeebling.useEnfeeblingSpell = function(caster, target, spell)
         -- 90e0616aa4bc8c051fe7547ddb081d332b432e7e8740ccbf8930ab89803770ec.
         -- A normal dispellable buff is removed first, matching the BG Wiki warning
         -- that buffs can be selected before the special Charm effect.
+        -- TODO: Bind Finale, Dark Shot, Lunar Roar, Geist Wall, Blank Gaze, and
+        -- Benediction result packets before routing them through this exception.
         if
             spellEffect == xi.effect.NONE and
             spellId == xi.magic.spell.DISPEL and

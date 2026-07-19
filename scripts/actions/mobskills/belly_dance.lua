@@ -23,6 +23,8 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     -- exception on the semantic skill instead of reviving the historical numeric ID.
     -- Evidence report SHA-256:
     -- 90e0616aa4bc8c051fe7547ddb081d332b432e7e8740ccbf8930ab89803770ec.
+    -- TODO: Validate the BG Wiki 15' gaze radius and PC-versus-NPC target-group
+    -- split; the active shared skill row is 12' and neither capture bounds range.
     if
         xi.assault and
         xi.assault.lamiaNo13 and

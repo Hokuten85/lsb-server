@@ -83,8 +83,8 @@ local content = InstanceAssault:new(
         -- Incoming event 222 parameters observed immediately before both zone-55 runs.
         entryEvent   = { 222, 4, 295, 595, 70, 4, 1, 627210, 2063 },
         confirmEvent = { 222, 4 },
-        -- Party-member event ID remains a baseline inference from adjacent Assault
-        -- entry flows; it is retained as a lead for the next multi-client capture.
+        -- TODO: Confirm party-member event 227 and option 0 with a multi-client
+        -- capture; the two evidence runs only bind the commander's event 222 flow.
         memberEvent  = { 227, 0 },
     },
 })
@@ -110,8 +110,9 @@ content.loot =
     },
 
     -- One opened lockbox emitted these three ordered item slots (4119, 4173,
-    -- 13688).  Keep the initial pass deterministic and evidence-exact; additional
-    -- captures should expand each slot into a statistically supported table.
+    -- 13688).  Keep the initial pass deterministic and evidence-exact.
+    -- TODO: Replace each deterministic slot with a condition-aware probability
+    -- table after independently initiated runs observe alternate outcomes.
     bonusLoot =
     {
         { { itemId = xi.item.HI_POTION_P3,   weight = 10000 } },
