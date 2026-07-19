@@ -1,7 +1,8 @@
 -- Packet evidence report SHA256:
 -- 99875FDF769E9E3CAF7C4263411CB447672D54284C746EA133E3B2FFF965BD7D
--- These tests pin entity metadata and manually populated event-2 transport.
--- Contents, spawning, lifecycle, initial-crate behavior, and floor policy remain leads.
+-- These tests pin entity metadata, executable role routing, and manually
+-- populated event-2 transport.  Random contents, spawning, lifecycle, and
+-- floor policy remain leads.
 describe('Silver Sea Remnants packet-observed temporary-item crates', function()
     local function readInt32(packet, offset)
         local value =
@@ -88,10 +89,12 @@ describe('Silver Sea Remnants packet-observed temporary-item crates', function()
     end)
 
     it('replays exact eight-parameter packing, selection, and cancellation', function()
-        local player, instance, ID = createRemnants()
-        local crate                = getCrate(instance, 17088806)
+        local player, instance = createRemnants()
+        local crate            = getCrate(instance, 17088806)
 
         crate:resetLocalVars()
+        crate:setStatus(xi.status.NORMAL)
+        crate:setLocalVar('itemsPicked', 1)
         setSlot(crate, 1, xi.item.FLASK_OF_HEALING_POWDER, 1)
         setSlot(crate, 2, xi.item.DUSTY_ELIXIR, 1)
         setSlot(crate, 3, xi.item.BOTTLE_OF_VICARS_DRINK, 2)
@@ -110,9 +113,10 @@ describe('Silver Sea Remnants packet-observed temporary-item crates', function()
         }
 
         player.packets:clear()
-        player:startEvent(2, xi.salvage.getTempBoxEventArgs(crate, ID.npc.TEMP_BOX_EMPTY_ITEM))
+        local pos = crate:getPos()
+        player:setPos(pos.x, pos.y, pos.z, pos.rot)
+        player.actions:trigger(crate, { eventId = 2, finishOption = 0x40000000 })
         assertEventParams(player, expectedBefore)
-        player.events:finish()
 
         xi.salvage.tempBoxFinish(player, 2, 1, crate)
         assert(player:hasItem(xi.item.FLASK_OF_HEALING_POWDER, xi.inventoryLocation.TEMPITEMS))
@@ -135,11 +139,8 @@ describe('Silver Sea Remnants packet-observed temporary-item crates', function()
         }
 
         player.packets:clear()
-        player:startEvent(2, xi.salvage.getTempBoxEventArgs(crate, ID.npc.TEMP_BOX_EMPTY_ITEM))
+        player.actions:trigger(crate, { eventId = 2, finishOption = 0x40000000 })
         assertEventParams(player, expectedAfter)
-        player.events:finish()
-
-        xi.salvage.tempBoxFinish(player, 2, 0x40000000, crate)
         assert(crate:getLocalVar('itemID_1') == xi.item.FLASK_OF_HEALING_POWDER)
         assert(crate:getLocalVar('itemAmount_1') == 0)
         assert(crate:getLocalVar('itemAmount_2') == 1)
@@ -149,5 +150,22 @@ describe('Silver Sea Remnants packet-observed temporary-item crates', function()
             assert(crate:getLocalVar('itemID_' .. slot) == xi.item.CAGE_OF_S_REMNANTS_FIREFLIES)
             assert(crate:getLocalVar('itemAmount_' .. slot) == 0)
         end
+    end)
+
+    it('routes the central C1 actor to the direct cell crate behavior', function()
+        local player, instance, ID = createRemnants()
+        local crate                = getCrate(instance, ID.npc.PACKET_OBSERVED_C1_CRATE)
+        local pos                  = crate:getPos()
+
+        player:setPos(pos.x, pos.y, pos.z, pos.rot)
+        player.actions:trigger(crate)
+        player.events:expectNotInEvent()
+        assert(crate:getLocalVar('open') == 1)
+
+        -- The retail caplog observed ten cell-pool additions.  The shared
+        -- handler owns their fixed/random composition; this routing test pins
+        -- that the Silver Sea actor reaches it exactly once.
+        player.actions:trigger(crate)
+        assert(crate:getLocalVar('open') == 1)
     end)
 end)

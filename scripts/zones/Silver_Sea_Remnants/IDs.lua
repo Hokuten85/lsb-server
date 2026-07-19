@@ -44,8 +44,9 @@ zones[xi.zone.SILVER_SEA_REMNANTS] =
             17088818,
         },
 
-        -- A retail 0x00E identifies this C1 crate in the central start room.
-        -- Its interaction and contents remain leads, so no trigger is wired.
+        -- Retail 0x00E identifies this C1 crate in the central start room.
+        -- The companion caplog shows ten direct cell-pool additions whose
+        -- fixed/random envelope matches xi.salvage.onTriggerCrate.
         PACKET_OBSERVED_C1_CRATE = 17088823,
 
         -- Event-2 packets place this value in unused-looking slots.  Packet
