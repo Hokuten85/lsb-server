@@ -8545,7 +8545,7 @@ void CLuaBaseEntity::completeMission(MissionLog logId, const uint16 missionID) c
  *  Notes   : Use only where retail evidence places both state changes together
  ************************************************************************/
 
-bool CLuaBaseEntity::advanceMission(MissionLog logId, const uint16 completedMissionID, const uint16 nextMissionID) const
+bool CLuaBaseEntity::advanceMission(MissionLog logId, const uint16 completedMissionID, const uint16 nextMissionID, sol::optional<bool> sendPackets) const
 {
     if (m_PBaseEntity->objtype != TYPE_PC)
     {
@@ -8569,8 +8569,12 @@ bool CLuaBaseEntity::advanceMission(MissionLog logId, const uint16 completedMiss
 
     // Retail captures WOTG 22 and WOTG 27/Raguza advertise the final current
     // mission first, followed by the completed bit, during event start (344 and
-    // 284 seconds before finish respectively). Transition state atomically, then
-    // preserve that exact 0x056 current-before-completed packet order.
+    // 284 seconds before finish respectively). WOTG 26/Raguza source SHA-256
+    // 2ddfe1d00ba5e492edc85e78c4bfed7fc3f2812b4519713d8d9f3a54f75728ed,
+    // observations 1369-1474, instead transitions across a same-zone load with no
+    // partial 0x056 before the event-155 login snapshot. Transition state atomically,
+    // optionally suppress that pre-zone partial packet pair, and preserve
+    // current-before-completed order whenever packets are requested.
     const bool hasCompletionBit = logId != MissionLog::CoP && completedMissionID < 64;
     if (hasCompletionBit)
     {
@@ -8579,13 +8583,56 @@ bool CLuaBaseEntity::advanceMission(MissionLog logId, const uint16 completedMiss
 
     PChar->m_missionLog[logIndex].current = nextMissionID;
 
-    charutils::SendPartialMissionLog(PChar, logId, false);
-    if (hasCompletionBit)
+    if (sendPackets.value_or(true))
     {
-        charutils::SendPartialMissionLog(PChar, logId, true);
+        charutils::SendPartialMissionLog(PChar, logId, false);
+        if (hasCompletionBit)
+        {
+            charutils::SendPartialMissionLog(PChar, logId, true);
+        }
     }
+
     charutils::SaveMissionsList(PChar);
     roeutils::event(ROE_MISSION_COMPLETE, PChar, RoeDatagramList{});
+    return true;
+}
+
+/************************************************************************
+ *  Function: syncMission()
+ *  Purpose : Re-sends current and completed mission state without mutation
+ *  Example : player:syncMission(xi.mission.log_id.WOTG, 26, 25)
+ *  Notes   : Validates the expected state and completion bit before sending
+ ************************************************************************/
+
+bool CLuaBaseEntity::syncMission(MissionLog logId, const uint16 expectedCurrentMissionID, const uint16 expectedCompletedMissionID) const
+{
+    if (m_PBaseEntity->objtype != TYPE_PC)
+    {
+        ShowWarning("Invalid entity type calling function (%s).", m_PBaseEntity->getName());
+        return false;
+    }
+
+    const auto logIndex = static_cast<uint8_t>(logId);
+    if (logIndex >= MAX_MISSIONAREA || expectedCurrentMissionID >= MAX_MISSIONID || expectedCompletedMissionID >= 64 || logId == MissionLog::CoP)
+    {
+        ShowError("Lua::syncMission: missionLogID %i or Missions %i/%i are invalid", logIndex, expectedCurrentMissionID, expectedCompletedMissionID);
+        return false;
+    }
+
+    auto* PChar = static_cast<CCharEntity*>(m_PBaseEntity);
+    if (PChar->m_missionLog[logIndex].current != expectedCurrentMissionID ||
+        !PChar->m_missionLog[logIndex].complete[expectedCompletedMissionID])
+    {
+        ShowWarning("Lua::syncMission: expected mission state is not current (%d)", logIndex);
+        return false;
+    }
+
+    // WOTG 26/Raguza source SHA-256
+    // 2ddfe1d00ba5e492edc85e78c4bfed7fc3f2812b4519713d8d9f3a54f75728ed,
+    // observations 2105-2106, repeats already-persisted current mission 26
+    // before completed bit 25.
+    charutils::SendPartialMissionLog(PChar, logId, false);
+    charutils::SendPartialMissionLog(PChar, logId, true);
     return true;
 }
 
@@ -20688,6 +20735,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("hasCompletedMission", CLuaBaseEntity::hasCompletedMission);
     SOL_REGISTER("completeMission", CLuaBaseEntity::completeMission);
     SOL_REGISTER("advanceMission", CLuaBaseEntity::advanceMission);
+    SOL_REGISTER("syncMission", CLuaBaseEntity::syncMission);
     SOL_REGISTER("setMissionStatus", CLuaBaseEntity::setMissionStatus);
     SOL_REGISTER("getMissionStatus", CLuaBaseEntity::getMissionStatus);
     SOL_REGISTER("sendPartialMissionLog", CLuaBaseEntity::sendPartialMissionLog);

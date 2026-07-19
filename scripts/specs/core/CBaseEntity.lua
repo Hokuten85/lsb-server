@@ -1820,8 +1820,16 @@ end
 ---@param missionLogID integer
 ---@param completedMissionID integer
 ---@param nextMissionID integer
+---@param sendPackets boolean?
 ---@return boolean
-function CBaseEntity:advanceMission(missionLogID, completedMissionID, nextMissionID)
+function CBaseEntity:advanceMission(missionLogID, completedMissionID, nextMissionID, sendPackets)
+end
+
+---@param missionLogID integer
+---@param expectedCurrentMissionID integer
+---@param expectedCompletedMissionID integer
+---@return boolean
+function CBaseEntity:syncMission(missionLogID, expectedCurrentMissionID, expectedCompletedMissionID)
 end
 
 ---@param missionLogID integer

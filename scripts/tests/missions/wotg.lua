@@ -598,6 +598,200 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- Fate in Haze packet source SHA-256:
+    -- 2ddfe1d00ba5e492edc85e78c4bfed7fc3f2812b4519713d8d9f3a54f75728ed;
+    -- normalized observation SHA-256:
+    -- 1117c97107d0110eab7bb4d50832667c069164d6958356d1ff52f6f7f7c8b74d.
+    describe('26 - Fate in Haze', function()
+        local function readUInt16(packet, offset)
+            return packet.data[offset] + packet.data[offset + 1] * 0x100
+        end
+
+        local function readUInt32(packet, offset)
+            return
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+        end
+
+        local function readInt32(packet, offset)
+            local value = readUInt32(packet, offset)
+            return value >= 0x80000000 and value - 0x100000000 or value
+        end
+
+        local function latestPacket(packetType)
+            local result
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == packetType then
+                    result = packet
+                end
+            end
+
+            assert(result, 'expected incoming packet type ' .. tostring(packetType))
+            return result
+        end
+
+        local function assertTuple(packet, offset, expected)
+            for index, value in ipairs(expected) do
+                assert(readInt32(packet, offset + (index - 1) * 4) == value)
+            end
+        end
+
+        local function prepareMission()
+            player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.WHAT_PRICE_LOYALTY)
+            player:completeQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.WHAT_PRICE_LOYALTY)
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.FATE_IN_HAZE)
+            player:setCampaignAllegiance(2)
+        end
+
+        it('supports silent atomic advancement and validated current-completed resync', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.FATE_IN_HAZE)
+            player.packets:clear()
+
+            assert(player:advanceMission(
+                xi.mission.log_id.WOTG,
+                xi.mission.id.wotg.FATE_IN_HAZE,
+                xi.mission.id.wotg.THE_SCENT_OF_BATTLE,
+                false))
+            assert(#player.packets:getIncoming() == 0)
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.FATE_IN_HAZE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_SCENT_OF_BATTLE)
+
+            -- A stale transition and mismatched synchronization both fail closed.
+            assert(not player:advanceMission(
+                xi.mission.log_id.WOTG,
+                xi.mission.id.wotg.FATE_IN_HAZE,
+                xi.mission.id.wotg.THE_SCENT_OF_BATTLE,
+                false))
+            assert(not player:syncMission(
+                xi.mission.log_id.WOTG,
+                xi.mission.id.wotg.FATE_IN_HAZE,
+                xi.mission.id.wotg.FATE_IN_HAZE))
+            assert(not player:syncMission(
+                xi.mission.log_id.WOTG,
+                xi.mission.id.wotg.THE_SCENT_OF_BATTLE,
+                xi.mission.id.wotg.THE_WILL_OF_THE_WORLD))
+            assert(#player.packets:getIncoming() == 0)
+
+            assert(player:syncMission(
+                xi.mission.log_id.WOTG,
+                xi.mission.id.wotg.THE_SCENT_OF_BATTLE,
+                xi.mission.id.wotg.FATE_IN_HAZE))
+
+            local missionPackets = {}
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x056 then
+                    table.insert(missionPackets, packet)
+                end
+            end
+
+            assert(#missionPackets == 2)
+            assert(readUInt16(missionPackets[1], 36) == 0x0080)
+            assert(readUInt32(missionPackets[1], 28) == xi.mission.id.wotg.THE_SCENT_OF_BATTLE)
+            assert(readUInt16(missionPackets[2], 36) == 0x00D8)
+            assert(bit.band(readUInt32(missionPackets[2], 12), bit.lshift(1, 25)) ~= 0)
+        end)
+
+        it('runs the captured three-event handoff without rewards or an early partial log', function()
+            prepareMission()
+            player:gotoZone(xi.zone.SOUTHERN_SAN_DORIA_S)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Lion_Springs')
+            assertTuple(latestPacket(0x034), 8, { 2, 0, 1757, 0, 0, 0, 0, 0 })
+            player.events:finish(151, 0)
+            assert(player:getCharVar('Mission[5][25]Status') == 1)
+
+            -- setPos requests a same-zone reload on a real client.  The simulation
+            -- does not reconnect to an unchanged zone, so emulate that boundary.
+            player:gotoZone(xi.zone.BASTOK_MARKETS_S)
+            player:gotoZone(xi.zone.SOUTHERN_SAN_DORIA_S)
+            player.packets:clear()
+            player.events:update(154, 1)
+            assertTuple(latestPacket(0x05C), 4, { 2, 0, 2963, 0, 0, 0, 0, 0 })
+
+            player.packets:clear()
+            player.events:finish(154, 1)
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.FATE_IN_HAZE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_SCENT_OF_BATTLE)
+            assert(player:getCharVar('Mission[5][25]Status') == 0)
+            assert(player:getCharVar('Mission[5][26]Status') == 1)
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                assert(packet.type ~= 0x056)
+                assert(packet.type ~= 0x061)
+                assert(packet.type ~= 0x02A)
+                assert(packet.type ~= 0x01E)
+                assert(packet.type ~= 0x01F)
+                assert(packet.type ~= 0x055)
+            end
+
+            player:gotoZone(xi.zone.BASTOK_MARKETS_S)
+            player:gotoZone(xi.zone.SOUTHERN_SAN_DORIA_S)
+            player.packets:clear()
+            player.events:update(155, 1)
+            assertTuple(latestPacket(0x05C), 4, { 2, 0, 2963, 83, 0, 74430215, 12, 0 })
+
+            player.packets:clear()
+            player.events:finish(155, 1)
+            local missionPackets = {}
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x056 then
+                    table.insert(missionPackets, packet)
+                else
+                    assert(packet.type ~= 0x061)
+                    assert(packet.type ~= 0x02A)
+                    assert(packet.type ~= 0x01E)
+                    assert(packet.type ~= 0x01F)
+                    assert(packet.type ~= 0x055)
+                end
+            end
+
+            assert(#missionPackets == 2)
+            assert(readUInt16(missionPackets[1], 36) == 0x0080)
+            assert(readUInt32(missionPackets[1], 28) == xi.mission.id.wotg.THE_SCENT_OF_BATTLE)
+            assert(readUInt16(missionPackets[2], 36) == 0x00D8)
+            assert(bit.band(readUInt32(missionPackets[2], 12), bit.lshift(1, 25)) ~= 0)
+            assert(player:getCharVar('Mission[5][26]Status') == 0)
+
+            -- Re-entering the zone cannot replay the completion after its durable
+            -- pending marker is cleared.
+            player:gotoZone(xi.zone.BASTOK_MARKETS_S)
+            player:gotoZone(xi.zone.SOUTHERN_SAN_DORIA_S)
+            player.events:expectNotInEvent()
+        end)
+
+        it('replays event 155 after reconnect and withholds the gate until it finishes', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.FATE_IN_HAZE)
+            assert(player:advanceMission(
+                xi.mission.log_id.WOTG,
+                xi.mission.id.wotg.FATE_IN_HAZE,
+                xi.mission.id.wotg.THE_SCENT_OF_BATTLE,
+                false))
+            player:setCharVar('Mission[5][26]Status', 1)
+
+            player:gotoZone(xi.zone.SAUROMUGUE_CHAMPAIGN_S)
+            player.packets:clear()
+            player.entities:gotoAndTrigger('Bulwark_Gate')
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                assert(packet.type ~= 0x034)
+            end
+            player.assert:hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_SCENT_OF_BATTLE)
+
+            player:gotoZone(xi.zone.SOUTHERN_SAN_DORIA_S)
+            player.events:expect({ eventId = 155, finishOption = 1 })
+            assert(player:getCharVar('Mission[5][26]Status') == 0)
+
+            player:gotoZone(xi.zone.SAUROMUGUE_CHAMPAIGN_S)
+            player.entities:gotoAndTrigger('Bulwark_Gate')
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_SCENT_OF_BATTLE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.ANOTHER_WORLD)
+        end)
+    end)
+
     -- The Scent of Battle packet source SHA-256:
     -- 2ddfe1d00ba5e492edc85e78c4bfed7fc3f2812b4519713d8d9f3a54f75728ed;
     -- normalized observation SHA-256:
