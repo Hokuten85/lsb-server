@@ -13658,12 +13658,14 @@ INSERT INTO `mob_spawn_points` VALUES (17006646,0,'Cursed_Chigoe','Cursed Chigoe
 INSERT INTO `mob_spawn_points` VALUES (17006647,0,'Cursed_Chigoe','Cursed Chigoe',10,77,78,-60.650,-15.690,416.677,201,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17006648,0,'Cursed_Chigoe','Cursed Chigoe',10,77,78,-58.630,-15.730,416.251,242,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17006649,0,'Cursed_Chigoe','Cursed Chigoe',10,77,78,-63.050,-15.810,427.493,117,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006650,0,'Experimental_Undead','Experimental Undead',11,77,78,-40.990,-16.070,458.704,127,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006651,0,'Experimental_Undead','Experimental Undead',12,77,78,-20.010,-16.220,456.817,210,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006652,0,'Experimental_Undead','Experimental Undead',11,77,78,-24.360,-16.230,347.897,93,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006653,0,'Experimental_Undead','Experimental Undead',11,77,78,-141.900,-16.210,339.234,113,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006654,0,'Experimental_Undead','Experimental Undead',12,77,78,-94.140,-16.170,502.050,221,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006655,0,'Experimental_Undead','Experimental Undead',11,77,78,-26.400,-15.920,455.917,75,NULL,NULL);
+-- Exact packet mob levels from the complete run.  Preserve the established SQL
+-- homes: sampled 0x00E coordinates are mobile observations, not spawn points.
+INSERT INTO `mob_spawn_points` VALUES (17006650,0,'Experimental_Undead','Experimental Undead',11,81,81,-40.990,-16.070,458.704,127,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006651,0,'Experimental_Undead','Experimental Undead',12,81,81,-20.010,-16.220,456.817,210,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006652,0,'Experimental_Undead','Experimental Undead',11,82,82,-24.360,-16.230,347.897,93,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006653,0,'Experimental_Undead','Experimental Undead',11,81,81,-141.900,-16.210,339.234,113,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006654,0,'Experimental_Undead','Experimental Undead',12,81,81,-94.140,-16.170,502.050,221,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006655,0,'Experimental_Undead','Experimental Undead',11,82,82,-26.400,-15.920,455.917,75,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17006656,0,'Experimental_Undead','Experimental Undead',13,77,78,-229.000,-19.810,448.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17006657,0,'Experimental_Undead','Experimental Undead',13,77,78,-72.000,-19.810,412.000,0,NULL,NULL);
 

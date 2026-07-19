@@ -160,19 +160,21 @@ INSERT INTO `instance_entities` VALUES (5601,17006611);
 INSERT INTO `instance_entities` VALUES (5601,17006809);
 INSERT INTO `instance_entities` VALUES (5601,17006810);
 INSERT INTO `instance_entities` VALUES (5601,17006837);
+-- Preserve Seagull Grounded's semantic _1k2-_1k4 membership after the
+-- packet-backed/mechanical Periqia door-ID correction below.
+INSERT INTO `instance_entities` VALUES (5601,17006841);
 INSERT INTO `instance_entities` VALUES (5601,17006842);
 INSERT INTO `instance_entities` VALUES (5601,17006843);
-INSERT INTO `instance_entities` VALUES (5601,17006844);
+INSERT INTO `instance_entities` VALUES (5601,17006845);
 INSERT INTO `instance_entities` VALUES (5601,17006846);
-INSERT INTO `instance_entities` VALUES (5601,17006847);
-INSERT INTO `instance_entities` VALUES (5601,17006849);
-INSERT INTO `instance_entities` VALUES (5601,17006853);
-INSERT INTO `instance_entities` VALUES (5601,17006869);
-INSERT INTO `instance_entities` VALUES (5601,17006871);
-INSERT INTO `instance_entities` VALUES (5601,17006873);
-INSERT INTO `instance_entities` VALUES (5601,17006875);
-INSERT INTO `instance_entities` VALUES (5601,17006877);
-INSERT INTO `instance_entities` VALUES (5601,17006879);
+INSERT INTO `instance_entities` VALUES (5601,17006848);
+INSERT INTO `instance_entities` VALUES (5601,17006852);
+INSERT INTO `instance_entities` VALUES (5601,17006868);
+INSERT INTO `instance_entities` VALUES (5601,17006870);
+INSERT INTO `instance_entities` VALUES (5601,17006872);
+INSERT INTO `instance_entities` VALUES (5601,17006874);
+INSERT INTO `instance_entities` VALUES (5601,17006876);
+INSERT INTO `instance_entities` VALUES (5601,17006878);
 
 -- Requiem
 -- mobs
@@ -202,12 +204,55 @@ INSERT INTO `instance_entities` VALUES (5602,17006634);
 -- npcs
 INSERT INTO `instance_entities` VALUES (5602,17006809);
 INSERT INTO `instance_entities` VALUES (5602,17006810);
-INSERT INTO `instance_entities` VALUES (5602,17006857);
-INSERT INTO `instance_entities` VALUES (5602,17006869);
+INSERT INTO `instance_entities` VALUES (5602,17006856);
+INSERT INTO `instance_entities` VALUES (5602,17006868);
+INSERT INTO `instance_entities` VALUES (5602,17006880);
 INSERT INTO `instance_entities` VALUES (5602,17006881);
 INSERT INTO `instance_entities` VALUES (5602,17006882);
-INSERT INTO `instance_entities` VALUES (5602,17006883);
-INSERT INTO `instance_entities` VALUES (5602,17006893);
+INSERT INTO `instance_entities` VALUES (5602,17006892);
+
+-- Saving Private Ryaaf
+-- Complete capture actor envelope: 15 Cursed Chigoes, eight Experimental
+-- Undead (including two disguises), completion actors, five figures/switches,
+-- and the four packet-observed door IDs.  Mobile observations do not alter homes.
+-- mobs
+INSERT INTO `instance_entities` VALUES (5603,17006635);
+INSERT INTO `instance_entities` VALUES (5603,17006636);
+INSERT INTO `instance_entities` VALUES (5603,17006637);
+INSERT INTO `instance_entities` VALUES (5603,17006638);
+INSERT INTO `instance_entities` VALUES (5603,17006639);
+INSERT INTO `instance_entities` VALUES (5603,17006640);
+INSERT INTO `instance_entities` VALUES (5603,17006641);
+INSERT INTO `instance_entities` VALUES (5603,17006642);
+INSERT INTO `instance_entities` VALUES (5603,17006643);
+INSERT INTO `instance_entities` VALUES (5603,17006644);
+INSERT INTO `instance_entities` VALUES (5603,17006645);
+INSERT INTO `instance_entities` VALUES (5603,17006646);
+INSERT INTO `instance_entities` VALUES (5603,17006647);
+INSERT INTO `instance_entities` VALUES (5603,17006648);
+INSERT INTO `instance_entities` VALUES (5603,17006649);
+INSERT INTO `instance_entities` VALUES (5603,17006650);
+INSERT INTO `instance_entities` VALUES (5603,17006651);
+INSERT INTO `instance_entities` VALUES (5603,17006652);
+INSERT INTO `instance_entities` VALUES (5603,17006653);
+INSERT INTO `instance_entities` VALUES (5603,17006654);
+INSERT INTO `instance_entities` VALUES (5603,17006655);
+INSERT INTO `instance_entities` VALUES (5603,17006656);
+INSERT INTO `instance_entities` VALUES (5603,17006657);
+-- npcs
+INSERT INTO `instance_entities` VALUES (5603,17006809);
+INSERT INTO `instance_entities` VALUES (5603,17006810);
+INSERT INTO `instance_entities` VALUES (5603,17006811);
+INSERT INTO `instance_entities` VALUES (5603,17006812);
+INSERT INTO `instance_entities` VALUES (5603,17006813);
+INSERT INTO `instance_entities` VALUES (5603,17006814);
+INSERT INTO `instance_entities` VALUES (5603,17006815);
+INSERT INTO `instance_entities` VALUES (5603,17006816);
+INSERT INTO `instance_entities` VALUES (5603,17006817);
+INSERT INTO `instance_entities` VALUES (5603,17006840);
+INSERT INTO `instance_entities` VALUES (5603,17006841);
+INSERT INTO `instance_entities` VALUES (5603,17006842);
+INSERT INTO `instance_entities` VALUES (5603,17006843);
 
 -- ------------------------------------------------------------
 -- The Ashu Talif (Zone 60)

@@ -30,6 +30,13 @@ zones[xi.zone.PERIQIA] =
         TIME_REMAINING_SECONDS        = 7533, -- Time remaining: <number> [second/seconds] (Earth time).
         FADES_INTO_NOTHINGNESS        = 7534, -- The <keyitem> fades into nothingness...
         PARTY_FALLEN                  = 7535, -- All party members have fallen in battle. Mission failure in <number> [minute/minutes].
+        -- Saving Private Ryaaf shares this DAT range with Seagull Grounded.
+        -- Packet SHA-256 582a55d9cdda4531c0a32678bd04029d9e6ad29bb36d87033e0776757e1369c8
+        -- binds each semantic sequence below;
+        -- keep the older Excaliace aliases because their content still uses them.
+        RYAAF_DIALOGUE_OFFSET         = 7543,
+        BALARAHB_DIALOGUE_OFFSET      = 7548,
+        RHAGMAKAH_DIALOGUE_OFFSET     = 7552,
         EXCALIACE_START               = 7544, -- Such a lot of trouble for one little corsair... Shall we be on our way?
         EXCALIACE_END1                = 7545, -- Yeah, I got it. Stay here and keep quiet.
         EXCALIACE_END2                = 7546, -- Hey... It was a short trip, but nothing is ever dull around you, huh?

@@ -70,7 +70,10 @@ xi.instance.lookup =
         { 5600, { 143, 79, -6, 0, 99, 3, 0 }, { 143, 4 }, { 147, 3 } }, -- Shades of Vengeance (TOAU31)
         { 5601, { 143, 31, -4, 0, 70, 0, 1 }, { 143, 4 }, { 147, 0 } }, -- Assault: Seagull Grounded
         -- Assault: Requiem
-        -- Assault: Saving Private Ryaaf
+        -- Packet EventView SHA-256 0d2ee8444efd6448c1d81dc01204d056a2fb3ce262ccdc961682e8737f64ece4
+        -- binds event 143 and option 4;
+        -- party-member event 147 remains the standard Periqia baseline.
+        { 5603, { 143, 33, -4, 0, 70, 3, 1, 3, 3871 }, { 143, 4 }, { 147, 0 } }, -- Assault: Saving Private Ryaaf
         -- Assault: Shooting Down the Baron
         -- Assault: Stop the Bloodshed
         -- Assault: Defuse the Threat
