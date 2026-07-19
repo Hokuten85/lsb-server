@@ -34,9 +34,9 @@ xi.assault.lamiaNo13.applyCharm = function(target, lamia)
     end
 
     target:disengage()
-    target:setAllegiance(0)
-    target:setLocalVar('LamiaNo13Charmed', 1)
     target:delStatusEffect(xi.effect.CHARM_II)
+    target:setAllegiance(xi.allegiance.MOB)
+    target:setLocalVar('LamiaNo13Charmed', 1)
     target:addStatusEffect(xi.effect.CHARM_II, { duration = 1800, origin = lamia })
     return true
 end
@@ -51,7 +51,7 @@ xi.assault.lamiaNo13.tryRemoveCharm = function(target)
 
     target:delStatusEffect(xi.effect.CHARM_II)
     target:setLocalVar('LamiaNo13Charmed', 0)
-    target:setAllegiance(1)
+    target:setAllegiance(xi.allegiance.PLAYER)
     target:disengage()
 
     local lamia = GetMobByID(lamiaId, target:getInstance())
@@ -155,7 +155,7 @@ function content:onInstanceCreated(instance)
             if fallenNpc and fallenNpc:isAlive() then
                 fallenNpc:delStatusEffect(xi.effect.CHARM_II)
                 fallenNpc:setLocalVar('LamiaNo13Charmed', 0)
-                fallenNpc:setAllegiance(1)
+                fallenNpc:setAllegiance(xi.allegiance.PLAYER)
                 fallenNpc:disengage()
             end
         end
