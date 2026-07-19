@@ -59,7 +59,53 @@ def atomic_bytes(path: Path, data: bytes) -> None:
 
 
 def atomic_copy(source: Path, destination: Path) -> None:
-    atomic_bytes(destination, source.read_bytes())
+    """Atomically copy file contents and filesystem metadata."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(prefix=f".{destination.name}.", dir=destination.parent)
+    os.close(fd)
+    try:
+        shutil.copy2(source, temp_name)
+        with open(temp_name, "r+b") as stream:
+            os.fsync(stream.fileno())
+        os.replace(temp_name, destination)
+    except BaseException:
+        try:
+            os.unlink(temp_name)
+        except FileNotFoundError:
+            pass
+        raise
+
+
+def missing_parent_directories(root: Path, destinations: list[Path]) -> list[str]:
+    """Return destination parents the installer will create, deepest first."""
+    missing: set[Path] = set()
+    for destination in destinations:
+        parent = destination.parent
+        while parent != root:
+            try:
+                relative = parent.relative_to(root)
+            except ValueError as exc:
+                raise RouterError(f"destination escapes client root: {destination}") from exc
+            if not parent.exists():
+                missing.add(relative)
+            parent = parent.parent
+    return [path.as_posix() for path in sorted(missing, key=lambda item: len(item.parts), reverse=True)]
+
+
+def prune_created_directories(root: Path, relative_paths: list[str]) -> None:
+    """Remove only installer-created directories, and only while they are empty."""
+    for relative_path in sorted(relative_paths, key=lambda item: len(Path(item).parts), reverse=True):
+        relative = Path(relative_path)
+        if not relative_path or relative.is_absolute() or ".." in relative.parts:
+            raise RouterError(f"unsafe created-directory record: {relative_path!r}")
+        directory = root / relative
+        try:
+            directory.rmdir()
+        except FileNotFoundError:
+            pass
+        except OSError:
+            # A user/updater-created file makes the directory no longer ours to remove.
+            pass
 
 
 def validate_manifest(manifest: dict[str, Any]) -> None:
@@ -232,11 +278,14 @@ def install(root: Path, pack_root: Path, manifest: dict[str, Any]) -> str:
 
     transaction.mkdir(parents=False)
     backups = transaction / "backups"
+    destinations = [root / name for name in TABLES]
+    destinations.extend(root / Path(asset["destination"]) for asset, _ in sources)
     record: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "manifest_name": manifest["name"],
         "source_commit": manifest["source"]["commit"],
         "profile": manifest["routing"]["profile"],
+        "created_directories": missing_parent_directories(root, destinations),
         "installed_files": [],
     }
     writes: list[tuple[Path, bytes]] = [(root / name, data) for name, data in tables.items()]
@@ -269,6 +318,7 @@ def install(root: Path, pack_root: Path, manifest: dict[str, Any]) -> str:
                 atomic_copy(transaction / backup_rel, destination)
             elif not item["original_existed"]:
                 destination.unlink(missing_ok=True)
+        prune_created_directories(root, record["created_directories"])
         shutil.rmtree(transaction, ignore_errors=True)
         raise
     return f"installed profile {manifest['routing']['profile']} with {len(sources)} verified assets"
@@ -327,11 +377,14 @@ def refresh(root: Path, pack_root: Path, manifest: dict[str, Any], *, adopt_curr
 
     transaction.mkdir(parents=False)
     backups = transaction / "backups"
+    new_directories = missing_parent_directories(root, [destination for destination, _ in writes])
+    created_directories = list(dict.fromkeys(old_record.get("created_directories", []) + new_directories))
     new_record: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "manifest_name": manifest["name"],
         "source_commit": manifest["source"]["commit"],
         "profile": manifest["routing"]["profile"],
+        "created_directories": created_directories,
         "installed_files": [],
     }
     current_values: list[tuple[Path, bytes | None]] = []
@@ -370,6 +423,7 @@ def refresh(root: Path, pack_root: Path, manifest: dict[str, Any], *, adopt_curr
                     backup = backups / Path(relative)
                     backup.parent.mkdir(parents=True, exist_ok=True)
                     atomic_bytes(backup, baseline)
+                    shutil.copystat(destination, backup, follow_symlinks=False)
                     backup_rel = backup.relative_to(transaction).as_posix()
             else:
                 original_existed = old_item["original_existed"]
@@ -407,6 +461,7 @@ def refresh(root: Path, pack_root: Path, manifest: dict[str, Any], *, adopt_curr
                 destination.unlink(missing_ok=True)
             else:
                 atomic_bytes(destination, current)
+        prune_created_directories(root, new_directories)
         shutil.rmtree(transaction, ignore_errors=True)
         if previous_state.exists() and not state_dir.exists():
             os.replace(previous_state, state_dir)
@@ -438,6 +493,7 @@ def uninstall(root: Path) -> str:
             atomic_copy(backup, destination)
         else:
             destination.unlink()
+    prune_created_directories(root, record.get("created_directories", []))
     shutil.rmtree(state_dir)
     return "uninstalled and restored original client files"
 

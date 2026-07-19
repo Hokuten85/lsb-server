@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import os
 import sys
 import tempfile
 import unittest
@@ -76,6 +77,13 @@ class RouterTest(unittest.TestCase):
         retail = self.root / "ROM/1/2.DAT"
         retail.parent.mkdir(parents=True)
         retail.write_bytes(b"retail original")
+        requested_times = {
+            path: 1_700_000_000_000_000_000 + offset
+            for offset, path in enumerate((self.root / "VTABLE.DAT", self.root / "FTABLE.DAT", retail))
+        }
+        for path, timestamp in requested_times.items():
+            os.utime(path, ns=(timestamp, timestamp))
+        original_times = {path: path.stat().st_mtime_ns for path in requested_times}
 
         result = router.install(self.root, self.pack, self.manifest)
         self.assertIn("installed profile 400", result)
@@ -93,7 +101,11 @@ class RouterTest(unittest.TestCase):
         self.assertEqual((self.root / "VTABLE.DAT").read_bytes(), self.original_vtable)
         self.assertEqual((self.root / "FTABLE.DAT").read_bytes(), self.original_ftable)
         self.assertEqual(retail.read_bytes(), b"retail original")
+        for path, timestamp in original_times.items():
+            self.assertEqual(path.stat().st_mtime_ns, timestamp)
         self.assertFalse((self.root / "ROM255/1/1.DAT").exists())
+        self.assertFalse((self.root / "ROM255").exists())
+        self.assertTrue((self.root / "ROM").is_dir())
         self.assertFalse((self.root / router.STATE_NAME).exists())
 
     def test_refuses_occupied_table_slot_without_writing(self) -> None:
@@ -104,6 +116,17 @@ class RouterTest(unittest.TestCase):
             router.install(self.root, self.pack, self.manifest)
         self.assertFalse((self.root / router.STATE_NAME).exists())
         self.assertFalse((self.root / "ROM255/1/1.DAT").exists())
+
+    def test_uninstall_preserves_preexisting_asset_directories(self) -> None:
+        preexisting = self.root / "ROM255/1"
+        preexisting.mkdir(parents=True)
+
+        router.install(self.root, self.pack, self.manifest)
+        router.uninstall(self.root)
+
+        self.assertTrue(preexisting.is_dir())
+        self.assertFalse((preexisting / "1.DAT").exists())
+        self.assertFalse((preexisting / "2.DAT").exists())
 
     def test_refuses_malformed_table_size_relationship(self) -> None:
         (self.root / "FTABLE.DAT").write_bytes(self.original_ftable + b"extra")
