@@ -502,6 +502,48 @@ INSERT INTO `instance_entities` VALUES (6601,17047871);
 INSERT INTO `instance_entities` VALUES (6601,17047875);
 INSERT INTO `instance_entities` VALUES (6601,17047876);
 
+-- Breaking Morale
+-- PacketViewer incoming entity updates bind the 18 mobile actors, eight supply
+-- crates, Viscous Liquid, Quhaaja, completion actors, and these six map doors.
+-- mobs
+INSERT INTO `instance_entities` VALUES (6603,17047610);
+INSERT INTO `instance_entities` VALUES (6603,17047611);
+INSERT INTO `instance_entities` VALUES (6603,17047612);
+INSERT INTO `instance_entities` VALUES (6603,17047613);
+INSERT INTO `instance_entities` VALUES (6603,17047614);
+INSERT INTO `instance_entities` VALUES (6603,17047615);
+INSERT INTO `instance_entities` VALUES (6603,17047616);
+INSERT INTO `instance_entities` VALUES (6603,17047617);
+INSERT INTO `instance_entities` VALUES (6603,17047618);
+INSERT INTO `instance_entities` VALUES (6603,17047619);
+INSERT INTO `instance_entities` VALUES (6603,17047620);
+INSERT INTO `instance_entities` VALUES (6603,17047621);
+INSERT INTO `instance_entities` VALUES (6603,17047622);
+INSERT INTO `instance_entities` VALUES (6603,17047623);
+INSERT INTO `instance_entities` VALUES (6603,17047624);
+INSERT INTO `instance_entities` VALUES (6603,17047625);
+INSERT INTO `instance_entities` VALUES (6603,17047626);
+INSERT INTO `instance_entities` VALUES (6603,17047627);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6603,17047808);
+INSERT INTO `instance_entities` VALUES (6603,17047809);
+INSERT INTO `instance_entities` VALUES (6603,17047812);
+INSERT INTO `instance_entities` VALUES (6603,17047813);
+INSERT INTO `instance_entities` VALUES (6603,17047814);
+INSERT INTO `instance_entities` VALUES (6603,17047815);
+INSERT INTO `instance_entities` VALUES (6603,17047816);
+INSERT INTO `instance_entities` VALUES (6603,17047817);
+INSERT INTO `instance_entities` VALUES (6603,17047818);
+INSERT INTO `instance_entities` VALUES (6603,17047819);
+INSERT INTO `instance_entities` VALUES (6603,17047820);
+INSERT INTO `instance_entities` VALUES (6603,17047821);
+INSERT INTO `instance_entities` VALUES (6603,17047871);
+INSERT INTO `instance_entities` VALUES (6603,17047872);
+INSERT INTO `instance_entities` VALUES (6603,17047908);
+INSERT INTO `instance_entities` VALUES (6603,17047909);
+INSERT INTO `instance_entities` VALUES (6603,17047910);
+INSERT INTO `instance_entities` VALUES (6603,17047911);
+
 -- ------------------------------------------------------------
 -- Leujaoam Sanctum (Zone 69)
 -- ------------------------------------------------------------

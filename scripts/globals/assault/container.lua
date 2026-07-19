@@ -50,6 +50,8 @@ end
 --  - ancientBoxPos:    (optional) { x, y, z, rot } position of the Ancient Lockbox NPC on completion
 --  - requiredProgress: (optional) Progress value at which the instance auto-completes
 --  - basePoints:       (optional) Base assault points before bonuses and penalties
+--  - calculateBasePoints: (optional) function(content, instance, partySize) returning
+--                       a run-dependent base before the standard party-size reduction
 --  - pointsByPartySize:(optional) Exact base-point schedule keyed by party size (1-6)
 --  - mobs:             (optional) { { baseID = id, offset = n } } - spawns mobs from baseID to baseID+offset
 --  - npcs:             (optional) Same format as mobs; sets animation to NORMAL on instance creation
@@ -417,15 +419,23 @@ local function awardCompletionPoints(player, instance)
         return
     end
 
-    local assaultID  = player:getCurrentAssault()
-    local content    = xi.assault.contents[assaultID]
+    local assaultID = player:getCurrentAssault()
+    local content   = xi.assault.contents[assaultID]
+    local chars     = instance:getChars()
+    local partySize = math.min(math.max(#chars, 1), 6)
+
+    -- Breaking Morale's full retail capture awarded 933 base AP after two of
+    -- eight supplies were delivered by a three-person party.  This hook lets
+    -- content derive that run-specific base without changing static Assaults.
     local basePoints = content and content.basePoints
+    if content and content.calculateBasePoints then
+        basePoints = content:calculateBasePoints(instance, partySize)
+    end
+
     if not basePoints then
         return
     end
 
-    local chars          = instance:getChars()
-    local partySize      = math.min(math.max(#chars, 1), 6)
     local playerPointMod = math.max((#chars - 3) * 0.1, 0)
     local pointsArea     = xi.assault.missionToArea[assaultID]
     local zoneText       = zones[instance:getZone():getID()].text

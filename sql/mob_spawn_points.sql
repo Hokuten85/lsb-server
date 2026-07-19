@@ -15813,24 +15813,28 @@ INSERT INTO `mob_spawn_points` VALUES (17047608,0,'Mamool_Ja_Trainee','Mamool Ja
 INSERT INTO `mob_spawn_points` VALUES (17047609,0,'Mamool_Jas_Lizard','Mamool Ja\'s Lizard',3,70,70,1.000,1.000,1.000,0,NULL,NULL);
 
 -- breaking morale
-INSERT INTO `mob_spawn_points` VALUES (17047610,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047611,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047612,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047613,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047614,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047615,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047616,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047617,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047618,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047619,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047620,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047621,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047622,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047623,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047624,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047625,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047626,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047627,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
+-- Breaking Morale actor levels are direct incoming 0x00E observations.  These
+-- coordinates are first-seen roaming samples from the complete run and are used
+-- only as valid-area playable anchors; they are NOT claims about retail spawn
+-- homes.  Exact respawn homes/alternate homes remain capture leads.
+INSERT INTO `mob_spawn_points` VALUES (17047610,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,33.847,2.380,-199.550,53,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047611,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,46.130,2.188,-194.153,172,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047612,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,48.964,2.368,-211.733,8,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047613,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,-15.723,2.210,-220.545,135,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047614,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,-38.415,2.301,-207.307,217,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047615,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-39.908,2.337,-222.390,26,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047616,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-41.095,2.344,-209.762,82,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047617,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,1.019,2.374,-184.908,231,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047618,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,2.149,2.414,-285.746,241,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047619,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,6.153,2.337,-282.017,214,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047620,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-17.734,2.532,-289.756,237,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047621,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,-45.783,2.498,-245.851,5,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047622,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-57.973,2.422,-238.512,90,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047623,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,23.986,-5.473,-262.926,46,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047624,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,21.216,-5.334,-209.449,142,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047625,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-11.343,-5.341,-258.665,79,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047626,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-64.384,-5.464,-263.981,47,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047627,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-61.708,-5.492,-213.725,10,NULL,NULL);
 
 -- the double agent
 -- IDs 17047628 to 17047653 (Qiqirn Spy) are NPCs

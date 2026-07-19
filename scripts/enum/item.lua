@@ -78,6 +78,9 @@ xi.item =
     EARTHEN_FLOWERPOT                   = 218,
     CERAMIC_FLOWERPOT                   = 219,
     WOODEN_FLOWERPOT                    = 220,
+    -- Breaking Morale PacketViewer 0x020/0x02A directly identifies temporary
+    -- item 222 as the Fighting Fish Tank awarded by Supplies Crate 17047813.
+    FIGHTING_FISH_TANK                  = 222,
     HUME_M_MANNEQUIN                    = 256,
     HUME_F_MANNEQUIN                    = 257,
     ELVAAN_M_MANNEQUIN                  = 258,

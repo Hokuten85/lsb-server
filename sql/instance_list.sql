@@ -106,7 +106,9 @@ INSERT INTO `instance_list` VALUES (6306,'wamoura_farm_raid',63,61,NULL,30,540.9
 INSERT INTO `instance_list` VALUES (6600,'imperial_agent_rescue',66,52,NULL,30,-20.000,2.276,-405.000,63,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (6601,'preemptive_strike',66,52,NULL,30,-60.350,-5.000,27.670,46,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6602,'sagelord_elimination',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6603,'breaking_morale',66,52,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+-- PacketViewer incoming 0x00A binds the Breaking Morale entry position and
+-- rotation; the Runic Seal event independently binds the 15-minute limit.
+INSERT INTO `instance_list` VALUES (6603,'breaking_morale',66,52,NULL,15,19.000,2.024,-136.000,66,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6604,'the_double_agent',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6605,'imperial_treasure_retrieval',66,52,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6606,'blitzkrieg',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
