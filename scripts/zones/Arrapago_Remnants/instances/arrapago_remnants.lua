@@ -28,6 +28,20 @@ instanceObject.onInstanceCreated = function(instance)
         end
     end
 
+    -- Packet evidence artifact SHA256:
+    -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+    -- Reset the reusable pool through this instance so simultaneous Salvage
+    -- runs cannot share contents or visibility.  Only the entrance cell crate
+    -- starts visible; crate spawn eligibility remains an unresolved lead.
+    xi.salvage.resetTempBoxesForInstance(instance, xi.zone.ARRAPAGO_REMNANTS)
+
+    local initialCrate = GetNPCByID(ID.npc.INITIAL_ARMOURY_CRATE, instance)
+    if initialCrate then
+        initialCrate:resetLocalVars()
+        initialCrate:setAnimationSub(8)
+        initialCrate:setStatus(xi.status.NORMAL)
+    end
+
     instance:setStage(1)
     instance:setProgress(0)
 end
