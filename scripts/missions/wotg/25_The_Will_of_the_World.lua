@@ -8,6 +8,9 @@
 
 local mission = Mission:new(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_WILL_OF_THE_WORLD)
 
+-- TODO(retail): Identify event-149 work1's dynamic source with another character capture. Also
+-- confirm title 616 through a post-event status refresh; both permanent wikis list it, but the
+-- captured run emitted no 0x061 packet, so adding the title would currently contradict packets.
 mission.reward =
 {
     nextMission = { xi.mission.log_id.WOTG, xi.mission.id.wotg.FATE_IN_HAZE },

@@ -8,6 +8,8 @@
 
 local mission = Mission:new(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_HAWK_IN_REPOSE)
 
+-- TODO(retail): Repeat event 503 with a different character/race/allegiance to determine which
+-- unusual work values are dynamic before generalizing beyond the one exact captured tuple.
 mission.reward =
 {
     nextMission = { xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_BATTLE_OF_XARCABARD },
