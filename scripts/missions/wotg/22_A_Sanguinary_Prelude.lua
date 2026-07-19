@@ -17,17 +17,16 @@ mission.sections =
         [xi.zone.BEAUCEDINE_GLACIER_S] =
         {
             onZoneIn = function(player, prevZone)
-                -- Retail capture WOTG 22/Raguza: completed bit 21 and current mission 22
-                -- arrived during zone initialization; Aroma bug arrived only after the
-                -- player's event-17 finish packet. Keep advancement and reward in two phases.
-                mission:setVar(player, 'RewardPending', 1)
-                if player:advanceMission(mission.areaId, mission.missionId, xi.mission.id.wotg.DUNGEONS_AND_DANCERS) then
-                    return 17
-                end
+                return 17
+            end,
 
-                -- Fail closed: do not start the event or leave a reward token when the
-                -- validated atomic transition rejected the player's mission state.
-                mission:setVar(player, 'RewardPending', 0)
+            afterZoneIn = function(player)
+                -- Retail WOTG 22/Raguza normalized SHA a7ff3f8279fe1b259b1a26558b4b625e003ce552734522bbc7b6e0f3656a331a:
+                -- event 17 started first, then current mission 22 and completed bit 21 arrived
+                -- four seconds later. Aroma bug arrived only after event finish.
+                if player:advanceMission(mission.areaId, mission.missionId, xi.mission.id.wotg.DUNGEONS_AND_DANCERS) then
+                    mission:setVar(player, 'RewardPending', 1)
+                end
             end,
         },
     },

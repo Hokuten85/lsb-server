@@ -25,14 +25,25 @@ mission.sections =
             ['Raustigne'] =
             {
                 onTrigger = function(player, npc)
-                    return mission:progressEvent(149, player:getCampaignAllegiance(), 5, 2964, 0, 0, 0, 1, 4095)
-                end,
-            },
-
-            onEventFinish =
-            {
-                [149] = function(player, csid, option, npc)
-                    mission:complete(player)
+                    -- Retail packet SHA 20cf1a054b1e807c4d4c4de1d0e6b7970581167aa9139c8dc7c4cd6a9b6fcd59,
+                    -- observations 1221-1223: event 149 precedes current mission 25 and completed
+                    -- bit 24 in one sync. Current DAT reads work0 and work2; work1's dynamic
+                    -- source is unresolved, so retain neutral zero rather than fossilizing one run.
+                    return mission:progressEvent(
+                        149,
+                        player:getCampaignAllegiance(),
+                        0,
+                        1,
+                        5,
+                        0,
+                        0,
+                        0,
+                        0):afterStart(function(eventPlayer)
+                            eventPlayer:advanceMission(
+                                mission.areaId,
+                                mission.missionId,
+                                xi.mission.id.wotg.FATE_IN_HAZE)
+                        end)
                 end,
             },
         },

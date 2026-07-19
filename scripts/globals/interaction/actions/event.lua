@@ -6,6 +6,7 @@ require('scripts/globals/interaction/actions/action')
 ---@class TEvent : TAction
 ---@field id integer
 ---@field options integer[]|table[]
+---@field afterStartCallback fun(player: CBaseEntity, targetEntity: CBaseEntity?)?
 Event = Action:new(Action.Type.Event)
 
 ---@param eventId integer
@@ -33,7 +34,20 @@ function Event:perform(player, targetEntity)
         player:startEvent(self.id, unpack(self.options))
     end
 
+    if self.afterStartCallback then
+        self.afterStartCallback(player, targetEntity)
+    end
+
     return self.returnValue
+end
+
+-- Runs after the event-start packet has been queued.  This is intentionally distinct from
+-- onEventFinish for retail flows that publish persistent state during a long cutscene.
+---@param callback fun(player: CBaseEntity, targetEntity: CBaseEntity?)
+---@return TEvent
+function Event:afterStart(callback)
+    self.afterStartCallback = callback
+    return self
 end
 
 ---@return TEvent

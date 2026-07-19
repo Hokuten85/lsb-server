@@ -538,6 +538,120 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- The Will of the World packet source SHA-256:
+    -- 20cf1a054b1e807c4d4c4de1d0e6b7970581167aa9139c8dc7c4cd6a9b6fcd59;
+    -- normalized observation SHA-256:
+    -- 0d13c54f745e21347eaf48190f47531adbebebf8f200a47184220aa990fa5d98.
+    describe('25 - The Will of the World', function()
+        local function readUInt16(packet, offset)
+            return packet.data[offset] + packet.data[offset + 1] * 0x100
+        end
+
+        local function readUInt32(packet, offset)
+            return
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+        end
+
+        it('starts event 149 before advancing and leaves finish idempotent', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_WILL_OF_THE_WORLD)
+            player:setCampaignAllegiance(2)
+            player:gotoZone(xi.zone.SOUTHERN_SAN_DORIA_S)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Raustigne')
+
+            local relevant = {}
+            local titlePackets = 0
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 or packet.type == 0x056 then
+                    table.insert(relevant, packet)
+                elseif packet.type == 0x061 then
+                    titlePackets = titlePackets + 1
+                end
+            end
+
+            assert(#relevant == 3)
+            assert(relevant[1].type == 0x034)
+            local expected = { 2, 0, 1, 5, 0, 0, 0, 0 }
+            for index, value in ipairs(expected) do
+                assert(readUInt32(relevant[1], 8 + (index - 1) * 4) == value)
+            end
+
+            assert(readUInt16(relevant[2], 36) == 0x0080)
+            assert(readUInt32(relevant[2], 28) == xi.mission.id.wotg.FATE_IN_HAZE)
+            assert(readUInt16(relevant[3], 36) == 0x00D8)
+            assert(bit.band(readUInt32(relevant[3], 12), bit.lshift(1, 24)) ~= 0)
+            assert(titlePackets == 0)
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_WILL_OF_THE_WORLD)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.FATE_IN_HAZE)
+
+            player.packets:clear()
+            player.events:finish(149, 0)
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                assert(packet.type ~= 0x056)
+                assert(packet.type ~= 0x061)
+            end
+        end)
+    end)
+
+    -- The Scent of Battle packet source SHA-256:
+    -- 2ddfe1d00ba5e492edc85e78c4bfed7fc3f2812b4519713d8d9f3a54f75728ed;
+    -- normalized observation SHA-256:
+    -- 1117c97107d0110eab7bb4d50832667c069164d6958356d1ff52f6f7f7c8b74d.
+    describe('27 - The Scent of Battle', function()
+        local function readUInt16(packet, offset)
+            return packet.data[offset] + packet.data[offset + 1] * 0x100
+        end
+
+        local function readUInt32(packet, offset)
+            return
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+        end
+
+        it('uses the captured gate tuple and advances before event finish', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_SCENT_OF_BATTLE)
+            player:gotoZone(xi.zone.SAUROMUGUE_CHAMPAIGN_S)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Bulwark_Gate')
+
+            local relevant = {}
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 or packet.type == 0x056 then
+                    table.insert(relevant, packet)
+                end
+            end
+
+            assert(#relevant == 3)
+            assert(relevant[1].type == 0x034)
+            local expected = { 98, 23, 2963, 0, 0, 0, 0, 0 }
+            for index, value in ipairs(expected) do
+                assert(readUInt32(relevant[1], 8 + (index - 1) * 4) == value)
+            end
+
+            assert(readUInt16(relevant[2], 36) == 0x0080)
+            assert(readUInt32(relevant[2], 28) == xi.mission.id.wotg.ANOTHER_WORLD)
+            assert(readUInt16(relevant[3], 36) == 0x00D8)
+            assert(bit.band(readUInt32(relevant[3], 12), bit.lshift(1, 26)) ~= 0)
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_SCENT_OF_BATTLE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.ANOTHER_WORLD)
+
+            player.packets:clear()
+            player.events:finish(9, 0)
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                assert(packet.type ~= 0x056)
+            end
+        end)
+    end)
+
     -- The Battle of Xarcabard is a two-cutscene mission per permanent BG Wiki
     -- revision 667260.  Retail 0x034 observation 3784 in normalized packet SHA
     -- aa87a3a4cadb6ed9ff6a51deff9457cf38755997cb5da97e079b0fe7a7b17abc
