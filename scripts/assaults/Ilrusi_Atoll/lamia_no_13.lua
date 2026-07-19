@@ -74,14 +74,25 @@ local content = InstanceAssault:new(
     -- H-8 from BG Wiki; InstanceAssault uses zero-based letter coordinates.
     releasePos       = { x = 7, z = 8 },
 
+    -- Packet-direct positions from run 2 observations 2348 (Rune) and 2355
+    -- (Lockbox), normalized from 0x00E's legacy X/Z/Y wire axes to LSB X/Y/Z.
+    -- Source raw SHA-256 d874689c881d88d03b51ae2c08ad8181350b718fface455663b9817cfc133a81;
+    -- normalized SHA-256 d313d06e3dabedd45148f915c27dc141dd9b6e42c279bdf414196de86a4071e8.
+    -- These override the unrelated generic SQL positions.
+    runeOfReleasePos = { x = 60.000, y = -3.978, z = -145.000, rot = 64 },
+    ancientBoxPos    = { x = 63.000, y = -3.927, z = -144.999, rot = 64 },
+
     suggestedLevel   = 70,
     basePoints       = 1200,
 
     entranceParams   =
     {
         instanceID   = xi.assault.instance.LAMIA_NO_13,
-        -- Incoming event 222 parameters observed immediately before both zone-55 runs.
-        entryEvent   = { 222, 4, 295, 595, 70, 4, 1, 627210, 2063 },
+        -- Event 222's seventh numeric field varied (627210/647460) between two
+        -- runs by the same player, so it is an allocation/session value rather
+        -- than a Lamia constant.  Zero is the conservative client default until
+        -- its construction rule is decoded; never freeze a captured token here.
+        entryEvent   = { 222, 4, 295, 595, 70, 4, 1, 0, 2063 },
         confirmEvent = { 222, 4 },
         -- TODO: Confirm party-member event 227 and option 0 with a multi-client
         -- capture; the two evidence runs only bind the commander's event 222 flow.
@@ -96,9 +107,10 @@ content.mobs =
 
 content.loot =
 {
-    -- The capture did not expose the appraisal category reliably.  These four
-    -- equal provisional weights are the BG Wiki-listed categories and must be
-    -- replaced by the accumulating probability ledger when enough runs exist.
+    -- BG Wiki oldid 718228 establishes these four appraisal categories, but
+    -- neither it nor the two captures establishes their relative rates.  Equal
+    -- provisional weights keep the lockbox playable and are an explicit lead,
+    -- not a packet-derived probability claim.
     appraisalReward =
     {
         {
@@ -109,15 +121,38 @@ content.loot =
         },
     },
 
-    -- One opened lockbox emitted these three ordered item slots (4119, 4173,
-    -- 13688).  Keep the initial pass deterministic and evidence-exact.
-    -- TODO: Replace each deterministic slot with a condition-aware probability
-    -- table after independently initiated runs observe alternate outcomes.
+    -- Run 1 proves that at least three ordinary treasure slots can be emitted
+    -- (4119, 4173, 13688).  BG Wiki oldid 718228 supplies the four-item candidate
+    -- set, but no source establishes slot-specific weights.  Use three identical
+    -- provisional groups with an explicit no-drop outcome instead of turning
+    -- the one captured result into three guaranteed drops.  Run 2's item 4101
+    -- occurred 620 observations before completion and is Lamia's Water Crystal
+    -- mob drop, not an Ancient Lockbox candidate.
+    -- TODO: Replace these best-guess groups with condition-aware probabilities
+    -- from the accumulating post-completion treasure ledger.
     bonusLoot =
     {
-        { { itemId = xi.item.HI_POTION_P3,   weight = 10000 } },
-        { { itemId = xi.item.HI_RERAISER,    weight = 10000 } },
-        { { itemId = xi.item.HI_POTION_TANK, weight = 10000 } },
+        {
+            { itemId = xi.item.HI_ETHER_TANK,  weight = 2000 },
+            { itemId = xi.item.HI_POTION_P3,   weight = 2000 },
+            { itemId = xi.item.HI_POTION_TANK, weight = 2000 },
+            { itemId = xi.item.HI_RERAISER,    weight = 2000 },
+            { itemId = xi.item.NONE,           weight = 2000 },
+        },
+        {
+            { itemId = xi.item.HI_ETHER_TANK,  weight = 2000 },
+            { itemId = xi.item.HI_POTION_P3,   weight = 2000 },
+            { itemId = xi.item.HI_POTION_TANK, weight = 2000 },
+            { itemId = xi.item.HI_RERAISER,    weight = 2000 },
+            { itemId = xi.item.NONE,           weight = 2000 },
+        },
+        {
+            { itemId = xi.item.HI_ETHER_TANK,  weight = 2000 },
+            { itemId = xi.item.HI_POTION_P3,   weight = 2000 },
+            { itemId = xi.item.HI_POTION_TANK, weight = 2000 },
+            { itemId = xi.item.HI_RERAISER,    weight = 2000 },
+            { itemId = xi.item.NONE,           weight = 2000 },
+        },
     },
 }
 
