@@ -59,11 +59,16 @@ mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
         SpawnMob(mobID + 1, mobInstance)
     end)
 
-    -- The same run retains the old Campa actor, then changes its low entity
-    -- flags from 0x01 to 0x07 at +13 seconds rather than despawning it when the
-    -- child appears.  xi.status.INVISIBLE produces the server-side hidden state.
+    -- The same run retains the old Campa actor, then changes byte 0x20 of its
+    -- 0x00E entity update from status 1 to the otherwise-undocumented status 7
+    -- at +13 seconds.  Its adjacent flags change from 0x00000081 to 0x00000881;
+    -- LSB's 0x800 entity flag is UNTARGETABLE, so express that observed client
+    -- behavior through entity state instead of manufacturing a packet byte.
+    -- Keep status 7 opaque: it is not xi.status.INVISIBLE (3), and the capture
+    -- does not establish broader status-7 semantics.
     mob:timer(13000, function(mobArg)
-        mobArg:setStatus(xi.status.INVISIBLE)
+        mobArg:setUntargetable(true)
+        mobArg:setStatus(xi.status.STATUS_7)
     end)
 
     -- Its first explicit despawn is observed at +229 seconds.  Instance mobs do

@@ -50,6 +50,7 @@ end
 --  - ancientBoxPos:    (optional) { x, y, z, rot } position of the Ancient Lockbox NPC on completion
 --  - requiredProgress: (optional) Progress value at which the instance auto-completes
 --  - basePoints:       (optional) Base assault points before bonuses and penalties
+--  - pointsByPartySize:(optional) Exact base-point schedule keyed by party size (1-6)
 --  - mobs:             (optional) { { baseID = id, offset = n } } - spawns mobs from baseID to baseID+offset
 --  - npcs:             (optional) Same format as mobs; sets animation to NORMAL on instance creation
 --  - wallNPCs:         (optional) { npcID, ... } - NPCs set to OPEN_DOOR animation on instance creation
@@ -423,11 +424,17 @@ local function awardCompletionPoints(player, instance)
         return
     end
 
-    local chars               = instance:getChars()
-    local playerPointMod      = math.max((#chars - 3) * 0.1, 0)
-    local basePointsForMember = basePoints - (basePoints * playerPointMod) -- Base points before per-member bonuses
-    local pointsArea          = xi.assault.missionToArea[assaultID]
-    local zoneText            = zones[instance:getZone():getID()].text
+    local chars          = instance:getChars()
+    local partySize      = math.min(math.max(#chars, 1), 6)
+    local playerPointMod = math.max((#chars - 3) * 0.1, 0)
+    local pointsArea     = xi.assault.missionToArea[assaultID]
+    local zoneText       = zones[instance:getZone():getID()].text
+
+    -- Some retail schedules do not equal a floored 10-percent reduction.  A
+    -- content-local exact table preserves those observed/wiki values without
+    -- changing the established approximation for every other Assault.
+    local basePointsForMember = content.pointsByPartySize and content.pointsByPartySize[partySize] or
+        basePoints - (basePoints * playerPointMod)
 
     for _, member in pairs(chars) do
         if member:getLocalVar('AssaultPointsAwarded') == 0 then

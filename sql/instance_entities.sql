@@ -327,22 +327,32 @@ INSERT INTO `instance_entities` VALUES (6302,17035519);
 INSERT INTO `instance_entities` VALUES (6302,17035522);
 
 -- Wamoura Farm Raid
--- mobs
+-- 17 initial Campa plus their four dormant Eclosion replacements.  Audit artifact
+-- SHA-256 21d26ebbad3037e2ce5b52562b8df4b34895b09ac287e5a96a29c06de56dc305
+-- binds 63->64; DB adjacency/mixin semantics identify 65->66, 74->75 and 78->79.
+-- The child substitutes for its parent and never adds another objective.
 INSERT INTO `instance_entities` VALUES (6306,17035359);
 INSERT INTO `instance_entities` VALUES (6306,17035360);
 INSERT INTO `instance_entities` VALUES (6306,17035361);
 INSERT INTO `instance_entities` VALUES (6306,17035362);
 INSERT INTO `instance_entities` VALUES (6306,17035363);
+INSERT INTO `instance_entities` VALUES (6306,17035364); -- Eclosion child of 17035363
 INSERT INTO `instance_entities` VALUES (6306,17035365);
+INSERT INTO `instance_entities` VALUES (6306,17035366); -- Eclosion child of 17035365
 INSERT INTO `instance_entities` VALUES (6306,17035367);
 INSERT INTO `instance_entities` VALUES (6306,17035368);
 INSERT INTO `instance_entities` VALUES (6306,17035369);
 INSERT INTO `instance_entities` VALUES (6306,17035370);
 INSERT INTO `instance_entities` VALUES (6306,17035371);
 INSERT INTO `instance_entities` VALUES (6306,17035372);
+INSERT INTO `instance_entities` VALUES (6306,17035373);
+INSERT INTO `instance_entities` VALUES (6306,17035374);
+INSERT INTO `instance_entities` VALUES (6306,17035375); -- Eclosion child of 17035374
 INSERT INTO `instance_entities` VALUES (6306,17035376);
 INSERT INTO `instance_entities` VALUES (6306,17035377);
 INSERT INTO `instance_entities` VALUES (6306,17035378);
+INSERT INTO `instance_entities` VALUES (6306,17035379); -- Eclosion child of 17035378
+-- completion and map actors
 INSERT INTO `instance_entities` VALUES (6306,17035478);
 INSERT INTO `instance_entities` VALUES (6306,17035479);
 INSERT INTO `instance_entities` VALUES (6306,17035509);

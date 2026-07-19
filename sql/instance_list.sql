@@ -90,7 +90,10 @@ INSERT INTO `instance_list` VALUES (6302,'troll_fugitives',63,61,NULL,30,-459.91
 -- INSERT INTO `instance_list` VALUES (6303,'evade_and_escape',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6304,'siegemaster_assassination',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6305,'apkallu_breeding',63,61,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6306,'wamoura_farm_raid',63,61,30,540.977,-39.976,220.919,128,NULL,NULL,NULL,NULL);
+-- Wamoura Farm Raid: BG Wiki oldid 718265 establishes the level-70, 30-minute
+-- playable baseline.  The historical capture begins after entry, so this dormant
+-- LSB start position/rotation remains a mechanically tracked recapture lead.
+INSERT INTO `instance_list` VALUES (6306,'wamoura_farm_raid',63,61,NULL,30,540.977,-39.976,220.919,128,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6307,'egg_conservation',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6308,'operation:black_pearl',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6309,'better_than_one',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);

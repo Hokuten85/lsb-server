@@ -15090,9 +15090,13 @@ INSERT INTO `mob_spawn_points` VALUES (17035360,0,'Ranch_Wamouracampa','Ranch Wa
 INSERT INTO `mob_spawn_points` VALUES (17035361,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,460.280,-40.250,258.085,147,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035362,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,469.440,-40.470,177.291,18,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035363,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,448.410,-40.400,119.551,181,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035364,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,0.000,0.000,0.000,0,NULL,NULL);
+-- Dormant Eclosion replacements need nonzero loader coordinates or
+-- CInstanceLoader omits them entirely.  Parent coordinates are registration
+-- placeholders; packet artifact 21d26ebbad3037e2ce5b52562b8df4b34895b09ac287e5a96a29c06de56dc305
+-- establishes that Eclosion overwrites the child with its parent's live position.
+INSERT INTO `mob_spawn_points` VALUES (17035364,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,448.410,-40.400,119.551,181,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035365,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,430.900,-40.110,123.722,92,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035366,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035366,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,430.900,-40.110,123.722,92,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035367,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,405.820,-40.380,130.447,241,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035368,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,478.820,-40.500,101.204,1,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035369,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,415.880,-39.540,236.065,230,NULL,NULL);
@@ -15101,11 +15105,11 @@ INSERT INTO `mob_spawn_points` VALUES (17035371,0,'Ranch_Wamouracampa','Ranch Wa
 INSERT INTO `mob_spawn_points` VALUES (17035372,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,527.980,-40.540,338.851,174,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035373,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,544.290,-40.470,346.082,161,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035374,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,480.590,-46.440,423.104,2,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035375,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035375,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,480.590,-46.440,423.104,2,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035376,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,419.470,-60.140,467.809,178,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035377,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,390.590,-60.480,565.494,241,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035378,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,259.380,-40.470,492.710,195,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035379,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035379,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,259.380,-40.470,492.710,195,NULL,NULL);
 
 -- Egg Conservation
 -- ids 17035380 to 17035395 (Lebros Apkallu) are NPCs
