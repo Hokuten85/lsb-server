@@ -17,6 +17,8 @@ local function getBattlefieldState()
 end
 
 local function startEntryEvent(player, entryMask)
+    -- packet-observed: legacy_limbus/README.md "Pinned evidence index"; event 221
+    -- begins with the entry mask followed by all six Apollyon occupancy values.
     player:startEvent(221, entryMask, getBattlefieldState())
 end
 
@@ -45,6 +47,8 @@ entity.onEventUpdate = function(player, csid, option, npc)
         return
     end
 
+    -- packet-observed: legacy_limbus/README.md "Pinned evidence index"; the first
+    -- event-update work word is the Apollyon zone ID, not the inherited zero.
     player:updateEvent(
         player:getZoneID(),
         getBattlefieldState()

@@ -232,6 +232,8 @@ end
 
 ---@diagnostic disable-next-line: duplicate-set-field
 function Limbus:onBattlefieldWin(player, battlefield)
+    -- packet-observed: legacy_limbus/README.md "Pinned evidence index"; event 32001
+    -- work word 2 carries the remaining battlefield time in seconds.
     player:startEvent(32001, {
         [0] = self.exitLocation,
         [2] = battlefield:getRemainingTime(),
