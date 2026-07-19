@@ -2591,6 +2591,125 @@ INSERT INTO `instance_entities` VALUES (8603,17129598);
 INSERT INTO `instance_entities` VALUES (8603,17129599);
 INSERT INTO `instance_entities` VALUES (8603,17129600);
 
+-- Dungeons and Dancers (8604)
+-- Retail 0x00A identifies overlay 662 while 0x00E/0x034 actors retain physical
+-- zone-86 IDs.  instance_entities is therefore an exact physical-row allowlist;
+-- instance_loader preserves each low 0x000-0xFFF runtime index under the overlay.
+-- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
+-- normalized SHA 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e.
+-- Packet-observed mobs 17129607-09/11; paired ground-drop qms 17129634-35; architecture
+-- 17129644-97; puzzle/event actors, switches, decorations, exit, and Naoi
+-- 17129722-70.
+INSERT INTO `instance_entities` VALUES (8604,17129607);
+INSERT INTO `instance_entities` VALUES (8604,17129608);
+INSERT INTO `instance_entities` VALUES (8604,17129609);
+INSERT INTO `instance_entities` VALUES (8604,17129611);
+INSERT INTO `instance_entities` VALUES (8604,17129634);
+INSERT INTO `instance_entities` VALUES (8604,17129635);
+INSERT INTO `instance_entities` VALUES (8604,17129644);
+INSERT INTO `instance_entities` VALUES (8604,17129645);
+INSERT INTO `instance_entities` VALUES (8604,17129646);
+INSERT INTO `instance_entities` VALUES (8604,17129647);
+INSERT INTO `instance_entities` VALUES (8604,17129648);
+INSERT INTO `instance_entities` VALUES (8604,17129649);
+INSERT INTO `instance_entities` VALUES (8604,17129650);
+INSERT INTO `instance_entities` VALUES (8604,17129651);
+INSERT INTO `instance_entities` VALUES (8604,17129652);
+INSERT INTO `instance_entities` VALUES (8604,17129653);
+INSERT INTO `instance_entities` VALUES (8604,17129654);
+INSERT INTO `instance_entities` VALUES (8604,17129655);
+INSERT INTO `instance_entities` VALUES (8604,17129656);
+INSERT INTO `instance_entities` VALUES (8604,17129657);
+INSERT INTO `instance_entities` VALUES (8604,17129658);
+INSERT INTO `instance_entities` VALUES (8604,17129659);
+INSERT INTO `instance_entities` VALUES (8604,17129660);
+INSERT INTO `instance_entities` VALUES (8604,17129661);
+INSERT INTO `instance_entities` VALUES (8604,17129662);
+INSERT INTO `instance_entities` VALUES (8604,17129663);
+INSERT INTO `instance_entities` VALUES (8604,17129664);
+INSERT INTO `instance_entities` VALUES (8604,17129665);
+INSERT INTO `instance_entities` VALUES (8604,17129666);
+INSERT INTO `instance_entities` VALUES (8604,17129667);
+INSERT INTO `instance_entities` VALUES (8604,17129668);
+INSERT INTO `instance_entities` VALUES (8604,17129669);
+INSERT INTO `instance_entities` VALUES (8604,17129670);
+INSERT INTO `instance_entities` VALUES (8604,17129671);
+INSERT INTO `instance_entities` VALUES (8604,17129672);
+INSERT INTO `instance_entities` VALUES (8604,17129673);
+INSERT INTO `instance_entities` VALUES (8604,17129674);
+INSERT INTO `instance_entities` VALUES (8604,17129675);
+INSERT INTO `instance_entities` VALUES (8604,17129676);
+INSERT INTO `instance_entities` VALUES (8604,17129677);
+INSERT INTO `instance_entities` VALUES (8604,17129678);
+INSERT INTO `instance_entities` VALUES (8604,17129679);
+INSERT INTO `instance_entities` VALUES (8604,17129680);
+INSERT INTO `instance_entities` VALUES (8604,17129681);
+INSERT INTO `instance_entities` VALUES (8604,17129682);
+INSERT INTO `instance_entities` VALUES (8604,17129683);
+INSERT INTO `instance_entities` VALUES (8604,17129684);
+INSERT INTO `instance_entities` VALUES (8604,17129685);
+INSERT INTO `instance_entities` VALUES (8604,17129686);
+INSERT INTO `instance_entities` VALUES (8604,17129687);
+INSERT INTO `instance_entities` VALUES (8604,17129688);
+INSERT INTO `instance_entities` VALUES (8604,17129689);
+INSERT INTO `instance_entities` VALUES (8604,17129690);
+INSERT INTO `instance_entities` VALUES (8604,17129691);
+INSERT INTO `instance_entities` VALUES (8604,17129692);
+INSERT INTO `instance_entities` VALUES (8604,17129693);
+INSERT INTO `instance_entities` VALUES (8604,17129694);
+INSERT INTO `instance_entities` VALUES (8604,17129695);
+INSERT INTO `instance_entities` VALUES (8604,17129696);
+INSERT INTO `instance_entities` VALUES (8604,17129697);
+INSERT INTO `instance_entities` VALUES (8604,17129722);
+INSERT INTO `instance_entities` VALUES (8604,17129723);
+INSERT INTO `instance_entities` VALUES (8604,17129724);
+INSERT INTO `instance_entities` VALUES (8604,17129725);
+INSERT INTO `instance_entities` VALUES (8604,17129726);
+INSERT INTO `instance_entities` VALUES (8604,17129727);
+INSERT INTO `instance_entities` VALUES (8604,17129728);
+INSERT INTO `instance_entities` VALUES (8604,17129729);
+INSERT INTO `instance_entities` VALUES (8604,17129730);
+INSERT INTO `instance_entities` VALUES (8604,17129731);
+INSERT INTO `instance_entities` VALUES (8604,17129732);
+INSERT INTO `instance_entities` VALUES (8604,17129733);
+INSERT INTO `instance_entities` VALUES (8604,17129734);
+INSERT INTO `instance_entities` VALUES (8604,17129735);
+INSERT INTO `instance_entities` VALUES (8604,17129736);
+INSERT INTO `instance_entities` VALUES (8604,17129737);
+INSERT INTO `instance_entities` VALUES (8604,17129738);
+INSERT INTO `instance_entities` VALUES (8604,17129739);
+INSERT INTO `instance_entities` VALUES (8604,17129740);
+INSERT INTO `instance_entities` VALUES (8604,17129741);
+INSERT INTO `instance_entities` VALUES (8604,17129742);
+INSERT INTO `instance_entities` VALUES (8604,17129743);
+INSERT INTO `instance_entities` VALUES (8604,17129744);
+INSERT INTO `instance_entities` VALUES (8604,17129745);
+INSERT INTO `instance_entities` VALUES (8604,17129746);
+INSERT INTO `instance_entities` VALUES (8604,17129747);
+INSERT INTO `instance_entities` VALUES (8604,17129748);
+INSERT INTO `instance_entities` VALUES (8604,17129749);
+INSERT INTO `instance_entities` VALUES (8604,17129750);
+INSERT INTO `instance_entities` VALUES (8604,17129751);
+INSERT INTO `instance_entities` VALUES (8604,17129752);
+INSERT INTO `instance_entities` VALUES (8604,17129753);
+INSERT INTO `instance_entities` VALUES (8604,17129754);
+INSERT INTO `instance_entities` VALUES (8604,17129755);
+INSERT INTO `instance_entities` VALUES (8604,17129756);
+INSERT INTO `instance_entities` VALUES (8604,17129757);
+INSERT INTO `instance_entities` VALUES (8604,17129758);
+INSERT INTO `instance_entities` VALUES (8604,17129759);
+INSERT INTO `instance_entities` VALUES (8604,17129760);
+INSERT INTO `instance_entities` VALUES (8604,17129761);
+INSERT INTO `instance_entities` VALUES (8604,17129762);
+INSERT INTO `instance_entities` VALUES (8604,17129763);
+INSERT INTO `instance_entities` VALUES (8604,17129764);
+INSERT INTO `instance_entities` VALUES (8604,17129765);
+INSERT INTO `instance_entities` VALUES (8604,17129766);
+INSERT INTO `instance_entities` VALUES (8604,17129767);
+INSERT INTO `instance_entities` VALUES (8604,17129768);
+INSERT INTO `instance_entities` VALUES (8604,17129769);
+INSERT INTO `instance_entities` VALUES (8604,17129770);
+
 -- ------------------------------------------------------------
 -- Ruhotz Silvermines (Zone 93)
 -- ------------------------------------------------------------

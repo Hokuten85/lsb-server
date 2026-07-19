@@ -544,6 +544,10 @@ xi.item =
     PINCH_OF_VENOM_DUST                 = 944,
     PINCH_OF_PARALYSIS_DUST             = 945,
     JAR_OF_FIRESAND                     = 947,
+    -- Dungeons and Dancers incoming 0x020 observations grant item 2760 as two
+    -- distinct temporary-item records.  Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
+    -- normalized SHA 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e.
+    RATSTAIL_EXPLOSIVE                  = 2760,
     CARNATION                           = 948,
     RAIN_LILY                           = 949,
     TAHRONGI_CACTUS                     = 950,

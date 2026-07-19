@@ -153,6 +153,10 @@ INSERT INTO `instance_list` VALUES (7704,'nyzul_isle_investigation',77,72,NULL,3
 -- Retail 0x00A observation 4261 proves overlay 653, the exact entry transform,
 -- four music values 249, and Everbloom zone 86; the caplog proves 30 minutes.
 INSERT INTO `instance_list` VALUES (8603,'a_nation_on_the_brink',86,84,653,30,-158.000,20.000,-156.000,166,249,249,249,249);
+-- Retail 0x00A proves overlay 662, start 138.480/9.999/-155.846, rotation
+-- byte 185, and music 249; entry text independently proves the 30-minute limit.
+-- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44.
+INSERT INTO `instance_list` VALUES (8604,'dungeons_and_dancers',86,136,662,30,138.480,9.999,-155.846,185,249,249,249,249);
 
 -- RUHOTZ_SILVERMINES (zoneID: 93, starting id: 9300)
 INSERT INTO `instance_list` VALUES (9300,'light_in_the_darkness',93,90,NULL,0,-22.500,1.600,40.000,192,NULL,NULL,NULL,NULL);

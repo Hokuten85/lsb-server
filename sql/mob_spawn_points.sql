@@ -26055,11 +26055,11 @@ INSERT INTO `mob_spawn_points` VALUES (17129599,0,'Yagudo_Abbot','Yagudo Abbot',
 INSERT INTO `mob_spawn_points` VALUES (17129600,0,'Yagudo_Abbot','Yagudo Abbot',3744,68,68,-171.353,9.797,-253.101,162,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17129601,0,'Young_Behemoth','Young Behemoth',3746,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17129606,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129607,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129608,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129609,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129607,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,85.146,10.516,60.265,4,NULL,NULL); -- Dungeons first-in-range retail 0x00E; roaming home remains a lead
+INSERT INTO `mob_spawn_points` VALUES (17129608,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,149.350,10.477,18.135,115,NULL,NULL); -- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44
+INSERT INTO `mob_spawn_points` VALUES (17129609,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,278.983,10.544,20.888,180,NULL,NULL); -- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44
 INSERT INTO `mob_spawn_points` VALUES (17129610,0,'Goblin_Reaver','Goblin Reaver',3711,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129611,0,'Goblin_Reaver','Goblin Reaver',3711,0,0,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129611,0,'Goblin_Reaver','Goblin Reaver',3711,0,0,98.220,10.545,10.825,143,NULL,NULL); -- Dungeons first-in-range retail 0x00E; level 75 exact
 INSERT INTO `mob_spawn_points` VALUES (17129623,0,'Spikehelm_Argok','Spikehelm Argok',11401,139,139,0.000,0.000,0.000,0,NULL,NULL);                   -- TVR: Moglesse Oblige
 INSERT INTO `mob_spawn_points` VALUES (17129624,0,'Tethys','Tethys',11404,139,139,0.000,0.000,0.000,0,NULL,NULL);                                     -- TVR: Moglesse Oblige
 INSERT INTO `mob_spawn_points` VALUES (17129625,0,'Antican_Curule_Aedilis','Antican Curule Aedilis',11355,139,139,0.000,0.000,0.000,0,NULL,NULL);     -- TVR: Moglesse Oblige

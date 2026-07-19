@@ -28,15 +28,38 @@ zones[xi.zone.EVERBLOOM_HOLLOW] =
         NATION_GWAJBOJ_DEFEATED       = 7370,
         NATION_RONGELOUTS_FALLEN      = 7372,
         NATION_ZAZARG_FALLEN          = 7373,
+
+        -- Current-DAT equivalents of retail 0x02A message observations 40153,
+        -- 40154, 40157, 40158, 40165, 40167, and 40170.  Packet SHA
+        -- 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
+        -- normalized SHA 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e.
+        DUNGEONS_FIRESAND_ATTACHED     = 7405,
+        DUNGEONS_NO_RESPONSE           = 7406,
+        DUNGEONS_DISTANT_EXPLOSION     = 7409,
+        DUNGEONS_SWITCH_ACTIVATED      = 7410,
+        DUNGEONS_RATSTAILS_ON_GROUND   = 7417,
+        DUNGEONS_RATSTAIL_OBTAINED     = 7419,
+        DUNGEONS_NO_RATSTAILS          = 7422,
     },
     mob =
     {
         NATION_ALLY_OFFSET  = GetFirstID('Rongelouts_N_Distaud'),
         NATION_BOSS         = GetFirstID('One-eyed_Gwajboj'),
         NATION_ENEMY_OFFSET = GetFirstID('Orcish_Gladiator'),
+        DUNGEONS_GIDDY_BOMB = GetFirstID('Giddy_Bomb'),
+        DUNGEONS_GOBLIN     = GetFirstID('Goblin_Reaver'),
     },
     npc =
     {
+        -- These are current physical-zone rows.  Historical 2021 qms after the
+        -- architecture block are five IDs lower; the two early drop qms are four
+        -- IDs lower.  The instance loader deliberately preserves these physical
+        -- packet actors while using overlay 662.
+        DUNGEONS_DROP_OFFSET = GetFirstID('qm1'),
+        DUNGEONS_DOOR_MASTER = GetFirstID('DOOR_MASTER'),
+        DUNGEONS_QM_OFFSET   = GetFirstID('qm3'),
+        DUNGEONS_SWITCH      = GetFirstID('Switch'),
+        DUNGEONS_EXIT        = GetFirstID('qm30'),
     },
 }
 

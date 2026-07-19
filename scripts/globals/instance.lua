@@ -170,7 +170,12 @@ xi.instance.lookup =
         -- The solo capture has no member-registration sample, so members reuse the
         -- same proven event until a party capture supplies a distinct one.
         { 8603, { 204, 0, 13, 0, 0, 0, 0, 0, 0 }, { 204, 4 }, { 204, 0, 13, 0, 0, 0, 0, 0, 0 } }, -- A Nation on the Brink
-        -- Dungeons and Dancers
+        -- Retail Dungeons and Dancers 0x034/0x05B observations prove event 23,
+        -- args 0,22, overlay/menu option 662, and commander finish option 4.
+        -- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
+        -- normalized SHA 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e.
+        -- The corpus is solo, so members provisionally reuse the proven event.
+        { 8604, { 23, 0, 22, 0, 0, 0, 0, 0, 0 }, { 23, 4 }, { 23, 0, 22, 0, 0, 0, 0, 0, 0 } }, -- Dungeons and Dancers
         -- Campaign Ops:
         -- Brave Dawn I (San d'Oria)
         -- Brave Dawn II (San d'Oria)

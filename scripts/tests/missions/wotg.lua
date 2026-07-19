@@ -57,6 +57,59 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- Dungeons and Dancers packet source SHA-256:
+    -- 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
+    -- normalized observation SHA-256:
+    -- 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e.
+    describe('23 - Dungeons and Dancers', function()
+        local function readInt32(packet, offset)
+            local value =
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+
+            return value >= 0x80000000 and value - 0x100000000 or value
+        end
+
+        it('uses the captured introduction, retry item, and completion flow', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.DUNGEONS_AND_DANCERS)
+            player:gotoZone(xi.zone.BEAUCEDINE_GLACIER_S)
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Regal_Pawprints_8', { eventId = 20, finishOption = 0 })
+
+            local eventPacket
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 then
+                    eventPacket = packet
+                end
+            end
+
+            assert(eventPacket, 'expected the packet-observed introduction event')
+            local expected = { 36, 2290392, 2963, -1342750770, -1073741957, -570462209, 3, 0 }
+            for index, value in ipairs(expected) do
+                assert(readInt32(eventPacket, 8 + (index - 1) * 4) == value)
+            end
+
+            assert(player:getCharVar('Mission[5][22]Status') == 1)
+            player.entities:gotoAndTrigger('Regal_Pawprints_1', { eventId = 25, finishOption = 0 })
+            player.assert:hasKI(xi.ki.AROMA_BUG)
+
+            -- Instance success owns this state transition; the systems test
+            -- below exercises the exit and exact event-10000 tuple.
+            player:setCharVar('Mission[5][22]Status', 2)
+            player:gotoZone(xi.zone.BATALLIA_DOWNS_S)
+            player:gotoZone(xi.zone.BEAUCEDINE_GLACIER_S)
+            player.events:expect({ eventId = 18, finishOption = 0 })
+
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.DUNGEONS_AND_DANCERS)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.DISTORTER_OF_TIME)
+                :hasKI(xi.ki.UMBRA_BUG)
+        end)
+    end)
+
     -- The Battle of Xarcabard is a two-cutscene mission per permanent BG Wiki
     -- revision 667260.  Retail 0x034 observation 3784 in normalized packet SHA
     -- aa87a3a4cadb6ed9ff6a51deff9457cf38755997cb5da97e079b0fe7a7b17abc
