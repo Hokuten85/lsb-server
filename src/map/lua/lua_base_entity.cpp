@@ -8567,10 +8567,10 @@ bool CLuaBaseEntity::advanceMission(MissionLog logId, const uint16 completedMiss
         return false;
     }
 
-    // Retail capture WOTG 22/Raguza: event 17 began at 16:15:30; by
-    // 16:15:34-35 packet 0x056 already advertised current mission 22 and
-    // completed bit 21, 344 seconds before event finish. Transition atomically
-    // so clients never observe a synthetic empty-current state.
+    // Retail captures WOTG 22 and WOTG 27/Raguza advertise the final current
+    // mission first, followed by the completed bit, during event start (344 and
+    // 284 seconds before finish respectively). Transition state atomically, then
+    // preserve that exact 0x056 current-before-completed packet order.
     const bool hasCompletionBit = logId != MissionLog::CoP && completedMissionID < 64;
     if (hasCompletionBit)
     {
@@ -8579,12 +8579,11 @@ bool CLuaBaseEntity::advanceMission(MissionLog logId, const uint16 completedMiss
 
     PChar->m_missionLog[logIndex].current = nextMissionID;
 
+    charutils::SendPartialMissionLog(PChar, logId, false);
     if (hasCompletionBit)
     {
         charutils::SendPartialMissionLog(PChar, logId, true);
     }
-
-    charutils::SendPartialMissionLog(PChar, logId, false);
     charutils::SaveMissionsList(PChar);
     roeutils::event(ROE_MISSION_COMPLETE, PChar, RoeDatagramList{});
     return true;

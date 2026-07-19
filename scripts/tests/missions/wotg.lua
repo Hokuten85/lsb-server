@@ -412,7 +412,7 @@ describe('Wings of the Goddess', function()
                 packet.data[offset + 3] * 0x1000000
         end
 
-        it('atomically emits only the completed and final-current mission packets', function()
+        it('atomically emits only final-current then completed mission packets', function()
             player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_SANGUINARY_PRELUDE)
             player.packets:clear()
 
@@ -429,10 +429,11 @@ describe('Wings of the Goddess', function()
             end
 
             assert(#missionPackets == 2)
-            assert(readUInt16(missionPackets[1], 36) == 0x00D8)
-            assert(bit.band(readUInt32(missionPackets[1], 12), bit.lshift(1, 21)) ~= 0)
-            assert(readUInt16(missionPackets[2], 36) == 0x0080)
-            assert(readUInt32(missionPackets[2], 28) == xi.mission.id.wotg.DUNGEONS_AND_DANCERS)
+            -- WOTG 22 observations 304 then 316 establish current-before-completed order.
+            assert(readUInt16(missionPackets[1], 36) == 0x0080)
+            assert(readUInt32(missionPackets[1], 28) == xi.mission.id.wotg.DUNGEONS_AND_DANCERS)
+            assert(readUInt16(missionPackets[2], 36) == 0x00D8)
+            assert(bit.band(readUInt32(missionPackets[2], 12), bit.lshift(1, 21)) ~= 0)
 
             player.assert
                 :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_SANGUINARY_PRELUDE)
