@@ -5843,7 +5843,22 @@ INSERT INTO `mob_spell_lists` VALUES ('Nation_One-eyed_Gwajboj',570,4,78,78);  -
 INSERT INTO `mob_spell_lists` VALUES ('Nation_One-eyed_Gwajboj',570,46,78,78); -- Protect IV
 INSERT INTO `mob_spell_lists` VALUES ('Nation_One-eyed_Gwajboj',570,51,78,78); -- Shell IV
 
--- Next Available: 571
+-- WotG Mission 19 retail PacketViewer SHA-256
+-- 0a64ed1883a617fbf6c0a3018bf247bd344d825abac5e21228c84cbba636f604.
+-- Count completed all seven spells; each add repeatedly completed only its assigned element.
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,147,1,255);     -- Fire IV
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,152,1,255);     -- Blizzard IV
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,157,1,255);     -- Aero IV
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,162,1,255);     -- Stone IV
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,176,1,255);     -- Firaga III
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,186,1,255);     -- Aeroga III
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,191,1,255);     -- Stonega III
+INSERT INTO `mob_spell_lists` VALUES ('Dark_Demon_Fire',572,147,1,255);   -- Fire IV
+INSERT INTO `mob_spell_lists` VALUES ('Dark_Demon_Ice',573,152,1,255);    -- Blizzard IV
+INSERT INTO `mob_spell_lists` VALUES ('Dark_Demon_Wind',574,157,1,255);   -- Aero IV
+INSERT INTO `mob_spell_lists` VALUES ('Dark_Demon_Earth',575,162,1,255);  -- Stone IV
+
+-- Next Available: 576
 
 /*!40000 ALTER TABLE `mob_spell_lists` ENABLE KEYS */;
 UNLOCK TABLES;

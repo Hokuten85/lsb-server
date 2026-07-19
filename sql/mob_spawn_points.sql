@@ -52436,11 +52436,13 @@ INSERT INTO `mob_spawn_points` VALUES (17334536,0,'Cyhiraeth','Cyhiraeth',20,78,
 INSERT INTO `mob_spawn_points` VALUES (17334537,0,'Cyhiraeth','Cyhiraeth',20,78,80,-345.908,-100.617,162.945,248,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17334538,0,'Cyhiraeth','Cyhiraeth',20,78,80,-352.413,-100.279,121.623,146,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17334539,0,'Amphiptere','Amphiptere',6,82,84,-82.271,-100.426,-43.443,238,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17334540,0,'Count_Halphas','Count Halphas',21,1,1,-20.189,-41.394,-213.315,12,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17334541,0,'Dark_Demon','Dark Demon',22,1,1,-17.114,-40.808,-220.306,107,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17334542,0,'Dark_Demon','Dark Demon',22,1,1,-18.286,-40.459,-222.663,171,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17334543,0,'Dark_Demon','Dark Demon',22,1,1,-19.509,-40.302,-223.518,196,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17334544,0,'Dark_Demon','Dark Demon',22,1,1,-16.621,-40.392,-222.532,156,NULL,NULL);
+-- Retail PacketViewer SHA-256 0a64ed1883a617fbf6c0a3018bf247bd344d825abac5e21228c84cbba636f604:
+-- hidden and spawned 0x00E states establish these Mission 19 spawn anchors, rotations, and level 75.
+INSERT INTO `mob_spawn_points` VALUES (17334540,0,'Count_Halphas','Count Halphas',21,75,75,-20.187,-41.398,-213.457,32,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17334541,0,'Dark_Demon','Dark Demon',22,75,75,-18.810,-40.673,-217.777,187,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17334542,0,'Dark_Demon','Dark Demon',22,75,75,-16.591,-40.861,-215.976,50,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17334543,0,'Dark_Demon','Dark Demon',22,75,75,-18.039,-40.550,-215.431,31,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17334544,0,'Dark_Demon','Dark Demon',22,75,75,-18.041,-41.726,-216.919,101,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17334545,0,'Shesha','Shesha',23,1,1,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17334546,0,'Vasuki','Vasuki',24,1,1,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17334547,0,'Kaliya','Kaliya',25,1,1,0.000,0.000,0.000,0,NULL,NULL);

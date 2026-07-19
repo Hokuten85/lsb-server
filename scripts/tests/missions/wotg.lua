@@ -57,6 +57,93 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- Betrayal at Beaucedine packet source SHA-256:
+    -- 0a64ed1883a617fbf6c0a3018bf247bd344d825abac5e21228c84cbba636f604;
+    -- canonical state-rich activity report SHA-256:
+    -- 427d60948ab145c6a3e83e6fca09044d35b26eea7b3af71aeb1062fb381ea62b.
+    describe('19 - Betrayal at Beaucedine', function()
+        it('runs the retail encounter and kills surviving adds instead of fading them', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.BETRAYAL_AT_BEAUCEDINE)
+            player:gotoZone(xi.zone.BEAUCEDINE_GLACIER_S)
+            player.entities:gotoAndTrigger('Regal_Pawprints_2', { eventId = 15, finishOption = 0 })
+            assert(player:getCharVar('Mission[5][18]Status') == 1)
+
+            player.entities:gotoAndTrigger('Regal_Pawprints_2')
+
+            local countId = 17334540
+            local count   = player.entities:get(countId)
+            local mobs    = { count }
+            local expected =
+            {
+                { -20.187, -41.398, -213.457,  32, 11000, 571 },
+                { -18.810, -40.673, -217.777, 187,  2700, 572 },
+                { -16.591, -40.861, -215.976,  50,  2700, 573 },
+                { -18.039, -40.550, -215.431,  31,  2700, 574 },
+                { -18.041, -41.726, -216.919, 101,  2700, 575 },
+            }
+
+            for offset = 1, 4 do
+                mobs[offset + 1] = player.entities:get(countId + offset)
+            end
+
+            -- Hidden/spawn 0x00E states in the packet source establish these spawn anchors,
+            -- rotations, level, speed, and five distinct spell capabilities.
+            for index, mob in ipairs(mobs) do
+                local values = expected[index]
+                mob.assert:isSpawned()
+                assert(mob:getMainLvl() == 75)
+                assert(mob:getMainJob() == xi.job.BLM)
+                assert(mob:getMaxHP() == values[5], fmt('{} max HP {} != {}', mob:getName(), mob:getMaxHP(), values[5]))
+                assert(mob:getSpellListId() == values[6])
+                assert(mob:getBaseSpeed() == 70)
+                assert(mob:getSpeed() == 70)
+                assert(math.abs(mob:getXPos() - values[1]) < 0.001)
+                assert(math.abs(mob:getYPos() - values[2]) < 0.001)
+                assert(math.abs(mob:getZPos() - values[3]) < 0.001)
+                assert(mob:getRotPos() == values[4])
+            end
+
+            -- Count-only sleep immunity is permanent BG Wiki revision 729101 baseline.
+            assert(count:hasImmunity(xi.immunity.DARK_SLEEP))
+            assert(count:hasImmunity(xi.immunity.LIGHT_SLEEP))
+            for index = 2, 5 do
+                assert(not mobs[index]:hasImmunity(xi.immunity.DARK_SLEEP))
+                assert(not mobs[index]:hasImmunity(xi.immunity.LIGHT_SLEEP))
+            end
+
+            player:claimAndKillMob(mobs[2])
+            assert(player:getCharVar('Mission[5][18]Status') == 1)
+
+            player:claimAndKillMob(count)
+            assert(player:getCharVar('Mission[5][18]Status') == 2)
+
+            -- Retail observations 39939/39940 retain both survivors with despawn=false,
+            -- server status 3, and HPP 0.  Direct DespawnMob would fail this boundary.
+            for index = 3, 5 do
+                assert(mobs[index]:getHP() == 0)
+                assert(mobs[index]:getMobMod(xi.mobMod.EXP_BONUS) == -100)
+                assert(mobs[index]:getMobMod(xi.mobMod.NO_DROPS) == 1)
+                mobs[index].assert:isSpawned()
+            end
+        end)
+
+        it('completes through the captured event 16, same-zone reset, and event 30 shape', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.BETRAYAL_AT_BEAUCEDINE)
+            player:setCharVar('Mission[5][18]Status', 2)
+            player:gotoZone(xi.zone.BEAUCEDINE_GLACIER_S)
+
+            -- The one-run event-16 tuple is intentionally not asserted: installed DAT tracing
+            -- proves its dynamic slot takes the same default branch as the current parameters.
+            player.entities:gotoAndTrigger('Regal_Pawprints_2', { eventId = 16, finishOption = 0 })
+            assert(player:getCharVar('Mission[5][18]Status') == 3)
+
+            player.events:expect({ eventId = 30, finishOption = 0 })
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.BETRAYAL_AT_BEAUCEDINE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.ON_THIN_ICE)
+        end)
+    end)
+
     -- Dungeons and Dancers packet source SHA-256:
     -- 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
     -- normalized observation SHA-256:

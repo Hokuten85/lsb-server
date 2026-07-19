@@ -50,6 +50,8 @@ mission.sections =
                             end
                         end
                     elseif missionStatus == 2 then
+                        -- TODO(retail-lead): Decode the remaining event-16 DAT opcodes and correlate
+                        -- another run before replacing these placeholders with dynamic retail args.
                         return mission:progressEvent(16, 0, 300, 200, 100, 0, 0, 0, 0)
                     end
                 end,

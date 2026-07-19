@@ -10304,8 +10304,14 @@ INSERT INTO `mob_groups` VALUES (17,1462,136,'Gargouille',300,0,664,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (18,1616,136,'Glacial_Imp',300,0,1002,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (19,5761,136,'GrandGoule',0,32,3045,10000,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (20,882,136,'Cyhiraeth',300,0,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (21,815,136,'Count_Halphas',0,128,0,0,0,0,NULL);
-INSERT INTO `mob_groups` VALUES (22,911,136,'Dark_Demon',0,128,0,0,0,0,NULL);
+-- Effective Count HP 11000 is the permanent-wiki baseline (BG Wiki oldid 729101) and is
+-- capture-compatible.  Effective Dark Demon HP 2700 is packet-constrained by a 1361-damage
+-- transition from HPP 58 to HPP 8 in retail PacketViewer SHA-256
+-- 0a64ed1883a617fbf6c0a3018bf247bd344d825abac5e21228c84cbba636f604.
+-- The stored bases account for LSB applying the WAR subjob's +120 Max HP Boost at level 75.
+-- TODO(retail-lead): Refine Dark Demon max HP beyond the one-run 2669-2778 packet interval.
+INSERT INTO `mob_groups` VALUES (21,815,136,'Count_Halphas',0,128,0,10880,0,0,NULL);
+INSERT INTO `mob_groups` VALUES (22,911,136,'Dark_Demon',0,128,0,2580,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (23,3593,136,'Shesha',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (24,4206,136,'Vasuki',0,128,0,0,0,0,NULL);
 INSERT INTO `mob_groups` VALUES (25,2182,136,'Kaliya',0,128,0,0,0,0,NULL);
