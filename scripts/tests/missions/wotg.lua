@@ -57,6 +57,48 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- The Battle of Xarcabard is a two-cutscene mission per permanent BG Wiki
+    -- revision 667260.  Retail 0x034 observation 3784 in normalized packet SHA
+    -- aa87a3a4cadb6ed9ff6a51deff9457cf38755997cb5da97e079b0fe7a7b17abc
+    -- supplies the exact Rally Point event parameters asserted below.
+    describe('30 - The Battle of Xarcabard', function()
+        local function readInt32(packet, offset)
+            local value =
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+
+            return value >= 0x80000000 and value - 0x100000000 or value
+        end
+
+        it('uses the captured Rally Point cutscene parameters and completes', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_BATTLE_OF_XARCABARD)
+            player:gotoZone(xi.zone.XARCABARD_S)
+            player.events:expect({ eventId = 17, finishOption = 0 })
+            player.packets:clear()
+
+            player.entities:gotoAndTrigger('Rally_Point_Red', { eventId = 18, finishOption = 0 })
+
+            local eventPacket
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 then
+                    eventPacket = packet
+                end
+            end
+
+            assert(eventPacket, 'expected incoming Rally Point 0x034 event')
+            local expected = { 0, 23, 2963, 0, 67108863, 42243105, 4095, 0 }
+            for index, value in ipairs(expected) do
+                assert(readInt32(eventPacket, 8 + (index - 1) * 4) == value)
+            end
+
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_BATTLE_OF_XARCABARD)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.PRELUDE_TO_A_STORM)
+        end)
+    end)
+
     describe('01 - Cavernous Maws', function()
         local presentMawZones = {
             ['Batallia Downs']       = xi.zone.BATALLIA_DOWNS,
