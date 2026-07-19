@@ -2262,7 +2262,10 @@ INSERT INTO `mob_skills` VALUES (2221,1965,'hell_scissors',0,0.0,7.0,2000,1500,4
 -- INSERT INTO `mob_skills` VALUES (2223,1557,'ore_toss',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2224,1558,'head_butt',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2225,1559,'shell_bash',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
--- INSERT INTO `mob_skills` VALUES (2226,1560,'shell_guard',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
+-- A Nation on the Brink action capture observes Nickel Quadav action 2226 with
+-- animation 1560 alongside normal Shell Guard 614 (ActionView SHA-256
+-- d58a92290245bc016a31e12136dfc9c7a0c01ac7f969fa8b64cef53b3111aa25).
+INSERT INTO `mob_skills` VALUES (2226,1560,'shell_guard',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2227,354,'howl',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2228,1972,'the_wrath_of_gudha',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2229,1973,'poison_breath',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);

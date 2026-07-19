@@ -21,6 +21,42 @@ describe('Wings of the Goddess', function()
     -- Missions
     --
 
+    -- A Nation on the Brink: 0x034 observations 268/4085/18491/18500 from packet
+    -- SHA c33ef97da0f8fc30ca7a10af8f3cd60d0044cc8d080df3d73be13b719e826d9b;
+    -- normalized SHA fb0b512b692dfbca81324b3cdd99b66deca2313fa12e929afd7b370114d33286;
+    -- post-win event 4/20/21/22 chain from EventView SHA
+    -- d38ac3ab248a97555ae7819291a6712b6eb62d49e5a50cd88ce72e802bbcc8c1.
+    describe('14 - A Nation on the Brink', function()
+        it('runs the captured introduction and four-cutscene reward chain', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_NATION_ON_THE_BRINK)
+            player:addKeyItem(xi.ki.UNDERPASS_HATCH_KEY)
+            player:setCampaignAllegiance(2)
+            player:gotoZone(xi.zone.BATALLIA_DOWNS_S)
+
+            player.entities:gotoAndTrigger('Underpass_Hatch', { eventId = 3, finishOption = 0 })
+            assert(player:getMissionStatus(xi.mission.log_id.WOTG) == 1)
+
+            -- Instance completion owns this transition.  The system-instance tests
+            -- exercise the packet-derived battle and exact event10000 parameters.
+            player:setMissionStatus(xi.mission.log_id.WOTG, 2)
+            player:delKeyItem(xi.ki.UNDERPASS_HATCH_KEY)
+            player:gotoZone(xi.zone.MHAURA)
+            player:gotoZone(xi.zone.BATALLIA_DOWNS_S)
+
+            player.events:expect({ eventId = 4, finishOption = 1 })
+            player.events:expect({ eventId = 20, finishOption = 0 })
+            player.events:expect({ eventId = 21, finishOption = 0 })
+            player.events:expect({ eventId = 22, finishOption = 0 })
+
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_NATION_ON_THE_BRINK)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.CROSSROADS_OF_TIME)
+                :hasItem(xi.item.JEUNOAN_FLAG)
+
+            assert(player:hasTitle(xi.title.BATTLE_OF_JEUNO_VETERAN))
+        end)
+    end)
+
     describe('01 - Cavernous Maws', function()
         local presentMawZones = {
             ['Batallia Downs']       = xi.zone.BATALLIA_DOWNS,

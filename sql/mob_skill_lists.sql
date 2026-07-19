@@ -4365,7 +4365,26 @@ INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2101,2451); -- Divine
 INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2101,2452); -- Level ? Holy (action 2452)
 INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2101,2453); -- Level ? Holy (action 2453)
 
--- Next ID : 2102
+-- A Nation on the Brink packet-observed allied and boss action inventories.
+-- ActionView artifact SHA-256:
+-- d58a92290245bc016a31e12136dfc9c7a0c01ac7f969fa8b64cef53b3111aa25.
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Rongelouts',2102,34); -- Red Lotus Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Zazarg',2103,5);      -- Raging Fists
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Zazarg',2103,7);      -- Howling Fist
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Romaa',2104,35);      -- Flat Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Romaa',2104,38);      -- Circle Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Iron_Ram',2105,33);   -- Burning Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Iron_Ram',2105,38);   -- Circle Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_7th_Cohors',2106,64); -- Raging Axe
+INSERT INTO `mob_skill_lists` VALUES ('Nation_7th_Cohors',2106,66); -- Gale Axe
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Cobra',2107,160);     -- Shining Strike
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Cobra',2107,165);     -- Skullbreaker
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Cobra',2107,166);     -- True Strike
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Gwajboj',2108,609);   -- Battle Dance
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Nickel',2109,614);    -- Shell Guard
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Nickel',2109,2226);   -- Campaign Shell Guard
+
+-- Next ID : 2110
 -- ------------------------------------------------------------
 -- Start of Ambuscade section
 -- NOTE: The mobs are changed every update in the DATs, so using out-of-date

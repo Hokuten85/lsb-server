@@ -165,7 +165,11 @@ xi.instance.lookup =
     {
         -- Honor Under Fire
         -- Bonds That Never Die
-        -- A Nation on the Brink
+        -- Retail mission-14 event observations 268/4085 prove registration event
+        -- 204 args 0,13,0, overlay/menu option 653, and commander finish option 4.
+        -- The solo capture has no member-registration sample, so members reuse the
+        -- same proven event until a party capture supplies a distinct one.
+        { 8603, { 204, 0, 13, 0, 0, 0, 0, 0, 0 }, { 204, 4 }, { 204, 0, 13, 0, 0, 0, 0, 0, 0 } }, -- A Nation on the Brink
         -- Dungeons and Dancers
         -- Campaign Ops:
         -- Brave Dawn I (San d'Oria)

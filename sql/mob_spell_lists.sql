@@ -5836,7 +5836,14 @@ INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,361,80,80); -- Bl
 INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,362,80,80); -- Bindga
 INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,499,80,80); -- Stoneja
 
--- Next Available: 570
+-- One-eyed Gwajboj casts all three spells at level 78 in the mission-14 action
+-- capture (SHA-256 d58a92290245bc016a31e12136dfc9c7a0c01ac7f969fa8b64cef53b3111aa25).
+-- A dedicated list is required because the generic PLD list gates Shell IV at 80.
+INSERT INTO `mob_spell_lists` VALUES ('Nation_One-eyed_Gwajboj',570,4,78,78);  -- Cure IV
+INSERT INTO `mob_spell_lists` VALUES ('Nation_One-eyed_Gwajboj',570,46,78,78); -- Protect IV
+INSERT INTO `mob_spell_lists` VALUES ('Nation_One-eyed_Gwajboj',570,51,78,78); -- Shell IV
+
+-- Next Available: 571
 
 /*!40000 ALTER TABLE `mob_spell_lists` ENABLE KEYS */;
 UNLOCK TABLES;

@@ -244,4 +244,156 @@ describe('Instances', function()
             assert(player:isPendingZone())
         end)
     end)
+
+    describe('A Nation on the Brink packet-backed allied battle', function()
+        local function readInt32(packet, offset)
+            local value =
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+
+            return value >= 0x80000000 and value - 0x100000000 or value
+        end
+
+        local function assertEventParams(player, expected)
+            local eventPacket
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x034 then
+                    eventPacket = packet
+                end
+            end
+
+            assert(eventPacket, 'expected an incoming 0x034 event packet')
+            for index, value in ipairs(expected) do
+                assert(readInt32(eventPacket, 8 + (index - 1) * 4) == value)
+            end
+        end
+
+        local function createMissionAttempt()
+            -- A non-entrance source zone makes direct instance construction avoid
+            -- requiring a synthetic Underpass Hatch event target in this system test.
+            local player = xi.test.world:spawnPlayer({ zone = xi.zone.SAUROMUGUE_CHAMPAIGN_S })
+            player:setLevel(99)
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_NATION_ON_THE_BRINK)
+            player:setMissionStatus(xi.mission.log_id.WOTG, 1)
+            player:addKeyItem(xi.ki.UNDERPASS_HATCH_KEY)
+            player:createInstance(8603)
+            xi.test.world:tick(xi.tick.TIME)
+
+            local instance = player:getInstance()
+            assert(instance and instance:getID() == 8603)
+            -- Registration zones the entrant on a four-second test timer.  Finish
+            -- that transition so completion callbacks see the current player.
+            xi.test.world:skipTime(5)
+            assert(player:getZoneID() == xi.zone.EVERBLOOM_HOLLOW)
+            return player, instance, GetCachedInstanceScript(8603)
+        end
+
+        local function mobsById(instance)
+            local mobs = {}
+            for _, mob in pairs(instance:getMobs()) do
+                mobs[mob:getID()] = mob
+            end
+
+            return mobs
+        end
+
+        it('creates the exact forty actors and keeps the boss staged', function()
+            local player, instance = createMissionAttempt()
+            local mobs             = mobsById(instance)
+            local ID               = zones[xi.zone.EVERBLOOM_HOLLOW]
+            local rongelouts       = mobs[ID.mob.NATION_ALLY_OFFSET]
+            local boss             = mobs[ID.mob.NATION_BOSS]
+            local nickel           = mobs[ID.mob.NATION_ENEMY_OFFSET + 5]
+            local missionary       = mobs[ID.mob.NATION_ENEMY_OFFSET + 25]
+
+            assert(instance:getTimeLimit() == 30)
+            assert(#instance:getMobs() == 40)
+            assert(rongelouts and rongelouts:isSpawned() and rongelouts:getMainLvl() == 70)
+            assert(math.abs(rongelouts:getXPos() - -154.876) < 0.001)
+            assert(math.abs(rongelouts:getYPos() - 19.799) < 0.001)
+            assert(math.abs(rongelouts:getZPos() - -154.559) < 0.001)
+            assert(rongelouts:getMobMod(xi.mobMod.SKILL_LIST) == 2102)
+            assert(boss, 'expected packet actor One-eyed Gwajboj')
+            assert(not boss:isSpawned(), 'Gwajboj must remain staged until all thirty troops fall')
+            assert(boss:getModelId() == 0x081B)
+            assert(boss:getSpellListId() == 570)
+            assert(boss:getMobMod(xi.mobMod.SKILL_LIST) == 2108)
+            assert(nickel, 'expected packet actor Nickel Quadav')
+            assert(nickel:isSpawned(), 'Nickel Quadav should be active at entry')
+            assert(nickel:getMaxHP() == 2628, 'Nickel Quadav HP was ' .. nickel:getMaxHP())
+            assert(nickel:getMobMod(xi.mobMod.SKILL_LIST) == 2109)
+            assert(nickel:hasImmunity(xi.immunity.LIGHT_SLEEP))
+            assert(nickel:hasImmunity(xi.immunity.DARK_SLEEP))
+            assert(missionary, 'expected packet actor Yagudo Missionary')
+            assert(missionary:isSpawned(), 'Yagudo Missionary should be active at entry')
+            assert(missionary:getMaxHP() == 2601, 'Yagudo Missionary HP was ' .. missionary:getMaxHP())
+            assert(math.abs(missionary:getXPos() - -172.356) < 0.001)
+            assert(missionary:getRotPos() == 157)
+
+            xi.test.world:skipTime(5)
+            player.assert.no:hasKI(xi.ki.UNDERPASS_HATCH_KEY)
+        end)
+
+        it('gates each allied trio from its first wing to its second', function()
+            local player, instance, nationScript = createMissionAttempt()
+            local mobs       = mobsById(instance)
+            local enemyBase  = zones[xi.zone.EVERBLOOM_HOLLOW].mob.NATION_ENEMY_OFFSET
+
+            nationScript.onInstanceTimeUpdate(instance, 131999)
+            assert(instance:getLocalVar('nationMarchStarted') == 0)
+
+            for offset = 0, 4 do
+                mobs[enemyBase + offset]:takeDamage(999999, player)
+            end
+
+            nationScript.onInstanceTimeUpdate(instance, 132000)
+            assert(instance:getLocalVar('nationMarchStarted') == 1)
+            assert(instance:getLocalVar('nationWing1Stage') == 2)
+            assert(instance:getLocalVar('nationWing2Stage') == 1)
+            assert(instance:getLocalVar('nationWing3Stage') == 1)
+            assert(not instance:failed())
+        end)
+
+        it('allows surviving allies to win after the player falls', function()
+            local player, instance, nationScript = createMissionAttempt()
+            local mobs      = mobsById(instance)
+            local ID        = zones[xi.zone.EVERBLOOM_HOLLOW]
+            local enemyBase = ID.mob.NATION_ENEMY_OFFSET
+
+            for offset = 0, 29 do
+                mobs[enemyBase + offset]:takeDamage(999999, player)
+            end
+
+            nationScript.onInstanceTimeUpdate(instance, 132000)
+            local boss = mobs[ID.mob.NATION_BOSS]
+            assert(boss:isSpawned())
+            -- Level-derived battle stats are initialized only when the staged mob
+            -- spawns, so validate them at the observed boss transition.
+            assert(boss:getMainLvl() == 78)
+            assert(boss:getMaxHP() == 16646, 'Gwajboj HP was ' .. boss:getMaxHP())
+            assert(instance:getLocalVar('nationBossSpawned') == 1)
+
+            local romaa = mobs[ID.mob.NATION_ALLY_OFFSET + 2]
+            player:setHP(0)
+            boss:takeDamage(999999, romaa)
+            player.packets:clear()
+            nationScript.onInstanceTimeUpdate(instance, 133000)
+
+            assert(instance:completed())
+            assert(player:getMissionStatus(xi.mission.log_id.WOTG) == 2)
+            assertEventParams(player, { 300, 1726187, 2963, 0, 0, 0, 0, 0 })
+        end)
+
+        it('does not advance mission state on the uncaptured failure path', function()
+            local player, instance = createMissionAttempt()
+            xi.test.world:skipTime(5)
+            instance:fail()
+
+            assert(instance:failed())
+            assert(player:getMissionStatus(xi.mission.log_id.WOTG) == 1)
+            player.assert.no:hasKI(xi.ki.UNDERPASS_HATCH_KEY)
+        end)
+    end)
 end)

@@ -8281,6 +8281,25 @@ INSERT INTO `mob_pools` VALUES (8168,'Orcs_Wyvern_SW','Orcs_Wyvern',236,0x000018
 -- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
 INSERT INTO `mob_pools` VALUES (8169,'Cait_Sith_Champion','Cait Sith',242,0x00006F0800000000000000000000000000000000,5,3,2,240,100,0,1,1,0,18,0,0,0,0,0,0,569,0,0,2101,60,0,12);
 
+-- A Nation on the Brink exact actor models and observed jobs/actions.  Dedicated
+-- pools prevent mission-specific spell/skill inventories from changing campaign
+-- actors elsewhere.  NPC/action evidence SHA-256 values:
+-- b891d84006135da9cc842c286d5d807d1e262cabd9082029e84dc23a2796d63f
+-- d58a92290245bc016a31e12136dfc9c7a0c01ac7f969fa8b64cef53b3111aa25
+INSERT INTO `mob_pools` VALUES (8170,'Nation_Rongelouts','Rongelouts_N_Distaud',293,0x01000F0338102920D9300C400C501F6100700000,7,7,3,240,100,0,0,0,0,0,0,0,0,0,0,0,4,0,0,2102,145,NULL,NULL);
+INSERT INTO `mob_pools` VALUES (8171,'Nation_Zazarg','Zazarg',294,0x01000F081A101D201D301D406E50846084700000,2,1,1,480,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2103,146,2,20);
+INSERT INTO `mob_pools` VALUES (8172,'Nation_Romaa_Mihgo','Romaa_Mihgo',296,0x0100090789106E2010306E400D507D6100700000,1,1,3,240,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2104,151,0,12);
+INSERT INTO `mob_pools` VALUES (8173,'Nation_Iron_Ram_Knight','Iron_Ram_Knight',293,0x0100020338100D200D300D400D50B7601B700000,7,7,3,240,100,0,0,0,0,0,0,0,0,0,0,0,4,0,0,2105,145,1,12);
+INSERT INTO `mob_pools` VALUES (8174,'Nation_7th_Cohors','7th_Cohors_Legionnaire',295,0x010004011A101D201D301D401D504E602C700000,1,1,5,240,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2106,149,1,12);
+INSERT INTO `mob_pools` VALUES (8175,'Nation_Cobra_Mercenary','Cobra_Mercenary',296,0x01000F078910102010306E401050646024700000,1,1,11,240,100,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2107,151,1,12);
+INSERT INTO `mob_pools` VALUES (8176,'Nation_One-eyed_Gwajboj','One-eyed_Gwajboj',139,0x00001B0800000000000000000000000000000000,7,7,3,240,100,0,1,0,1,2,0,32,0,157,0,0,570,0,0,2108,334,2,17);
+INSERT INTO `mob_pools` VALUES (8177,'Nation_Orcish_Gladiator','Orcish_Gladiator',139,0x0000000800000000000000000000000000000000,2,1,1,250,100,0,1,0,1,0,0,0,397,1155,0,0,0,0,0,189,189,1,15);
+INSERT INTO `mob_pools` VALUES (8178,'Nation_Orcish_Hexspinner','Orcish_Hexspinner',139,0x0000740200000000000000000000000000000000,4,1,5,240,100,0,1,1,1,2,0,0,0,1157,0,0,21,0,0,334,334,2,17);
+INSERT INTO `mob_pools` VALUES (8179,'Nation_Nickel_Quadav','Nickel_Quadav',150,0x00004E0800000000000000000000000000000000,7,7,3,265,100,0,1,0,1,0,0,0,1,131,0,0,4,0,0,2109,202,1,15);
+INSERT INTO `mob_pools` VALUES (8180,'Nation_Ruby_Quadav','Ruby_Quadav',150,0x00009B0200000000000000000000000000000000,5,1,4,265,100,0,1,1,1,2,0,0,0,133,0,0,3,0,0,202,202,2,17);
+INSERT INTO `mob_pools` VALUES (8181,'Nation_Yagudo_Missionary','Yagudo_Missionary',168,0x00001F0800000000000000000000000000000000,13,13,2,240,100,0,1,0,1,0,0,0,27,131,0,0,7,0,0,270,270,1,15);
+INSERT INTO `mob_pools` VALUES (8182,'Nation_Yagudo_Abbot','Yagudo_Abbot',168,0x0000470200000000000000000000000000000000,3,1,3,240,100,0,1,0,1,0,0,0,772,131,0,0,20,0,0,360,360,1,15);
+
 -- ------------------------------------------------------------
 -- Start of Ambuscade section
 -- NOTE: The mobs are changed every update in the DATs, so using out-of-date

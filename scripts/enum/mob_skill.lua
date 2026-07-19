@@ -387,6 +387,7 @@ xi.mobSkill =
 
     SHOULDER_TACKLE_2             =  606,
     SLAM_DUNK_1                   =  607,
+    BATTLE_DANCE_1                =  609, -- One-eyed Gwajboj, WotG mission 14 packet action 609
 
     NETHER_BLAST_1                =  610,
 

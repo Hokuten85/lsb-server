@@ -2543,6 +2543,55 @@ INSERT INTO `instance_entities` VALUES (7704,17093430); -- Rune of Transfer
 INSERT INTO `instance_entities` VALUES (7704,17093431); -- Vending box
 
 -- ------------------------------------------------------------
+-- Everbloom Hollow (Zone 86)
+-- ------------------------------------------------------------
+
+-- A Nation on the Brink (8603)
+-- Exact physical-zone-86 packet actor IDs 0x01056059..0x01056080; 0x00A
+-- independently identifies the active ZoneSubNo/overlay as 653.  Source SHA-256
+-- c33ef97da0f8fc30ca7a10af8f3cd60d0044cc8d080df3d73be13b719e826d9b.
+INSERT INTO `instance_entities` VALUES (8603,17129561);
+INSERT INTO `instance_entities` VALUES (8603,17129562);
+INSERT INTO `instance_entities` VALUES (8603,17129563);
+INSERT INTO `instance_entities` VALUES (8603,17129564);
+INSERT INTO `instance_entities` VALUES (8603,17129565);
+INSERT INTO `instance_entities` VALUES (8603,17129566);
+INSERT INTO `instance_entities` VALUES (8603,17129567);
+INSERT INTO `instance_entities` VALUES (8603,17129568);
+INSERT INTO `instance_entities` VALUES (8603,17129569);
+INSERT INTO `instance_entities` VALUES (8603,17129570);
+INSERT INTO `instance_entities` VALUES (8603,17129571);
+INSERT INTO `instance_entities` VALUES (8603,17129572);
+INSERT INTO `instance_entities` VALUES (8603,17129573);
+INSERT INTO `instance_entities` VALUES (8603,17129574);
+INSERT INTO `instance_entities` VALUES (8603,17129575);
+INSERT INTO `instance_entities` VALUES (8603,17129576);
+INSERT INTO `instance_entities` VALUES (8603,17129577);
+INSERT INTO `instance_entities` VALUES (8603,17129578);
+INSERT INTO `instance_entities` VALUES (8603,17129579);
+INSERT INTO `instance_entities` VALUES (8603,17129580);
+INSERT INTO `instance_entities` VALUES (8603,17129581);
+INSERT INTO `instance_entities` VALUES (8603,17129582);
+INSERT INTO `instance_entities` VALUES (8603,17129583);
+INSERT INTO `instance_entities` VALUES (8603,17129584);
+INSERT INTO `instance_entities` VALUES (8603,17129585);
+INSERT INTO `instance_entities` VALUES (8603,17129586);
+INSERT INTO `instance_entities` VALUES (8603,17129587);
+INSERT INTO `instance_entities` VALUES (8603,17129588);
+INSERT INTO `instance_entities` VALUES (8603,17129589);
+INSERT INTO `instance_entities` VALUES (8603,17129590);
+INSERT INTO `instance_entities` VALUES (8603,17129591);
+INSERT INTO `instance_entities` VALUES (8603,17129592);
+INSERT INTO `instance_entities` VALUES (8603,17129593);
+INSERT INTO `instance_entities` VALUES (8603,17129594);
+INSERT INTO `instance_entities` VALUES (8603,17129595);
+INSERT INTO `instance_entities` VALUES (8603,17129596);
+INSERT INTO `instance_entities` VALUES (8603,17129597);
+INSERT INTO `instance_entities` VALUES (8603,17129598);
+INSERT INTO `instance_entities` VALUES (8603,17129599);
+INSERT INTO `instance_entities` VALUES (8603,17129600);
+
+-- ------------------------------------------------------------
 -- Ruhotz Silvermines (Zone 93)
 -- ------------------------------------------------------------
 
