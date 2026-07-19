@@ -281,7 +281,10 @@ bool CAIContainer::Internal_MobSkill(uint16 targid, uint16 wsid, Maybe<timer::du
     auto* entity = dynamic_cast<CBattleEntity*>(PEntity);
     if (entity)
     {
-        if (auto* target = entity->GetEntity(targid); target && target->PAI->IsUntargetable())
+        // Untargetable actors still need to execute their own encounter-scripted
+        // self skills.  Distorter packets prove Atomos starts Soul Infusion on
+        // itself while remaining externally untargetable; other targets stay blocked.
+        if (auto* target = entity->GetEntity(targid); target && target != entity && target->PAI->IsUntargetable())
         {
             return false;
         }

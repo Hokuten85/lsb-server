@@ -207,7 +207,11 @@ void CTargetFind::findWithinArea(CBattleEntity* PTarget, AOE_RADIUS radiusType, 
         // For self-centered AoEs, add caster first
         if (m_selfCenteredAoE)
         {
-            addEntity(m_PBattleEntity, false);
+            // A mob which has already entered its own skill state must remain the
+            // primary result of that self-centered action even when its encounter
+            // flags suppress external targeting.  Distorter captures prove this
+            // shape for untargetable Atomos -> Soul Infusion -> Atomos, Cait Sith.
+            m_targets.emplace_back(m_PBattleEntity);
         }
 
         if (m_findType == FIND_TYPE::MONSTER_PLAYER &&
@@ -506,18 +510,13 @@ bool CTargetFind::validEntity(CBattleEntity* PTarget)
         return false;
     }
 
-    // An untargetable encounter actor can still be the subject of its own radial
-    // ability.  Distorter packet evidence requires untargetable Atomos to appear as
-    // the primary Soul Infusion target; external attempts must remain rejected.
-    const bool isUntargetableSelf = m_selfCenteredAoE && PTarget == m_PBattleEntity;
-    if (m_PTarget == PTarget || PTarget->getZone() != m_zone ||
-        (PTarget->GetUntargetable() && !isUntargetableSelf) || PTarget->status == xi::Status::Invisible)
+    if (m_PTarget == PTarget || PTarget->getZone() != m_zone || PTarget->GetUntargetable() || PTarget->status == xi::Status::Invisible)
     {
         return false;
     }
 
     // Super Jump or otherwise untargetable
-    if (PTarget->PAI->IsUntargetable() && !isUntargetableSelf)
+    if (PTarget->PAI->IsUntargetable())
     {
         return false;
     }

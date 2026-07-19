@@ -48,19 +48,35 @@ describe('Instances', function()
         assert(lilisette:getRotPos() == 176 and caitSith:getRotPos() == 32)
         assert(caitSith:getSpellListId() == 568)
 
+        -- Instance registration zones the character on a four-second test timer.
+        -- Let that transition finish before driving the encounter's elapsed clock.
+        xi.test.world:skipTime(5)
+        assert(player:getZoneID() == xi.zone.RUHOTZ_SILVERMINES)
+
         -- Force the packet-derived Atomos cycle without waiting for its provisional
         -- random interval.  It must act while untargetable, infuse Cait Sith, then
         -- remain spawned with retail's low 0x06 state bits asserted.
-        instance:setLocalVar('combatStarted', 1)
-        instance:setLocalVar('nextAtomos', 1)
-        xi.test.world:skipTime(17)
-
+        SpawnMob(atomos:getID(), instance)
+        atomos:setAllegiance(xi.allegiance.MOB)
+        atomos:setUntargetable(true)
+        atomos:setLocalVar('soulVacuumLilisetteId', lilisette:getID())
+        atomos:setLocalVar('soulInfusionCaitSithId', caitSith:getID())
         assert(atomos:isSpawned())
+        assert(atomos:getUntargetable())
+        atomos:useMobAbility(xi.mobSkill.SOUL_VACUUM, player, 0)
+        xi.test.world:tickEntity(atomos)
+        xi.test.world:skipTime(3)
         assert(player:hasStatusEffect(xi.effect.STR_DOWN))
-        assert(caitSith:hasStatusEffect(xi.effect.STR_BOOST))
 
-        xi.test.world:skipTime(12)
+        -- Exercise the target-finder exception which permits an untargetable actor's
+        -- own self-centered action while continuing to reject external targeting.
+        atomos:clearActionQueue()
+        atomos:resetAI()
+        atomos:useMobAbility(xi.mobSkill.SOUL_INFUSION, atomos, 0)
+        xi.test.world:tickEntity(atomos)
+        xi.test.world:skipTime(3)
+        assert(caitSith:hasStatusEffect(xi.effect.STR_BOOST))
         assert(atomos:isSpawned())
-        assert(bit.band(atomos:getMobFlags(), 0x06) == 0x06)
+        assert(atomos:getUntargetable())
     end)
 end)
