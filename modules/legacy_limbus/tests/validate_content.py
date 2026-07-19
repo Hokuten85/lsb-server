@@ -223,6 +223,8 @@ def main() -> None:
     expected_packet_prepare_times = {
         **{skill_id: "2800" for skill_id in ("513", "514")},
         "611": "3000",
+        "663": "3000",
+        **{skill_id: "500" for skill_id in ("762", "764", "766")},
         **{
             skill_id: "1000"
             for skill_id in (
@@ -235,7 +237,35 @@ def main() -> None:
     }
     if packet_prepare_times != expected_packet_prepare_times:
         fail(f"packet-derived Limbus prepare times changed: {packet_prepare_times}")
+    backup_match = re.search(
+        r"INSERT IGNORE INTO `legacy_limbus_backup_mob_skill_timing`.*?WHERE `mob_skill_id` IN \((.*?)\);",
+        timing_sql,
+        re.S,
+    )
+    if not backup_match:
+        fail("legacy Limbus timing backup selection is missing")
+    backed_up_skill_ids = set(re.findall(r"\d+", backup_match.group(1)))
+    if missing := sorted(set(expected_packet_prepare_times) - backed_up_skill_ids):
+        fail(f"module timing overrides are not rollback-safe: {missing}")
+    for evidence_hash in (
+        "ae54963e9045880577fd977412823e3218c3f6c00015f3045f389a2f12bd2d70",
+        "29d44378e950ff2ef98a552561f815bb794e730f5cb8f3ca2498166454928ddb",
+        "1f3a7198028f093299aa9e82925de7f0ac96f736a8add08ceaa049713bdcc457",
+        "511ce4fb5b7c916d36e397c16191662e976ec4200fd6513d778e317f07bc66aa",
+        "e6e9b73de6235ebeee5338d3842a0880b0e488f7aec0e92b32c2efad76f8d112",
+        "235b76ace18849a73ade63683e77c86ed090c7d260717d2ef6089a46a9faff01",
+    ):
+        if evidence_hash not in timing_sql:
+            fail(f"module timing override lost provenance hash: {evidence_hash}")
+    if not re.search(
+        r"UPDATE `mob_skills` AS `current`.*?legacy_limbus_backup_mob_skill_timing.*?"
+        r"SET `current`\.`mob_prepare_time` = `backup`\.`mob_prepare_time`",
+        rollback_source,
+        re.S,
+    ):
+        fail("rollback no longer restores displaced mob-skill preparation times")
     expected_global_prepare_times = {
+        "663": "1500",
         "606": "1000",
         "617": "3000",
         "618": "3000",
@@ -243,6 +273,9 @@ def main() -> None:
         "651": "1000",
         "1378": "3000",
         "1444": "1000",
+        "762": "1500",
+        "764": "1500",
+        "766": "1500",
     }
     actual_global_prepare_times = {
         skill_id: base_mob_skill_rows[skill_id][7]
@@ -271,7 +304,8 @@ def main() -> None:
         fail("module drop list must contain fourteen six-column rows")
     if {row[0] for row in drop_rows} != {"4990", "4991", "4992", "4993"}:
         fail("module drop-list IDs must remain in the reserved legacy_limbus range")
-    base_drop_ids = {int(row[0]) for row in sql_rows(ROOT / "sql/mob_droplist.sql")}
+    base_drop_rows = sql_rows(ROOT / "sql/mob_droplist.sql")
+    base_drop_ids = {int(row[0]) for row in base_drop_rows}
     module_drop_ids = {int(row[0]) for row in drop_rows}
     if max(module_drop_ids) >= 5000:
         fail("module drop-list IDs exceed the map runtime's exclusive 5000 limit")
@@ -407,6 +441,53 @@ def main() -> None:
     if battlefield_text.count("return xi.limbus.disabledContent(") != len(battlefield_files):
         fail("every legacy battlefield must fail closed before using module-owned entity IDs")
     basement_text = (ROOT / "scripts/battlefields/Temenos/central_temenos_basement.lua").read_text(encoding="utf-8-sig")
+    aern_mixin_text = (ROOT / "scripts/mixins/families/aern.lua").read_text(encoding="utf-8-sig")
+    for required_fragment in (
+        "mob:setLocalVar('AERN_RERAISE_MAX', 3)",
+        "mob:setLocalVar('AERN_RERAISE_DELAY_MS', 10000)",
+        "if quantity < 3 then",
+        "loot:addItem(xi.item.ANCIENT_BEASTCOIN, xi.drop_rate.UNCOMMON)",
+        "1bb0a21ac755f58bb4ab31bf76d313b8c37947af3793e1052915ad1d04a069f0",
+        "3fc9f679ab162115b27b16efec4f262ee28c4b3c6ec89930543c08a0aa322392",
+        "dbe0cbe057da5bf3536d72f5870ba4575e25a9f827bd38b9bbd5afbd72e80bb7",
+    ):
+        if required_fragment not in basement_text:
+            fail(f"Central Basement P1 policy or provenance changed: {required_fragment}")
+    if "AERN_RERAISE_CHANCE" in basement_text:
+        fail("Central Basement must preserve the shared 40-percent continuation chance")
+    basement_aern_group_ids = {
+        str(group_id) for group_id in range(306, 325)
+        if group_id not in {309, 318, 322, 323}
+    }
+    basement_aern_groups = [
+        row for row in rows["groups"]
+        if row[2] == "37" and row[0] in basement_aern_group_ids
+    ]
+    if {row[0] for row in basement_aern_groups} != basement_aern_group_ids or any(
+        row[6] != "2861" for row in basement_aern_groups
+    ):
+        fail("every Central Basement Aern must retain base drop list 2861")
+    if [row[4:] for row in base_drop_rows if row[0] == "2861"] != [["1875", "@ALWAYS"]]:
+        fail("Central Basement reward cap assumes drop list 2861 is exactly one guaranteed Beastcoin")
+    lua_loot_source = (ROOT / "src/map/lua/lua_loot.cpp").read_text(encoding="utf-8-sig")
+    mob_drop_source = (ROOT / "src/map/entities/mob_entity.cpp").read_text(encoding="utf-8-sig")
+    if not re.search(
+        r"CLuaLootContainer::addItem\([^)]*\).*?addItemToContainer\(item, RATE_PERCENTAGES\[rate\], va, false\);",
+        lua_loot_source,
+        re.S,
+    ) or not re.search(
+        r"if \(!item\.hasFixedRate\)\s*\{\s*itemDropRate = thDropRateFunction\(m_THLvl, itemDropRate\);",
+        mob_drop_source,
+        re.S,
+    ):
+        fail("ordinary loot:addItem no longer applies LSB Treasure Hunter exactly once")
+    if not re.search(
+        r"local reraiseDelay = mob:getLocalVar\('AERN_RERAISE_DELAY_MS'\).*?"
+        r"if reraiseDelay <= 0 then\s+reraiseDelay = 12000\s+end.*?mob:timer\(reraiseDelay,",
+        aern_mixin_text,
+        re.S,
+    ):
+        fail("Aern delay override must preserve the 12-second default outside Central Basement")
     if not re.search(
         r"mobs\s*=\s*\{\s*'Temenos_Ghrah'\s*\}.*?mixins\s*=\s*\{\s*require\('scripts/mixins/job_special'\)\s*\}",
         basement_text,
@@ -545,6 +626,7 @@ def main() -> None:
             "condemnation_packet_smoke.lua.test",
             "elemental_pet_packet_smoke.lua.test",
             "final_crate_packet_smoke.lua.test",
+            "central_temenos_basement_p1_smoke.lua.test",
         ):
             subprocess.run(
                 [lua, str(ROOT / "modules/legacy_limbus/tests" / smoke_test)],

@@ -177,6 +177,21 @@ the exact evidence boundary:
   `ae54963e9045880577fd977412823e3218c3f6c00015f3045f389a2f12bd2d70`.
 - Cross-zone timing control: `mob-skill-preparation-controls-v2-20260717.json`, SHA-256
   `5b24d1329443c822d591c5025303c354ac539faf77daa9591e0bd83a8935672b`.
+- Central Basement Aern Reraise analysis/claim/options: SHA-256
+  `3bcb4a661dd56a568344066cf7ecdb5b60d63cb80c434e774974705f6bf2b53d`,
+  `b04e80136fc6c53a832da53562ee61af4d5d699be2c8cbcba0e3065efb63edbc`, and
+  `a82bc3ef748c1e04be573b0079a0c0187a5701a60cbb2ff6aef7e9680e1881d6`.
+- Central Basement Aern coin analysis/claim/options: SHA-256
+  `1bb0a21ac755f58bb4ab31bf76d313b8c37947af3793e1052915ad1d04a069f0`,
+  `3fc9f679ab162115b27b16efec4f262ee28c4b3c6ec89930543c08a0aa322392`, and
+  `dbe0cbe057da5bf3536d72f5870ba4575e25a9f827bd38b9bbd5afbd72e80bb7`.
+- Howl timing claim/options: SHA-256
+  `29d44378e950ff2ef98a552561f815bb794e730f5cb8f3ca2498166454928ddb` and
+  `1f3a7198028f093299aa9e82925de7f0ac96f736a8add08ceaa049713bdcc457`.
+- Ice Roar timing claim/options/provisional plan: SHA-256
+  `511ce4fb5b7c916d36e397c16191662e976ec4200fd6513d778e317f07bc66aa`,
+  `e6e9b73de6235ebeee5338d3842a0880b0e488f7aec0e92b32c2efad76f8d112`, and
+  `235b76ace18849a73ade63683e77c86ed090c7d260717d2ef6089a46a9faff01`.
 
 When changing a pre-existing LSB script, keep a concise comment beside the changed behavior that
 names the applicable item above and its evidence class (`packet-observed`, `wiki-baseline-provisional`,
@@ -221,7 +236,15 @@ agree across non-Limbus zones and are corrected in base SQL, while the rage pair
 Proto-Ultima profile, and other encounter-specific timings remain module-owned. The activation
 SQL preserves every displaced base timing in a module backup table, and the explicit rollback
 restores those values. Short preparations whose packet-clock intervals still admit more than
-one plausible value remain unchanged.
+one plausible value normally remain unchanged. The owner-approved historical-module exceptions
+are Howl at a packet-constrained, community-baseline-provisional 500 ms and Ice Roar at a
+one-capture, packet-constrained provisional 3000 ms; neither is claimed as packet-exact.
+
+Central Temenos Basement Aerns use the packet-constrained 10-second revival delay and the
+wiki-seeded maximum of three reraises while retaining the shared 40% continuation roll. Their
+base drop-list coin, up to three guaranteed reraise coins, and at most one optional module
+roll produce the packet-supported four-coin cap. The optional roll uses LSB's ordinary TH-adjusted
+loot path once at a provisional 10% base rate; captures prove the structure, not that exact rate.
 
 No Square Enix DAT, extracted asset, or client hook binary belongs in this repository. Sagheera
 emits named XIDivert route profile `400` while this module is active. Phoenix's original profile
