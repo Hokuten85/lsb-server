@@ -68514,7 +68514,9 @@ INSERT INTO `mob_spawn_points` VALUES (17523195,0,'Elemental_Gyves','Elemental G
 INSERT INTO `mob_spawn_points` VALUES (17523196,0,'Elemental_Gyves','Elemental Gyves',58,80,80,0.000,0.000,0.000,0,NULL,NULL);
 
 -- Champion of the Dawn
-INSERT INTO `mob_spawn_points` VALUES (17523197,0,'Cait_Sith','Cait Sith',59,75,75,-699.937,-18.100,-332.006,56,NULL,NULL);
+-- NPC/action capture SHA-256 49829dc8c2b7d5fa90608817f763935acc3b6e1ff79ee5be3a430acc36f923ac
+-- fixes the actor at level 80 and the observed battlefield position/model-facing state.
+INSERT INTO `mob_spawn_points` VALUES (17523197,0,'Cait_Sith','Cait Sith',59,80,80,-701.063,-13.270,-141.693,98,NULL,NULL);
 
 -- A Forbidden Reunion (Quest)
 INSERT INTO `mob_spawn_points` VALUES (17523198,0,'Lilisette','Lilisette',60,90,92,0.000,0.000,0.000,0,NULL,NULL);

@@ -8273,6 +8273,11 @@ INSERT INTO `mob_pools` VALUES (8166,'Zisurru','Zisurru',0,0x0000000000000000000
 INSERT INTO `mob_pools` VALUES (8167,'Clavauert_B_Chanoix','Clavauert B Chanoix',0,0x0000000000000000000000000000000000000000,1,1,1,240,100,0,0,0,0,0,0,32,0,3,0,0,0,0,0,0,0,NULL,NULL);         -- Capture needed
 INSERT INTO `mob_pools` VALUES (8168,'Orcs_Wyvern_SW','Orcs_Wyvern',236,0x0000180000000000000000000000000000000000,1,1,7,200,100,0,0,0,0,16,0,0,0,131,0,0,0,0,0,714,193,1,8);
 
+-- Champion of the Dawn dedicated Cait Sith pool.  The model 0x6F08, level-80 actor,
+-- and spell/skill inventory are packet observations from full.log SHA-256
+-- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
+INSERT INTO `mob_pools` VALUES (8169,'Cait_Sith_Champion','Cait Sith',242,0x00006F0800000000000000000000000000000000,5,3,2,240,100,0,1,1,0,18,0,0,0,0,0,0,569,0,0,2101,60,0,12);
+
 -- ------------------------------------------------------------
 -- Start of Ambuscade section
 -- NOTE: The mobs are changed every update in the DATs, so using out-of-date

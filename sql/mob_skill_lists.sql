@@ -4357,7 +4357,15 @@ INSERT INTO `mob_skill_lists` VALUES ('FOMOR_HAND_TO_HAND',2100,251); -- aegis_s
 INSERT INTO `mob_skill_lists` VALUES ('FOMOR_HAND_TO_HAND',2100,252); -- dancing_chains
 INSERT INTO `mob_skill_lists` VALUES ('FOMOR_HAND_TO_HAND',2100,253); -- barbed_crescent
 
--- Next ID : 2101
+-- Champion of the Dawn packet-observed skill inventory.  Action capture SHA-256:
+-- 9e342f738d5cbc0c3a03858671334a42609772fa85dd4d1de95b77fc7dd35fd7.
+-- Relative selection weights and uncaptured skills remain evidence leads.
+INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2101,2450); -- Eerie Eye
+INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2101,2451); -- Divine Favor
+INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2101,2452); -- Level ? Holy (action 2452)
+INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2101,2453); -- Level ? Holy (action 2453)
+
+-- Next ID : 2102
 -- ------------------------------------------------------------
 -- Start of Ambuscade section
 -- NOTE: The mobs are changed every update in the DATs, so using out-of-date

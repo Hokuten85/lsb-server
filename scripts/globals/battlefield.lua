@@ -219,6 +219,9 @@ xi.battlefield.id =
     DARKNESS_DESCENDS                          = 353,
     BONDS_OF_MYTHRIL                           = 354,
     MAIDEN_OF_THE_DUSK                         = 385,
+    -- Champion victory packet proof: full.log SHA-256
+    -- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
+    CHAMPION_OF_THE_DAWN                       = 388,
     TRIAL_BY_WIND                              = 416, -- Converted
     CARBUNCLE_DEBACLE_CLOISTER_OF_GALES        = 417, -- Converted
     TRIAL_SIZE_TRIAL_BY_WIND                   = 418, -- Converted

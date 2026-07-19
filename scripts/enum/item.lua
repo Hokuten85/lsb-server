@@ -12341,6 +12341,9 @@ xi.item =
     BARATARIA_RING                      = 28548,
     DUODECENNIAL_RING                   = 28562,
     VOCATION_RING                       = 28563,
+    -- Champion exit option 2 packet proof: full.log SHA-256
+    -- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
+    NESANICA_RING                       = 28567,
     DUCK_RING                           = 28570,
     CHOJ_BAND                           = 28575,
     PAQICHIKAJI_RING                    = 28576,

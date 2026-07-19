@@ -146,6 +146,9 @@ INSERT INTO `bcnm_records` VALUES (352,156,'fiat_lux','nobody',0,1800);
 INSERT INTO `bcnm_records` VALUES (353,156,'darkness_descends','nobody',0,1800);
 INSERT INTO `bcnm_records` VALUES (354,156,'bonds_of_mythril','nobody',0,1800);
 INSERT INTO `bcnm_records` VALUES (385,182,'maiden_of_the_dusk','nobody',0,1800);
+-- Champion of the Dawn packet log SHA-256 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa
+-- proves battlefield 388 in zone 182; the entrance menu proves the 900-second limit.
+INSERT INTO `bcnm_records` VALUES (388,182,'champion_of_the_dawn','nobody',0,900);
 INSERT INTO `bcnm_records` VALUES (416,201,'trial_by_wind','nobody',0,1800);
 INSERT INTO `bcnm_records` VALUES (417,201,'carbuncle_debacle','nobody',0,1800);
 INSERT INTO `bcnm_records` VALUES (418,201,'trial-size_trial_by_wind','nobody',0,900);

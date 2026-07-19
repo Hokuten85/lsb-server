@@ -5814,7 +5814,29 @@ INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,204,75,7
 INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,247,75,75); -- Aspir
 INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,274,75,75); -- Sleepga II
 
--- Next Available: 569
+-- Cait_Sith_Champion (569)
+-- Exact action IDs observed in full.log SHA-256
+-- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
+-- No cast weights are assigned because the capture does not prove a distribution.
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,56,80,80);  -- Slow
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,58,80,80);  -- Paralyze
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,59,80,80);  -- Silence
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,148,80,80); -- Fire V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,153,80,80); -- Blizzard V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,158,80,80); -- Aero V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,168,80,80); -- Thunder V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,173,80,80); -- Water V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,177,80,80); -- Firaga IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,192,80,80); -- Stonega IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,202,80,80); -- Waterga IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,251,80,80); -- Shock Spikes
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,258,80,80); -- Bind
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,259,80,80); -- Sleep II
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,361,80,80); -- Blindga
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,362,80,80); -- Bindga
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,499,80,80); -- Stoneja
+
+-- Next Available: 570
 
 /*!40000 ALTER TABLE `mob_spell_lists` ENABLE KEYS */;
 UNLOCK TABLES;

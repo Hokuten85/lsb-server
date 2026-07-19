@@ -93,4 +93,83 @@ describe('Wings of the Goddess', function()
             assert(player:getCharVar('Quest[7][59]Prog') == 5)
         end)
     end)
+
+    -- Champion of the Dawn packet log SHA-256:
+    -- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
+    describe('Epilogue quest - Champion of the Dawn', function()
+        it('should complete the packet-proven Nesanica Ring path and clean up its KIs', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_TOKEN_OF_TROTH)
+            player:completeMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_TOKEN_OF_TROTH)
+
+            player:gotoZone(xi.zone.WALK_OF_ECHOES)
+            player.events:expect({ eventId = 15, finishOption = 0 })
+            player.assert:hasQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.CHAMPION_OF_THE_DAWN)
+
+            player:gotoZone(xi.zone.EAST_RONFAURE_S)
+            player.entities:gotoAndTrigger('blank_cait')
+            player.assert:hasKI(xi.ki.BREATH_OF_DAWN1)
+
+            player:gotoZone(xi.zone.JUGNER_FOREST_S)
+            player.entities:gotoAndTrigger('blank_fork')
+            player.assert:hasKI(xi.ki.BREATH_OF_DAWN2)
+
+            player:gotoZone(xi.zone.BEAUCEDINE_GLACIER_S)
+            player.entities:gotoAndTrigger('blank_fork')
+            player.assert:hasKI(xi.ki.BREATH_OF_DAWN3)
+
+            player:gotoZone(xi.zone.WALK_OF_ECHOES)
+            player.entities:gotoAndTrigger('_520', { eventId = 16, finishOption = 0 })
+            player.entities:gotoAndTrigger('_520', { eventId = 17, finishOption = 0 })
+            assert(player:getCharVar('Quest[7][73]Prog') == 2)
+
+            player.bcnm:enter('_520', xi.battlefield.id.CHAMPION_OF_THE_DAWN)
+            local caitSith = player.entities:get(zones[xi.zone.WALK_OF_ECHOES].mob.CAIT_SITH_CHAMPION)
+            local battlefield = player:getBattlefield()
+
+            caitSith.assert:isSpawned()
+            assert(battlefield and battlefield:getTimeLimit() == 900)
+            assert(caitSith:getMainLvl() == 80)
+            assert(caitSith:getMaxHP() == 22472)
+            assert(caitSith:getModelId() == 0x086F)
+            assert(math.abs(caitSith:getXPos() + 701.063) < 0.001)
+            assert(math.abs(caitSith:getYPos() + 13.270) < 0.001)
+            assert(math.abs(caitSith:getZPos() + 141.693) < 0.001)
+            assert(caitSith:getRotPos() == 98)
+            assert(caitSith:getSpellListId() == 569)
+            assert(caitSith:getMobMod(xi.mobMod.SKILL_LIST) == 2101)
+
+            -- The unobserved failure-consumption rule must not make this scaffold
+            -- one-shot: all three KIs survive entry and are removed only on success.
+            player.assert
+                :hasKI(xi.ki.BREATH_OF_DAWN1)
+                :hasKI(xi.ki.BREATH_OF_DAWN2)
+                :hasKI(xi.ki.BREATH_OF_DAWN3)
+
+            player:claimAndKillMob(caitSith)
+            player.bcnm:expectWin()
+            assert(player:getCharVar('Quest[7][73]Prog') == 3)
+
+            -- Option 1 is not mapped by this capture.  It must remain non-mutating
+            -- rather than guessing an alternative reward.
+            player.entities:gotoAndTrigger('_520', { eventId = 18, finishOption = 1 })
+            player.assert.no:hasCompletedQuest(
+                xi.questLog.CRYSTAL_WAR,
+                xi.quest.id.crystalWar.CHAMPION_OF_THE_DAWN
+            )
+            player.assert.no:hasItem(xi.item.NESANICA_RING)
+            assert(player:getCharVar('Quest[7][73]Prog') == 3)
+
+            player.entities:gotoAndTrigger('_520', { eventId = 18, finishOption = 2 })
+            player.assert
+                :hasCompletedQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.CHAMPION_OF_THE_DAWN)
+                :hasItem(xi.item.NESANICA_RING)
+
+            player.assert.no:hasKI(xi.ki.BREATH_OF_DAWN1)
+            player.assert.no:hasKI(xi.ki.BREATH_OF_DAWN2)
+            player.assert.no:hasKI(xi.ki.BREATH_OF_DAWN3)
+
+            -- The completion title is community-wiki baseline, not packet proof.
+            assert(player:hasTitle(xi.title.LIGHT_OF_DAWN))
+        end)
+    end)
 end)

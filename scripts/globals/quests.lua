@@ -779,7 +779,9 @@ xi.quest.id =
         HER_MEMORIES_AZURE_FOOTFALLS     = 70,
         HER_MEMORIES_VERDURE_FOOTFALLS   = 71,
         HER_MEMORIES_OF_MALIGN_MALADIES  = 72, -- + Converted
-        CHAMPION_OF_THE_DAWN             = 73,
+        -- Packet flow proof: full.log SHA-256
+        -- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
+        CHAMPION_OF_THE_DAWN             = 73, -- + Converted
         THE_DAWN_ALSO_RISES              = 74,
         A_FORBIDDEN_REUNION              = 75,
         GUARDIAN_OF_THE_VOID             = 80,
