@@ -325,6 +325,15 @@ over the update is not a safe recovery procedure.
 - [ ] `refresh` refuses changed managed files unless `--adopt-current` is explicit.
 - [ ] Refresh adopts verified new-retail files as the uninstall baseline and reapplies the pinned pack atomically.
 
+Disposable-client drill on 2026-07-18: profile 400 installed from the pinned Era-DATs
+revision with all 13 assets verified, reported healthy, and then uninstalled. A read-only
+`robocopy /MIR /L` comparison against the untouched English/US retail client examined 65,761
+files and 1,028 directories and reported zero copies, mismatches, failures, or extras. The
+installer-created `ROM255` tree was absent afterward. The router unit suite also verifies that
+original file modification times are restored and that pre-existing destination directories
+are retained. The route was then reinstalled on the disposable copy and left healthy for the
+English-client play checks below; the live retail client was not modified.
+
 ### Server and packet checks
 
 - [ ] With the module disabled, Sagheera event 310 has `EventNum = EventNum2 = 246`.
