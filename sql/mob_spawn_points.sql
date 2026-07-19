@@ -15051,7 +15051,7 @@ INSERT INTO `mob_spawn_points` VALUES (17035308,0,'Crimson_Eruca','Crimson Eruca
 INSERT INTO `mob_spawn_points` VALUES (17035309,0,'Crimson_Eruca','Crimson Eruca',5,77,78,-154.116,-10.063,-279.954,230,NULL,NULL);
 
 -- Troll Fugitives entrance @ -460 -9.981 340
--- Retail PacketViewer SHA-256 9be45f96ec4122b0e73d0ecb5bfadb6cea8756f7686a33acf4e6c1b87d81ac
+-- Retail PacketViewer SHA-256 9be45f96ec4122b0e73d0ecb5bfadb6cea8756f7686a33acf4e6c1b87d81ac85
 -- observes per-actor levels 78,78,76,77,76,76,76,77,76,78,78,78,76,78,76.
 -- Keep the community-compatible upper bound while admitting the packet-proven level 76 floor.
 INSERT INTO `mob_spawn_points` VALUES (17035310,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,76,80,-367.600,-10.530,230.561,18,NULL,NULL);

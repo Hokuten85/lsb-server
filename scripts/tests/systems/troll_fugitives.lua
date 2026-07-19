@@ -19,7 +19,7 @@ describe('Troll Fugitives instance', function()
     }
 
     -- Exact incoming 0x00E level vector from packet artifact
-    -- 9be45f96ec4122b0e73d0ecb5bfadb6cea8756f7686a33acf4e6c1b87d81ac.
+    -- 9be45f96ec4122b0e73d0ecb5bfadb6cea8756f7686a33acf4e6c1b87d81ac85.
     -- One run proves these observations and the level-76 floor; it does not
     -- prove that each actor is permanently fixed to the captured value.
     local capturedLevels =
