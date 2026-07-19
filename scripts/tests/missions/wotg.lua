@@ -345,6 +345,95 @@ describe('Wings of the Goddess', function()
         end)
     end)
 
+    -- A Sanguinary Prelude packet source SHA-256:
+    -- 9897eb7be99882c29536107f3550e86693e78dc8c6f748472596d1fbcaed4626;
+    -- normalized observation SHA-256:
+    -- a7ff3f8279fe1b259b1a26558b4b625e003ce552734522bbc7b6e0f3656a331a.
+    describe('22 - A Sanguinary Prelude', function()
+        local function readUInt16(packet, offset)
+            return packet.data[offset] + packet.data[offset + 1] * 0x100
+        end
+
+        local function readUInt32(packet, offset)
+            return
+                packet.data[offset] +
+                packet.data[offset + 1] * 0x100 +
+                packet.data[offset + 2] * 0x10000 +
+                packet.data[offset + 3] * 0x1000000
+        end
+
+        it('atomically emits only the completed and final-current mission packets', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_SANGUINARY_PRELUDE)
+            player.packets:clear()
+
+            assert(player:advanceMission(
+                xi.mission.log_id.WOTG,
+                xi.mission.id.wotg.A_SANGUINARY_PRELUDE,
+                xi.mission.id.wotg.DUNGEONS_AND_DANCERS))
+
+            local missionPackets = {}
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x056 then
+                    table.insert(missionPackets, packet)
+                end
+            end
+
+            assert(#missionPackets == 2)
+            assert(readUInt16(missionPackets[1], 36) == 0x00D8)
+            assert(bit.band(readUInt32(missionPackets[1], 12), bit.lshift(1, 21)) ~= 0)
+            assert(readUInt16(missionPackets[2], 36) == 0x0080)
+            assert(readUInt32(missionPackets[2], 28) == xi.mission.id.wotg.DUNGEONS_AND_DANCERS)
+
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_SANGUINARY_PRELUDE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.DUNGEONS_AND_DANCERS)
+
+            -- Validation is fail-closed: a stale caller cannot mutate state or emit
+            -- another mission-log transition after the current mission has changed.
+            player.packets:clear()
+            assert(not player:advanceMission(
+                xi.mission.log_id.WOTG,
+                xi.mission.id.wotg.A_SANGUINARY_PRELUDE,
+                xi.mission.id.wotg.DUNGEONS_AND_DANCERS))
+            assert(#player.packets:getIncoming() == 0)
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_SANGUINARY_PRELUDE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.DUNGEONS_AND_DANCERS)
+        end)
+
+        it('advances at event start and grants Aroma bug only after successful finish', function()
+            player:addMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_SANGUINARY_PRELUDE)
+            player:gotoZone(xi.zone.BEAUCEDINE_GLACIER_S)
+
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_SANGUINARY_PRELUDE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.DUNGEONS_AND_DANCERS)
+                .no:hasKI(xi.ki.AROMA_BUG)
+            assert(player:getCharVar('Mission[5][21]RewardPending') == 1)
+
+            player.packets:clear()
+            player.events:finish(17, 0)
+
+            local missionPacketCount = 0
+            local obtainedKeyItemMessage
+            for _, packet in ipairs(player.packets:getIncoming()) do
+                if packet.type == 0x056 then
+                    missionPacketCount = missionPacketCount + 1
+                elseif packet.type == 0x02A and readUInt32(packet, 8) == xi.ki.AROMA_BUG then
+                    obtainedKeyItemMessage = packet
+                end
+            end
+
+            assert(missionPacketCount == 0)
+            assert(obtainedKeyItemMessage, 'expected the Aroma bug obtained-key-item message')
+            assert(player:getCharVar('Mission[5][21]RewardPending') == 0)
+            player.assert
+                :hasCompletedMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.A_SANGUINARY_PRELUDE)
+                :hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.DUNGEONS_AND_DANCERS)
+                :hasKI(xi.ki.AROMA_BUG)
+        end)
+    end)
+
     -- Dungeons and Dancers packet source SHA-256:
     -- 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
     -- normalized observation SHA-256:

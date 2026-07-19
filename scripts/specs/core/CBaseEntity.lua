@@ -1818,6 +1818,13 @@ function CBaseEntity:completeMission(missionLogID, missionID)
 end
 
 ---@param missionLogID integer
+---@param completedMissionID integer
+---@param nextMissionID integer
+---@return boolean
+function CBaseEntity:advanceMission(missionLogID, completedMissionID, nextMissionID)
+end
+
+---@param missionLogID integer
 ---@param arg2Obj integer
 ---@param arg3Obj integer?
 ---@return nil

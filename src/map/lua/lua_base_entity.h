@@ -428,6 +428,7 @@ public:
     uint16 getCurrentMission(const sol::object& missionLogObj) const;
     bool   hasCompletedMission(MissionLog logId, uint16 missionID) const;
     void   completeMission(MissionLog logId, uint16 missionID) const;
+    bool   advanceMission(MissionLog logId, uint16 completedMissionID, uint16 nextMissionID) const;
 
     void   setMissionStatus(MissionLog logId, const sol::object& arg2Obj, const sol::object& arg3Obj) const;
     uint32 getMissionStatus(MissionLog logId, const sol::object& missionStatusPosObj) const;

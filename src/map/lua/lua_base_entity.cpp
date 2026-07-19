@@ -8539,6 +8539,58 @@ void CLuaBaseEntity::completeMission(MissionLog logId, const uint16 missionID) c
 }
 
 /************************************************************************
+ *  Function: advanceMission()
+ *  Purpose : Atomically completes the current mission and starts the next
+ *  Example : player:advanceMission(xi.mission.log_id.WOTG, 21, 22)
+ *  Notes   : Use only where retail evidence places both state changes together
+ ************************************************************************/
+
+bool CLuaBaseEntity::advanceMission(MissionLog logId, const uint16 completedMissionID, const uint16 nextMissionID) const
+{
+    if (m_PBaseEntity->objtype != TYPE_PC)
+    {
+        ShowWarning("Invalid entity type calling function (%s).", m_PBaseEntity->getName());
+        return false;
+    }
+
+    const auto logIndex = static_cast<uint8_t>(logId);
+    if (logIndex >= MAX_MISSIONAREA || completedMissionID >= MAX_MISSIONID || nextMissionID >= MAX_MISSIONID)
+    {
+        ShowError("Lua::advanceMission: missionLogID %i or Missions %i/%i are invalid", logIndex, completedMissionID, nextMissionID);
+        return false;
+    }
+
+    auto* PChar = static_cast<CCharEntity*>(m_PBaseEntity);
+    if (PChar->m_missionLog[logIndex].current != completedMissionID)
+    {
+        ShowWarning("Lua::advanceMission: can't advance non current mission (%d)", logIndex);
+        return false;
+    }
+
+    // Retail capture WOTG 22/Raguza: event 17 began at 16:15:30; by
+    // 16:15:34-35 packet 0x056 already advertised current mission 22 and
+    // completed bit 21, 344 seconds before event finish. Transition atomically
+    // so clients never observe a synthetic empty-current state.
+    const bool hasCompletionBit = logId != MissionLog::CoP && completedMissionID < 64;
+    if (hasCompletionBit)
+    {
+        PChar->m_missionLog[logIndex].complete[completedMissionID] = true;
+    }
+
+    PChar->m_missionLog[logIndex].current = nextMissionID;
+
+    if (hasCompletionBit)
+    {
+        charutils::SendPartialMissionLog(PChar, logId, true);
+    }
+
+    charutils::SendPartialMissionLog(PChar, logId, false);
+    charutils::SaveMissionsList(PChar);
+    roeutils::event(ROE_MISSION_COMPLETE, PChar, RoeDatagramList{});
+    return true;
+}
+
+/************************************************************************
  *  Function: setMissionStatus()
  *  Purpose : Sets mission progress data.
  *  Example : player:setMissionStatus(player:getNation(), 14)
@@ -20636,6 +20688,7 @@ void CLuaBaseEntity::Register()
     SOL_REGISTER("getCurrentMission", CLuaBaseEntity::getCurrentMission);
     SOL_REGISTER("hasCompletedMission", CLuaBaseEntity::hasCompletedMission);
     SOL_REGISTER("completeMission", CLuaBaseEntity::completeMission);
+    SOL_REGISTER("advanceMission", CLuaBaseEntity::advanceMission);
     SOL_REGISTER("setMissionStatus", CLuaBaseEntity::setMissionStatus);
     SOL_REGISTER("getMissionStatus", CLuaBaseEntity::getMissionStatus);
     SOL_REGISTER("sendPartialMissionLog", CLuaBaseEntity::sendPartialMissionLog);
