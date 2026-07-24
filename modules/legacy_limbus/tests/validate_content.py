@@ -201,6 +201,7 @@ def main() -> None:
         for skill_id in re.findall(r"\d+", match.group(2)):
             packet_prepare_times[skill_id] = match.group(1)
     expected_packet_prepare_times = {
+        **{skill_id: "500" for skill_id in ("762", "764", "766")},
         **{skill_id: "2800" for skill_id in ("513", "514")},
         "611": "3000",
         **{
@@ -472,6 +473,7 @@ def main() -> None:
             "condemnation_packet_smoke.lua.test",
             "elemental_pet_packet_smoke.lua.test",
             "final_crate_packet_smoke.lua.test",
+            "howl_prepare_time_packet_smoke.lua.test",
         ):
             subprocess.run(
                 [lua, str(ROOT / "modules/legacy_limbus/tests" / smoke_test)],

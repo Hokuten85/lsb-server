@@ -19,12 +19,17 @@ FROM `mob_skills`
 WHERE `mob_skill_id` IN (
     513, 514, 521, 524, 609, 611,
     1259, 1260, 1261, 1262, 1263, 1264, 1265, 1266, 1268, 1269,
-    1386, 1521, 1522, 1523, 1524, 1540
+    762, 764, 766, 1386, 1521, 1522, 1523, 1524, 1540
 );
 
 -- Enhanced weapons and rage attacks.
 UPDATE `mob_skills` SET `mob_prepare_time`=2800 WHERE `mob_skill_id` IN (513, 514);
 UPDATE `mob_skills` SET `mob_prepare_time`=3000 WHERE `mob_skill_id` IN (611);
+
+-- Packet-constrained provisional Howl timing for the three historical Limbus variants.
+-- The base rows remain 1500 ms; activation backs them up and applies 500 ms only inside
+-- the default-off legacy_limbus module. Rollback restores the captured values.
+UPDATE `mob_skills` SET `mob_prepare_time`=500 WHERE `mob_skill_id` IN (762, 764, 766);
 
 -- Repeated one-second preparations, including Proto-Ultima's standard weapons and screens.
 UPDATE `mob_skills` SET `mob_prepare_time`=1000 WHERE `mob_skill_id` IN (

@@ -1,0 +1,19 @@
+-- Static packet-backed smoke for the provisional historical Limbus Howl override.
+-- The base SQL remains 1500 ms; the module activation SQL alone applies 500 ms.
+
+local base = assert(io.open('sql/mob_skills.sql', 'r')):read('*a')
+assert(base:find("%(762,354,'howl'.-2000,1500,"), 'base Quadav Howl must remain 1500 ms')
+assert(base:find("%(764,354,'howl'.-2000,1500,"), 'base Yagudo Howl must remain 1500 ms')
+assert(base:find("%(766,354,'howl'.-2000,1500,"), 'base Orc Howl must remain 1500 ms')
+
+local activation = assert(io.open('modules/legacy_limbus/sql/activate/016_mob_skills.sql', 'r')):read('*a')
+assert(activation:find('SET `mob_prepare_time`=500 WHERE `mob_skill_id` IN %(762, 764, 766%)'),
+    'legacy module must apply the provisional 500 ms Howl override')
+assert(activation:find('762, 764, 766, 1386'),
+    'legacy module backup must include all three Howl skills before override')
+
+local rollback = assert(io.open('modules/legacy_limbus/sql/rollback/090_restore_profile.sql.rollback', 'r')):read('*a')
+assert(rollback:find('legacy_limbus_backup_mob_skill_timing'),
+    'rollback must restore captured Howl timing values')
+
+print('howl_prepare_time_500ms_rollback_smoke=passed')
