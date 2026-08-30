@@ -44,6 +44,7 @@ run_check tools/ci/sanity_checks/sql.sh "${CHANGED_FILES[@]}"
 # Lua
 python tools/ci/sanity_checks/lua_stylecheck.py test | tee -a "$OUTPUT"
 run_check tools/ci/sanity_checks/lua.sh "${CHANGED_FILES[@]}"
+run_check tools/ci/sanity_checks/lamia_no13_scaffold.sh
 
 # C++
 run_check tools/ci/sanity_checks/cpp.sh "${CHANGED_FILES[@]}"
