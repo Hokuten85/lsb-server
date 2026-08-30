@@ -53,6 +53,11 @@ INSERT INTO `instance_list` VALUES (0,'TEST',0,0,NULL,0,0.000,0.000,0.000,0,NULL
 
 -- ILRUSI_ATOLL (zoneID: 55, starting id: 5500)
 INSERT INTO `instance_list` VALUES (5500,'golden_salvage',55,54,NULL, 30,386.000,-12.000,17.000,46,NULL,NULL,NULL,NULL);
+-- Lamia No. 13 instance 5501 is an existing SQL fact retained by the scaffold.
+-- Source boundary: current LSB audit base dca2e25f173d9e11c46db4c548342a751d69d30f,
+-- compared in resolution toau.lamia-no13.event222.current.v1.  The row proves
+-- instance identity/zone/entry placement only; it does not prove event packet
+-- construction or combat mechanics.  BG Wiki baseline: Lamia No. 13 oldid 718228.
 INSERT INTO `instance_list` VALUES (5501,'lamia_no_13',55,54, NULL,30,155.000,-7.000,-175.000,47,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (5502,'extermination',55,54,NULL,30,298.099,-3.943,135.234,149,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5503,'demolition_duty',55,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);

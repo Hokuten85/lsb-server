@@ -45,6 +45,15 @@ zones[xi.zone.ILRUSI_ATOLL] =
         CURSED_CHEST    = GetFirstID('Cursed_Chest'),
         PERCIPIENT_FISH = GetFirstID('Percipient_Fish'),
 
+        -- Lamia No. 13 (instance 5501).  These are existing SQL spawn rows;
+        -- this table only gives the Assault scaffold stable symbolic names.
+        -- Provenance: sql/mob_spawn_points.sql, instance_entities.sql at the
+        -- audit base dca2e25f173d9e11c46db4c548342a751d69d30f.
+        LAMIA_NO_13    = GetFirstID('Lamia_No13'),
+        FALLEN_VOLUNTEER = GetFirstID('Fallen_Volunteer'),
+        FALLEN_IMPERIAL_WIZARD = GetFirstID('Fallen_Imperial_Wizard'),
+        FALLEN_IMPERIAL_TROOPER = GetFirstID('Fallen_Imperial_Trooper'),
+
         -- TODO: Convert and destroy tabled pattern.
         [43] =
         {
