@@ -31,9 +31,10 @@
 --
 -- The framework requires entryEvent, confirmEvent, and memberEvent.  The
 -- entry/confirm values are aligned to the observed leader event 222.  The
--- member event is the least-risk explicit placeholder (event 227, option 0)
--- based on the older implementation hypothesis; no member capture binds it.
--- Do not treat that member event as verified retail behavior.
+-- member event is the least-risk explicit emulator fallback (event 222, option
+-- 0); no member capture binds it.  Event 227 / client opcode 0x47 remains an
+-- unresolved recording target and is intentionally inert.  Do not treat the
+-- fallback as verified retail behavior.
 
 local ID = zones[xi.zone.ILRUSI_ATOLL]
 
@@ -94,9 +95,10 @@ local content = InstanceAssault:new(
     },
 })
 
--- SQL already binds these four IDs to instance 5501.  The framework's normal
--- setup spawns them from this range; no new entity IDs or spawn coordinates are
--- invented here.
+-- SQL binds Lamia and three Fallen entity rows to instance 5501.  This scaffold
+-- intentionally spawns Lamia only; the Fallen rows remain inert evidence until
+-- their allegiance/charm lifecycle is captured.  No new entity IDs or spawn
+-- coordinates are invented here.
 content.mobs =
 {
     { baseID = ID.mob.LAMIA_NO_13, offset = 0 },
@@ -112,8 +114,8 @@ function content:onInstanceCreated(instance)
 
     -- Both retained historical runs show Lamia's defeat before Rune event 100
     -- and the subsequent event-102 exit.  Completing the instance here exposes
-    -- the shared Rune/Ancient Lockbox lifecycle without asserting any unknown
-    -- combat, charm, dispel, or reward mechanics.
+    -- the Rune-only completion path below without asserting any unknown combat,
+    -- charm, dispel, lockbox, or reward mechanics.
     lamia:addListener('DEATH', 'LAMIA_NO13_COMPLETE', function(mob)
         local mobInstance = mob:getInstance()
         if mobInstance and not mobInstance:completed() then
