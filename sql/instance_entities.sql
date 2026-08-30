@@ -77,6 +77,7 @@ INSERT INTO `instance_entities` VALUES (5500,17002754);
 -- dca2e25f173d9e11c46db4c548342a751d69d30f; resolution
 -- toau.lamia-no13.event222.current.v1; focused packet report SHA-256
 -- 05e52e30e471bacc9bce71ace49e82240a6523e8d5493776edad5c3e52501bc2.
+-- Scaffold policy: toau-lamia-no13-scaffold-decision-v2.
 -- mobs
 INSERT INTO `instance_entities` VALUES (5501,17002517);
 INSERT INTO `instance_entities` VALUES (5501,17002518);

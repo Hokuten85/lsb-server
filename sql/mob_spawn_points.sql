@@ -53,6 +53,7 @@ INSERT INTO `mob_spawn_points` VALUES (17002516,0,'Cursed_Chest','Cursed Chest',
 -- from the names.  Source boundary: LSB audit base
 -- dca2e25f173d9e11c46db4c548342a751d69d30f, compared against focused packet
 -- report SHA-256 05e52e30e471bacc9bce71ace49e82240a6523e8d5493776edad5c3e52501bc2.
+-- Scaffold policy: toau-lamia-no13-scaffold-decision-v2.
 INSERT INTO `mob_spawn_points` VALUES (17002517,0,'Lamia_No13','Lamia No.13',3,77,78,24.381,-4.094,-209.261,42,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17002518,0,'Fallen_Volunteer','Fallen Volunteer',4,77,78,23.354,-4.243,-208.151,39,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17002519,0,'Fallen_Imperial_Wizard','Fallen Imperial Wizard',5,77,78,23.197,-4.286,-206.899,41,NULL,NULL);

@@ -58,7 +58,7 @@ INSERT INTO `instance_list` VALUES (5500,'golden_salvage',55,54,NULL, 30,386.000
 -- compared in resolution toau.lamia-no13.event222.current.v1.  The row records
 -- configured instance identity/zone/entry placement only; it does not prove
 -- event packet construction or combat mechanics.  BG Wiki baseline: Lamia No.
--- 13 oldid 718228.
+-- 13 oldid 718228.  Scaffold policy: toau-lamia-no13-scaffold-decision-v2.
 INSERT INTO `instance_list` VALUES (5501,'lamia_no_13',55,54, NULL,30,155.000,-7.000,-175.000,47,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (5502,'extermination',55,54,NULL,30,298.099,-3.943,135.234,149,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5503,'demolition_duty',55,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
