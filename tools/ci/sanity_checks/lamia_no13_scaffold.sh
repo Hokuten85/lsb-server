@@ -8,6 +8,19 @@ set -euo pipefail
 container="scripts/globals/assault/container.lua"
 lamia="scripts/assaults/Ilrusi_Atoll/lamia_no_13.lua"
 
+if command -v lua5.1 >/dev/null 2>&1; then
+    lua_bin=$(command -v lua5.1)
+elif command -v lua >/dev/null 2>&1; then
+    lua_bin=$(command -v lua)
+elif [[ -x "/c/Program Files (x86)/Lua/5.1/lua.exe" ]]; then
+    lua_bin="/c/Program Files (x86)/Lua/5.1/lua.exe"
+else
+    echo "Lua 5.1 interpreter is required for the Lamia semantic harness"
+    exit 1
+fi
+
+"$lua_bin" tools/ci/sanity_checks/lamia_no13_passive_entry.lua
+
 trigger=$(sed -n '/xi.assault.onRunicTrigger = function/,/xi.assault.onAssaultUpdate = function/p' "$container")
 start_count=$(printf '%s\n' "$trigger" | grep -F -c 'player:startEvent(unpack(chosenAssault.entranceParams.entryEvent))')
 create_count=$(printf '%s\n' "$trigger" | grep -F -c 'return xi.assault.onAssaultUpdate(')
