@@ -17,6 +17,7 @@
 --   * Historical entry-parameter report SHA-256:
 --     75916e6f317bd0b673b6b5fdb44ea5fbc848f8c716177690910e028131435bd8
 --   * Current-LSB resolution: toau.lamia-no13.event222.current.v1
+--   * Scaffold decision: toau-lamia-no13-scaffold-decision-v2
 --   * Wiki baseline: BG Wiki Lamia No. 13 oldid 718228
 --
 -- Two historical leader event-start samples are retained verbatim here:
@@ -49,13 +50,17 @@ local content = InstanceAssault:new(
     -- the standard completion message.
     releasePos       = { x = 7, z = 8 },
 
-    -- The retained 0x00E state observations place these shared SQL NPCs at
-    -- the Lamia-instance locations below.  This is an observed post-entry
-    -- position, not a reconstruction of the unobserved server event packet.
+    -- The retained 0x00E state observations place the Rune at the
+    -- Lamia-instance location below.  This is an observed post-entry position,
+    -- not a reconstruction of the unobserved server event packet.
     -- Source: focused report SHA-256
     -- 05e52e30e471bacc9bce71ace49e82240a6523e8d5493776edad5c3e52501bc2.
     runeOfReleasePos = { x = 60.000, y = -3.978, z = -145.000, rot = 64 },
-    ancientBoxPos    = { x = 63.000, y = -3.927, z = -144.999, rot = 64 },
+
+    -- The same report observed the Ancient Lockbox at
+    -- (63.000, -3.927, -144.999, 64).  It remains a recorded fact only: this
+    -- scaffold does not expose the box until its loot and trigger contract are
+    -- confirmed.
 
     -- Level 70 and 1,200 base points are the pinned BG Wiki/LSB comparison
     -- baseline.  They are not inferred from the event-222 bytecode.
@@ -67,12 +72,25 @@ local content = InstanceAssault:new(
         instanceID   = xi.assault.instance.LAMIA_NO_13,
         -- The zero at index 7 is an explicitly temporary placeholder; see the
         -- provenance block above.  All other values are the first complete
-        -- historical leader sample, including event 222 and finish option 4.
+        -- historical leader sample, including event 222 and incoming numeric
+        -- parameter 1 value 4 (not a finish option).
         entryEvent   = { 222, 4, 295, 595, 70, 4, 1, 0, 2063 },
-        confirmEvent = { 222, 4 },
-        -- Required by InstanceAssault.  This is not supported by a retained
-        -- member capture and must remain a recording gate.
-        memberEvent  = { 227, 0 },
+        -- Both retained transactions finish with event 222, option 0.  The
+        -- entry array's second element is incoming numeric parameter 1; it is
+        -- not the finish option.
+        confirmEvent = { 222, 0 },
+        -- Required by InstanceAssault.  The current DAT has no member capture,
+        -- so use the decoded event 222 as an emulator-only fallback.  Event 227
+        -- / client opcode 0x47 remains unresolved and is intentionally inert.
+        memberEvent  = { 222, 0 },
+        -- The current event 222 emits no client event-control/update packets.
+        -- The shared Assault trigger therefore performs validated creation
+        -- server-side after starting the passive presentation event.
+        createOnTrigger    = true,
+        -- Incoming event parameter 1 is 4.  The shared path masks its low bits
+        -- to select the existing no-cap level semantics; this is not a finish
+        -- option and is not a recovered member protocol.
+        passiveEntryOption = 4,
     },
 })
 
@@ -81,7 +99,7 @@ local content = InstanceAssault:new(
 -- invented here.
 content.mobs =
 {
-    { baseID = ID.mob.LAMIA_NO_13, offset = 3 },
+    { baseID = ID.mob.LAMIA_NO_13, offset = 0 },
 }
 
 function content:onInstanceCreated(instance)
@@ -104,12 +122,32 @@ function content:onInstanceCreated(instance)
     end)
 end
 
+function content:onInstanceComplete(instance)
+    -- The focused packet report binds Lamia defeat to completion and Rune event
+    -- 100, but does not bind lockbox reward behavior.  Reveal the Rune only so
+    -- the scaffold cannot present an unusable or misleading chest.  The shared
+    -- Assault completion helper is intentionally not called because it reveals
+    -- both NPCs.
+    local rune = GetNPCByID(ID.npc.RUNE_OF_RELEASE, instance)
+    if rune then
+        rune:setStatus(xi.status.NORMAL)
+    end
+
+    local pos = self.releasePos
+    for _, entity in pairs(instance:getChars()) do
+        entity:messageSpecial(ID.text.RUNE_UNLOCKED_POS, pos.x, pos.z)
+    end
+end
+
 -- Deliberately absent until current-retail evidence is bound:
 --   * fallen-NPC Charm II/dispel/release state machine;
 --   * Belly Dance reapplication and target/range rules;
 --   * party-member event ID/parameters and finish option;
 --   * loot category/slot probabilities and appraisal behavior;
 --   * exact event-222 parameter-7 construction.
+-- The SQL-bound Fallen Volunteer, Fallen Imperial Wizard, and Fallen Imperial
+-- Trooper rows remain documented in sql/instance_entities.sql and
+-- sql/mob_spawn_points.sql, but are not spawned as ordinary hostile mobs here.
 -- The older divergent implementation c7e97b7658 is a hypothesis source only,
 -- not authority for enabling any of those mechanics.
 

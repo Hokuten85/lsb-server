@@ -49,10 +49,12 @@ zones[xi.zone.ILRUSI_ATOLL] =
         -- this table only gives the Assault scaffold stable symbolic names.
         -- Provenance: sql/mob_spawn_points.sql, instance_entities.sql at the
         -- audit base dca2e25f173d9e11c46db4c548342a751d69d30f.
-        LAMIA_NO_13    = GetFirstID('Lamia_No13'),
-        FALLEN_VOLUNTEER = GetFirstID('Fallen_Volunteer'),
-        FALLEN_IMPERIAL_WIZARD = GetFirstID('Fallen_Imperial_Wizard'),
-        FALLEN_IMPERIAL_TROOPER = GetFirstID('Fallen_Imperial_Trooper'),
+        LAMIA_NO_13 = GetFirstID('Lamia_No13'),
+        -- The three fallen IDs remain SQL-bound evidence/TODOs, not active
+        -- spawn constants, until their allegiance/charm lifecycle is captured:
+        --   17002518 Fallen Volunteer
+        --   17002519 Fallen Imperial Wizard
+        --   17002520 Fallen Imperial Trooper
 
         -- TODO: Convert and destroy tabled pattern.
         [43] =

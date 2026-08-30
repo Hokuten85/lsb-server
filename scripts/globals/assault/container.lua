@@ -46,6 +46,13 @@ end
 --      - entryEvent:   { csid, ... } args unpacked into player:startEvent() at the Runic Portal
 --      - confirmEvent: { csid, option } checked in onEventFinish to confirm zone-in
 --      - memberEvent:  { csid, option } args for party members joining the instance
+--      - createOnTrigger: (optional) true only for passive entry events which
+--        never send the normal client event-update/create sequence.  When set,
+--        the Assault trigger invokes the same requirement and instance-create
+--        path as onAssaultUpdate immediately after starting entryEvent.  Existing
+--        Assaults remain update-driven when this is omitted.
+--      - passiveEntryOption: (optional) event parameter used only as the
+--        level-cap selector for createOnTrigger.  It is not a finish option.
 --  - runeOfReleasePos: (optional) { x, y, z, rot } position of the Rune of Release NPC on completion
 --  - releasePos:       (optional) { x, z } grid coordinates for the rune-unlocked messageSpecial (A=0)
 --  - ancientBoxPos:    (optional) { x, y, z, rot } position of the Ancient Lockbox NPC on completion
@@ -253,6 +260,17 @@ xi.assault.onRunicTrigger = function(player, npc, zone)
         xi.instance.clearInstance(player)
         player:setLocalVar('INSTANCE_ID', chosenAssault.instanceID)
         player:startEvent(unpack(chosenAssault.entranceParams.entryEvent))
+
+        -- Some current-client Assault event scripts are passive presentation
+        -- scripts: they print/schedule client work but emit no event-control or
+        -- event-update packet.  Opted-in content must therefore enter through
+        -- the same validated onAssaultUpdate path server-side.  The opt-in is
+        -- deliberately per-content; ordinary Assaults retain their client
+        -- update-driven behavior.
+        if chosenAssault.entranceParams.createOnTrigger then
+            local passiveEntryOption = chosenAssault.entranceParams.passiveEntryOption or 0
+            return xi.assault.onAssaultUpdate(player, chosenAssault.entranceParams.entryEvent[1], passiveEntryOption, npc)
+        end
     end
 end
 
