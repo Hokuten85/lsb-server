@@ -20,6 +20,36 @@ describe('Equipment', function()
         assert(weapon:getID() == xi.item.BRONZE_SWORD)
     end)
 
+    it('loads Tsuru retail weapon stats', function()
+        -- Current client DAT 75 item 21926 and BG-Wiki Tsuru page 144096 revision 665647
+        -- independently agree on these static values.
+        player = xi.test.world:spawnPlayer(
+            {
+                job   = xi.job.NIN,
+                level = 99,
+                zone  = xi.zone.SOUTHERN_SAN_DORIA,
+            })
+
+        local dmgBefore    = player:getMod(xi.mod.DMG)
+        local enmityBefore = player:getMod(xi.mod.ENMITY)
+        local item         = player:addItem(xi.item.TSURU)
+
+        assert(item)
+        assert(item:getMod(xi.mod.DMG) == -800)
+        assert(item:getMod(xi.mod.ENMITY) == 15)
+        assert(item:getMod(xi.mod.DMGPHYS) == 0)
+        assert(item:getMod(xi.mod.DMGRANGE) == 0)
+
+        player:equipItem(xi.item.TSURU, nil, xi.slot.MAIN)
+
+        assert(player:getEquippedItem(xi.slot.MAIN):getID() == xi.item.TSURU)
+        assert(player:getILvlSkill() == 242)
+        assert(player:getILvlParry() == 242)
+        assert(player:getILvlMacc() == 242)
+        assert(player:getMod(xi.mod.DMG) == dmgBefore - 800)
+        assert(player:getMod(xi.mod.ENMITY) == enmityBefore + 15)
+    end)
+
     it('unequip empties the slot', function()
         player:addItem(xi.item.BRONZE_SWORD)
         player:equipItem(xi.item.BRONZE_SWORD, nil, xi.slot.MAIN)
