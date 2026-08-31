@@ -9924,6 +9924,7 @@ xi.item =
     ELETTA_KATANA                       = 21920,
     KAJA_KATANA                         = 21921,
     GOKOTAI                             = 21922,
+    TSURU                               = 21926,
     YAGYU_DARKBLADE                     = 21927,
     AMANOMURAKUMO_119_III               = 21954,
     KOGARASUMARU_119_III                = 21955,
