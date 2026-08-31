@@ -4912,7 +4912,10 @@ INSERT INTO `item_weapon` VALUES (21922,'gokotai',9,0,250,250,250,2,1,227,157,0)
 INSERT INTO `item_weapon` VALUES (21923,'debahocho',9,0,0,0,0,2,1,227,1,0);             -- DMG:1 Delay:227
 INSERT INTO `item_weapon` VALUES (21924,'debahocho_+1',9,0,0,0,0,2,1,222,2,0);          -- DMG:2 Delay:222
 INSERT INTO `item_weapon` VALUES (21925,'kunimitsu',9,0,0,0,0,2,1,227,151,0);             -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21926,'tsuru',9,0,0,0,0,2,1,190,131,0);                 -- TODO: Not implemented
+-- Retail evidence (high confidence; static client-declared fields, no packet capture required):
+-- current client DAT 75 item 21926 (raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8)
+-- and BG-Wiki Tsuru page 144096 revision 665647 agree on Katana, Parrying, and Magic Accuracy skill +242.
+INSERT INTO `item_weapon` VALUES (21926,'tsuru',9,0,242,242,242,2,1,190,131,0);             -- DMG:131 Delay:190
 INSERT INTO `item_weapon` VALUES (21927,'yagyu_darkblade',9,0,0,0,0,2,1,227,156,0);       -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21928,'genshitanto',9,0,0,0,0,2,1,210,140,0);           -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21929,'dokoku',9,0,0,0,0,2,1,210,140,0);                -- TODO: Not implemented

@@ -46103,17 +46103,19 @@ INSERT INTO `item_mods` VALUES (21922,355,136); -- ADDS_WEAPONSKILL: 136
 INSERT INTO `item_mods` VALUES (21922,706,60);  -- WSD+% (Blade Ku): 60
 
 -- Tsuru
+-- Retail evidence (high confidence): current client DAT 75 item 21926 and BG-Wiki page 144096 revision 665647
+-- agree on Enmity +15 and generic Damage Taken -8%. Modifier 160 covers physical, ranged, magic, and breath damage.
+-- FFXIclopedia page 259496 revision 1765104 agrees on these targeted values; its unrelated stale claims were ignored.
 INSERT INTO `item_mods` VALUES (21926,2,114);    -- HP: 114
 INSERT INTO `item_mods` VALUES (21926,10,15);    -- VIT: 15
 INSERT INTO `item_mods` VALUES (21926,11,15);    -- AGI: 15
 INSERT INTO `item_mods` VALUES (21926,25,40);    -- ACC: 40
 INSERT INTO `item_mods` VALUES (21926,26,40);    -- RACC: 40
-INSERT INTO `item_mods` VALUES (21926,27,10);    -- ENMITY: 10
+INSERT INTO `item_mods` VALUES (21926,27,15);    -- ENMITY: 15
 INSERT INTO `item_mods` VALUES (21926,30,40);    -- MACC: 40
 INSERT INTO `item_mods` VALUES (21926,31,30);    -- MEVA: 30
 INSERT INTO `item_mods` VALUES (21926,68,30);    -- EVA: 30
-INSERT INTO `item_mods` VALUES (21926,161,-800); -- DMGPHYS: -800
-INSERT INTO `item_mods` VALUES (21926,164,-800); -- DMGRANGE: -800
+INSERT INTO `item_mods` VALUES (21926,160,-800); -- DMG: -800 (all damage types)
 
 -- Amanomurakumo
 INSERT INTO `item_mods` VALUES (21954,25,60);   -- ACC: 60
