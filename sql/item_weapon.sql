@@ -2190,7 +2190,12 @@ INSERT INTO `item_weapon` VALUES (18562,'yhatdhara_+1',7,0,0,0,0,2,1,466,120,0);
 INSERT INTO `item_weapon` VALUES (18563,'ark_scythe',7,0,0,0,0,2,1,999,1,0);
 INSERT INTO `item_weapon` VALUES (18564,'devilish_scythe',7,0,0,0,0,2,1,528,130,0);
 INSERT INTO `item_weapon` VALUES (18565,'adflictio',7,0,0,0,0,2,1,513,134,0);
-INSERT INTO `item_weapon` VALUES (18566,'crepuscular_scythe',7,0,0,0,0,2,1,513,360,0); -- TODO: Not implemented
+-- Corroborated static retail declaration (standing policy lane: corroborated-static-description):
+-- current client DAT 75 item 18566, record 2182 (raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8),
+-- BG-Wiki page 145356 revision 752514, and FFXIclopedia page 261070 revision 1789993 all declare
+-- Scythe, Parrying, and Magic Accuracy skill +248. This change covers only those three static columns;
+-- the enchantment animation remains explicitly unverified in item_usable.sql.
+INSERT INTO `item_weapon` VALUES (18566,'crepuscular_scythe',7,0,248,248,248,2,1,513,360,0);
 INSERT INTO `item_weapon` VALUES (18571,'daurdabla',41,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (18572,'gjallarhorn',42,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (18573,'pyf_harp',41,0,0,0,0,0,1,240,0,0);
@@ -4911,14 +4916,22 @@ INSERT INTO `item_weapon` VALUES (21921,'kaja_katana',9,0,242,242,242,2,1,227,14
 INSERT INTO `item_weapon` VALUES (21922,'gokotai',9,0,250,250,250,2,1,227,157,0);       -- DMG:157 Delay:227
 INSERT INTO `item_weapon` VALUES (21923,'debahocho',9,0,0,0,0,2,1,227,1,0);             -- DMG:1 Delay:227
 INSERT INTO `item_weapon` VALUES (21924,'debahocho_+1',9,0,0,0,0,2,1,222,2,0);          -- DMG:2 Delay:222
-INSERT INTO `item_weapon` VALUES (21925,'kunimitsu',9,0,0,0,0,2,1,227,151,0);             -- TODO: Not implemented
+-- Corroborated static retail declaration: current client DAT 75 items 21925 and 21927-21929
+-- (records 5541 and 5543-5545; raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8)
+-- agrees with both retained wiki revisions named below. Only the three item_weapon skill columns are
+-- activated here; unrelated description effects remain outside this evidence-qualified change.
+-- Kunimitsu: BG-Wiki page 144386 revision 684018; FFXIclopedia page 259692 revision 1765148 => +248.
+INSERT INTO `item_weapon` VALUES (21925,'kunimitsu',9,0,248,248,248,2,1,227,151,0);
 -- Retail evidence (high confidence; static client-declared fields, no packet capture required):
 -- current client DAT 75 item 21926 (raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8)
 -- and BG-Wiki Tsuru page 144096 revision 665647 agree on Katana, Parrying, and Magic Accuracy skill +242.
 INSERT INTO `item_weapon` VALUES (21926,'tsuru',9,0,242,242,242,2,1,190,131,0);             -- DMG:131 Delay:190
-INSERT INTO `item_weapon` VALUES (21927,'yagyu_darkblade',9,0,0,0,0,2,1,227,156,0);       -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21928,'genshitanto',9,0,0,0,0,2,1,210,140,0);           -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21929,'dokoku',9,0,0,0,0,2,1,210,140,0);                -- TODO: Not implemented
+-- Yagyu Darkblade: BG-Wiki page 144395 revision 769999; FFXIclopedia page 259558 revision 1783457 => +269.
+INSERT INTO `item_weapon` VALUES (21927,'yagyu_darkblade',9,0,269,269,269,2,1,227,156,0);
+-- Genshitanto: BG-Wiki page 148798 revision 680819; FFXIclopedia page 264010 revision 1762806 => +252.
+INSERT INTO `item_weapon` VALUES (21928,'genshitanto',9,0,252,252,252,2,1,210,140,0);
+-- Dokoku (Incomplete): BG-Wiki page 149507 revision 680844; FFXIclopedia Dokoku page 264812 revision 1767807 => +252.
+INSERT INTO `item_weapon` VALUES (21929,'dokoku',9,0,252,252,252,2,1,210,140,0);
 INSERT INTO `item_weapon` VALUES (21930,'dokoku',9,0,0,0,0,2,1,210,149,0);                -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21931,'dokoku',9,0,0,0,0,2,1,210,155,0);                -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21932,'dokoku',9,0,0,0,0,2,1,210,163,0);                -- TODO: Not implemented
