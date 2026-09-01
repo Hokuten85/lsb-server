@@ -2191,7 +2191,9 @@ INSERT INTO `item_weapon` VALUES (18563,'ark_scythe',7,0,0,0,0,2,1,999,1,0);
 INSERT INTO `item_weapon` VALUES (18564,'devilish_scythe',7,0,0,0,0,2,1,528,130,0);
 INSERT INTO `item_weapon` VALUES (18565,'adflictio',7,0,0,0,0,2,1,513,134,0);
 -- Corroborated static retail declaration (standing policy lane: corroborated-static-description):
--- current client DAT 75 item 18566, record 2182 (raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8),
+-- authenticated retained client DAT 75 record-only snapshot item 18566, record 2182
+-- (raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8;
+-- client build, evidence date, and locale are intentionally unknown),
 -- BG-Wiki page 145356 revision 752514, and FFXIclopedia page 261070 revision 1789993 all declare
 -- Scythe, Parrying, and Magic Accuracy skill +248. This change covers only those three static columns;
 -- the enchantment animation remains explicitly unverified in item_usable.sql.
@@ -4916,14 +4918,17 @@ INSERT INTO `item_weapon` VALUES (21921,'kaja_katana',9,0,242,242,242,2,1,227,14
 INSERT INTO `item_weapon` VALUES (21922,'gokotai',9,0,250,250,250,2,1,227,157,0);       -- DMG:157 Delay:227
 INSERT INTO `item_weapon` VALUES (21923,'debahocho',9,0,0,0,0,2,1,227,1,0);             -- DMG:1 Delay:227
 INSERT INTO `item_weapon` VALUES (21924,'debahocho_+1',9,0,0,0,0,2,1,222,2,0);          -- DMG:2 Delay:222
--- Corroborated static retail declaration: current client DAT 75 items 21925 and 21927-21929
+-- Corroborated static retail declaration: authenticated retained client DAT 75 record-only snapshot
+-- items 21925 and 21927-21929 (client build, evidence date, and locale intentionally unknown)
 -- (records 5541 and 5543-5545; raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8)
 -- agrees with both retained wiki revisions named below. Only the three item_weapon skill columns are
 -- activated here; unrelated description effects remain outside this evidence-qualified change.
 -- Kunimitsu: BG-Wiki page 144386 revision 684018; FFXIclopedia page 259692 revision 1765148 => +248.
 INSERT INTO `item_weapon` VALUES (21925,'kunimitsu',9,0,248,248,248,2,1,227,151,0);
 -- Retail evidence (high confidence; static client-declared fields, no packet capture required):
--- current client DAT 75 item 21926 (raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8)
+-- authenticated retained client DAT 75 record-only snapshot item 21926
+-- (raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8;
+-- client build, evidence date, and locale are intentionally unknown)
 -- and BG-Wiki Tsuru page 144096 revision 665647 agree on Katana, Parrying, and Magic Accuracy skill +242.
 INSERT INTO `item_weapon` VALUES (21926,'tsuru',9,0,242,242,242,2,1,190,131,0);             -- DMG:131 Delay:190
 -- Yagyu Darkblade: BG-Wiki page 144395 revision 769999; FFXIclopedia page 259558 revision 1783457 => +269.

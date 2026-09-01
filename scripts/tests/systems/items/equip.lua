@@ -21,7 +21,8 @@ describe('Equipment', function()
     end)
 
     it('loads Tsuru retail weapon stats', function()
-        -- Current client DAT 75 item 21926 and BG-Wiki Tsuru page 144096 revision 665647
+        -- Authenticated retained client DAT 75 record-only snapshot item 21926 (build/date/locale unknown)
+        -- and BG-Wiki Tsuru page 144096 revision 665647
         -- independently agree on these static values.
         player = xi.test.world:spawnPlayer(
             {
@@ -51,7 +52,8 @@ describe('Equipment', function()
     end)
 
     it('loads corroborated retail item-level weapon skills', function()
-        -- Current client DAT 75 and both retained wiki revisions independently agree on
+        -- The authenticated retained client DAT 75 record-only snapshot (build/date/locale unknown)
+        -- and both retained wiki revisions independently agree on
         -- these static skill values. Exact source revisions are retained beside the SQL rows.
         local cases =
         {
