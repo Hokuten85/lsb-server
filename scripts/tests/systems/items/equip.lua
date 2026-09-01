@@ -50,6 +50,38 @@ describe('Equipment', function()
         assert(player:getMod(xi.mod.ENMITY) == enmityBefore + 15)
     end)
 
+    it('loads corroborated retail item-level weapon skills', function()
+        -- Current client DAT 75 and both retained wiki revisions independently agree on
+        -- these static skill values. Exact source revisions are retained beside the SQL rows.
+        local cases =
+        {
+            { id = xi.item.CREPUSCULAR_SCYTHE, job = xi.job.DRK, skill = 248 },
+            { id = xi.item.KUNIMITSU,           job = xi.job.NIN, skill = 248 },
+            { id = xi.item.YAGYU_DARKBLADE,     job = xi.job.NIN, skill = 269 },
+            { id = xi.item.GENSHITANTO,         job = xi.job.NIN, skill = 252 },
+            { id = xi.item.DOKOKU,              job = xi.job.NIN, skill = 252 },
+        }
+
+        for _, case in ipairs(cases) do
+            player = xi.test.world:spawnPlayer(
+                {
+                    job   = case.job,
+                    level = 99,
+                    zone  = xi.zone.SOUTHERN_SAN_DORIA,
+                })
+
+            local item = player:addItem(case.id)
+            assert(item)
+
+            player:equipItem(case.id, nil, xi.slot.MAIN)
+
+            assert(player:getEquippedItem(xi.slot.MAIN):getID() == case.id)
+            assert(player:getILvlSkill() == case.skill)
+            assert(player:getILvlParry() == case.skill)
+            assert(player:getILvlMacc() == case.skill)
+        end
+    end)
+
     it('unequip empties the slot', function()
         player:addItem(xi.item.BRONZE_SWORD)
         player:equipItem(xi.item.BRONZE_SWORD, nil, xi.slot.MAIN)
