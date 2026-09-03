@@ -140,6 +140,7 @@ instanceObject.afterInstanceRegister = function(player)
 end
 
 instanceObject.onInstanceTimeUpdate = function(instance, elapsed)
+    -- The instance core passes elapsed as whole seconds; entity:timer() above uses milliseconds.
     local lilisette = GetMobByID(ID.mob.DISTORTER_LILISETTE, instance)
     local caitSith  = GetMobByID(ID.mob.DISTORTER_CAIT_SITH, instance)
 

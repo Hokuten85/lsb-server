@@ -66,6 +66,7 @@ end
 instanceObject.afterInstanceRegister = function(player)
     local instance = player:getInstance()
     player:setLocalVar('targetingCaptainGateExit', 0)
+    -- getTimeLimit() returns seconds; message 7424's numeric parameter is minutes.
     player:messageSpecial(ID.text.TIME_TO_COMPLETE, instance:getTimeLimit() / 60)
 end
 
