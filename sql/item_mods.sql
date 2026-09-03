@@ -42680,6 +42680,13 @@ INSERT INTO `item_mods` VALUES (20654,256,44);  -- AFTERMATH: 44
 INSERT INTO `item_mods` VALUES (20654,355,225); -- ADDS_WEAPONSKILL: 225
 
 -- Ice Brand
+INSERT INTO `item_mods` VALUES (20663,12,40); -- INT: 40
+INSERT INTO `item_mods` VALUES (20663,311,257); -- MAGIC_DAMAGE: 257
+
+-- Flametongue
+INSERT INTO `item_mods` VALUES (20664,8,40); -- STR: 40
+
+-- Ice Brand
 INSERT INTO `item_mods` VALUES (20672,12,30);   -- INT: 30
 INSERT INTO `item_mods` VALUES (20672,25,40);   -- ACC: 40
 INSERT INTO `item_mods` VALUES (20672,28,40);   -- MATT: 40
@@ -45213,6 +45220,40 @@ INSERT INTO `item_mods` VALUES (21590,302,6);   -- TRIPLE_ATTACK: 6%
 INSERT INTO `item_mods` VALUES (21590,355,232); -- ADDS_WEAPONSKILL: Merciless Strike
 -- TODO: Aftermath: Physical damage limit+
 
+-- Air Knife
+INSERT INTO `item_mods` VALUES (21593,11,40); -- AGI: 40
+INSERT INTO `item_mods` VALUES (21593,25,50); -- ACC: 50
+INSERT INTO `item_mods` VALUES (21593,68,50); -- EVA: 50
+INSERT INTO `item_mods` VALUES (21593,384,1000); -- HASTE_GEAR: 1000
+
+-- Auge Knife
+INSERT INTO `item_mods` VALUES (21597,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21597,26,30); -- RACC: 30
+INSERT INTO `item_mods` VALUES (21597,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21597,384,300); -- HASTE_GEAR: 300
+
+-- Daduchos Knife
+INSERT INTO `item_mods` VALUES (21598,25,31); -- ACC: 31
+INSERT INTO `item_mods` VALUES (21598,26,31); -- RACC: 31
+INSERT INTO `item_mods` VALUES (21598,30,31); -- MACC: 31
+INSERT INTO `item_mods` VALUES (21598,384,400); -- HASTE_GEAR: 400
+
+-- Telopanos Knife
+INSERT INTO `item_mods` VALUES (21599,25,32); -- ACC: 32
+INSERT INTO `item_mods` VALUES (21599,26,32); -- RACC: 32
+INSERT INTO `item_mods` VALUES (21599,30,32); -- MACC: 32
+INSERT INTO `item_mods` VALUES (21599,384,500); -- HASTE_GEAR: 500
+
+-- Onion Sword III
+INSERT INTO `item_mods` VALUES (21602,9,40); -- DEX: 40
+INSERT INTO `item_mods` VALUES (21602,25,50); -- ACC: 50
+
+-- Save the Queen III
+INSERT INTO `item_mods` VALUES (21603,13,40); -- MND: 40
+INSERT INTO `item_mods` VALUES (21603,25,50); -- ACC: 50
+INSERT INTO `item_mods` VALUES (21603,27,10); -- ENMITY: 10
+INSERT INTO `item_mods` VALUES (21603,30,50); -- MACC: 50
+
 -- Arasy Sword
 INSERT INTO `item_mods` VALUES (21604,9,6);     -- DEX: 6
 INSERT INTO `item_mods` VALUES (21604,10,6);    -- VIT: 6
@@ -45377,6 +45418,56 @@ INSERT INTO `item_mods` VALUES (21637,170,10);    -- FASTCAST: 10%
 INSERT INTO `item_mods` VALUES (21637,1182,5);    -- PHALANX_RECEIVED: 5
 INSERT INTO `item_mods` VALUES (21637,311,217);   -- MAGIC_DAMAGE: 217
 
+-- Save the Queen III
+INSERT INTO `item_mods` VALUES (21641,13,30); -- MND: 30
+INSERT INTO `item_mods` VALUES (21641,25,40); -- ACC: 40
+INSERT INTO `item_mods` VALUES (21641,30,40); -- MACC: 40
+
+-- Caliburnus
+INSERT INTO `item_mods` VALUES (21644,9,25); -- DEX: 25
+INSERT INTO `item_mods` VALUES (21644,13,25); -- MND: 25
+INSERT INTO `item_mods` VALUES (21644,23,50); -- ATT: 50
+INSERT INTO `item_mods` VALUES (21644,25,25); -- ACC: 25
+INSERT INTO `item_mods` VALUES (21644,30,25); -- MACC: 25
+INSERT INTO `item_mods` VALUES (21644,311,232); -- MAGIC_DAMAGE: 232
+
+-- Caliburnus
+INSERT INTO `item_mods` VALUES (21645,9,30); -- DEX: 30
+INSERT INTO `item_mods` VALUES (21645,13,30); -- MND: 30
+INSERT INTO `item_mods` VALUES (21645,23,60); -- ATT: 60
+INSERT INTO `item_mods` VALUES (21645,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21645,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21645,311,248); -- MAGIC_DAMAGE: 248
+
+-- Caliburnus
+INSERT INTO `item_mods` VALUES (21646,9,35); -- DEX: 35
+INSERT INTO `item_mods` VALUES (21646,13,35); -- MND: 35
+INSERT INTO `item_mods` VALUES (21646,23,70); -- ATT: 70
+INSERT INTO `item_mods` VALUES (21646,25,35); -- ACC: 35
+INSERT INTO `item_mods` VALUES (21646,30,35); -- MACC: 35
+INSERT INTO `item_mods` VALUES (21646,311,263); -- MAGIC_DAMAGE: 263
+
+-- Helheim
+INSERT INTO `item_mods` VALUES (21649,8,35); -- STR: 35
+INSERT INTO `item_mods` VALUES (21649,10,35); -- VIT: 35
+INSERT INTO `item_mods` VALUES (21649,25,35); -- ACC: 35
+INSERT INTO `item_mods` VALUES (21649,30,35); -- MACC: 35
+INSERT INTO `item_mods` VALUES (21649,73,10); -- STORETP: 10
+
+-- Helheim
+INSERT INTO `item_mods` VALUES (21652,8,25); -- STR: 25
+INSERT INTO `item_mods` VALUES (21652,10,25); -- VIT: 25
+INSERT INTO `item_mods` VALUES (21652,25,25); -- ACC: 25
+INSERT INTO `item_mods` VALUES (21652,30,25); -- MACC: 25
+INSERT INTO `item_mods` VALUES (21652,73,5); -- STORETP: 5
+
+-- Helheim
+INSERT INTO `item_mods` VALUES (21653,8,30); -- STR: 30
+INSERT INTO `item_mods` VALUES (21653,10,30); -- VIT: 30
+INSERT INTO `item_mods` VALUES (21653,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21653,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21653,73,7); -- STORETP: 7
+
 -- Arasy Claymore
 INSERT INTO `item_mods` VALUES (21654,8,12);    -- STR: 12
 INSERT INTO `item_mods` VALUES (21654,9,12);    -- DEX: 12
@@ -45485,6 +45576,18 @@ INSERT INTO `item_mods` VALUES (21674,30,40);   -- MACC: 40
 INSERT INTO `item_mods` VALUES (21674,311,226); -- MAGIC_DAMAGE: 226
 INSERT INTO `item_mods` VALUES (21674,355,56);  -- ADDS_WEAPONSKILL: 56
 INSERT INTO `item_mods` VALUES (21674,626,15);  -- WSD+% (Ground Strike): 15
+
+-- Brave Blade III
+INSERT INTO `item_mods` VALUES (21676,8,30); -- STR: 30
+INSERT INTO `item_mods` VALUES (21676,25,40); -- ACC: 40
+INSERT INTO `item_mods` VALUES (21676,29,10); -- MDEF: 10
+INSERT INTO `item_mods` VALUES (21676,30,40); -- MACC: 40
+
+-- Brave Blade III
+INSERT INTO `item_mods` VALUES (21677,8,40); -- STR: 40
+INSERT INTO `item_mods` VALUES (21677,25,50); -- ACC: 50
+INSERT INTO `item_mods` VALUES (21677,29,11); -- MDEF: 11
+INSERT INTO `item_mods` VALUES (21677,30,50); -- MACC: 50
 
 -- Ragnarok
 INSERT INTO `item_mods` VALUES (21683,25,60);   -- ACC: 60
@@ -45606,6 +45709,21 @@ INSERT INTO `item_mods` VALUES (21722,311,217); -- MAGIC_DAMAGE: 217
 INSERT INTO `item_mods` VALUES (21722,355,72);  -- ADDS_WEAPONSKILL: 72
 INSERT INTO `item_mods` VALUES (21722,642,120); -- WSD+% (Decimation): 120
 -- TODO: WS DMG based on Skillchain length
+
+-- Auge Axe
+INSERT INTO `item_mods` VALUES (21736,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21736,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21736,384,300); -- HASTE_GEAR: 300
+
+-- Daduchos Axe
+INSERT INTO `item_mods` VALUES (21737,25,31); -- ACC: 31
+INSERT INTO `item_mods` VALUES (21737,30,31); -- MACC: 31
+INSERT INTO `item_mods` VALUES (21737,384,400); -- HASTE_GEAR: 400
+
+-- Telopanos Axe
+INSERT INTO `item_mods` VALUES (21738,25,32); -- ACC: 32
+INSERT INTO `item_mods` VALUES (21738,30,32); -- MACC: 32
+INSERT INTO `item_mods` VALUES (21738,384,500); -- HASTE_GEAR: 500
 
 -- Guttler
 INSERT INTO `item_mods` VALUES (21750,23,60);   -- ATT: 60
@@ -45738,6 +45856,46 @@ INSERT INTO `item_mods` VALUES (21779,25,40);  -- ACC: 40
 INSERT INTO `item_mods` VALUES (21779,30,40);  -- MACC: 40
 INSERT INTO `item_mods` VALUES (21779,355,88); -- ADDS_WEAPONSKILL: 88
 INSERT INTO `item_mods` VALUES (21779,658,30); -- WSD+% (Steel Cyclone): 30
+
+-- Laphria
+INSERT INTO `item_mods` VALUES (21783,8,25); -- STR: 25
+INSERT INTO `item_mods` VALUES (21783,10,25); -- VIT: 25
+INSERT INTO `item_mods` VALUES (21783,25,25); -- ACC: 25
+INSERT INTO `item_mods` VALUES (21783,30,25); -- MACC: 25
+INSERT INTO `item_mods` VALUES (21783,288,5); -- DOUBLE_ATTACK: 5
+
+-- Laphria
+INSERT INTO `item_mods` VALUES (21784,8,30); -- STR: 30
+INSERT INTO `item_mods` VALUES (21784,10,30); -- VIT: 30
+INSERT INTO `item_mods` VALUES (21784,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21784,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21784,288,7); -- DOUBLE_ATTACK: 7
+
+-- Laphria
+INSERT INTO `item_mods` VALUES (21785,8,35); -- STR: 35
+INSERT INTO `item_mods` VALUES (21785,10,35); -- VIT: 35
+INSERT INTO `item_mods` VALUES (21785,25,35); -- ACC: 35
+INSERT INTO `item_mods` VALUES (21785,30,35); -- MACC: 35
+INSERT INTO `item_mods` VALUES (21785,288,10); -- DOUBLE_ATTACK: 10
+
+-- Drastic Axe
+INSERT INTO `item_mods` VALUES (21789,10,40); -- VIT: 40
+INSERT INTO `item_mods` VALUES (21789,25,50); -- ACC: 50
+
+-- Auge Chopper
+INSERT INTO `item_mods` VALUES (21793,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21793,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21793,384,300); -- HASTE_GEAR: 300
+
+-- Daduchos Chopper
+INSERT INTO `item_mods` VALUES (21794,25,31); -- ACC: 31
+INSERT INTO `item_mods` VALUES (21794,30,31); -- MACC: 31
+INSERT INTO `item_mods` VALUES (21794,384,400); -- HASTE_GEAR: 400
+
+-- Telopanos Chopper
+INSERT INTO `item_mods` VALUES (21795,25,32); -- ACC: 32
+INSERT INTO `item_mods` VALUES (21795,30,32); -- MACC: 32
+INSERT INTO `item_mods` VALUES (21795,384,500); -- HASTE_GEAR: 500
 
 -- Apocalypse
 INSERT INTO `item_mods` VALUES (21808,25,60);   -- ACC: 60
@@ -45873,6 +46031,42 @@ INSERT INTO `item_mods` VALUES (21832,170,5);  -- FASTCAST: 5
 INSERT INTO `item_mods` VALUES (21832,288,5);  -- DOUBLE_ATTACK: 5
 INSERT INTO `item_mods` VALUES (21832,907,30); -- STALWART_SOUL: 30
 
+-- Foenaria
+INSERT INTO `item_mods` VALUES (21835,8,25); -- STR: 25
+INSERT INTO `item_mods` VALUES (21835,12,25); -- INT: 25
+INSERT INTO `item_mods` VALUES (21835,25,25); -- ACC: 25
+INSERT INTO `item_mods` VALUES (21835,30,25); -- MACC: 25
+INSERT INTO `item_mods` VALUES (21835,302,3); -- TRIPLE_ATTACK: 3
+
+-- Foenaria
+INSERT INTO `item_mods` VALUES (21836,8,30); -- STR: 30
+INSERT INTO `item_mods` VALUES (21836,12,30); -- INT: 30
+INSERT INTO `item_mods` VALUES (21836,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21836,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21836,302,4); -- TRIPLE_ATTACK: 4
+
+-- Foenaria
+INSERT INTO `item_mods` VALUES (21837,8,35); -- STR: 35
+INSERT INTO `item_mods` VALUES (21837,12,35); -- INT: 35
+INSERT INTO `item_mods` VALUES (21837,25,35); -- ACC: 35
+INSERT INTO `item_mods` VALUES (21837,30,35); -- MACC: 35
+INSERT INTO `item_mods` VALUES (21837,302,6); -- TRIPLE_ATTACK: 6
+
+-- Auge Scythe
+INSERT INTO `item_mods` VALUES (21846,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21846,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21846,384,300); -- HASTE_GEAR: 300
+
+-- Daduchos Scythe
+INSERT INTO `item_mods` VALUES (21847,25,31); -- ACC: 31
+INSERT INTO `item_mods` VALUES (21847,30,31); -- MACC: 31
+INSERT INTO `item_mods` VALUES (21847,384,400); -- HASTE_GEAR: 400
+
+-- Telopanos Scythe
+INSERT INTO `item_mods` VALUES (21848,25,32); -- ACC: 32
+INSERT INTO `item_mods` VALUES (21848,30,32); -- MACC: 32
+INSERT INTO `item_mods` VALUES (21848,384,500); -- HASTE_GEAR: 500
+
 -- Reienkyo
 INSERT INTO `item_mods` VALUES (21854,8,20);  -- STR: 20
 INSERT INTO `item_mods` VALUES (21854,23,10); -- ATT: 10
@@ -46001,6 +46195,21 @@ INSERT INTO `item_mods` VALUES (21883,311,226); -- MAGIC_DAMAGE: 226
 INSERT INTO `item_mods` VALUES (21883,355,120); -- ADDS_WEAPONSKILL: 120
 INSERT INTO `item_mods` VALUES (21883,690,40);  -- WSD+% (Impulse Drive): 40
 
+-- Auge Halberd
+INSERT INTO `item_mods` VALUES (21897,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21897,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21897,384,300); -- HASTE_GEAR: 300
+
+-- Daduchos Halberd
+INSERT INTO `item_mods` VALUES (21898,25,31); -- ACC: 31
+INSERT INTO `item_mods` VALUES (21898,30,31); -- MACC: 31
+INSERT INTO `item_mods` VALUES (21898,384,400); -- HASTE_GEAR: 400
+
+-- Telopanos Halberd
+INSERT INTO `item_mods` VALUES (21899,25,32); -- ACC: 32
+INSERT INTO `item_mods` VALUES (21899,30,32); -- MACC: 32
+INSERT INTO `item_mods` VALUES (21899,384,500); -- HASTE_GEAR: 500
+
 -- Kikoku
 INSERT INTO `item_mods` VALUES (21906,23,60);   -- ATT: 60
 INSERT INTO `item_mods` VALUES (21906,256,23);  -- AFTERMATH: 23
@@ -46102,18 +46311,92 @@ INSERT INTO `item_mods` VALUES (21922,311,217); -- MAGIC_DAMAGE: 217
 INSERT INTO `item_mods` VALUES (21922,355,136); -- ADDS_WEAPONSKILL: 136
 INSERT INTO `item_mods` VALUES (21922,706,60);  -- WSD+% (Blade Ku): 60
 
+-- Kunimitsu
+INSERT INTO `item_mods` VALUES (21925,2,75); -- HP: 75
+INSERT INTO `item_mods` VALUES (21925,9,15); -- DEX: 15
+INSERT INTO `item_mods` VALUES (21925,11,15); -- AGI: 15
+INSERT INTO `item_mods` VALUES (21925,23,30); -- ATT: 30
+INSERT INTO `item_mods` VALUES (21925,25,40); -- ACC: 40
+INSERT INTO `item_mods` VALUES (21925,26,40); -- RACC: 40
+INSERT INTO `item_mods` VALUES (21925,30,40); -- MACC: 40
+INSERT INTO `item_mods` VALUES (21925,68,20); -- EVA: 20
+INSERT INTO `item_mods` VALUES (21925,73,5); -- STORETP: 5
+INSERT INTO `item_mods` VALUES (21925,311,217); -- MAGIC_DAMAGE: 217
+INSERT INTO `item_mods` VALUES (21925,384,200); -- HASTE_GEAR: 200
+
 -- Tsuru
+-- Retail evidence (high confidence): authenticated retained client DAT 75 record-only snapshot item 21926
+-- (client build, evidence date, and locale intentionally unknown) and BG-Wiki page 144096 revision 665647
+-- agree on Enmity +15 and generic Damage Taken -8%. Modifier 160 covers physical, ranged, magic, and breath damage.
+-- FFXIclopedia page 259496 revision 1765104 agrees on these targeted values; its unrelated stale claims were ignored.
 INSERT INTO `item_mods` VALUES (21926,2,114);    -- HP: 114
 INSERT INTO `item_mods` VALUES (21926,10,15);    -- VIT: 15
 INSERT INTO `item_mods` VALUES (21926,11,15);    -- AGI: 15
 INSERT INTO `item_mods` VALUES (21926,25,40);    -- ACC: 40
 INSERT INTO `item_mods` VALUES (21926,26,40);    -- RACC: 40
-INSERT INTO `item_mods` VALUES (21926,27,10);    -- ENMITY: 10
+INSERT INTO `item_mods` VALUES (21926,27,15);    -- ENMITY: 15
 INSERT INTO `item_mods` VALUES (21926,30,40);    -- MACC: 40
 INSERT INTO `item_mods` VALUES (21926,31,30);    -- MEVA: 30
 INSERT INTO `item_mods` VALUES (21926,68,30);    -- EVA: 30
-INSERT INTO `item_mods` VALUES (21926,161,-800); -- DMGPHYS: -800
-INSERT INTO `item_mods` VALUES (21926,164,-800); -- DMGRANGE: -800
+INSERT INTO `item_mods` VALUES (21926,160,-800); -- DMG: -800 (all damage types)
+
+-- Yagyu Darkblade
+INSERT INTO `item_mods` VALUES (21927,9,30); -- DEX: 30
+INSERT INTO `item_mods` VALUES (21927,25,40); -- ACC: 40
+INSERT INTO `item_mods` VALUES (21927,26,40); -- RACC: 40
+INSERT INTO `item_mods` VALUES (21927,30,40); -- MACC: 40
+
+-- Dokoku
+INSERT INTO `item_mods` VALUES (21930,9,25); -- DEX: 25
+INSERT INTO `item_mods` VALUES (21930,11,25); -- AGI: 25
+INSERT INTO `item_mods` VALUES (21930,25,25); -- ACC: 25
+INSERT INTO `item_mods` VALUES (21930,30,25); -- MACC: 25
+INSERT INTO `item_mods` VALUES (21930,73,5); -- STORETP: 5
+INSERT INTO `item_mods` VALUES (21930,311,232); -- MAGIC_DAMAGE: 232
+
+-- Dokoku
+INSERT INTO `item_mods` VALUES (21931,9,30); -- DEX: 30
+INSERT INTO `item_mods` VALUES (21931,11,30); -- AGI: 30
+INSERT INTO `item_mods` VALUES (21931,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21931,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21931,73,7); -- STORETP: 7
+INSERT INTO `item_mods` VALUES (21931,311,248); -- MAGIC_DAMAGE: 248
+
+-- Dokoku
+INSERT INTO `item_mods` VALUES (21932,9,35); -- DEX: 35
+INSERT INTO `item_mods` VALUES (21932,11,35); -- AGI: 35
+INSERT INTO `item_mods` VALUES (21932,25,35); -- ACC: 35
+INSERT INTO `item_mods` VALUES (21932,30,35); -- MACC: 35
+INSERT INTO `item_mods` VALUES (21932,73,10); -- STORETP: 10
+INSERT INTO `item_mods` VALUES (21932,311,263); -- MAGIC_DAMAGE: 263
+
+-- Yagyu Darkblade
+INSERT INTO `item_mods` VALUES (21936,9,40); -- DEX: 40
+INSERT INTO `item_mods` VALUES (21936,25,50); -- ACC: 50
+INSERT INTO `item_mods` VALUES (21936,26,50); -- RACC: 50
+INSERT INTO `item_mods` VALUES (21936,30,50); -- MACC: 50
+
+-- Auge Katana
+INSERT INTO `item_mods` VALUES (21946,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (21946,26,30); -- RACC: 30
+INSERT INTO `item_mods` VALUES (21946,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (21946,384,300); -- HASTE_GEAR: 300
+
+-- Daduchos Katana
+INSERT INTO `item_mods` VALUES (21947,25,31); -- ACC: 31
+INSERT INTO `item_mods` VALUES (21947,26,31); -- RACC: 31
+INSERT INTO `item_mods` VALUES (21947,30,31); -- MACC: 31
+INSERT INTO `item_mods` VALUES (21947,384,400); -- HASTE_GEAR: 400
+
+-- Telopanos Katana
+INSERT INTO `item_mods` VALUES (21948,25,32); -- ACC: 32
+INSERT INTO `item_mods` VALUES (21948,26,32); -- RACC: 32
+INSERT INTO `item_mods` VALUES (21948,30,32); -- MACC: 32
+INSERT INTO `item_mods` VALUES (21948,384,500); -- HASTE_GEAR: 500
+
+-- Zanmato +2
+INSERT INTO `item_mods` VALUES (21952,8,40); -- STR: 40
+INSERT INTO `item_mods` VALUES (21952,25,50); -- ACC: 50
 
 -- Amanomurakumo
 INSERT INTO `item_mods` VALUES (21954,25,60);   -- ACC: 60
@@ -46214,9 +46497,34 @@ INSERT INTO `item_mods` VALUES (21975,30,40);   -- MACC: 40
 INSERT INTO `item_mods` VALUES (21975,355,152); -- ADDS_WEAPONSKILL: 152
 INSERT INTO `item_mods` VALUES (21975,722,25);  -- WSD+% (Tachi Kasha): 25
 
+-- Zanmato +2
+INSERT INTO `item_mods` VALUES (21980,8,30); -- STR: 30
+INSERT INTO `item_mods` VALUES (21980,25,40); -- ACC: 40
+
 -- Erudite's Staff +1
 INSERT INTO `item_mods` VALUES (21994,170,5);   -- FASTCAST: 5
 INSERT INTO `item_mods` VALUES (21994,374,5);   -- CURE_POTENCY: 5
+
+-- Lorg Mor
+INSERT INTO `item_mods` VALUES (21998,8,35); -- STR: 35
+INSERT INTO `item_mods` VALUES (21998,13,35); -- MND: 35
+INSERT INTO `item_mods` VALUES (21998,25,35); -- ACC: 35
+INSERT INTO `item_mods` VALUES (21998,30,35); -- MACC: 35
+INSERT INTO `item_mods` VALUES (21998,311,263); -- MAGIC_DAMAGE: 263
+
+-- Lorg Mor
+INSERT INTO `item_mods` VALUES (22001,8,25); -- STR: 25
+INSERT INTO `item_mods` VALUES (22001,13,25); -- MND: 25
+INSERT INTO `item_mods` VALUES (22001,25,25); -- ACC: 25
+INSERT INTO `item_mods` VALUES (22001,30,25); -- MACC: 25
+INSERT INTO `item_mods` VALUES (22001,311,232); -- MAGIC_DAMAGE: 232
+
+-- Lorg Mor
+INSERT INTO `item_mods` VALUES (22002,8,30); -- STR: 30
+INSERT INTO `item_mods` VALUES (22002,13,30); -- MND: 30
+INSERT INTO `item_mods` VALUES (22002,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (22002,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (22002,311,248); -- MAGIC_DAMAGE: 248
 
 -- Arasy Rod
 INSERT INTO `item_mods` VALUES (22015,12,6);    -- INT: 6
@@ -46850,6 +47158,21 @@ INSERT INTO `item_mods` VALUES (22149,365,20);  -- SNAPSHOT: 20
 INSERT INTO `item_mods` VALUES (22154,305,20); -- RECYCLE: 20
 INSERT INTO `item_mods` VALUES (22154,365,20); -- SNAPSHOT: 20
 
+-- Auge Sword
+INSERT INTO `item_mods` VALUES (22180,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (22180,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (22180,384,300); -- HASTE_GEAR: 300
+
+-- Daduchos Sword
+INSERT INTO `item_mods` VALUES (22181,25,31); -- ACC: 31
+INSERT INTO `item_mods` VALUES (22181,30,31); -- MACC: 31
+INSERT INTO `item_mods` VALUES (22181,384,400); -- HASTE_GEAR: 400
+
+-- Telopanos Sword
+INSERT INTO `item_mods` VALUES (22182,25,32); -- ACC: 32
+INSERT INTO `item_mods` VALUES (22182,30,32); -- MACC: 32
+INSERT INTO `item_mods` VALUES (22182,384,500); -- HASTE_GEAR: 500
+
 -- Flanged Grip
 INSERT INTO `item_mods` VALUES (22195,25,10); -- ACC: 10
 INSERT INTO `item_mods` VALUES (22195,30,8);  -- MACC: 8
@@ -46964,6 +47287,21 @@ INSERT INTO `item_mods` VALUES (22218,27,-5);    -- ENMITY: -5
 INSERT INTO `item_mods` VALUES (22218,30,30);    -- MACC: 30
 INSERT INTO `item_mods` VALUES (22218,160,-600); -- DMG: -600
 INSERT INTO `item_mods` VALUES (22218,384,400);  -- HASTE_GEAR: 400
+
+-- Auge Claymore
+INSERT INTO `item_mods` VALUES (22235,25,30); -- ACC: 30
+INSERT INTO `item_mods` VALUES (22235,30,30); -- MACC: 30
+INSERT INTO `item_mods` VALUES (22235,384,300); -- HASTE_GEAR: 300
+
+-- Daduchos Claymore
+INSERT INTO `item_mods` VALUES (22236,25,31); -- ACC: 31
+INSERT INTO `item_mods` VALUES (22236,30,31); -- MACC: 31
+INSERT INTO `item_mods` VALUES (22236,384,400); -- HASTE_GEAR: 400
+
+-- Telopanos Claymore
+INSERT INTO `item_mods` VALUES (22237,25,32); -- ACC: 32
+INSERT INTO `item_mods` VALUES (22237,30,32); -- MACC: 32
+INSERT INTO `item_mods` VALUES (22237,384,500); -- HASTE_GEAR: 500
 
 -- Seraphic Ampulla
 INSERT INTO `item_mods` VALUES (22250,12,3);  -- INT: 3

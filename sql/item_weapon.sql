@@ -2190,7 +2190,14 @@ INSERT INTO `item_weapon` VALUES (18562,'yhatdhara_+1',7,0,0,0,0,2,1,466,120,0);
 INSERT INTO `item_weapon` VALUES (18563,'ark_scythe',7,0,0,0,0,2,1,999,1,0);
 INSERT INTO `item_weapon` VALUES (18564,'devilish_scythe',7,0,0,0,0,2,1,528,130,0);
 INSERT INTO `item_weapon` VALUES (18565,'adflictio',7,0,0,0,0,2,1,513,134,0);
-INSERT INTO `item_weapon` VALUES (18566,'crepuscular_scythe',7,0,0,0,0,2,1,513,360,0); -- TODO: Not implemented
+-- Corroborated static retail declaration (standing policy lane: corroborated-static-description):
+-- authenticated retained client DAT 75 record-only snapshot item 18566, record 2182
+-- (raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8;
+-- client build, evidence date, and locale are intentionally unknown),
+-- BG-Wiki page 145356 revision 752514, and FFXIclopedia page 261070 revision 1789993 all declare
+-- Scythe, Parrying, and Magic Accuracy skill +248. This change covers only those three static columns;
+-- the enchantment animation remains explicitly unverified in item_usable.sql.
+INSERT INTO `item_weapon` VALUES (18566,'crepuscular_scythe',7,0,248,248,248,2,1,513,360,0);
 INSERT INTO `item_weapon` VALUES (18571,'daurdabla',41,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (18572,'gjallarhorn',42,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (18573,'pyf_harp',41,0,0,0,0,0,1,240,0,0);
@@ -3722,8 +3729,8 @@ INSERT INTO `item_weapon` VALUES (20653,'almace',3,0,242,242,215,2,1,224,114,0);
 INSERT INTO `item_weapon` VALUES (20654,'almace',3,0,242,242,215,2,1,224,114,0);
 INSERT INTO `item_weapon` VALUES (20655,'archdukes_sword',3,0,0,0,0,2,1,240,144,0);       -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (20656,'ja_ja_sword',3,0,0,0,0,2,1,233,1,0);             -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (20663,'ice_brand',3,0,0,0,0,2,1,264,201,0);             -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (20664,'flametongue',3,0,0,0,0,2,1,264,201,0);           -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (20663,'ice_brand',3,0,269,269,269,2,1,264,201,0);             -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (20664,'flametongue',3,0,269,269,269,2,1,264,201,0);           -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (20665,'kam_lanaut_s_sword',3,0,0,0,0,2,1,240,1,0);      -- Kam'lanaut's sword: DMG:1 Delay:240
 INSERT INTO `item_weapon` VALUES (20666,'blizzard_brand',3,0,0,0,0,2,1,240,1,0);          -- Blizzard Brand: DMG:1 Delay:240
 INSERT INTO `item_weapon` VALUES (20667,'blizzard_brand_+1',3,0,0,0,0,2,1,233,2,0);       -- DMG:2 Delay:233 Additional effect: Ice damage Enchantment: "Blizzard"
@@ -4608,19 +4615,19 @@ INSERT INTO `item_weapon` VALUES (21586,'prime_dagger',2,0,252,252,252,1,1,176,1
 INSERT INTO `item_weapon` VALUES (21587,'mpu_gandring',2,0,252,252,252,1,1,176,117,0); -- DMG:117 Delay:176
 INSERT INTO `item_weapon` VALUES (21588,'mpu_gandring',2,0,260,260,260,1,1,176,124,0); -- DMG:124 Delay:176
 INSERT INTO `item_weapon` VALUES (21589,'mpu_gandring',2,0,269,269,269,1,1,176,130,0); -- DMG:130 Delay:176
-INSERT INTO `item_weapon` VALUES (21590,'mpu_gandring',2,0,269,269,269,1,1,176,137,0); -- DMG:137 Delay:176
+INSERT INTO `item_weapon` VALUES (21590,'mpu_gandring',2,0,277,277,277,1,1,176,137,0); -- DMG:137 Delay:176
 INSERT INTO `item_weapon` VALUES (21591,'dathaba_knife',2,0,0,0,0,1,1,195,130,0);         -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21592,'chocobo_knife',2,0,0,0,0,1,1,176,134,0);         -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21593,'air_knife',2,0,0,0,0,1,1,150,114,0);             -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21593,'air_knife',2,0,269,269,269,1,1,150,114,0);             -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21594,'skia_knife',2,0,0,0,0,1,1,999,1,0);              -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21595,'arctus_knife',2,0,0,0,0,1,1,999,1,0);            -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21596,'telognophos_knife',2,0,0,0,0,1,1,999,1,0);       -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21597,'auge_knife',2,0,0,0,0,1,1,195,126,0);            -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21598,'daduchos_knife',2,0,0,0,0,1,1,189,127,0);        -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21599,'telopanos_knife',2,0,0,0,0,1,1,189,128,0);       -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21597,'auge_knife',2,0,255,255,255,1,1,195,126,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21598,'daduchos_knife',2,0,255,255,255,1,1,189,127,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21599,'telopanos_knife',2,0,255,255,255,1,1,189,128,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21600,'prophetic_knife',2,0,0,0,0,1,1,181,125,0);       -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21602,'onion_sword_iii',3,0,0,0,0,2,1,240,183,0);       -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21603,'save_the_queen_iii',3,0,0,0,0,2,1,264,201,0); -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21602,'onion_sword_iii',3,0,269,269,269,2,1,240,183,0);       -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21603,'save_the_queen_iii',3,0,269,269,269,2,1,264,201,0); -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21604,'arasy_sword',3,0,242,242,188,2,1,240,123,0);
 INSERT INTO `item_weapon` VALUES (21605,'arasy_sword_+1',3,0,242,242,188,2,1,236,124,0);
 INSERT INTO `item_weapon` VALUES (21606,'enriching_sword',3,0,242,242,188,2,1,240,156,0);
@@ -4655,19 +4662,19 @@ INSERT INTO `item_weapon` VALUES (21636,'nihility',3,0,0,0,0,2,1,240,1,0);      
 INSERT INTO `item_weapon` VALUES (21637,'sakpatas_sword',3,0,248,248,248,2,1,240,160,0); -- DMG:160 Delay:240
 INSERT INTO `item_weapon` VALUES (21638,'extinction',3,0,0,0,0,2,1,240,1,0); -- DMG:1 Delay:240
 INSERT INTO `item_weapon` VALUES (21640,'onion_sword_iii',3,0,269,269,269,2,1,240,165,0);
-INSERT INTO `item_weapon` VALUES (21641,'save_the_queen_iii',3,0,0,0,0,2,1,264,182,0); -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21642,'prime_sword',3,0,0,0,0,2,1,233,156,0);        -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21643,'caliburnus',3,0,0,0,0,2,1,233,156,0);         -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21644,'caliburnus',3,0,0,0,0,2,1,233,165,0);         -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21645,'caliburnus',3,0,0,0,0,2,1,233,172,0);         -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21646,'caliburnus',3,0,0,0,0,2,1,233,181,0);         -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21641,'save_the_queen_iii',3,0,269,269,269,2,1,264,182,0); -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21642,'prime_sword',3,0,252,252,252,2,1,233,156,0);        -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21643,'caliburnus',3,0,252,252,252,2,1,233,156,0);         -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21644,'caliburnus',3,0,260,260,260,2,1,233,165,0);         -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21645,'caliburnus',3,0,269,269,269,2,1,233,172,0);         -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21646,'caliburnus',3,0,277,277,277,2,1,233,181,0);         -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21647,'dathaba_hanger',3,0,0,0,0,2,1,225,150,0);        -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21648,'dathaba_sword',4,0,0,0,0,2,1,456,304,0);        -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21649,'helheim',4,0,0,0,0,2,1,431,336,0);            -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21650,'prime_blade',4,0,0,0,0,2,1,431,288,0);        -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21651,'helheim',4,0,0,0,0,2,1,431,288,0);            -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21652,'helheim',4,0,0,0,0,2,1,431,306,0);            -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21653,'helheim',4,0,0,0,0,2,1,431,318,0);            -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21649,'helheim',4,0,277,277,277,2,1,431,336,0);            -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21650,'prime_blade',4,0,252,252,252,2,1,431,288,0);        -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21651,'helheim',4,0,252,252,252,2,1,431,288,0);            -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21652,'helheim',4,0,260,260,260,2,1,431,306,0);            -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21653,'helheim',4,0,269,269,269,2,1,431,318,0);            -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21654,'arasy_claymore',4,0,242,242,188,2,1,489,251,0);
 INSERT INTO `item_weapon` VALUES (21655,'arasy_claymore_+1',4,0,242,242,188,2,1,475,252,0);
 INSERT INTO `item_weapon` VALUES (21656,'dyrnwyn',4,0,228,228,228,2,1,480,313,0);
@@ -4690,8 +4697,8 @@ INSERT INTO `item_weapon` VALUES (21672,'eletta_claymore',4,0,231,231,231,2,1,48
 INSERT INTO `item_weapon` VALUES (21673,'kaja_claymore',4,0,242,242,242,2,1,480,313,0);    -- DMG:313 Delay:480
 INSERT INTO `item_weapon` VALUES (21674,'nandaka',4,0,250,250,250,2,1,480,333,0);          -- DMG:333 Delay:480
 INSERT INTO `item_weapon` VALUES (21675,'agwus_claymore',4,0,0,0,0,2,1,480,320,0);           -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21676,'brave_blade_iii',4,0,0,0,0,2,1,480,331,0);          -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21677,'brave_blade_iii',4,0,0,0,0,2,1,480,366,0);        -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21676,'brave_blade_iii',4,0,269,269,269,2,1,480,331,0);          -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21677,'brave_blade_iii',4,0,269,269,269,2,1,480,366,0);        -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21680,'goujian',4,0,0,0,0,2,1,480,1,0);                  -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21681,'ophidian_sword',4,0,0,0,0,2,1,480,1,0);           -- DMG:1 Delay:480
 INSERT INTO `item_weapon` VALUES (21682,'lament',4,0,0,0,0,2,1,430,1,0);                   -- DMG:1 Delay:430
@@ -4736,19 +4743,19 @@ INSERT INTO `item_weapon` VALUES (21722,'dolichenus',5,0,250,250,250,2,1,288,200
 INSERT INTO `item_weapon` VALUES (21723,'ikengas_axe',5,0,0,0,0,2,1,288,192,0);         -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21724,'agwus_axe',5,0,0,0,0,2,1,288,192,0);           -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21725,'malefic_axe',5,0,269,269,269,2,1,340,234,0);
-INSERT INTO `item_weapon` VALUES (21726,'prime_pickaxe',5,0,0,0,0,2,1,280,187,0); -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21727,'spalirisos',5,0,0,0,0,2,1,280,187,0);    -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21728,'spalirisos',5,0,0,0,0,2,1,280,198,0);    -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21729,'spalirisos',5,0,0,0,0,2,1,280,207,0);    -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21730,'spalirisos',5,0,0,0,0,2,1,280,218,0);    -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21726,'prime_pickaxe',5,0,252,252,252,2,1,280,187,0); -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21727,'spalirisos',5,0,252,252,252,2,1,280,187,0);    -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21728,'spalirisos',5,0,260,260,260,2,1,280,198,0);    -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21729,'spalirisos',5,0,269,269,269,2,1,280,207,0);    -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21730,'spalirisos',5,0,277,277,277,2,1,280,218,0);    -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21731,'dathaba_axe',5,0,0,0,0,2,1,276,184,0);       -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21732,'demonic_axe',5,0,0,0,0,2,1,340,259,0);       -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21733,'skia_axe',5,0,0,0,0,3,1,999,1,0);            -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21734,'arctus_axe',5,0,0,0,0,3,1,999,1,0);          -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21735,'telognophos_axe',5,0,0,0,0,3,1,999,1,0);     -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21736,'auge_axe',5,0,0,0,0,3,1,276,179,0);          -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21737,'daduchos_axe',5,0,0,0,0,3,1,268,180,0);      -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21738,'telopanos_axe',5,0,0,0,0,3,1,268,181,0);     -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21736,'auge_axe',5,0,255,255,255,3,1,276,179,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21737,'daduchos_axe',5,0,255,255,255,3,1,268,180,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21738,'telopanos_axe',5,0,255,255,255,3,1,268,181,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21739,'prophetic_axe',5,0,0,0,0,3,1,288,199,0);     -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21741,'demonic_axe',5,0,0,0,0,2,1,288,1,0);   -- DMG:1 Delay:288
 INSERT INTO `item_weapon` VALUES (21742,'aern_axe',5,0,0,0,0,2,1,288,1,0);      -- DMG:1 Delay:288
@@ -4790,21 +4797,21 @@ INSERT INTO `item_weapon` VALUES (21777,'eletta_chopper',6,0,231,231,231,2,1,508
 INSERT INTO `item_weapon` VALUES (21778,'kaja_chopper',6,0,242,242,242,2,1,508,338,0);   -- DMG:338 Delay:508
 INSERT INTO `item_weapon` VALUES (21779,'lycurgos',6,0,250,250,250,2,1,508,359,0);       -- DMG:359 Delay:508
 INSERT INTO `item_weapon` VALUES (21780,'bunzis_chopper',6,0,0,0,0,2,1,504,336,0);         -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21781,'prime_great_axe',6,0,0,0,0,2,1,488,326,0);        -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21782,'laphria',6,0,0,0,0,2,1,488,326,0);                -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21783,'laphria',6,0,0,0,0,2,1,488,346,0);                -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21784,'laphria',6,0,0,0,0,2,1,488,361,0);                -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21785,'laphria',6,0,0,0,0,2,1,488,380,0);                -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21781,'prime_great_axe',6,0,252,252,252,2,1,488,326,0);        -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21782,'laphria',6,0,252,252,252,2,1,488,326,0);                -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21783,'laphria',6,0,260,260,260,2,1,488,346,0);                -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21784,'laphria',6,0,269,269,269,2,1,488,361,0);                -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21785,'laphria',6,0,277,277,277,2,1,488,380,0);                -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21786,'poison_axe',6,0,0,0,0,2,1,504,1,0);             -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21787,'poison_axe_+1',6,0,0,0,0,2,1,489,1,0);          -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21788,'dathaba_voulge',6,0,0,0,0,2,1,504,336,0);       -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21789,'drastic_axe',6,0,0,0,0,2,1,504,385,0);          -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21789,'drastic_axe',6,0,269,269,269,2,1,504,385,0);          -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21790,'skia_chopper',6,0,0,0,0,3,1,999,1,0);           -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21791,'arctus_chopper',6,0,0,0,0,3,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21792,'telognophos_chopper',6,0,0,0,0,3,1,999,1,0);    -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21793,'auge_chopper',6,0,0,0,0,3,1,504,328,0);         -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21794,'daduchos_chopper',6,0,0,0,0,3,1,489,329,0);     -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21795,'telopanos_chopper',6,0,0,0,0,3,1,489,330,0);    -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21793,'auge_chopper',6,0,255,255,255,3,1,504,328,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21794,'daduchos_chopper',6,0,255,255,255,3,1,489,329,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21795,'telopanos_chopper',6,0,255,255,255,3,1,489,330,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21804,'obschine',7,0,242,242,188,2,1,501,295,0);
 INSERT INTO `item_weapon` VALUES (21805,'pixquizpan',7,0,242,242,215,2,1,501,290,0);
 INSERT INTO `item_weapon` VALUES (21806,'pixquizpan_+1',7,0,242,242,215,2,1,490,291,0);
@@ -4832,11 +4839,11 @@ INSERT INTO `item_weapon` VALUES (21829,'kaja_scythe',7,0,242,242,242,2,1,528,34
 INSERT INTO `item_weapon` VALUES (21830,'drepanum',7,0,250,250,250,2,1,528,366,0);       -- DMG:366 Delay:528
 INSERT INTO `item_weapon` VALUES (21831,'ligeia_scythe',7,0,0,0,0,2,1,528,300,0);          -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21832,'agwus_scythe',7,0,248,248,248,2,1,528,352,0);   -- DMG:352 Delay:528
-INSERT INTO `item_weapon` VALUES (21833,'prime_scythe',7,0,0,0,0,2,1,513,343,0);           -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21834,'foenaria',7,0,0,0,0,2,1,513,343,0);               -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21835,'foenaria',7,0,0,0,0,2,1,513,364,0);               -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21836,'foenaria',7,0,0,0,0,2,1,513,379,0);               -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21837,'foenaria',7,0,0,0,0,2,1,513,400,0);               -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21833,'prime_scythe',7,0,252,252,252,2,1,513,343,0);           -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21834,'foenaria',7,0,252,252,252,2,1,513,343,0);               -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21835,'foenaria',7,0,260,260,260,2,1,513,364,0);               -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21836,'foenaria',7,0,269,269,269,2,1,513,379,0);               -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21837,'foenaria',7,0,277,277,277,2,1,513,400,0);               -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21838,'ethereal_scythe',7,0,0,0,0,2,1,480,1,0);        -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21840,'mavens_scythe',7,0,0,0,0,2,1,480,1,0);          -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21841,'dathaba_sickle',7,0,0,0,0,2,1,501,334,0);       -- TODO: Not implemented
@@ -4844,9 +4851,9 @@ INSERT INTO `item_weapon` VALUES (21842,'final_sickle',7,0,0,0,0,2,1,528,403,0);
 INSERT INTO `item_weapon` VALUES (21843,'skia_scythe',7,0,0,0,0,2,1,999,1,0);            -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21844,'arctus_scythe',7,0,0,0,0,2,1,999,1,0);          -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21845,'telognophos_scythe',7,0,0,0,0,2,1,999,1,0);     -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21846,'auge_scythe',7,0,0,0,0,2,1,528,343,0);          -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21847,'daduchos_scythe',7,0,0,0,0,2,1,513,344,0);      -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21848,'telopanos_scythe',7,0,0,0,0,2,1,513,345,0);     -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21846,'auge_scythe',7,0,255,255,255,2,1,528,343,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21847,'daduchos_scythe',7,0,255,255,255,2,1,513,344,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21848,'telopanos_scythe',7,0,255,255,255,2,1,513,345,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21854,'reienkyo',8,0,242,242,188,1,1,480,282,0);       -- DMG:282 Delay:480
 INSERT INTO `item_weapon` VALUES (21855,'lembing',8,0,242,242,188,1,1,492,313,0);        -- DMG:313 Delay:492
 INSERT INTO `item_weapon` VALUES (21856,'geirrothr',8,0,0,0,0,1,1,492,348,0);              -- TODO: Not implemented
@@ -4879,19 +4886,19 @@ INSERT INTO `item_weapon` VALUES (21883,'shining_one',8,0,250,250,250,1,1,480,33
 INSERT INTO `item_weapon` VALUES (21884,'ikengas_lance',8,0,0,0,0,1,1,492,328,0);             -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21885,'hebos_spear',8,0,0,0,0,1,1,492,339,0);               -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21886,'iapetus',8,0,0,0,0,1,1,492,1,0);
-INSERT INTO `item_weapon` VALUES (21887,'prime_lance',8,0,0,0,0,1,1,492,329,0); -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21888,'gae_buide',8,0,0,0,0,1,1,492,329,0);   -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21889,'gae_buide',8,0,0,0,0,1,1,492,349,0);   -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21890,'gae_buide',8,0,0,0,0,1,1,492,364,0);   -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21891,'gae_buide',8,0,0,0,0,1,1,492,383,0);   -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21887,'prime_lance',8,0,252,252,252,1,1,492,329,0); -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21888,'gae_buide',8,0,252,252,252,1,1,492,329,0);   -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21889,'gae_buide',8,0,260,260,260,1,1,492,349,0);   -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21890,'gae_buide',8,0,269,269,269,1,1,492,364,0);   -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21891,'gae_buide',8,0,277,277,277,1,1,492,383,0);   -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21892,'dathaba_spear',8,0,0,0,0,1,1,396,264,0);           -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21893,'hebos_spear',8,0,0,0,0,1,1,492,375,0);             -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21894,'skia_halberd',8,0,0,0,0,1,1,999,1,0);              -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21895,'arctus_halberd',8,0,0,0,0,1,1,999,1,0);            -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21896,'telognophos_halberd',8,0,0,0,0,1,1,999,1,0);       -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21897,'auge_halberd',8,0,0,0,0,1,1,396,257,0);            -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21898,'daduchos_halberd',8,0,0,0,0,1,1,385,258,0);        -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21899,'telopanos_halberd',8,0,0,0,0,1,1,385,259,0);       -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21897,'auge_halberd',8,0,255,255,255,1,1,396,257,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21898,'daduchos_halberd',8,0,255,255,255,1,1,385,258,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21899,'telopanos_halberd',8,0,255,255,255,1,1,385,259,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21904,'kanaria',9,0,242,242,188,2,1,227,127,0);
 INSERT INTO `item_weapon` VALUES (21905,'taka',9,0,228,228,215,2,1,190,123,0);
 INSERT INTO `item_weapon` VALUES (21906,'kikoku',9,0,269,269,242,2,1,210,148,0);
@@ -4911,18 +4918,32 @@ INSERT INTO `item_weapon` VALUES (21921,'kaja_katana',9,0,242,242,242,2,1,227,14
 INSERT INTO `item_weapon` VALUES (21922,'gokotai',9,0,250,250,250,2,1,227,157,0);       -- DMG:157 Delay:227
 INSERT INTO `item_weapon` VALUES (21923,'debahocho',9,0,0,0,0,2,1,227,1,0);             -- DMG:1 Delay:227
 INSERT INTO `item_weapon` VALUES (21924,'debahocho_+1',9,0,0,0,0,2,1,222,2,0);          -- DMG:2 Delay:222
-INSERT INTO `item_weapon` VALUES (21925,'kunimitsu',9,0,0,0,0,2,1,227,151,0);             -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21926,'tsuru',9,0,0,0,0,2,1,190,131,0);                 -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21927,'yagyu_darkblade',9,0,0,0,0,2,1,227,156,0);       -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21928,'genshitanto',9,0,0,0,0,2,1,210,140,0);           -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21929,'dokoku',9,0,0,0,0,2,1,210,140,0);                -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21930,'dokoku',9,0,0,0,0,2,1,210,149,0);                -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21931,'dokoku',9,0,0,0,0,2,1,210,155,0);                -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21932,'dokoku',9,0,0,0,0,2,1,210,163,0);                -- TODO: Not implemented
+-- Corroborated static retail declaration: authenticated retained client DAT 75 record-only snapshot
+-- items 21925 and 21927-21929 (client build, evidence date, and locale intentionally unknown)
+-- (records 5541 and 5543-5545; raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8)
+-- agrees with both retained wiki revisions named below. Only the three item_weapon skill columns are
+-- activated here; unrelated description effects remain outside this evidence-qualified change.
+-- Kunimitsu: BG-Wiki page 144386 revision 684018; FFXIclopedia page 259692 revision 1765148 => +248.
+INSERT INTO `item_weapon` VALUES (21925,'kunimitsu',9,0,248,248,248,2,1,227,151,0);
+-- Retail evidence (high confidence; static client-declared fields, no packet capture required):
+-- authenticated retained client DAT 75 record-only snapshot item 21926
+-- (raw SHA-256 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8;
+-- client build, evidence date, and locale are intentionally unknown)
+-- and BG-Wiki Tsuru page 144096 revision 665647 agree on Katana, Parrying, and Magic Accuracy skill +242.
+INSERT INTO `item_weapon` VALUES (21926,'tsuru',9,0,242,242,242,2,1,190,131,0);             -- DMG:131 Delay:190
+-- Yagyu Darkblade: BG-Wiki page 144395 revision 769999; FFXIclopedia page 259558 revision 1783457 => +269.
+INSERT INTO `item_weapon` VALUES (21927,'yagyu_darkblade',9,0,269,269,269,2,1,227,156,0);
+-- Genshitanto: BG-Wiki page 148798 revision 680819; FFXIclopedia page 264010 revision 1762806 => +252.
+INSERT INTO `item_weapon` VALUES (21928,'genshitanto',9,0,252,252,252,2,1,210,140,0);
+-- Dokoku (Incomplete): BG-Wiki page 149507 revision 680844; FFXIclopedia Dokoku page 264812 revision 1767807 => +252.
+INSERT INTO `item_weapon` VALUES (21929,'dokoku',9,0,252,252,252,2,1,210,140,0);
+INSERT INTO `item_weapon` VALUES (21930,'dokoku',9,0,260,260,260,2,1,210,149,0);                -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21931,'dokoku',9,0,269,269,269,2,1,210,155,0);                -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21932,'dokoku',9,0,277,277,277,2,1,210,163,0);                -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21933,'yagyu_shortblade',9,0,0,0,0,2,1,227,1,0);      -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21934,'yagyu_shortblade_+1',9,0,0,0,0,2,1,222,2,0);   -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21935,'dathaba_blade',9,0,0,0,0,2,1,190,126,0);       -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21936,'yagyu_darkblade',9,0,0,0,0,2,1,227,173,0);     -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21936,'yagyu_darkblade',9,0,269,269,269,2,1,227,173,0);     -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21937,'skia_shinobi-gatana',9,0,0,0,0,2,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21938,'arctus_shinobi-gatana',9,0,0,0,0,2,1,999,1,0);       -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21939,'telognophos_shinobi-gatana',9,0,0,0,0,2,1,999,1,0);  -- TODO: ilvl_skill/parry/macc, dmgType
@@ -4932,13 +4953,13 @@ INSERT INTO `item_weapon` VALUES (21942,'telopanos_shinobi-gatana',9,0,0,0,0,2,1
 INSERT INTO `item_weapon` VALUES (21943,'skia_katana',10,0,0,0,0,2,1,999,1,0);                -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21944,'arctus_katana',10,0,0,0,0,2,1,999,1,0);              -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21945,'telognophos_katana',10,0,0,0,0,2,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21946,'auge_katana',10,0,0,0,0,2,1,450,292,0);              -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21947,'daduchos_katana',10,0,0,0,0,2,1,435,293,0);          -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21948,'telopanos_katana',10,0,0,0,0,2,1,435,294,0);         -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21946,'auge_katana',10,0,255,255,255,2,1,450,292,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21947,'daduchos_katana',10,0,255,255,255,2,1,435,293,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21948,'telopanos_katana',10,0,255,255,255,2,1,435,294,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21949,'shaded_moogle_rod',11,0,0,0,0,3,1,288,1,0);    -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21950,'bud_rod',11,0,0,0,0,3,1,216,1,0);              -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21951,'shaded_moogle_rod_+1',11,0,0,0,0,3,1,280,2,0);  -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21952,'zanmato_+2',10,0,0,0,0,2,1,464,354,0);         -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21952,'zanmato_+2',10,0,269,269,269,2,1,464,354,0);         -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21953,'mutsu-no-kami_yoshiyuki',10,0,0,0,0,2,1,450,343,0);  -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21954,'amanomurakumo',10,0,269,269,228,2,1,437,308,0);
 INSERT INTO `item_weapon` VALUES (21955,'kogarasumaru',10,0,269,269,228,2,1,450,281,0);
@@ -4963,9 +4984,9 @@ INSERT INTO `item_weapon` VALUES (21976,'voluspa_tachi',10,0,215,215,215,2,1,450
 INSERT INTO `item_weapon` VALUES (21977,'mutsunokami',10,0,0,0,0,2,1,450,1,0);            -- DMG:1 Delay:450
 INSERT INTO `item_weapon` VALUES (21978,'mutsunokami_+1',10,0,0,0,0,2,1,437,2,0);          -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21979,'gekkei',10,0,0,0,0,2,1,450,300,0);                  -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21980,'zanmato_+2',10,0,0,0,0,2,1,464,320,0);              -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21980,'zanmato_+2',10,0,269,269,269,2,1,464,320,0);              -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21981,'mutsu-no-kami_yoshiyuki',10,0,0,0,0,2,1,450,310,0); -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21982,'genshito',10,0,0,0,0,2,1,437,292,0);                -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21982,'genshito',10,0,252,252,252,2,1,437,292,0);                -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21983,'kusanagi-no-tsurugi',10,0,0,0,0,2,1,437,292,0);     -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21984,'kusanagi-no-tsurugi',10,0,0,0,0,2,1,437,310,0);     -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21985,'kusanagi-no-tsurugi',10,0,0,0,0,2,1,437,323,0);     -- TODO: Not implemented
@@ -4978,11 +4999,11 @@ INSERT INTO `item_weapon` VALUES (21994,'erudites_staff_+1',12,0,0,0,0,3,1,399,2
 INSERT INTO `item_weapon` VALUES (21995,'mavens_staff',12,0,0,0,0,3,1,288,1,0);           -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21996,'magicians_rod',11,0,0,0,0,3,1,216,1,0);          -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21997,'magicians_rod_+1',11,0,0,0,0,3,1,210,2,0);       -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21998,'lorg_mor',11,0,0,0,0,3,1,308,240,0);          -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (21999,'prime_maul',11,0,0,0,0,3,1,308,206,0);        -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (22000,'lorg_mor',11,0,0,0,0,3,1,308,206,0);          -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (22001,'lorg_mor',11,0,0,0,0,3,1,308,218,0);          -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (22002,'lorg_mor',11,0,0,0,0,3,1,308,227,0);          -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (21998,'lorg_mor',11,0,277,277,277,3,1,308,240,0);          -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (21999,'prime_maul',11,0,252,252,252,3,1,308,206,0);        -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (22000,'lorg_mor',11,0,252,252,252,3,1,308,206,0);          -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (22001,'lorg_mor',11,0,260,260,260,3,1,308,218,0);          -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (22002,'lorg_mor',11,0,269,269,269,3,1,308,227,0);          -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (22003,'arthros_scepter',11,0,0,0,0,3,1,288,1,0);  -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (22004,'soulflayers_wand',11,0,0,0,0,3,1,264,1,0); -- DMG:1 Delay:264
 INSERT INTO `item_weapon` VALUES (22005,'burrowers_wand',11,0,0,0,0,3,1,264,1,0);   -- DMG:1 Delay:264
@@ -5072,11 +5093,11 @@ INSERT INTO `item_weapon` VALUES (22098,'pedagogy_staff',12,0,242,242,255,3,1,39
 INSERT INTO `item_weapon` VALUES (22099,'musa',12,0,255,255,269,3,1,399,276,0);           -- DMG:276 Delay:399
 INSERT INTO `item_weapon` VALUES (22100,'mpacas_staff',12,0,242,242,255,3,1,402,268,0); -- DMG:268 Delay:402
 INSERT INTO `item_weapon` VALUES (22101,'pandits_staff',12,0,269,269,269,3,1,412,284,0);
-INSERT INTO `item_weapon` VALUES (22102,'prime_staff',12,0,0,0,0,3,1,390,261,0);       -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (22103,'opashoro',12,0,0,0,0,3,1,390,261,0);          -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (22104,'opashoro',12,0,0,0,0,3,1,390,276,0);          -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (22105,'opashoro',12,0,0,0,0,3,1,390,288,0);          -- TODO: Not implemented
-INSERT INTO `item_weapon` VALUES (22106,'opashoro',12,0,0,0,0,3,1,390,304,0);          -- TODO: Not implemented
+INSERT INTO `item_weapon` VALUES (22102,'prime_staff',12,0,252,252,252,3,1,390,261,0);       -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (22103,'opashoro',12,0,252,252,252,3,1,390,261,0);          -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (22104,'opashoro',12,0,260,260,260,3,1,390,276,0);          -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (22105,'opashoro',12,0,269,269,269,3,1,390,288,0);          -- Remaining described behavior not implemented
+INSERT INTO `item_weapon` VALUES (22106,'opashoro',12,0,277,277,277,3,1,390,304,0);          -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (22107,'ullr',25,0,250,0,0,1,1,360,178,0);         -- DMG:178 Delay:360
 INSERT INTO `item_weapon` VALUES (22108,'tokko_bow',25,0,215,0,0,1,1,360,136,0);    -- DMG:136 Delay:360
 INSERT INTO `item_weapon` VALUES (22109,'ajja_bow',25,0,223,0,0,1,1,360,147,0);     -- DMG:147 Delay:360
@@ -5150,9 +5171,9 @@ INSERT INTO `item_weapon` VALUES (22176,'telopanos_bow',25,0,0,0,0,0,1,582,316,0
 INSERT INTO `item_weapon` VALUES (22177,'skia_sword',3,0,0,0,0,2,1,999,1,0);           -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22178,'arctus_sword',3,0,0,0,0,2,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22179,'telognophos_sword',3,0,0,0,0,2,1,999,1,0);    -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22180,'auge_sword',3,0,0,0,0,2,1,264,171,0);         -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22181,'daduchos_sword',3,0,0,0,0,2,1,258,172,0);     -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22182,'telopanos_sword',3,0,0,0,0,2,1,258,173,0);    -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (22180,'auge_sword',3,0,255,255,255,2,1,264,171,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (22181,'daduchos_sword',3,0,255,255,255,2,1,258,172,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (22182,'telopanos_sword',3,0,255,255,255,2,1,258,173,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (22183,'skia_saber',3,0,0,0,0,2,1,999,1,0);           -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22184,'arctus_saber',3,0,0,0,0,2,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22185,'telognophos_saber',3,0,0,0,0,2,1,999,1,0);    -- TODO: ilvl_skill/parry/macc, dmgType
@@ -5202,9 +5223,9 @@ INSERT INTO `item_weapon` VALUES (22231,'telopanos_staff',12,0,0,0,0,3,1,356,240
 INSERT INTO `item_weapon` VALUES (22232,'skia_claymore',4,0,0,0,0,2,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22233,'arctus_claymore',4,0,0,0,0,2,1,999,1,0);       -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22234,'telognophos_claymore',4,0,0,0,0,2,1,999,1,0);  -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22235,'auge_claymore',4,0,0,0,0,2,1,480,312,0);       -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22236,'daduchos_claymore',4,0,0,0,0,2,1,466,313,0);   -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22237,'telopanos_claymore',4,0,0,0,0,2,1,466,314,0);  -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (22235,'auge_claymore',4,0,255,255,255,2,1,480,312,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (22236,'daduchos_claymore',4,0,255,255,255,2,1,466,313,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (22237,'telopanos_claymore',4,0,255,255,255,2,1,466,314,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (22249,'miracle_cheer',42,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (22250,'seraphic_ampulla',0,0,0,0,0,0,1,999,0,0);
 INSERT INTO `item_weapon` VALUES (22251,'grenade_core',0,0,0,0,0,0,1,999,0,0);
