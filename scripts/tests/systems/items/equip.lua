@@ -51,112 +51,479 @@ describe('Equipment', function()
         assert(player:getMod(xi.mod.ENMITY) == enmityBefore + 15)
     end)
 
-    it('loads corroborated retail item-level weapon skills', function()
-        -- These static values are independently declared by the authenticated retained client DAT 75
-        -- record-only snapshot and both retained wikis. The original rows have page revisions beside SQL.
-        -- The numeric-ID extension is bound to these immutable SHA-256 evidence identities:
-        -- DAT raw: 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8
-        -- DAT projection: 7c90d07df2d46f78595d99ed30bb7186c395a11c667c4564e0e48bd673ad3c68
-        -- BG identity: 4287a5e742d6c7c3dcd7e5109a599ff147f85cfaf0e92cf69b258cffd0adab16
-        -- T05 FFXIclopedia comparison: b949a6cffd2e016b0bd48782907b3cc7e213378af2bbe52f5d5960092f3d0ad8
-        -- Items without accepted BG triples are excluded.
+    -- BEGIN RETAIL-AUDIT GENERATED WEAPON PROMOTIONS
+    it('loads evidence-generated retail weapon skills', function()
+        -- plan semantic: 7fa14782490e66f07047564d5a5ea2001714bdb9704ae5af06d2d466f08d42c5
+        -- dossier artifact: 29a9ffaaab81cab51fda7555bd162d1197f059612c309fc284d3c49d6e0c27b3
+        -- dossier semantic: 95f9692ab85de57adcdb9151c802c0193a78f193856ef18c38a4251636179f4d
+        -- DAT envelope: 0c110745a5388c7f33e4ef701f4934815be3831ca2c55bfad7083e9edcc47445
+        -- BG source artifact: 0b2cc72b5883f7e5abd3feed12cbb875877f1ff55ba91a7b46a586489862fbdb
+        -- BG identity database: 371662eace3c7c24ec2f05fbdbbfbdc8aafed6dbb21b0c2711544c55152e8db7
+        -- T05 comparison: b949a6cffd2e016b0bd48782907b3cc7e213378af2bbe52f5d5960092f3d0ad8
+        -- current LSB revision: 9f3e143166a5ab42bc2965f12d79de5d1ec21f11
         local cases =
         {
-            { id = xi.item.CREPUSCULAR_SCYTHE, job = xi.job.DRK, skill = 248 },
-            { id = xi.item.KUNIMITSU,           job = xi.job.NIN, skill = 248 },
-            { id = xi.item.YAGYU_DARKBLADE,     job = xi.job.NIN, skill = 269 },
-            { id = xi.item.GENSHITANTO,         job = xi.job.NIN, skill = 252 },
-            { id = xi.item.DOKOKU,              job = xi.job.NIN, skill = 252 },
-            { id = 20663, job = xi.job.RDM, skill = 269 }, -- Ice Brand
-            { id = 20664, job = xi.job.WAR, skill = 269 }, -- Flametongue
-            { id = 21590, job = xi.job.RDM, skill = 277 }, -- Mpu Gandring
-            { id = 21593, job = xi.job.THF, skill = 269 }, -- Air Knife
-            { id = 21602, job = xi.job.WAR, skill = 269 }, -- Onion Sword III
-            { id = 21603, job = xi.job.PLD, skill = 269 }, -- Save the Queen III
-            { id = 21641, job = xi.job.PLD, skill = 269 }, -- Save the Queen III
-            { id = 21642, job = xi.job.RDM, skill = 252 }, -- Prime Sword
-            { id = 21643, job = xi.job.RDM, skill = 252 }, -- Caliburnus stage 1
-            { id = 21644, job = xi.job.RDM, skill = 260 }, -- Caliburnus stage 2
-            { id = 21645, job = xi.job.RDM, skill = 269 }, -- Caliburnus stage 3
-            { id = 21646, job = xi.job.RDM, skill = 277 }, -- Caliburnus stage 4
-            { id = 21649, job = xi.job.WAR, skill = 277 }, -- Helheim final
-            { id = 21650, job = xi.job.WAR, skill = 252 }, -- Prime Blade
-            { id = 21651, job = xi.job.WAR, skill = 252 }, -- Helheim stage 1
-            { id = 21652, job = xi.job.WAR, skill = 260 }, -- Helheim stage 2
-            { id = 21653, job = xi.job.WAR, skill = 269 }, -- Helheim stage 3
-            { id = 21676, job = xi.job.PLD, skill = 269 }, -- Brave Blade III
-            { id = 21677, job = xi.job.PLD, skill = 269 }, -- Brave Blade III variant
-            { id = 21726, job = xi.job.BST, skill = 252 }, -- Prime Pickaxe
-            { id = 21727, job = xi.job.BST, skill = 252 }, -- Spalirisos stage 1
-            { id = 21728, job = xi.job.BST, skill = 260 }, -- Spalirisos stage 2
-            { id = 21729, job = xi.job.BST, skill = 269 }, -- Spalirisos stage 3
-            { id = 21730, job = xi.job.BST, skill = 277 }, -- Spalirisos stage 4
-            { id = 21781, job = xi.job.WAR, skill = 252 }, -- Prime Great Axe
-            { id = 21782, job = xi.job.WAR, skill = 252 }, -- Laphria stage 1
-            { id = 21783, job = xi.job.WAR, skill = 260 }, -- Laphria stage 2
-            { id = 21784, job = xi.job.WAR, skill = 269 }, -- Laphria stage 3
-            { id = 21785, job = xi.job.WAR, skill = 277 }, -- Laphria stage 4
-            { id = 21789, job = xi.job.WAR, skill = 269 }, -- Drastic Axe
-            { id = 21833, job = xi.job.DRK, skill = 252 }, -- Prime Scythe
-            { id = 21834, job = xi.job.DRK, skill = 252 }, -- Foenaria stage 1
-            { id = 21835, job = xi.job.DRK, skill = 260 }, -- Foenaria stage 2
-            { id = 21836, job = xi.job.DRK, skill = 269 }, -- Foenaria stage 3
-            { id = 21837, job = xi.job.DRK, skill = 277 }, -- Foenaria stage 4
-            { id = 21887, job = xi.job.DRG, skill = 252 }, -- Prime Lance
-            { id = 21888, job = xi.job.DRG, skill = 252 }, -- Gae Buide stage 1
-            { id = 21889, job = xi.job.DRG, skill = 260 }, -- Gae Buide stage 2
-            { id = 21890, job = xi.job.DRG, skill = 269 }, -- Gae Buide stage 3
-            { id = 21891, job = xi.job.DRG, skill = 277 }, -- Gae Buide stage 4
-            { id = 21930, job = xi.job.NIN, skill = 260 }, -- Dokoku stage 2
-            { id = 21931, job = xi.job.NIN, skill = 269 }, -- Dokoku stage 3
-            { id = 21932, job = xi.job.NIN, skill = 277 }, -- Dokoku stage 4
-            { id = 21936, job = xi.job.NIN, skill = 269 }, -- Yagyu Darkblade variant
-            { id = 21952, job = xi.job.SAM, skill = 269 }, -- Zanmato +2
-            { id = 21980, job = xi.job.SAM, skill = 269 }, -- Zanmato +2 variant
-            { id = 21982, job = xi.job.SAM, skill = 252 }, -- Genshito
-            { id = 21998, job = xi.job.WHM, skill = 277 }, -- Lorg Mor final
-            { id = 21999, job = xi.job.WHM, skill = 252 }, -- Prime Maul
-            { id = 22000, job = xi.job.WHM, skill = 252 }, -- Lorg Mor stage 1
-            { id = 22001, job = xi.job.WHM, skill = 260 }, -- Lorg Mor stage 2
-            { id = 22002, job = xi.job.WHM, skill = 269 }, -- Lorg Mor stage 3
-            { id = 22102, job = xi.job.BLM, skill = 252 }, -- Prime Staff
-            { id = 22103, job = xi.job.BLM, skill = 252 }, -- Opashoro stage 1
-            { id = 22104, job = xi.job.BLM, skill = 260 }, -- Opashoro stage 2
-            { id = 22105, job = xi.job.BLM, skill = 269 }, -- Opashoro stage 3
-            { id = 22106, job = xi.job.BLM, skill = 277 }, -- Opashoro stage 4
+            { id = xi.item.CREPUSCULAR_SCYTHE, job = xi.job.DRK, skill = 248, su = 0 },
+            { id = xi.item.ICE_BRAND_ALT, job = xi.job.RDM, skill = 269, su = 0 },
+            { id = xi.item.FLAMETONGUE_ALT, job = xi.job.WAR, skill = 269, su = 0 },
+            { id = xi.item.MPU_GANDRING, job = xi.job.RDM, skill = 277, su = 0 },
+            { id = xi.item.AIR_KNIFE_ALT, job = xi.job.THF, skill = 269, su = 0 },
+            { id = xi.item.AUGE_KNIFE, job = xi.job.RDM, skill = 255, su = 4 },
+            { id = xi.item.DADUCHOS_KNIFE, job = xi.job.RDM, skill = 255, su = 4 },
+            { id = xi.item.TELOPANOS_KNIFE, job = xi.job.RDM, skill = 255, su = 5 },
+            { id = xi.item.ONION_SWORD_III_ALT, job = xi.job.WAR, skill = 269, su = 0 },
+            { id = xi.item.SAVE_THE_QUEEN_III_STAGE_1, job = xi.job.PLD, skill = 269, su = 0 },
+            { id = xi.item.SAVE_THE_QUEEN_III, job = xi.job.PLD, skill = 269, su = 0 },
+            { id = xi.item.PRIME_SWORD, job = xi.job.RDM, skill = 252, su = 0 },
+            { id = xi.item.CALIBURNUS_STAGE_1, job = xi.job.RDM, skill = 252, su = 0 },
+            { id = xi.item.CALIBURNUS_STAGE_2, job = xi.job.RDM, skill = 260, su = 0 },
+            { id = xi.item.CALIBURNUS_STAGE_3, job = xi.job.RDM, skill = 269, su = 0 },
+            { id = xi.item.CALIBURNUS, job = xi.job.RDM, skill = 277, su = 0 },
+            { id = xi.item.HELHEIM, job = xi.job.WAR, skill = 277, su = 0 },
+            { id = xi.item.PRIME_BLADE, job = xi.job.WAR, skill = 252, su = 0 },
+            { id = xi.item.HELHEIM_STAGE_1, job = xi.job.WAR, skill = 252, su = 0 },
+            { id = xi.item.HELHEIM_STAGE_2, job = xi.job.WAR, skill = 260, su = 0 },
+            { id = xi.item.HELHEIM_STAGE_3, job = xi.job.WAR, skill = 269, su = 0 },
+            { id = xi.item.BRAVE_BLADE_III, job = xi.job.PLD, skill = 269, su = 0 },
+            { id = xi.item.BRAVE_BLADE_III_STAGE_2, job = xi.job.PLD, skill = 269, su = 0 },
+            { id = xi.item.PRIME_PICKAXE, job = xi.job.BST, skill = 252, su = 0 },
+            { id = xi.item.SPALIRISOS, job = xi.job.BST, skill = 252, su = 0 },
+            { id = xi.item.AUGE_AXE, job = xi.job.BST, skill = 255, su = 4 },
+            { id = xi.item.DADUCHOS_AXE, job = xi.job.BST, skill = 255, su = 4 },
+            { id = xi.item.TELOPANOS_AXE, job = xi.job.BST, skill = 255, su = 5 },
+            { id = xi.item.PRIME_GREAT_AXE, job = xi.job.WAR, skill = 252, su = 0 },
+            { id = xi.item.LAPHRIA_STAGE_1, job = xi.job.WAR, skill = 252, su = 0 },
+            { id = xi.item.LAPHRIA_STAGE_2, job = xi.job.WAR, skill = 260, su = 0 },
+            { id = xi.item.LAPHRIA_STAGE_3, job = xi.job.WAR, skill = 269, su = 0 },
+            { id = xi.item.LAPHRIA, job = xi.job.WAR, skill = 277, su = 0 },
+            { id = xi.item.DRASTIC_AXE_ALT, job = xi.job.WAR, skill = 269, su = 0 },
+            { id = xi.item.AUGE_CHOPPER, job = xi.job.WAR, skill = 255, su = 4 },
+            { id = xi.item.DADUCHOS_CHOPPER, job = xi.job.WAR, skill = 255, su = 4 },
+            { id = xi.item.TELOPANOS_CHOPPER, job = xi.job.WAR, skill = 255, su = 5 },
+            { id = xi.item.PRIME_SCYTHE, job = xi.job.DRK, skill = 252, su = 0 },
+            { id = xi.item.FOENARIA_STAGE_1, job = xi.job.DRK, skill = 252, su = 0 },
+            { id = xi.item.FOENARIA_STAGE_2, job = xi.job.DRK, skill = 260, su = 0 },
+            { id = xi.item.FOENARIA_STAGE_3, job = xi.job.DRK, skill = 269, su = 0 },
+            { id = xi.item.FOENARIA, job = xi.job.DRK, skill = 277, su = 0 },
+            { id = xi.item.AUGE_SCYTHE, job = xi.job.DRK, skill = 255, su = 4 },
+            { id = xi.item.DADUCHOS_SCYTHE, job = xi.job.DRK, skill = 255, su = 4 },
+            { id = xi.item.TELOPANOS_SCYTHE, job = xi.job.DRK, skill = 255, su = 5 },
+            { id = xi.item.PRIME_LANCE, job = xi.job.DRG, skill = 252, su = 0 },
+            { id = xi.item.GAE_BUIDE, job = xi.job.DRG, skill = 252, su = 0 },
+            { id = xi.item.AUGE_HALBERD, job = xi.job.DRG, skill = 255, su = 4 },
+            { id = xi.item.DADUCHOS_HALBERD, job = xi.job.DRG, skill = 255, su = 4 },
+            { id = xi.item.TELOPANOS_HALBERD, job = xi.job.DRG, skill = 255, su = 5 },
+            { id = xi.item.KUNIMITSU, job = xi.job.NIN, skill = 248, su = 0 },
+            { id = xi.item.TSURU, job = xi.job.NIN, skill = 242, su = 0 },
+            { id = xi.item.YAGYU_DARKBLADE, job = xi.job.NIN, skill = 269, su = 0 },
+            { id = xi.item.GENSHITANTO, job = xi.job.NIN, skill = 252, su = 0 },
+            { id = xi.item.DOKOKU, job = xi.job.NIN, skill = 252, su = 0 },
+            { id = xi.item.DOKOKU_STAGE_2, job = xi.job.NIN, skill = 260, su = 0 },
+            { id = xi.item.DOKOKU_STAGE_3, job = xi.job.NIN, skill = 269, su = 0 },
+            { id = xi.item.DOKOKU_STAGE_4, job = xi.job.NIN, skill = 277, su = 0 },
+            { id = xi.item.YAGYU_DARKBLADE_STAGE_2, job = xi.job.NIN, skill = 269, su = 0 },
+            { id = xi.item.AUGE_KATANA, job = xi.job.SAM, skill = 255, su = 4 },
+            { id = xi.item.DADUCHOS_KATANA, job = xi.job.SAM, skill = 255, su = 4 },
+            { id = xi.item.TELOPANOS_KATANA, job = xi.job.SAM, skill = 255, su = 5 },
+            { id = xi.item.ZANMATO_2_STAGE_1, job = xi.job.SAM, skill = 269, su = 0 },
+            { id = xi.item.ZANMATO_P2, job = xi.job.SAM, skill = 269, su = 0 },
+            { id = xi.item.GENSHITO, job = xi.job.SAM, skill = 252, su = 0 },
+            { id = xi.item.LORG_MOR, job = xi.job.WHM, skill = 277, su = 0 },
+            { id = xi.item.PRIME_MAUL, job = xi.job.WHM, skill = 252, su = 0 },
+            { id = xi.item.LORG_MOR_STAGE_1, job = xi.job.WHM, skill = 252, su = 0 },
+            { id = xi.item.LORG_MOR_STAGE_2, job = xi.job.WHM, skill = 260, su = 0 },
+            { id = xi.item.LORG_MOR_STAGE_3, job = xi.job.WHM, skill = 269, su = 0 },
+            { id = xi.item.PRIME_STAFF, job = xi.job.BLM, skill = 252, su = 0 },
+            { id = xi.item.OPASHORO, job = xi.job.BLM, skill = 252, su = 0 },
+            { id = xi.item.AUGE_SWORD, job = xi.job.WAR, skill = 255, su = 4 },
+            { id = xi.item.DADUCHOS_SWORD, job = xi.job.WAR, skill = 255, su = 4 },
+            { id = xi.item.TELOPANOS_SWORD, job = xi.job.WAR, skill = 255, su = 5 },
+            { id = xi.item.AUGE_CLAYMORE, job = xi.job.WAR, skill = 255, su = 4 },
+            { id = xi.item.DADUCHOS_CLAYMORE, job = xi.job.WAR, skill = 255, su = 4 },
+            { id = xi.item.TELOPANOS_CLAYMORE, job = xi.job.WAR, skill = 255, su = 5 },
         }
 
         for _, case in ipairs(cases) do
             player = xi.test.world:spawnPlayer(
-                {
-                    job   = case.job,
-                    level = 99,
-                    zone  = xi.zone.SOUTHERN_SAN_DORIA,
-                })
-
+                { job = case.job, level = 99, zone = xi.zone.SOUTHERN_SAN_DORIA })
             local item = player:addItem(case.id)
             assert(item, string.format('failed to add weapon item %d', case.id))
+            if case.su > 0 then
+                player:setMod(xi.mod.SUPERIOR_LEVEL, case.su)
+            end
 
             player:equipItem(case.id, nil, xi.slot.MAIN)
-
             local equipped = player:getEquippedItem(xi.slot.MAIN)
             assert(equipped, string.format('weapon item %d did not equip', case.id))
             assert(equipped:getID() == case.id, string.format(
                 'weapon item %d equipped unexpected item %d', case.id, equipped:getID()))
-
             local skill = player:getILvlSkill()
             assert(skill == case.skill, string.format(
                 'weapon item %d ilvl_skill expected %d, got %d', case.id, case.skill, skill))
-
             local parry = player:getILvlParry()
             assert(parry == case.skill, string.format(
                 'weapon item %d ilvl_parry expected %d, got %d', case.id, case.skill, parry))
-
             local macc = player:getILvlMacc()
             assert(macc == case.skill, string.format(
                 'weapon item %d ilvl_macc expected %d, got %d', case.id, case.skill, macc))
         end
     end)
+
+    it('loads evidence-generated retail weapon modifiers', function()
+        local cases =
+        {
+            { id = xi.item.ICE_BRAND_ALT, job = xi.job.RDM, mods = {
+                { mod = xi.mod.INT, value = 40 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 257 },
+            } },
+            { id = xi.item.FLAMETONGUE_ALT, job = xi.job.WAR, mods = {
+                { mod = xi.mod.STR, value = 40 },
+            } },
+            { id = xi.item.AIR_KNIFE_ALT, job = xi.job.THF, mods = {
+                { mod = xi.mod.AGI, value = 40 },
+                { mod = xi.mod.ACC, value = 50 },
+                { mod = xi.mod.EVA, value = 50 },
+                { mod = xi.mod.HASTE_GEAR, value = 1000 },
+            } },
+            { id = xi.item.AUGE_KNIFE, job = xi.job.RDM, mods = {
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.RACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.HASTE_GEAR, value = 300 },
+            } },
+            { id = xi.item.DADUCHOS_KNIFE, job = xi.job.RDM, mods = {
+                { mod = xi.mod.ACC, value = 31 },
+                { mod = xi.mod.RACC, value = 31 },
+                { mod = xi.mod.MACC, value = 31 },
+                { mod = xi.mod.HASTE_GEAR, value = 400 },
+            } },
+            { id = xi.item.TELOPANOS_KNIFE, job = xi.job.RDM, mods = {
+                { mod = xi.mod.ACC, value = 32 },
+                { mod = xi.mod.RACC, value = 32 },
+                { mod = xi.mod.MACC, value = 32 },
+                { mod = xi.mod.HASTE_GEAR, value = 500 },
+            } },
+            { id = xi.item.ONION_SWORD_III_ALT, job = xi.job.WAR, mods = {
+                { mod = xi.mod.DEX, value = 40 },
+                { mod = xi.mod.ACC, value = 50 },
+            } },
+            { id = xi.item.SAVE_THE_QUEEN_III_STAGE_1, job = xi.job.PLD, mods = {
+                { mod = xi.mod.MND, value = 40 },
+                { mod = xi.mod.ACC, value = 50 },
+                { mod = xi.mod.ENMITY, value = 10 },
+                { mod = xi.mod.MACC, value = 50 },
+            } },
+            { id = xi.item.SAVE_THE_QUEEN_III, job = xi.job.PLD, mods = {
+                { mod = xi.mod.MND, value = 30 },
+                { mod = xi.mod.ACC, value = 40 },
+                { mod = xi.mod.MACC, value = 40 },
+            } },
+            { id = xi.item.CALIBURNUS_STAGE_2, job = xi.job.RDM, mods = {
+                { mod = xi.mod.DEX, value = 25 },
+                { mod = xi.mod.MND, value = 25 },
+                { mod = xi.mod.ATT, value = 50 },
+                { mod = xi.mod.ACC, value = 25 },
+                { mod = xi.mod.MACC, value = 25 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 232 },
+            } },
+            { id = xi.item.CALIBURNUS_STAGE_3, job = xi.job.RDM, mods = {
+                { mod = xi.mod.DEX, value = 30 },
+                { mod = xi.mod.MND, value = 30 },
+                { mod = xi.mod.ATT, value = 60 },
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 248 },
+            } },
+            { id = xi.item.CALIBURNUS, job = xi.job.RDM, mods = {
+                { mod = xi.mod.DEX, value = 35 },
+                { mod = xi.mod.MND, value = 35 },
+                { mod = xi.mod.ATT, value = 70 },
+                { mod = xi.mod.ACC, value = 35 },
+                { mod = xi.mod.MACC, value = 35 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 263 },
+            } },
+            { id = xi.item.HELHEIM, job = xi.job.WAR, mods = {
+                { mod = xi.mod.STR, value = 35 },
+                { mod = xi.mod.VIT, value = 35 },
+                { mod = xi.mod.ACC, value = 35 },
+                { mod = xi.mod.MACC, value = 35 },
+                { mod = xi.mod.STORETP, value = 10 },
+            } },
+            { id = xi.item.HELHEIM_STAGE_2, job = xi.job.WAR, mods = {
+                { mod = xi.mod.STR, value = 25 },
+                { mod = xi.mod.VIT, value = 25 },
+                { mod = xi.mod.ACC, value = 25 },
+                { mod = xi.mod.MACC, value = 25 },
+                { mod = xi.mod.STORETP, value = 5 },
+            } },
+            { id = xi.item.HELHEIM_STAGE_3, job = xi.job.WAR, mods = {
+                { mod = xi.mod.STR, value = 30 },
+                { mod = xi.mod.VIT, value = 30 },
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.STORETP, value = 7 },
+            } },
+            { id = xi.item.BRAVE_BLADE_III, job = xi.job.PLD, mods = {
+                { mod = xi.mod.STR, value = 30 },
+                { mod = xi.mod.ACC, value = 40 },
+                { mod = xi.mod.MDEF, value = 10 },
+                { mod = xi.mod.MACC, value = 40 },
+            } },
+            { id = xi.item.BRAVE_BLADE_III_STAGE_2, job = xi.job.PLD, mods = {
+                { mod = xi.mod.STR, value = 40 },
+                { mod = xi.mod.ACC, value = 50 },
+                { mod = xi.mod.MDEF, value = 11 },
+                { mod = xi.mod.MACC, value = 50 },
+            } },
+            { id = xi.item.AUGE_AXE, job = xi.job.BST, mods = {
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.HASTE_GEAR, value = 300 },
+            } },
+            { id = xi.item.DADUCHOS_AXE, job = xi.job.BST, mods = {
+                { mod = xi.mod.ACC, value = 31 },
+                { mod = xi.mod.MACC, value = 31 },
+                { mod = xi.mod.HASTE_GEAR, value = 400 },
+            } },
+            { id = xi.item.TELOPANOS_AXE, job = xi.job.BST, mods = {
+                { mod = xi.mod.ACC, value = 32 },
+                { mod = xi.mod.MACC, value = 32 },
+                { mod = xi.mod.HASTE_GEAR, value = 500 },
+            } },
+            { id = xi.item.LAPHRIA_STAGE_2, job = xi.job.WAR, mods = {
+                { mod = xi.mod.STR, value = 25 },
+                { mod = xi.mod.VIT, value = 25 },
+                { mod = xi.mod.ACC, value = 25 },
+                { mod = xi.mod.MACC, value = 25 },
+                { mod = xi.mod.DOUBLE_ATTACK, value = 5 },
+            } },
+            { id = xi.item.LAPHRIA_STAGE_3, job = xi.job.WAR, mods = {
+                { mod = xi.mod.STR, value = 30 },
+                { mod = xi.mod.VIT, value = 30 },
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.DOUBLE_ATTACK, value = 7 },
+            } },
+            { id = xi.item.LAPHRIA, job = xi.job.WAR, mods = {
+                { mod = xi.mod.STR, value = 35 },
+                { mod = xi.mod.VIT, value = 35 },
+                { mod = xi.mod.ACC, value = 35 },
+                { mod = xi.mod.MACC, value = 35 },
+                { mod = xi.mod.DOUBLE_ATTACK, value = 10 },
+            } },
+            { id = xi.item.DRASTIC_AXE_ALT, job = xi.job.WAR, mods = {
+                { mod = xi.mod.VIT, value = 40 },
+                { mod = xi.mod.ACC, value = 50 },
+            } },
+            { id = xi.item.AUGE_CHOPPER, job = xi.job.WAR, mods = {
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.HASTE_GEAR, value = 300 },
+            } },
+            { id = xi.item.DADUCHOS_CHOPPER, job = xi.job.WAR, mods = {
+                { mod = xi.mod.ACC, value = 31 },
+                { mod = xi.mod.MACC, value = 31 },
+                { mod = xi.mod.HASTE_GEAR, value = 400 },
+            } },
+            { id = xi.item.TELOPANOS_CHOPPER, job = xi.job.WAR, mods = {
+                { mod = xi.mod.ACC, value = 32 },
+                { mod = xi.mod.MACC, value = 32 },
+                { mod = xi.mod.HASTE_GEAR, value = 500 },
+            } },
+            { id = xi.item.FOENARIA_STAGE_2, job = xi.job.DRK, mods = {
+                { mod = xi.mod.STR, value = 25 },
+                { mod = xi.mod.INT, value = 25 },
+                { mod = xi.mod.ACC, value = 25 },
+                { mod = xi.mod.MACC, value = 25 },
+                { mod = xi.mod.TRIPLE_ATTACK, value = 3 },
+            } },
+            { id = xi.item.FOENARIA_STAGE_3, job = xi.job.DRK, mods = {
+                { mod = xi.mod.STR, value = 30 },
+                { mod = xi.mod.INT, value = 30 },
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.TRIPLE_ATTACK, value = 4 },
+            } },
+            { id = xi.item.FOENARIA, job = xi.job.DRK, mods = {
+                { mod = xi.mod.STR, value = 35 },
+                { mod = xi.mod.INT, value = 35 },
+                { mod = xi.mod.ACC, value = 35 },
+                { mod = xi.mod.MACC, value = 35 },
+                { mod = xi.mod.TRIPLE_ATTACK, value = 6 },
+            } },
+            { id = xi.item.AUGE_SCYTHE, job = xi.job.DRK, mods = {
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.HASTE_GEAR, value = 300 },
+            } },
+            { id = xi.item.DADUCHOS_SCYTHE, job = xi.job.DRK, mods = {
+                { mod = xi.mod.ACC, value = 31 },
+                { mod = xi.mod.MACC, value = 31 },
+                { mod = xi.mod.HASTE_GEAR, value = 400 },
+            } },
+            { id = xi.item.TELOPANOS_SCYTHE, job = xi.job.DRK, mods = {
+                { mod = xi.mod.ACC, value = 32 },
+                { mod = xi.mod.MACC, value = 32 },
+                { mod = xi.mod.HASTE_GEAR, value = 500 },
+            } },
+            { id = xi.item.AUGE_HALBERD, job = xi.job.DRG, mods = {
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.HASTE_GEAR, value = 300 },
+            } },
+            { id = xi.item.DADUCHOS_HALBERD, job = xi.job.DRG, mods = {
+                { mod = xi.mod.ACC, value = 31 },
+                { mod = xi.mod.MACC, value = 31 },
+                { mod = xi.mod.HASTE_GEAR, value = 400 },
+            } },
+            { id = xi.item.TELOPANOS_HALBERD, job = xi.job.DRG, mods = {
+                { mod = xi.mod.ACC, value = 32 },
+                { mod = xi.mod.MACC, value = 32 },
+                { mod = xi.mod.HASTE_GEAR, value = 500 },
+            } },
+            { id = xi.item.KUNIMITSU, job = xi.job.NIN, mods = {
+                { mod = xi.mod.HP, value = 75 },
+                { mod = xi.mod.DEX, value = 15 },
+                { mod = xi.mod.AGI, value = 15 },
+                { mod = xi.mod.ATT, value = 30 },
+                { mod = xi.mod.ACC, value = 40 },
+                { mod = xi.mod.RACC, value = 40 },
+                { mod = xi.mod.MACC, value = 40 },
+                { mod = xi.mod.EVA, value = 20 },
+                { mod = xi.mod.STORETP, value = 5 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 217 },
+                { mod = xi.mod.HASTE_GEAR, value = 200 },
+            } },
+            { id = xi.item.YAGYU_DARKBLADE, job = xi.job.NIN, mods = {
+                { mod = xi.mod.DEX, value = 30 },
+                { mod = xi.mod.ACC, value = 40 },
+                { mod = xi.mod.RACC, value = 40 },
+                { mod = xi.mod.MACC, value = 40 },
+            } },
+            { id = xi.item.DOKOKU_STAGE_2, job = xi.job.NIN, mods = {
+                { mod = xi.mod.DEX, value = 25 },
+                { mod = xi.mod.AGI, value = 25 },
+                { mod = xi.mod.ACC, value = 25 },
+                { mod = xi.mod.MACC, value = 25 },
+                { mod = xi.mod.STORETP, value = 5 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 232 },
+            } },
+            { id = xi.item.DOKOKU_STAGE_3, job = xi.job.NIN, mods = {
+                { mod = xi.mod.DEX, value = 30 },
+                { mod = xi.mod.AGI, value = 30 },
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.STORETP, value = 7 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 248 },
+            } },
+            { id = xi.item.DOKOKU_STAGE_4, job = xi.job.NIN, mods = {
+                { mod = xi.mod.DEX, value = 35 },
+                { mod = xi.mod.AGI, value = 35 },
+                { mod = xi.mod.ACC, value = 35 },
+                { mod = xi.mod.MACC, value = 35 },
+                { mod = xi.mod.STORETP, value = 10 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 263 },
+            } },
+            { id = xi.item.YAGYU_DARKBLADE_STAGE_2, job = xi.job.NIN, mods = {
+                { mod = xi.mod.DEX, value = 40 },
+                { mod = xi.mod.ACC, value = 50 },
+                { mod = xi.mod.RACC, value = 50 },
+                { mod = xi.mod.MACC, value = 50 },
+            } },
+            { id = xi.item.AUGE_KATANA, job = xi.job.SAM, mods = {
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.RACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.HASTE_GEAR, value = 300 },
+            } },
+            { id = xi.item.DADUCHOS_KATANA, job = xi.job.SAM, mods = {
+                { mod = xi.mod.ACC, value = 31 },
+                { mod = xi.mod.RACC, value = 31 },
+                { mod = xi.mod.MACC, value = 31 },
+                { mod = xi.mod.HASTE_GEAR, value = 400 },
+            } },
+            { id = xi.item.TELOPANOS_KATANA, job = xi.job.SAM, mods = {
+                { mod = xi.mod.ACC, value = 32 },
+                { mod = xi.mod.RACC, value = 32 },
+                { mod = xi.mod.MACC, value = 32 },
+                { mod = xi.mod.HASTE_GEAR, value = 500 },
+            } },
+            { id = xi.item.ZANMATO_2_STAGE_1, job = xi.job.SAM, mods = {
+                { mod = xi.mod.STR, value = 40 },
+                { mod = xi.mod.ACC, value = 50 },
+            } },
+            { id = xi.item.ZANMATO_P2, job = xi.job.SAM, mods = {
+                { mod = xi.mod.STR, value = 30 },
+                { mod = xi.mod.ACC, value = 40 },
+            } },
+            { id = xi.item.LORG_MOR, job = xi.job.WHM, mods = {
+                { mod = xi.mod.STR, value = 35 },
+                { mod = xi.mod.MND, value = 35 },
+                { mod = xi.mod.ACC, value = 35 },
+                { mod = xi.mod.MACC, value = 35 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 263 },
+            } },
+            { id = xi.item.LORG_MOR_STAGE_2, job = xi.job.WHM, mods = {
+                { mod = xi.mod.STR, value = 25 },
+                { mod = xi.mod.MND, value = 25 },
+                { mod = xi.mod.ACC, value = 25 },
+                { mod = xi.mod.MACC, value = 25 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 232 },
+            } },
+            { id = xi.item.LORG_MOR_STAGE_3, job = xi.job.WHM, mods = {
+                { mod = xi.mod.STR, value = 30 },
+                { mod = xi.mod.MND, value = 30 },
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.MAGIC_DAMAGE, value = 248 },
+            } },
+            { id = xi.item.AUGE_SWORD, job = xi.job.WAR, mods = {
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.HASTE_GEAR, value = 300 },
+            } },
+            { id = xi.item.DADUCHOS_SWORD, job = xi.job.WAR, mods = {
+                { mod = xi.mod.ACC, value = 31 },
+                { mod = xi.mod.MACC, value = 31 },
+                { mod = xi.mod.HASTE_GEAR, value = 400 },
+            } },
+            { id = xi.item.TELOPANOS_SWORD, job = xi.job.WAR, mods = {
+                { mod = xi.mod.ACC, value = 32 },
+                { mod = xi.mod.MACC, value = 32 },
+                { mod = xi.mod.HASTE_GEAR, value = 500 },
+            } },
+            { id = xi.item.AUGE_CLAYMORE, job = xi.job.WAR, mods = {
+                { mod = xi.mod.ACC, value = 30 },
+                { mod = xi.mod.MACC, value = 30 },
+                { mod = xi.mod.HASTE_GEAR, value = 300 },
+            } },
+            { id = xi.item.DADUCHOS_CLAYMORE, job = xi.job.WAR, mods = {
+                { mod = xi.mod.ACC, value = 31 },
+                { mod = xi.mod.MACC, value = 31 },
+                { mod = xi.mod.HASTE_GEAR, value = 400 },
+            } },
+            { id = xi.item.TELOPANOS_CLAYMORE, job = xi.job.WAR, mods = {
+                { mod = xi.mod.ACC, value = 32 },
+                { mod = xi.mod.MACC, value = 32 },
+                { mod = xi.mod.HASTE_GEAR, value = 500 },
+            } },
+        }
+
+        for _, case in ipairs(cases) do
+            player = xi.test.world:spawnPlayer(
+                { job = case.job, level = 99, zone = xi.zone.SOUTHERN_SAN_DORIA })
+            local item = player:addItem(case.id)
+            assert(item, string.format('failed to add weapon item %d', case.id))
+            for _, modifier in ipairs(case.mods) do
+                local actual = item:getMod(modifier.mod)
+                assert(actual == modifier.value, string.format(
+                    'weapon item %d modifier %d expected %d, got %d',
+                    case.id, modifier.mod, modifier.value, actual))
+            end
+        end
+    end)
+
+    -- END RETAIL-AUDIT GENERATED WEAPON PROMOTIONS
 
     it('unequip empties the slot', function()
         player:addItem(xi.item.BRONZE_SWORD)

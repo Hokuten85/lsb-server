@@ -4622,9 +4622,9 @@ INSERT INTO `item_weapon` VALUES (21593,'air_knife',2,0,269,269,269,1,1,150,114,
 INSERT INTO `item_weapon` VALUES (21594,'skia_knife',2,0,0,0,0,1,1,999,1,0);              -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21595,'arctus_knife',2,0,0,0,0,1,1,999,1,0);            -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21596,'telognophos_knife',2,0,0,0,0,1,1,999,1,0);       -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21597,'auge_knife',2,0,0,0,0,1,1,195,126,0);            -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21598,'daduchos_knife',2,0,0,0,0,1,1,189,127,0);        -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21599,'telopanos_knife',2,0,0,0,0,1,1,189,128,0);       -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21597,'auge_knife',2,0,255,255,255,1,1,195,126,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21598,'daduchos_knife',2,0,255,255,255,1,1,189,127,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21599,'telopanos_knife',2,0,255,255,255,1,1,189,128,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21600,'prophetic_knife',2,0,0,0,0,1,1,181,125,0);       -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21602,'onion_sword_iii',3,0,269,269,269,2,1,240,183,0);       -- Remaining described behavior not implemented
 INSERT INTO `item_weapon` VALUES (21603,'save_the_queen_iii',3,0,269,269,269,2,1,264,201,0); -- Remaining described behavior not implemented
@@ -4753,9 +4753,9 @@ INSERT INTO `item_weapon` VALUES (21732,'demonic_axe',5,0,0,0,0,2,1,340,259,0); 
 INSERT INTO `item_weapon` VALUES (21733,'skia_axe',5,0,0,0,0,3,1,999,1,0);            -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21734,'arctus_axe',5,0,0,0,0,3,1,999,1,0);          -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21735,'telognophos_axe',5,0,0,0,0,3,1,999,1,0);     -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21736,'auge_axe',5,0,0,0,0,3,1,276,179,0);          -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21737,'daduchos_axe',5,0,0,0,0,3,1,268,180,0);      -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21738,'telopanos_axe',5,0,0,0,0,3,1,268,181,0);     -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21736,'auge_axe',5,0,255,255,255,3,1,276,179,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21737,'daduchos_axe',5,0,255,255,255,3,1,268,180,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21738,'telopanos_axe',5,0,255,255,255,3,1,268,181,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21739,'prophetic_axe',5,0,0,0,0,3,1,288,199,0);     -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21741,'demonic_axe',5,0,0,0,0,2,1,288,1,0);   -- DMG:1 Delay:288
 INSERT INTO `item_weapon` VALUES (21742,'aern_axe',5,0,0,0,0,2,1,288,1,0);      -- DMG:1 Delay:288
@@ -4809,9 +4809,9 @@ INSERT INTO `item_weapon` VALUES (21789,'drastic_axe',6,0,269,269,269,2,1,504,38
 INSERT INTO `item_weapon` VALUES (21790,'skia_chopper',6,0,0,0,0,3,1,999,1,0);           -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21791,'arctus_chopper',6,0,0,0,0,3,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21792,'telognophos_chopper',6,0,0,0,0,3,1,999,1,0);    -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21793,'auge_chopper',6,0,0,0,0,3,1,504,328,0);         -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21794,'daduchos_chopper',6,0,0,0,0,3,1,489,329,0);     -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21795,'telopanos_chopper',6,0,0,0,0,3,1,489,330,0);    -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21793,'auge_chopper',6,0,255,255,255,3,1,504,328,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21794,'daduchos_chopper',6,0,255,255,255,3,1,489,329,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21795,'telopanos_chopper',6,0,255,255,255,3,1,489,330,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21804,'obschine',7,0,242,242,188,2,1,501,295,0);
 INSERT INTO `item_weapon` VALUES (21805,'pixquizpan',7,0,242,242,215,2,1,501,290,0);
 INSERT INTO `item_weapon` VALUES (21806,'pixquizpan_+1',7,0,242,242,215,2,1,490,291,0);
@@ -4851,9 +4851,9 @@ INSERT INTO `item_weapon` VALUES (21842,'final_sickle',7,0,0,0,0,2,1,528,403,0);
 INSERT INTO `item_weapon` VALUES (21843,'skia_scythe',7,0,0,0,0,2,1,999,1,0);            -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21844,'arctus_scythe',7,0,0,0,0,2,1,999,1,0);          -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21845,'telognophos_scythe',7,0,0,0,0,2,1,999,1,0);     -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21846,'auge_scythe',7,0,0,0,0,2,1,528,343,0);          -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21847,'daduchos_scythe',7,0,0,0,0,2,1,513,344,0);      -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21848,'telopanos_scythe',7,0,0,0,0,2,1,513,345,0);     -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21846,'auge_scythe',7,0,255,255,255,2,1,528,343,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21847,'daduchos_scythe',7,0,255,255,255,2,1,513,344,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21848,'telopanos_scythe',7,0,255,255,255,2,1,513,345,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21854,'reienkyo',8,0,242,242,188,1,1,480,282,0);       -- DMG:282 Delay:480
 INSERT INTO `item_weapon` VALUES (21855,'lembing',8,0,242,242,188,1,1,492,313,0);        -- DMG:313 Delay:492
 INSERT INTO `item_weapon` VALUES (21856,'geirrothr',8,0,0,0,0,1,1,492,348,0);              -- TODO: Not implemented
@@ -4896,9 +4896,9 @@ INSERT INTO `item_weapon` VALUES (21893,'hebos_spear',8,0,0,0,0,1,1,492,375,0); 
 INSERT INTO `item_weapon` VALUES (21894,'skia_halberd',8,0,0,0,0,1,1,999,1,0);              -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21895,'arctus_halberd',8,0,0,0,0,1,1,999,1,0);            -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21896,'telognophos_halberd',8,0,0,0,0,1,1,999,1,0);       -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21897,'auge_halberd',8,0,0,0,0,1,1,396,257,0);            -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21898,'daduchos_halberd',8,0,0,0,0,1,1,385,258,0);        -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21899,'telopanos_halberd',8,0,0,0,0,1,1,385,259,0);       -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21897,'auge_halberd',8,0,255,255,255,1,1,396,257,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21898,'daduchos_halberd',8,0,255,255,255,1,1,385,258,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21899,'telopanos_halberd',8,0,255,255,255,1,1,385,259,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21904,'kanaria',9,0,242,242,188,2,1,227,127,0);
 INSERT INTO `item_weapon` VALUES (21905,'taka',9,0,228,228,215,2,1,190,123,0);
 INSERT INTO `item_weapon` VALUES (21906,'kikoku',9,0,269,269,242,2,1,210,148,0);
@@ -4953,9 +4953,9 @@ INSERT INTO `item_weapon` VALUES (21942,'telopanos_shinobi-gatana',9,0,0,0,0,2,1
 INSERT INTO `item_weapon` VALUES (21943,'skia_katana',10,0,0,0,0,2,1,999,1,0);                -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21944,'arctus_katana',10,0,0,0,0,2,1,999,1,0);              -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21945,'telognophos_katana',10,0,0,0,0,2,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21946,'auge_katana',10,0,0,0,0,2,1,450,292,0);              -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21947,'daduchos_katana',10,0,0,0,0,2,1,435,293,0);          -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (21948,'telopanos_katana',10,0,0,0,0,2,1,435,294,0);         -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (21946,'auge_katana',10,0,255,255,255,2,1,450,292,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21947,'daduchos_katana',10,0,255,255,255,2,1,435,293,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (21948,'telopanos_katana',10,0,255,255,255,2,1,435,294,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (21949,'shaded_moogle_rod',11,0,0,0,0,3,1,288,1,0);    -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (21950,'bud_rod',11,0,0,0,0,3,1,216,1,0);              -- TODO: Not implemented
 INSERT INTO `item_weapon` VALUES (21951,'shaded_moogle_rod_+1',11,0,0,0,0,3,1,280,2,0);  -- TODO: ilvl_skill/parry/macc, dmgType
@@ -5171,9 +5171,9 @@ INSERT INTO `item_weapon` VALUES (22176,'telopanos_bow',25,0,0,0,0,0,1,582,316,0
 INSERT INTO `item_weapon` VALUES (22177,'skia_sword',3,0,0,0,0,2,1,999,1,0);           -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22178,'arctus_sword',3,0,0,0,0,2,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22179,'telognophos_sword',3,0,0,0,0,2,1,999,1,0);    -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22180,'auge_sword',3,0,0,0,0,2,1,264,171,0);         -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22181,'daduchos_sword',3,0,0,0,0,2,1,258,172,0);     -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22182,'telopanos_sword',3,0,0,0,0,2,1,258,173,0);    -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (22180,'auge_sword',3,0,255,255,255,2,1,264,171,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (22181,'daduchos_sword',3,0,255,255,255,2,1,258,172,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (22182,'telopanos_sword',3,0,255,255,255,2,1,258,173,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (22183,'skia_saber',3,0,0,0,0,2,1,999,1,0);           -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22184,'arctus_saber',3,0,0,0,0,2,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22185,'telognophos_saber',3,0,0,0,0,2,1,999,1,0);    -- TODO: ilvl_skill/parry/macc, dmgType
@@ -5223,9 +5223,9 @@ INSERT INTO `item_weapon` VALUES (22231,'telopanos_staff',12,0,0,0,0,3,1,356,240
 INSERT INTO `item_weapon` VALUES (22232,'skia_claymore',4,0,0,0,0,2,1,999,1,0);         -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22233,'arctus_claymore',4,0,0,0,0,2,1,999,1,0);       -- TODO: ilvl_skill/parry/macc, dmgType
 INSERT INTO `item_weapon` VALUES (22234,'telognophos_claymore',4,0,0,0,0,2,1,999,1,0);  -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22235,'auge_claymore',4,0,0,0,0,2,1,480,312,0);       -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22236,'daduchos_claymore',4,0,0,0,0,2,1,466,313,0);   -- TODO: ilvl_skill/parry/macc, dmgType
-INSERT INTO `item_weapon` VALUES (22237,'telopanos_claymore',4,0,0,0,0,2,1,466,314,0);  -- TODO: ilvl_skill/parry/macc, dmgType
+INSERT INTO `item_weapon` VALUES (22235,'auge_claymore',4,0,255,255,255,2,1,480,312,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (22236,'daduchos_claymore',4,0,255,255,255,2,1,466,313,0); -- TODO: dmgType
+INSERT INTO `item_weapon` VALUES (22237,'telopanos_claymore',4,0,255,255,255,2,1,466,314,0); -- TODO: dmgType
 INSERT INTO `item_weapon` VALUES (22249,'miracle_cheer',42,0,0,0,0,0,1,240,0,0);
 INSERT INTO `item_weapon` VALUES (22250,'seraphic_ampulla',0,0,0,0,0,0,1,999,0,0);
 INSERT INTO `item_weapon` VALUES (22251,'grenade_core',0,0,0,0,0,0,1,999,0,0);
