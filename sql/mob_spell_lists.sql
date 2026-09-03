@@ -5801,7 +5801,63 @@ INSERT INTO `mob_spell_lists` VALUES ('Stormwalker_Frame',566,55,1,255);  -- Aqu
 -- Harlequin_Frame (567)
 INSERT INTO `mob_spell_lists` VALUES ('Harlequin_Frame',567,23,1,255); -- Dia (1~255)
 
--- Next Available: 568
+-- Cait_Sith_Ceithir_Distorter (568)
+-- Incoming 0x028 magic-finish actions from actor 17158294 in the mission-24 capture.
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,59,75,75);  -- Silence
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,147,75,75); -- Fire IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,152,75,75); -- Blizzard IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,172,75,75); -- Water IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,186,75,75); -- Aeroga III
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,196,75,75); -- Thundaga III
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,204,75,75); -- Flare
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,247,75,75); -- Aspir
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Ceithir_Distorter',568,274,75,75); -- Sleepga II
+
+-- Cait_Sith_Champion (569)
+-- Exact action IDs observed in full.log SHA-256
+-- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
+-- No cast weights are assigned because the capture does not prove a distribution.
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,56,80,80);  -- Slow
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,58,80,80);  -- Paralyze
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,59,80,80);  -- Silence
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,148,80,80); -- Fire V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,153,80,80); -- Blizzard V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,158,80,80); -- Aero V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,168,80,80); -- Thunder V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,173,80,80); -- Water V
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,177,80,80); -- Firaga IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,192,80,80); -- Stonega IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,202,80,80); -- Waterga IV
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,251,80,80); -- Shock Spikes
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,258,80,80); -- Bind
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,259,80,80); -- Sleep II
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,361,80,80); -- Blindga
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,362,80,80); -- Bindga
+INSERT INTO `mob_spell_lists` VALUES ('Cait_Sith_Champion',569,499,80,80); -- Stoneja
+
+-- One-eyed Gwajboj casts all three spells at level 78 in the mission-14 action
+-- capture (SHA-256 d58a92290245bc016a31e12136dfc9c7a0c01ac7f969fa8b64cef53b3111aa25).
+-- A dedicated list is required because the generic PLD list gates Shell IV at 80.
+INSERT INTO `mob_spell_lists` VALUES ('Nation_One-eyed_Gwajboj',570,4,78,78);  -- Cure IV
+INSERT INTO `mob_spell_lists` VALUES ('Nation_One-eyed_Gwajboj',570,46,78,78); -- Protect IV
+INSERT INTO `mob_spell_lists` VALUES ('Nation_One-eyed_Gwajboj',570,51,78,78); -- Shell IV
+
+-- WotG Mission 19 retail PacketViewer SHA-256
+-- 0a64ed1883a617fbf6c0a3018bf247bd344d825abac5e21228c84cbba636f604.
+-- Count completed all seven spells; each add repeatedly completed only its assigned element.
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,147,1,255);     -- Fire IV
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,152,1,255);     -- Blizzard IV
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,157,1,255);     -- Aero IV
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,162,1,255);     -- Stone IV
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,176,1,255);     -- Firaga III
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,186,1,255);     -- Aeroga III
+INSERT INTO `mob_spell_lists` VALUES ('Count_Halphas',571,191,1,255);     -- Stonega III
+INSERT INTO `mob_spell_lists` VALUES ('Dark_Demon_Fire',572,147,1,255);   -- Fire IV
+INSERT INTO `mob_spell_lists` VALUES ('Dark_Demon_Ice',573,152,1,255);    -- Blizzard IV
+INSERT INTO `mob_spell_lists` VALUES ('Dark_Demon_Wind',574,157,1,255);   -- Aero IV
+INSERT INTO `mob_spell_lists` VALUES ('Dark_Demon_Earth',575,162,1,255);  -- Stone IV
+
+-- Next Available: 576
 
 /*!40000 ALTER TABLE `mob_spell_lists` ENABLE KEYS */;
 UNLOCK TABLES;

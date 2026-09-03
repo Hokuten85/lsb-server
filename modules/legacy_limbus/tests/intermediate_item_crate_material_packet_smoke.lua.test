@@ -1,0 +1,72 @@
+-- Packet-backed material inclusion checks for intermediate Limbus item crates.
+-- These assertions cover only directly observed item/floor possibilities; they
+-- deliberately do not assert selection weights from the small historical sample.
+
+local function read(path)
+    local file = assert(io.open(path, 'r'))
+    local value = file:read('*a')
+    file:close()
+    return value
+end
+
+local function numberedSection(source, floor, finish)
+    if finish then
+        return assert(source:match('content%.loot%s*=%s*%{.-%[' .. floor .. '%]%s*=%s*%{(.-)' .. finish))
+    end
+
+    local nextFloor = floor + 1
+    if floor < 7 then
+        return assert(source:match('content%.loot%s*=%s*%{.-%[' .. floor .. '%]%s*=%s*%{(.-)%[' .. nextFloor .. '%]'))
+    end
+
+    return assert(source:match('content%.loot%s*=%s*%{.-%[7%]%s*=%s*%{(.*)'))
+end
+
+local function apollyonSection(source, area, floor, lastKey)
+    local start = '%[ID%.' .. area .. '%.npc%.ITEM_CRATES%[' .. floor .. '%]%]%s*=%s*%{'
+    local finish
+    if lastKey then
+        finish = lastKey
+    else
+        finish = '%[ID%.' .. area .. '%.npc%.ITEM_CRATES%[' .. (floor + 1) .. '%]%]'
+    end
+
+    return assert(source:match(start .. '(.-)' .. finish))
+end
+
+local function expect(section, item, occurrences)
+    local _, count = section:gsub('xi%.item%.' .. item, '')
+    assert(count >= (occurrences or 1), string.format('expected %s in packet-observed crate section', item))
+end
+
+local ne = read('scripts/battlefields/Apollyon/ne_apollyon.lua')
+expect(apollyonSection(ne, 'NE_APOLLYON', 3), 'GOLD_STUD')
+expect(apollyonSection(ne, 'NE_APOLLYON', 4, '%[ID%.npc%.NE_LOOT_CRATE%]'), 'SQUARE_OF_CHARCOAL_COTTON')
+
+local se = read('scripts/battlefields/Apollyon/se_apollyon.lua')
+local se1 = apollyonSection(se, 'SE_APOLLYON', 1)
+expect(se1, 'SQUARE_OF_CARDINAL_CLOTH', 2)
+expect(se1, 'BLACK_RIVET')
+expect(se1, 'GOLD_STUD')
+local se2 = apollyonSection(se, 'SE_APOLLYON', 2)
+expect(se2, 'FETID_LANOLIN_CUBE')
+expect(se2, 'SQUARE_OF_CORDUROY_CLOTH')
+expect(apollyonSection(se, 'SE_APOLLYON', 3, '%[ID%.npc%.SE_LOOT_CRATE%]'), 'ANCIENT_BRASS_INGOT')
+
+local east = read('scripts/battlefields/Temenos/temenos_eastern_tower.lua')
+expect(numberedSection(east, 3), 'PANTIN_WIRE')
+expect(numberedSection(east, 4), 'DARK_ORICHALCUM_INGOT')
+expect(numberedSection(east, 6), 'SQUARE_OF_FILET_LACE')
+expect(numberedSection(east, 6), 'SPOOL_OF_SILKWORM_THREAD')
+expect(numberedSection(east, 7), 'DARK_ORICHALCUM_INGOT')
+
+local west = read('scripts/battlefields/Temenos/temenos_western_tower.lua')
+expect(numberedSection(west, 1), 'SPOOL_OF_LUMINIAN_THREAD')
+expect(numberedSection(west, 2), 'SPOOL_OF_RUBY_SILK_THREAD')
+expect(numberedSection(west, 3), 'SPOOL_OF_COILED_YARN')
+expect(numberedSection(west, 4), 'SPOOL_OF_SCARLET_ODOSHI')
+expect(numberedSection(west, 5), 'SQUARE_OF_ECARLATE_CLOTH')
+expect(numberedSection(west, 6, '%[ID%.npc%.W_LOOT_CRATE%]'), 'UTOPIAN_GOLD_THREAD')
+expect(numberedSection(west, 6, '%[ID%.npc%.W_LOOT_CRATE%]'), 'SPOOL_OF_COILED_YARN')
+
+return true

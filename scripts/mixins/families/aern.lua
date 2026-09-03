@@ -2,6 +2,7 @@
 -- Aern family mixin
 -- Customization:
 -- Setting AERN_RERAISE_MAX will determine the number of times it will reraise.
+-- Setting AERN_RERAISE_DELAY_MS overrides the default 12-second revival delay for one mob.
 -- By default, this will be 1 40% of the time and 0 the rest (ie. default aern behavior).
 -- For multiple reraises, this can be set on spawn for more reraises.
 -- To run a function when a reraise occurs, add a listener to AERN_RERAISE
@@ -195,7 +196,17 @@ g_mixins.families.aern = function(aernMob)
             end
         end
 
-        mob:timer(12000, function(mobArg)
+        -- Central Temenos Basement packet analysis SHA-256
+        -- 3bcb4a661dd56a568344066cf7ecdb5b60d63cb80c434e774974705f6bf2b53d proves
+        -- the 12-second default is too long there. The local override keeps every other Aern on
+        -- the established default; claim/options SHA-256 are b04e80136fc6c53a832da53562ee61af4d5d699be2c8cbcba0e3065efb63edbc
+        -- and a82bc3ef748c1e04be573b0079a0c0187a5701a60cbb2ff6aef7e9680e1881d6.
+        local reraiseDelay = mob:getLocalVar('AERN_RERAISE_DELAY_MS')
+        if reraiseDelay <= 0 then
+            reraiseDelay = 12000
+        end
+
+        mob:timer(reraiseDelay, function(mobArg)
             target = GetPlayerByID(targetID)
 
             if not target then

@@ -63,10 +63,14 @@ auto CInstanceLoader::LoadInstance() const -> CInstance*
 {
     TracyZoneScoped;
 
-    const auto realZoneId      = m_PZone->GetID();
-    const auto overlayId       = m_PInstance->overlayId();
-    const auto effectiveZoneId = (overlayId != 0) ? overlayId : static_cast<uint32>(realZoneId);
+    const auto realZoneId = m_PZone->GetID();
 
+    // instance_entities is the authoritative allowlist.  A retail A Nation on
+    // the Brink capture advertises ZoneSubNo 653 in 0x00A while its in-instance
+    // 0x00E/action actors retain physical zone-86 IDs 0x01056059..0x01056080.
+    // Filtering explicit members by overlay-derived high bits therefore drops
+    // valid actors.  Evidence artifact SHA-256:
+    // c33ef97da0f8fc30ca7a10af8f3cd60d0044cc8d080df3d73be13b719e826d9b.
     auto rset = db::preparedStmt("SELECT mobname, mobid, pos_rot, pos_x, pos_y, pos_z, "
                                  "respawntime, spawntype, dropid, mob_groups.HP, mob_groups.MP, minLevel, maxLevel, "
                                  "modelid, mJob, sJob, cmbSkill, cmbDmgMult, cmbDelay, behavior, links, mobType, immunity, "
@@ -84,11 +88,9 @@ auto CInstanceLoader::LoadInstance() const -> CInstance*
                                  "INNER JOIN mob_pools ON mob_groups.poolid = mob_pools.poolid "
                                  "INNER JOIN mob_resistances ON mob_resistances.resist_id = mob_pools.resist_id "
                                  "WHERE instanceid = ? "
-                                 "  AND ((mob_spawn_points.mobid >> 12) & 0xFFF) = ? "
                                  "  AND NOT (pos_x = 0 AND pos_y = 0 AND pos_z = 0)",
                                  realZoneId,
-                                 m_PInstance->GetID(),
-                                 effectiveZoneId);
+                                 m_PInstance->GetID());
 
     if (!m_PInstance->Failed())
     {
@@ -207,18 +209,13 @@ auto CInstanceLoader::LoadInstance() const -> CInstance*
             m_PInstance->InsertMOB(PMob);
         }
 
-        const uint32 zoneMin = (effectiveZoneId << 12) + 0x1000000;
-        const uint32 zoneMax = zoneMin + 1024;
-
         rset = db::preparedStmt("SELECT npcid, name, pos_rot, pos_x, pos_y, pos_z, "
                                 "flag, speed, speedsub, animation, animationsub, namevis, "
                                 "status, entityFlags, look, name_prefix, widescan "
                                 "FROM instance_entities INNER JOIN npc_list ON "
                                 "(instance_entities.id = npc_list.npcid) "
-                                "WHERE instanceid = ? AND npcid >= ? AND npcid < ?",
-                                m_PInstance->GetID(),
-                                zoneMin,
-                                zoneMax);
+                                "WHERE instanceid = ?",
+                                m_PInstance->GetID());
         FOR_DB_MULTIPLE_RESULTS(rset)
         {
             CNpcEntity* PNpc = new CNpcEntity;

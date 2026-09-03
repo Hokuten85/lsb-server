@@ -78,6 +78,9 @@ xi.item =
     EARTHEN_FLOWERPOT                   = 218,
     CERAMIC_FLOWERPOT                   = 219,
     WOODEN_FLOWERPOT                    = 220,
+    -- Breaking Morale PacketViewer 0x020/0x02A directly identifies temporary
+    -- item 222 as the Fighting Fish Tank awarded by Supplies Crate 17047813.
+    FIGHTING_FISH_TANK                  = 222,
     HUME_M_MANNEQUIN                    = 256,
     HUME_F_MANNEQUIN                    = 257,
     ELVAAN_M_MANNEQUIN                  = 258,
@@ -544,6 +547,10 @@ xi.item =
     PINCH_OF_VENOM_DUST                 = 944,
     PINCH_OF_PARALYSIS_DUST             = 945,
     JAR_OF_FIRESAND                     = 947,
+    -- Dungeons and Dancers incoming 0x020 observations grant item 2760 as two
+    -- distinct temporary-item records.  Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
+    -- normalized SHA 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e.
+    RATSTAIL_EXPLOSIVE                  = 2760,
     CARNATION                           = 948,
     RAIN_LILY                           = 949,
     TAHRONGI_CACTUS                     = 950,
@@ -4370,6 +4377,10 @@ xi.item =
     CIPHER_OF_STAR_SIBYLS_ALTER_EGO     = 10134,
     CIPHER_OF_MUMORS_ALTER_EGO          = 10135,
     CIPHER_OF_UKAS_ALTER_EGO            = 10136,
+    -- A Forbidden Reunion retail capture full.log SHA-256
+    -- b1e5c840fe3320df78a32431bfba07e9102b02a8353b2fe87f912155371824d4
+    -- records this cipher at quest completion; item_basic identifies it as item 10137.
+    CIPHER_OF_LILISETTES_ALTER_EGO      = 10137,
     CIPHER_OF_CIDS_ALTER_EGO            = 10138,
     CIPHER_OF_RAHALS_ALTER_EGO          = 10139,
     CIPHER_OF_KORU_MORUS_ALTER_EGO      = 10140,
@@ -12489,6 +12500,9 @@ xi.item =
     BARATARIA_RING                      = 28548,
     DUODECENNIAL_RING                   = 28562,
     VOCATION_RING                       = 28563,
+    -- Champion exit option 2 packet proof: full.log SHA-256
+    -- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
+    NESANICA_RING                       = 28567,
     DUCK_RING                           = 28570,
     CHOJ_BAND                           = 28575,
     PAQICHIKAJI_RING                    = 28576,

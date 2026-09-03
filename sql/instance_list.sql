@@ -67,7 +67,8 @@ INSERT INTO `instance_list` VALUES (5502,'extermination',55,54,NULL,30,298.099,-
 INSERT INTO `instance_list` VALUES (5600,'shades_of_vengeance',56,79,NULL,30,127.000,-15.000,-303.000,0,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (5601,'seagull_grounded',56,79,NULL,30,-350.000,-15.245,380.000,0,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (5602,'requiem',56,79,NULL,30,-470.000,-9.964,-325.000,190,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (5603,'saving_private_ryaaf',56,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+-- Packet 0x00E/zone-in evidence: (20,-15.644,548), rot 64, 30 minutes.
+INSERT INTO `instance_list` VALUES (5603,'saving_private_ryaaf',56,79,NULL,30,20.000,-15.644,548.000,64,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5604,'shooting_down_the_baron',56,79,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5605,'building_bridges',56,79,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (5606,'stop_the_bloodshed',56,79,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
@@ -81,7 +82,10 @@ INSERT INTO `instance_list` VALUES (6000,'the_black_coffin',60,54,NULL,30,0.000,
 INSERT INTO `instance_list` VALUES (6001,'against_all_odds',60,54,NULL,30,-9.000,-22.000,17.000,252,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6002,'scouting_the_ashu_talif',60,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6003,'royal_painter_escort',60,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6004,'targeting_the_captain',60,54,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+-- Two independent retail 0x00A zone-ins agree on the entry coordinates below.
+-- Full-log SHA-256: 79fee0f8632cef05b36144d51138e0f5a60e239435be72b2ee0456e7f030d8ee
+-- Full-log SHA-256: 980b6b8b096c989289d81dfdb77366d417f1d6a7b5ec36fa21fbe0e55913c889
+INSERT INTO `instance_list` VALUES (6004,'targeting_the_captain',60,54,NULL,30,11.556,-22.000,4.937,0,NULL,NULL,NULL,NULL);
 
 -- LEBROS_CAVERN (zoneID: 63, starting id: 6300)
 INSERT INTO `instance_list` VALUES (6300,'excavation_duty',63,61,NULL,30,124.999,-39.309,19.999,0,NULL,NULL,NULL,NULL);
@@ -90,7 +94,10 @@ INSERT INTO `instance_list` VALUES (6302,'troll_fugitives',63,61,NULL,30,-459.91
 -- INSERT INTO `instance_list` VALUES (6303,'evade_and_escape',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6304,'siegemaster_assassination',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6305,'apkallu_breeding',63,61,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6306,'wamoura_farm_raid',63,61,30,540.977,-39.976,220.919,128,NULL,NULL,NULL,NULL);
+-- Wamoura Farm Raid: BG Wiki oldid 718265 establishes the level-70, 30-minute
+-- playable baseline.  The historical capture begins after entry, so this dormant
+-- LSB start position/rotation remains a mechanically tracked recapture lead.
+INSERT INTO `instance_list` VALUES (6306,'wamoura_farm_raid',63,61,NULL,30,540.977,-39.976,220.919,128,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6307,'egg_conservation',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6308,'operation:black_pearl',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6309,'better_than_one',63,61,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
@@ -99,7 +106,9 @@ INSERT INTO `instance_list` VALUES (6302,'troll_fugitives',63,61,NULL,30,-459.91
 INSERT INTO `instance_list` VALUES (6600,'imperial_agent_rescue',66,52,NULL,30,-20.000,2.276,-405.000,63,NULL,NULL,NULL,NULL);
 INSERT INTO `instance_list` VALUES (6601,'preemptive_strike',66,52,NULL,30,-60.350,-5.000,27.670,46,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6602,'sagelord_elimination',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
--- INSERT INTO `instance_list` VALUES (6603,'breaking_morale',66,52,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
+-- PacketViewer incoming 0x00A binds the Breaking Morale entry position and
+-- rotation; the Runic Seal event independently binds the 15-minute limit.
+INSERT INTO `instance_list` VALUES (6603,'breaking_morale',66,52,NULL,15,19.000,2.024,-136.000,66,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6604,'the_double_agent',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6605,'imperial_treasure_retrieval',66,52,15,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (6606,'blitzkrieg',66,52,30,0.000,0.000,0.000,0,NULL,NULL,NULL,NULL);
@@ -147,10 +156,22 @@ INSERT INTO `instance_list` VALUES (7704,'nyzul_isle_investigation',77,72,NULL,3
 -- INSERT INTO `instance_list` VALUES (8600,'honor_under_fire',86,83,0,382,0,-191,74,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (8601,'what_price_loyalty',86,83,0,382,0,-191,74,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (8602,'doomvoid',86,84,0,382,0,-191,74,NULL,NULL,NULL,NULL);
+-- Retail 0x00A observation 4261 proves overlay 653, the exact entry transform,
+-- four music values 249, and Everbloom zone 86; the caplog proves 30 minutes.
+INSERT INTO `instance_list` VALUES (8603,'a_nation_on_the_brink',86,84,653,30,-158.000,20.000,-156.000,166,249,249,249,249);
+-- Retail 0x00A proves overlay 662, start 138.480/9.999/-155.846, rotation
+-- byte 185, and music 249; entry text independently proves the 30-minute limit.
+-- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44.
+INSERT INTO `instance_list` VALUES (8604,'dungeons_and_dancers',86,136,662,30,138.480,9.999,-155.846,185,249,249,249,249);
 
 -- RUHOTZ_SILVERMINES (zoneID: 93, starting id: 9300)
 INSERT INTO `instance_list` VALUES (9300,'light_in_the_darkness',93,90,NULL,0,-22.500,1.600,40.000,192,NULL,NULL,NULL,NULL);
-INSERT INTO `instance_list` VALUES (9301,'fire_in_the_hole',93,88,NULL,0,156.000,0.000,-60.000,0,NULL,NULL,NULL,NULL);
+-- Retail Fire in the Hole win/fail captures (audit e65d42b, artifact
+-- fd3fa91c86b5d1a25051a0dd8a53ab8d8c80a4095bef0ef24428d59ebe7da17f)
+-- establish a 30-minute limit and 0x00A entry rotation 100 at this position.
+INSERT INTO `instance_list` VALUES (9301,'fire_in_the_hole',93,88,NULL,30,156.000,0.000,-60.000,100,NULL,NULL,NULL,NULL);
+-- Player zone-in 0x00A observations 210 and 21275 agree exactly on this start position.
+INSERT INTO `instance_list` VALUES (9302,'distorter_of_time',93,136,NULL,30,86.000,0.660,434.000,160,NULL,NULL,NULL,NULL);
 -- INSERT INTO `instance_list` VALUES (9301,'doomvoid',93,84,0,382,0,-191,74,NULL,NULL,NULL,NULL);
 
 -- GHOYUS_REVERIE (zoneID: 129, starting id: 12900)

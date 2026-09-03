@@ -19,7 +19,9 @@ zones[xi.zone.ARRAPAGO_REMNANTS] =
         LOGIN_CAMPAIGN_UNDERWAY       = 7007, -- The [/January/February/March/April/May/June/July/August/September/October/November/December] <number> Login Campaign is currently underway!
         LOGIN_NUMBER                  = 7008, -- In celebration of your most recent login (login no. <number>), we have provided you with <number> points! You currently have a total of <number> points.
         MEMBERS_LEVELS_ARE_RESTRICTED = 7028, -- Your party is unable to participate because certain members' levels are restricted.
+        TEMP_ITEM                     = 7066, -- Obtained temporary item: <item>.
         CELL_OFFSET                   = 7232, -- Main Weapon/Sub-Weapon restriction removed.
+        HAVE_TEMP_ITEM                = 7254, -- You already have that temporary item.
         SALVAGE_START                 = 7255, -- You feel an incredible pressure bearing down on you. This area appears to be blanketed in some sort of intense psionic field...
         TIME_TO_COMPLETE              = 7462, -- You have <number> [minute/minutes] (Earth time) to complete this mission.
         MISSION_FAILED                = 7463, -- The mission has failed. Leaving area.
@@ -209,7 +211,7 @@ zones[xi.zone.ARRAPAGO_REMNANTS] =
 
             [2] =
             {
-                ARMORY_CRATE = 17080586,
+                INITIAL_ARMOURY_CRATE = 17080598,
             },
 
             [3] =
@@ -269,6 +271,26 @@ zones[xi.zone.ARRAPAGO_REMNANTS] =
         {
             DOOR = 17080990,
         },
+
+        -- Packet evidence artifact SHA256:
+        -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+        -- Retail identifies 17080598 as the entrance cell crate and reuses
+        -- 17080586-17080595 as instance-local event-2 temporary-item crates.
+        INITIAL_ARMOURY_CRATE = 17080598,
+        TEMP_ARMOURY_CRATES =
+        {
+            17080586,
+            17080587,
+            17080588,
+            17080589,
+            17080590,
+            17080591,
+            17080592,
+            17080593,
+            17080594,
+            17080595,
+        },
+        TEMP_BOX_EMPTY_ITEM = xi.item.CAGE_OF_A_REMNANTS_FIREFLIES,
     },
 
     points =

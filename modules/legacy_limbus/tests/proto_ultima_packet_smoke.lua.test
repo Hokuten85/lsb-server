@@ -1,0 +1,28 @@
+-- Packet-backed static smoke checks for original Proto-Ultima.
+-- Five captures contain 29 Nuclear Waste completions.  Twenty-seven have an
+-- elemental attack as the next ordinary TP move; two cross a Dissipation phase
+-- boundary first.  Delays are 17-158 seconds, never the old fixed four seconds.
+-- The same captures have 16 uninterrupted Citadel intervals of 90-110 seconds.
+
+local sourcePath = 'scripts/zones/Temenos/mobs/Proto-Ultima.lua'
+local sourceFile = assert(io.open(sourcePath, 'r'))
+local source     = sourceFile:read('*a')
+sourceFile:close()
+
+assert(
+    source:find("onMobMobskillChoose") and
+    source:find("nuclearWasteFollowupPending") and
+    source:find("skill:getID%(%)%s*==%s*1268") and
+    source:find("1262.-1263.-1264.-1265.-1266.-1267"),
+    'Nuclear Waste must queue one of the six elemental attacks as the next ordinary TP move'
+)
+assert(
+    not source:find("timer%(4000") and not source:find("timer%(4%s*%*%s*1000"),
+    'Nuclear Waste must not fire its elemental follow-up on the disproven fixed four-second timer'
+)
+assert(
+    source:find("citadelBusterTime'.-math%.random%(60,%s*70%)"),
+    'Citadel Buster needs a 60-70 second post-cast delay before its 30-second countdown'
+)
+
+return true

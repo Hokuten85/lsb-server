@@ -255,12 +255,12 @@ INSERT INTO `mob_spawn_points` VALUES (17006646,0,'Cursed_Chigoe','Cursed Chigoe
 INSERT INTO `mob_spawn_points` VALUES (17006647,0,'Cursed_Chigoe','Cursed Chigoe',10,77,78,-60.650,-15.690,416.677,201,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17006648,0,'Cursed_Chigoe','Cursed Chigoe',10,77,78,-58.630,-15.730,416.251,242,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17006649,0,'Cursed_Chigoe','Cursed Chigoe',10,77,78,-63.050,-15.810,427.493,117,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006650,0,'Experimental_Undead','Experimental Undead',11,77,78,-40.990,-16.070,458.704,127,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006651,0,'Experimental_Undead','Experimental Undead',12,77,78,-20.010,-16.220,456.817,210,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006652,0,'Experimental_Undead','Experimental Undead',11,77,78,-24.360,-16.230,347.897,93,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006653,0,'Experimental_Undead','Experimental Undead',11,77,78,-141.900,-16.210,339.234,113,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006654,0,'Experimental_Undead','Experimental Undead',12,77,78,-94.140,-16.170,502.050,221,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17006655,0,'Experimental_Undead','Experimental Undead',11,77,78,-26.400,-15.920,455.917,75,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006650,0,'Experimental_Undead','Experimental Undead',11,81,81,-40.990,-16.070,458.704,127,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006651,0,'Experimental_Undead','Experimental Undead',12,81,81,-20.010,-16.220,456.817,210,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006652,0,'Experimental_Undead','Experimental Undead',11,82,82,-24.360,-16.230,347.897,93,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006653,0,'Experimental_Undead','Experimental Undead',11,81,81,-141.900,-16.210,339.234,113,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006654,0,'Experimental_Undead','Experimental Undead',12,81,81,-94.140,-16.170,502.050,221,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17006655,0,'Experimental_Undead','Experimental Undead',11,82,82,-26.400,-15.920,455.917,75,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17006656,0,'Experimental_Undead','Experimental Undead',13,77,78,-229.000,-19.810,448.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17006657,0,'Experimental_Undead','Experimental Undead',13,77,78,-72.000,-19.810,412.000,0,NULL,NULL);
 
@@ -430,6 +430,10 @@ INSERT INTO `mob_spawn_points` VALUES (17022989,0,'Ashu_Talif_Crew_rng','Ashu Ta
 
 -- Targeting the Captain
 -- Peach Power
+INSERT INTO `mob_spawn_points` VALUES (17023026,0,'Windjammer_Imp','Windjammer Imp',2026,78,78,3.487,-19.000,-26.214,192,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17023027,0,'Windjammer_Imp','Windjammer Imp',2026,78,78,-1.957,-15.000,-17.822,192,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17023028,0,'Bubbly','Bubbly',2019,80,80,-5.561,-27.249,-69.535,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17023029,0,'Cutthroat_Kabsalah','Cutthroat Kabsalah',2020,80,80,4.146,-27.750,-72.037,55,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17023032,0,'Flan_Princess','Flan Princess',2027,139,139,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17023033,0,'Flan_Princess','Flan Princess',2027,139,139,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17023034,0,'Flan_Princess','Flan Princess',2027,139,139,0.000,0.000,0.000,0,NULL,NULL);
@@ -480,21 +484,21 @@ INSERT INTO `mob_spawn_points` VALUES (17035308,0,'Crimson_Eruca','Crimson Eruca
 INSERT INTO `mob_spawn_points` VALUES (17035309,0,'Crimson_Eruca','Crimson Eruca',5,77,78,-154.116,-10.063,-279.954,230,NULL,NULL);
 
 -- Troll Fugitives entrance @ -460 -9.981 340
-INSERT INTO `mob_spawn_points` VALUES (17035310,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,77,80,-367.600,-10.530,230.561,18,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035311,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,77,80,-370.700,-10.490,240.790,177,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035312,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,77,80,-348.100,-10.020,232.170,130,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035313,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,77,80,-491.300,-10.570,157.789,74,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035314,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,78,80,-473.500,-10.320,159.927,14,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035315,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,78,80,-488.000,-10.520,158.824,209,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035316,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,78,80,-294.200,-10.600,183.402,142,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035317,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,77,80,-460.700,-10.280,89.837,123,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035318,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,77,80,-431.300,-10.440,-6.488,200,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035319,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,77,80,-442.600,-10.390,5.018,45,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035320,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,77,80,-503.700,-10.130,-17.160,234,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035321,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,77,80,-271.900,-10.090,77.684,221,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035322,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,77,80,-281.800,-10.390,83.448,16,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035323,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,78,80,-273.500,-10.300,77.054,183,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035324,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,77,80,-253.900,-24.060,212.110,218,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035310,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,76,80,-367.600,-10.530,230.561,18,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035311,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,76,80,-370.700,-10.490,240.790,177,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035312,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,76,80,-348.100,-10.020,232.170,130,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035313,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,76,80,-491.300,-10.570,157.789,74,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035314,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,76,80,-473.500,-10.320,159.927,14,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035315,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,76,80,-488.000,-10.520,158.824,209,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035316,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,76,80,-294.200,-10.600,183.402,142,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035317,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,76,80,-460.700,-10.280,89.837,123,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035318,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,76,80,-431.300,-10.440,-6.488,200,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035319,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,76,80,-442.600,-10.390,5.018,45,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035320,0,'Broken_Troll_Soldier','Broken Troll Soldier',7,76,80,-503.700,-10.130,-17.160,234,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035321,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,76,80,-271.900,-10.090,77.684,221,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035322,0,'Broken_Troll_Soldier','Broken Troll Soldier',6,76,80,-281.800,-10.390,83.448,16,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035323,0,'Broken_Troll_Soldier','Broken Troll Soldier',9,76,80,-273.500,-10.300,77.054,183,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035324,0,'Broken_Troll_Soldier','Broken Troll Soldier',8,76,80,-253.900,-24.060,212.110,218,NULL,NULL);
 
 -- Evade and Escape
 INSERT INTO `mob_spawn_points` VALUES (17035325,0,'Dahak','Dahak',10,75,75,0.000,0.000,0.000,0,NULL,NULL);
@@ -527,9 +531,9 @@ INSERT INTO `mob_spawn_points` VALUES (17035360,0,'Ranch_Wamouracampa','Ranch Wa
 INSERT INTO `mob_spawn_points` VALUES (17035361,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,460.280,-40.250,258.085,147,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035362,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,469.440,-40.470,177.291,18,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035363,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,448.410,-40.400,119.551,181,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035364,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035364,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,448.410,-40.400,119.551,181,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035365,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,430.900,-40.110,123.722,92,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035366,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035366,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,430.900,-40.110,123.722,92,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035367,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,405.820,-40.380,130.447,241,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035368,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,478.820,-40.500,101.204,1,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035369,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,415.880,-39.540,236.065,230,NULL,NULL);
@@ -538,11 +542,11 @@ INSERT INTO `mob_spawn_points` VALUES (17035371,0,'Ranch_Wamouracampa','Ranch Wa
 INSERT INTO `mob_spawn_points` VALUES (17035372,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,527.980,-40.540,338.851,174,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035373,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,544.290,-40.470,346.082,161,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035374,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,480.590,-46.440,423.104,2,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035375,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035375,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,480.590,-46.440,423.104,2,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035376,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,419.470,-60.140,467.809,178,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035377,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,390.590,-60.480,565.494,241,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17035378,0,'Ranch_Wamouracampa','Ranch Wamouracampa',13,75,75,259.380,-40.470,492.710,195,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17035379,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17035379,0,'Ranch_Wamoura','Ranch Wamoura',14,78,78,259.380,-40.470,492.710,195,NULL,NULL);
 
 -- Egg Conservation
 -- ids 17035380 to 17035395 (Lebros Apkallu) are NPCs
@@ -720,24 +724,24 @@ INSERT INTO `mob_spawn_points` VALUES (17047608,0,'Mamool_Ja_Trainee','Mamool Ja
 INSERT INTO `mob_spawn_points` VALUES (17047609,0,'Mamool_Jas_Lizard','Mamool Ja\'s Lizard',3,70,70,1.000,1.000,1.000,0,NULL,NULL);
 
 -- breaking morale
-INSERT INTO `mob_spawn_points` VALUES (17047610,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047611,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047612,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047613,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047614,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047615,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047616,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047617,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047618,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047619,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047620,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047621,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047622,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047623,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047624,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047625,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047626,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17047627,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047610,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,33.847,2.380,-199.550,53,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047611,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,46.130,2.188,-194.153,172,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047612,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,48.964,2.368,-211.733,8,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047613,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,-15.723,2.210,-220.545,135,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047614,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,-38.415,2.301,-207.307,217,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047615,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-39.908,2.337,-222.390,26,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047616,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-41.095,2.344,-209.762,82,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047617,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,1.019,2.374,-184.908,231,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047618,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,2.149,2.414,-285.746,241,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047619,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,6.153,2.337,-282.017,214,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047620,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-17.734,2.532,-289.756,237,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047621,0,'Mamool_Ja_Recruit','Mamool Ja Recruit',14,70,71,-45.783,2.498,-245.851,5,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047622,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-57.973,2.422,-238.512,90,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047623,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,23.986,-5.473,-262.926,46,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047624,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,21.216,-5.334,-209.449,142,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047625,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-11.343,-5.341,-258.665,79,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047626,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-64.384,-5.464,-263.981,47,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17047627,0,'Mamool_Ja_Trainer','Mamool Ja Trainer',15,77,78,-61.708,-5.492,-213.725,10,NULL,NULL);
 
 -- the double agent
 -- IDs 17047628 to 17047653 (Qiqirn Spy) are NPCs
@@ -4418,53 +4422,53 @@ INSERT INTO `mob_spawn_points` VALUES (17129557,0,'Royal_Guard','Royal Guard',37
 INSERT INTO `mob_spawn_points` VALUES (17129558,0,'Savage_Hound_Condottiere','Savage Hound Condottiere',3738,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17129559,0,'Scarlet_Boar_Esquire','Scarlet Boar Esquire',3739,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17129560,0,'Norvallen_Knight','Norvallen Knight',3718,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129561,0,'Rongelouts_N_Distaud','Rongelouts N Distaud',3732,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129562,0,'Zazarg','Zazarg',3747,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129563,0,'Romaa_Mihgo','Romaa Mihgo',3731,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129564,0,'Iron_Ram_Knight','Iron Ram Knight',3712,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129565,0,'Iron_Ram_Knight','Iron Ram Knight',3712,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129566,0,'7th_Cohors_Legionnaire','7th Cohors Legionnaire',3705,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129567,0,'7th_Cohors_Legionnaire','7th Cohors Legionnaire',3705,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129568,0,'Cobra_Mercenary','Cobra Mercenary',3708,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129569,0,'Cobra_Mercenary','Cobra Mercenary',3708,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129570,0,'One-eyed_Gwajboj','One-eyed Gwajboj',3719,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129571,0,'Orcish_Gladiator','Orcish Gladiator',3721,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129572,0,'Orcish_Gladiator','Orcish Gladiator',3721,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129573,0,'Orcish_Gladiator','Orcish Gladiator',3721,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129574,0,'Orcish_Gladiator','Orcish Gladiator',3721,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129575,0,'Orcish_Hexspinner','Orcish Hexspinner',3724,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129576,0,'Nickel_Quadav','Nickel Quadav',3716,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129577,0,'Nickel_Quadav','Nickel Quadav',3716,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129578,0,'Nickel_Quadav','Nickel Quadav',3716,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129579,0,'Nickel_Quadav','Nickel Quadav',3716,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129580,0,'Ruby_Quadav','Ruby Quadav',3737,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129581,0,'Yagudo_Missionary','Yagudo Missionary',3745,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129582,0,'Yagudo_Missionary','Yagudo Missionary',3745,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129583,0,'Yagudo_Missionary','Yagudo Missionary',3745,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129584,0,'Yagudo_Missionary','Yagudo Missionary',3745,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129585,0,'Yagudo_Abbot','Yagudo Abbot',3744,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129586,0,'Orcish_Gladiator','Orcish Gladiator',3721,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129587,0,'Orcish_Gladiator','Orcish Gladiator',3721,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129588,0,'Orcish_Gladiator','Orcish Gladiator',3721,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129589,0,'Orcish_Hexspinner','Orcish Hexspinner',3724,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129590,0,'Orcish_Hexspinner','Orcish Hexspinner',3724,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129591,0,'Nickel_Quadav','Nickel Quadav',3716,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129592,0,'Nickel_Quadav','Nickel Quadav',3716,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129593,0,'Nickel_Quadav','Nickel Quadav',3716,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129594,0,'Ruby_Quadav','Ruby Quadav',3737,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129595,0,'Ruby_Quadav','Ruby Quadav',3737,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129596,0,'Yagudo_Missionary','Yagudo Missionary',3745,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129597,0,'Yagudo_Missionary','Yagudo Missionary',3745,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129598,0,'Yagudo_Missionary','Yagudo Missionary',3745,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129599,0,'Yagudo_Abbot','Yagudo Abbot',3744,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129600,0,'Yagudo_Abbot','Yagudo Abbot',3744,0,0,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129561,0,'Rongelouts_N_Distaud','Rongelouts N Distaud',3732,70,70,-154.876,19.799,-154.559,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129562,0,'Zazarg','Zazarg',3747,70,70,-163.507,19.319,-152.238,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129563,0,'Romaa_Mihgo','Romaa Mihgo',3731,70,70,-156.473,19.685,-149.557,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129564,0,'Iron_Ram_Knight','Iron Ram Knight',3712,66,66,-153.821,19.734,-152.875,58,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129565,0,'Iron_Ram_Knight','Iron Ram Knight',3712,66,66,-156.219,20.024,-152.430,29,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129566,0,'7th_Cohors_Legionnaire','7th Cohors Legionnaire',3705,66,66,-161.992,19.381,-153.431,164,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129567,0,'7th_Cohors_Legionnaire','7th Cohors Legionnaire',3705,66,66,-161.457,19.416,-152.809,141,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129568,0,'Cobra_Mercenary','Cobra Mercenary',3708,66,66,-157.367,19.535,-151.001,229,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129569,0,'Cobra_Mercenary','Cobra Mercenary',3708,66,66,-155.703,19.932,-146.804,8,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129570,0,'One-eyed_Gwajboj','One-eyed Gwajboj',3719,78,78,-148.652,19.658,-81.048,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129571,0,'Orcish_Gladiator','Orcish Gladiator',3721,66,66,-41.218,10.605,-141.130,24,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129572,0,'Orcish_Gladiator','Orcish Gladiator',3721,66,66,-44.357,10.442,-141.585,116,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129573,0,'Orcish_Gladiator','Orcish Gladiator',3721,66,66,-40.049,10.729,-136.941,206,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129574,0,'Orcish_Gladiator','Orcish Gladiator',3721,66,66,-47.873,10.386,-140.328,33,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129575,0,'Orcish_Hexspinner','Orcish Hexspinner',3724,68,68,-46.425,10.129,-136.861,182,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129576,0,'Nickel_Quadav','Nickel Quadav',3716,66,66,-200.648,19.500,-78.689,52,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129577,0,'Nickel_Quadav','Nickel Quadav',3716,66,66,-196.535,19.511,-73.056,218,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129578,0,'Nickel_Quadav','Nickel Quadav',3716,66,66,-195.786,19.726,-83.564,139,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129579,0,'Nickel_Quadav','Nickel Quadav',3716,66,66,-197.578,19.543,-72.246,244,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129580,0,'Ruby_Quadav','Ruby Quadav',3737,68,68,-203.394,19.768,-82.741,253,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129581,0,'Yagudo_Missionary','Yagudo Missionary',3745,66,66,-211.004,10.061,-217.773,195,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129582,0,'Yagudo_Missionary','Yagudo Missionary',3745,66,66,-209.223,9.599,-217.297,201,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129583,0,'Yagudo_Missionary','Yagudo Missionary',3745,66,66,-210.591,9.359,-214.823,170,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129584,0,'Yagudo_Missionary','Yagudo Missionary',3745,66,66,-207.651,9.500,-217.557,160,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129585,0,'Yagudo_Abbot','Yagudo Abbot',3744,68,68,-214.623,10.082,-213.109,186,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129586,0,'Orcish_Gladiator','Orcish Gladiator',3721,66,66,-8.120,12.564,-57.524,235,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129587,0,'Orcish_Gladiator','Orcish Gladiator',3721,66,66,-4.726,11.450,-57.441,139,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129588,0,'Orcish_Gladiator','Orcish Gladiator',3721,66,66,-5.096,11.661,-61.947,109,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129589,0,'Orcish_Hexspinner','Orcish Hexspinner',3724,68,68,-2.694,10.651,-63.294,171,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129590,0,'Orcish_Hexspinner','Orcish Hexspinner',3724,68,68,-0.428,10.167,-66.145,198,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129591,0,'Nickel_Quadav','Nickel Quadav',3716,66,66,-141.978,10.611,-41.840,246,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129592,0,'Nickel_Quadav','Nickel Quadav',3716,66,66,-140.930,9.947,-33.667,175,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129593,0,'Nickel_Quadav','Nickel Quadav',3716,66,66,-141.251,10.624,-41.788,246,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129594,0,'Ruby_Quadav','Ruby Quadav',3737,68,68,-141.624,13.814,-51.738,61,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129595,0,'Ruby_Quadav','Ruby Quadav',3737,68,68,-145.605,9.664,-33.786,199,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129596,0,'Yagudo_Missionary','Yagudo Missionary',3745,66,66,-172.356,9.867,-252.905,157,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129597,0,'Yagudo_Missionary','Yagudo Missionary',3745,66,66,-168.221,10.389,-261.787,155,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129598,0,'Yagudo_Missionary','Yagudo Missionary',3745,66,66,-175.647,9.844,-248.089,164,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129599,0,'Yagudo_Abbot','Yagudo Abbot',3744,68,68,-159.912,9.925,-266.582,80,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129600,0,'Yagudo_Abbot','Yagudo Abbot',3744,68,68,-171.353,9.797,-253.101,162,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17129601,0,'Young_Behemoth','Young Behemoth',3746,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17129606,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129607,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129608,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129609,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129607,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,85.146,10.516,60.265,4,NULL,NULL); -- Dungeons first-in-range retail 0x00E; roaming home remains a lead
+INSERT INTO `mob_spawn_points` VALUES (17129608,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,149.350,10.477,18.135,115,NULL,NULL); -- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44
+INSERT INTO `mob_spawn_points` VALUES (17129609,0,'Giddy_Bomb','Giddy Bomb',3710,0,0,278.983,10.544,20.888,180,NULL,NULL); -- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44
 INSERT INTO `mob_spawn_points` VALUES (17129610,0,'Goblin_Reaver','Goblin Reaver',3711,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17129611,0,'Goblin_Reaver','Goblin Reaver',3711,0,0,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17129611,0,'Goblin_Reaver','Goblin Reaver',3711,0,0,98.220,10.545,10.825,143,NULL,NULL); -- Dungeons first-in-range retail 0x00E; level 75 exact
 INSERT INTO `mob_spawn_points` VALUES (17129623,0,'Spikehelm_Argok','Spikehelm Argok',11401,139,139,0.000,0.000,0.000,0,NULL,NULL);                   -- TVR: Moglesse Oblige
 INSERT INTO `mob_spawn_points` VALUES (17129624,0,'Tethys','Tethys',11404,139,139,0.000,0.000,0.000,0,NULL,NULL);                                     -- TVR: Moglesse Oblige
 INSERT INTO `mob_spawn_points` VALUES (17129625,0,'Antican_Curule_Aedilis','Antican Curule Aedilis',11355,139,139,0.000,0.000,0.000,0,NULL,NULL);     -- TVR: Moglesse Oblige
@@ -4557,7 +4561,23 @@ INSERT INTO `mob_spawn_points` VALUES (17158215,0,'Iron_Quadav','Iron Quadav',46
 INSERT INTO `mob_spawn_points` VALUES (17158216,0,'Darksteel_Quadav','Darksteel Quadav',4639,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158217,0,'Darksteel_Quadav','Darksteel Quadav',4639,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158218,0,'Darksteel_Quadav','Darksteel Quadav',4639,0,0,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158219,0,'Adelheid','Adelheid',4630,70,70,166.000,-0.500,-60.000,128,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158220,0,'Quadav_Turret','Quadav Turret',4649,70,70,220.460,-15.800,-178.440,199,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158221,0,'Ancient_Quadav','Ancient Quadav',4631,67,67,292.660,-24.220,-62.085,127,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158222,0,'Gold_Quadav','Gold Quadav',4640,67,67,298.872,-24.366,-75.643,189,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158223,0,'Ancient_Quadav','Ancient Quadav',4631,67,67,292.394,-24.855,-68.215,162,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158224,0,'Gold_Quadav','Gold Quadav',4640,66,66,292.375,-24.205,-62.596,124,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158225,0,'Iron_Quadav','Iron Quadav',4642,68,68,298.529,-24.686,-63.624,130,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158226,0,'Iron_Quadav','Iron Quadav',4642,67,67,247.196,-24.593,-17.786,219,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158227,0,'Ancient_Quadav','Ancient Quadav',4631,66,66,306.028,-24.231,-22.089,160,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158228,0,'Magnes_Quadav','Magnes Quadav',4645,66,66,217.304,-14.600,-80.055,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158229,0,'Gold_Quadav','Gold Quadav',4640,67,67,228.757,-15.719,-35.218,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158230,0,'Ancient_Quadav','Ancient Quadav',4631,0,0,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158231,0,'Iron_Quadav','Iron Quadav',4642,68,68,222.390,-15.940,-181.430,146,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158232,0,'Iron_Quadav','Iron Quadav',4642,68,68,224.410,-16.100,-185.960,220,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158233,0,'Magnes_Quadav','Magnes Quadav',4645,67,67,220.180,-16.290,-168.880,190,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158234,0,'Magnes_Quadav','Magnes Quadav',4645,68,68,219.420,-16.080,-186.960,245,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158235,0,'Magnes_Quadav','Magnes Quadav',4645,67,67,217.840,-16.270,-175.760,237,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158236,0,'Cadet_Woundpatcher_I','Cadet Woundpatcher I',4635,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158237,0,'Cadet_Woundpatcher_II','Cadet Woundpatcher II',4636,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158238,0,'Cadet_Woundpatcher_III','Cadet Woundpatcher III',4637,0,0,0.000,0.000,0.000,0,NULL,NULL);
@@ -4609,9 +4629,9 @@ INSERT INTO `mob_spawn_points` VALUES (17158283,0,'Faulty_Mine','Faulty Mine',46
 INSERT INTO `mob_spawn_points` VALUES (17158284,0,'Faulty_Mine','Faulty Mine',4679,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158285,0,'Faulty_Mine','Faulty Mine',4679,0,0,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17158286,0,'Faulty_Mine','Faulty Mine',4679,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158293,0,'Lilisette','Lilisette',4644,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158294,0,'Cait_Sith_Ceithir','Cait Sith Ceithir',4638,0,0,0.000,0.000,0.000,0,NULL,NULL);
-INSERT INTO `mob_spawn_points` VALUES (17158295,0,'Atomos','Atomos',4632,0,0,0.000,0.000,0.000,0,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158293,0,'Lilisette','Lilisette',4644,75,75,80.000,0.500,434.000,176,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158294,0,'Cait_Sith_Ceithir','Cait Sith Ceithir',4638,75,75,72.000,0.500,448.000,32,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17158295,0,'Atomos','Atomos',4632,75,75,80.000,0.500,440.000,32,NULL,NULL);
 -- Moblin Maze: Sanitization Beta
 -- Moblin Maze: Actualization
 -- Moblin Maze: Appropriation
@@ -4910,6 +4930,11 @@ INSERT INTO `mob_spawn_points` VALUES (17305886,0,'2nd_Legion_Scout','2nd Legion
 
 -- Fished
 
+INSERT INTO `mob_spawn_points` VALUES (17334540,0,'Count_Halphas','Count Halphas',21,75,75,-20.187,-41.398,-213.457,32,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17334541,0,'Dark_Demon','Dark Demon',22,75,75,-18.810,-40.673,-217.777,187,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17334542,0,'Dark_Demon','Dark Demon',22,75,75,-16.591,-40.861,-215.976,50,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17334543,0,'Dark_Demon','Dark Demon',22,75,75,-18.039,-40.550,-215.431,31,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17334544,0,'Dark_Demon','Dark Demon',22,75,75,-18.041,-41.726,-216.919,101,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17408018,0,'Fafnir','Fafnir',5,90,90,82.325,6.876,42.041,0,NULL,NULL);
 
 -- ------------------------------------------------------------
@@ -4917,6 +4942,11 @@ INSERT INTO `mob_spawn_points` VALUES (17408018,0,'Fafnir','Fafnir',5,90,90,82.3
 -- ------------------------------------------------------------
 
 -- hall of An
+INSERT INTO `mob_spawn_points` VALUES (17523197,0,'Cait_Sith','Cait Sith',59,80,80,-701.063,-13.270,-141.693,98,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17523198,0,'Lilisette','Lilisette',60,99,99,-698.380,-13.849,-159.276,197,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17523199,0,'Lilisette','Lilisette',63,99,99,-698.380,-13.849,-159.276,197,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17523201,0,'Gloomtalon','Gloomtalon',61,99,99,-698.777,-13.270,-155.432,139,NULL,NULL);
+INSERT INTO `mob_spawn_points` VALUES (17523202,0,'Gloomscale','Gloomscale',62,99,99,-697.382,-13.270,-152.388,253,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17526785,0,'Lofty_Behemoth','Lofty Behemoth',1,99,99,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17526786,0,'Lofty_Wyrm','Lofty Wyrm',2,99,99,0.000,0.000,0.000,0,NULL,NULL);
 INSERT INTO `mob_spawn_points` VALUES (17526787,0,'Lofty_Adamantoise','Lofty Adamantoise',3,99,99,-211.423,11.927,217.809,142,NULL,NULL);

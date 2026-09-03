@@ -1,0 +1,27 @@
+-- Packet-backed static checks for the first three SE Apollyon item crates.
+-- Capture artifact SHA-256 values:
+--   652ad08a6160f0e15b51b0477fd2b6f4a9820eec548be037ecf40bbe51847302
+--   48c01202c7a78d23caf69be56b43acb416730075890d7ee235f2810b9ac5661b
+-- In both retail runs, every item crate produced exactly four Ancient
+-- Beastcoin pool entries.  The classic-era community record agrees.
+
+local sourcePath = 'scripts/battlefields/Apollyon/se_apollyon.lua'
+local sourceFile = assert(io.open(sourcePath, 'r'))
+local source     = sourceFile:read('*a')
+sourceFile:close()
+
+local sections =
+{
+    assert(source:match("%[ID%.SE_APOLLYON%.npc%.ITEM_CRATES%[1%]%]%s*=%s*%{(.-)%[ID%.SE_APOLLYON%.npc%.ITEM_CRATES%[2%]%]")),
+    assert(source:match("%[ID%.SE_APOLLYON%.npc%.ITEM_CRATES%[2%]%]%s*=%s*%{(.-)%[ID%.SE_APOLLYON%.npc%.ITEM_CRATES%[3%]%]")),
+    assert(source:match("%[ID%.SE_APOLLYON%.npc%.ITEM_CRATES%[3%]%]%s*=%s*%{(.-)%[ID%.npc%.SE_LOOT_CRATE%]")),
+}
+
+for index, section in ipairs(sections) do
+    assert(section:find('quantity%s*=%s*4'), string.format('item crate %u must award four guaranteed coins', index))
+
+    local _, occurrences = section:gsub('xi%.item%.ANCIENT_BEASTCOIN', '')
+    assert(occurrences == 1, string.format('item crate %u must have no optional coin rolls', index))
+end
+
+return true

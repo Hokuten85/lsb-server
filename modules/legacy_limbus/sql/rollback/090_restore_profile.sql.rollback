@@ -1,0 +1,64 @@
+-- Remove exactly the rows selected by the legacy staging tables, then restore the current
+-- rows captured by activation. Stop all map processes before applying this script.
+
+DELETE FROM `mob_droplist` WHERE `dropId` BETWEEN 4990 AND 4999;
+
+DELETE current_rows
+FROM `npc_list` AS current_rows
+INNER JOIN `legacy_limbus_stage_npc_list` AS legacy_rows
+    ON legacy_rows.`npcid` = current_rows.`npcid`;
+REPLACE INTO `npc_list` SELECT * FROM `legacy_limbus_backup_npc_list`;
+
+DELETE current_rows
+FROM `mob_spawn_points` AS current_rows
+INNER JOIN `legacy_limbus_stage_mob_spawn_points` AS legacy_rows
+    ON legacy_rows.`mobid` = current_rows.`mobid`;
+REPLACE INTO `mob_spawn_points` SELECT * FROM `legacy_limbus_backup_mob_spawn_points`;
+
+DELETE current_rows
+FROM `mob_groups` AS current_rows
+INNER JOIN `legacy_limbus_stage_mob_groups` AS legacy_rows
+    ON legacy_rows.`zoneid` = current_rows.`zoneid`
+    AND legacy_rows.`groupid` = current_rows.`groupid`;
+REPLACE INTO `mob_groups` SELECT * FROM `legacy_limbus_backup_mob_groups`;
+
+DELETE current_rows
+FROM `mob_pools` AS current_rows
+INNER JOIN `legacy_limbus_stage_mob_pools` AS legacy_rows
+    ON legacy_rows.`poolid` = current_rows.`poolid`;
+REPLACE INTO `mob_pools` SELECT * FROM `legacy_limbus_backup_mob_pools`;
+
+DELETE current_rows
+FROM `mob_species_system` AS current_rows
+INNER JOIN `legacy_limbus_stage_mob_species_system` AS legacy_rows
+    ON legacy_rows.`speciesID` = current_rows.`speciesID`;
+REPLACE INTO `mob_species_system` SELECT * FROM `legacy_limbus_backup_mob_species_system`;
+
+DROP TABLE IF EXISTS `legacy_limbus_backup_npc_list`;
+DROP TABLE IF EXISTS `legacy_limbus_backup_mob_spawn_points`;
+DROP TABLE IF EXISTS `legacy_limbus_backup_mob_groups`;
+DROP TABLE IF EXISTS `legacy_limbus_backup_mob_pools`;
+DROP TABLE IF EXISTS `legacy_limbus_backup_mob_species_system`;
+DROP TABLE IF EXISTS `legacy_limbus_stage_npc_list`;
+DROP TABLE IF EXISTS `legacy_limbus_stage_mob_spawn_points`;
+DROP TABLE IF EXISTS `legacy_limbus_stage_mob_groups`;
+DROP TABLE IF EXISTS `legacy_limbus_stage_mob_pools`;
+DROP TABLE IF EXISTS `legacy_limbus_stage_mob_species_system`;
+DROP TABLE IF EXISTS `legacy_limbus_install_state`;
+DROP PROCEDURE IF EXISTS `legacy_limbus_apply_profile`;
+
+-- Remove data that is wholly owned by the optional profile.  The validator rejects
+-- collisions with the pinned base SQL, so these rows have no base counterpart to restore.
+DELETE FROM `mob_spell_lists` WHERE `spell_list_id` BETWEEN 4920 AND 4939;
+DELETE FROM `mob_skill_lists`
+WHERE (`skill_list_id` = 34 AND `mob_skill_id` IN (908, 909))
+   OR `skill_list_id` BETWEEN 65010 AND 65099;
+DELETE FROM `mob_skills` WHERE `mob_skill_id` IN (564, 1893);
+DELETE FROM `mob_droplist` WHERE `dropId` BETWEEN 4990 AND 4999;
+
+UPDATE `mob_skills` AS `current`
+INNER JOIN `legacy_limbus_backup_mob_skill_timing` AS `backup`
+    ON `backup`.`mob_skill_id` = `current`.`mob_skill_id`
+SET `current`.`mob_prepare_time` = `backup`.`mob_prepare_time`;
+
+DROP TABLE IF EXISTS `legacy_limbus_backup_mob_skill_timing`;

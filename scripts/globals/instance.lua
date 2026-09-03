@@ -70,7 +70,10 @@ xi.instance.lookup =
         { 5600, { 143, 79, -6, 0, 99, 3, 0 }, { 143, 4 }, { 147, 3 } }, -- Shades of Vengeance (TOAU31)
         { 5601, { 143, 31, -4, 0, 70, 0, 1 }, { 143, 4 }, { 147, 0 } }, -- Assault: Seagull Grounded
         -- Assault: Requiem
-        -- Assault: Saving Private Ryaaf
+        -- Packet EventView SHA-256 0d2ee8444efd6448c1d81dc01204d056a2fb3ce262ccdc961682e8737f64ece4
+        -- binds event 143 and option 4;
+        -- party-member event 147 remains the standard Periqia baseline.
+        { 5603, { 143, 33, -4, 0, 70, 3, 1, 3, 3871 }, { 143, 4 }, { 147, 0 } }, -- Assault: Saving Private Ryaaf
         -- Assault: Shooting Down the Baron
         -- Assault: Stop the Bloodshed
         -- Assault: Defuse the Threat
@@ -87,7 +90,13 @@ xi.instance.lookup =
         -- Legacy of the Lost (TOAU 35)
         -- Assault: Royal Painter Escort
         -- Assault: Scouting the Ashu Talif
-        -- Assault: Targeting the Captain
+        -- Retail Targeting the Captain 0x034/0x05B capture proves event 221,
+        -- exact leader parameters, and commander option 4.  Parameter seven is
+        -- the dynamic instance name and is replaced by xi.instance.onTrigger.
+        -- No party-member registration event was captured; 222/6 follows the
+        -- two other Ashu Talif instances and remains an explicit recapture lead.
+        -- Packet SHA-256: 79fee0f8632cef05b36144d51138e0f5a60e239435be72b2ee0456e7f030d8ee.
+        { 6004, { 221, 0, -66, 0, -67403777, 6, -1744896001, 2, 0 }, { 221, 4 }, { 222, 6 } }, -- Targeting the Captain
     },
 
     [xi.zone.LEBROS_CAVERN] =
@@ -165,8 +174,17 @@ xi.instance.lookup =
     {
         -- Honor Under Fire
         -- Bonds That Never Die
-        -- A Nation on the Brink
-        -- Dungeons and Dancers
+        -- Retail mission-14 event observations 268/4085 prove registration event
+        -- 204 args 0,13,0, overlay/menu option 653, and commander finish option 4.
+        -- The solo capture has no member-registration sample, so members reuse the
+        -- same proven event until a party capture supplies a distinct one.
+        { 8603, { 204, 0, 13, 0, 0, 0, 0, 0, 0 }, { 204, 4 }, { 204, 0, 13, 0, 0, 0, 0, 0, 0 } }, -- A Nation on the Brink
+        -- Retail Dungeons and Dancers 0x034/0x05B observations prove event 23,
+        -- args 0,22, overlay/menu option 662, and commander finish option 4.
+        -- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
+        -- normalized SHA 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e.
+        -- The corpus is solo, so members provisionally reuse the proven event.
+        { 8604, { 23, 0, 22, 0, 0, 0, 0, 0, 0 }, { 23, 4 }, { 23, 0, 22, 0, 0, 0, 0, 0, 0 } }, -- Dungeons and Dancers
         -- Campaign Ops:
         -- Brave Dawn I (San d'Oria)
         -- Brave Dawn II (San d'Oria)
@@ -184,10 +202,14 @@ xi.instance.lookup =
 
     [xi.zone.RUHOTZ_SILVERMINES] =
     {
+        -- Retail packet evidence (WotG mission-24, observations 94/130/199 and
+        -- 21167/21186/21266) supplies event 24 args 0,23,0 and commander option 4.
+        -- No party-member registration was present, so members reuse the same proven
+        -- event while the instance core performs the server-owned entry transition.
+        { 9302, {  24, 0, 23, 0 }, {  24, 4 }, {  24, 0, 23, 0 } }, -- Distorter of Time (WOTG 24)
         { 9300, {   3, 0, 0, 19 }, {   3, 4 }, {   4, 1 } }, -- Light in the Darkness (WOTG Bastok Quest 3)
         { 9301, { 203, 0, 0, 36 }, { 203, 4 }, { 201, 1 } }, -- Fire in the Hole (WOTG Bastok Quest 6)
         -- { 0, { 0,  0, 34 } }, -- Seeing Blood-red (SCH AF3)
-        -- { 0, { 0, 23,  0 } }, -- Distorter of Time
         -- Campaign Ops:
         -- Brave Dawn I (Bastok)
         -- Brave Dawn II (Bastok)
@@ -505,17 +527,28 @@ xi.instance.onEventFinish = function(player, csid, option, npc, instanceInfo)
 
     if instance then
         if not instanceInfo then
-            instanceInfo = xi.instance.lookup[instance:getZone():getID()][1][3]
+            -- Zones can host more than one instance.  Distorter of Time is the third
+            -- implemented Ruhotz battlefield, which exposed that selecting entry [1]
+            -- can apply another battlefield's exit event.  Resolve by the active
+            -- instance ID, as onInstanceCreatedCallback already does above.
+            for _, entry in ipairs(xi.instance.lookup[instance:getZone():getID()]) do
+                if entry[1] == instance:getID() then
+                    instanceInfo = entry[3]
+                    break
+                end
+            end
         end
 
-        local csidEntry, optionEntry = unpack(instanceInfo)
+        if instanceInfo then
+            local csidEntry, optionEntry = unpack(instanceInfo)
 
-        if csid == csidEntry and option == optionEntry then
-            for _, v in ipairs(player:getParty()) do
-                v:setPos(0, 0, 0, 0, instance:getZone():getID())
+            if csid == csidEntry and option == optionEntry then
+                for _, v in ipairs(player:getParty()) do
+                    v:setPos(0, 0, 0, 0, instance:getZone():getID())
+                end
+
+                return true
             end
-
-            return true
         end
     end
 

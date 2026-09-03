@@ -14,6 +14,8 @@ values:
   status_4:       4
   status_5:       5
   cutscene_only:  6
+  # Observed on the retired Wamouracampa actor after Eclosion. The client wire
+  # meaning is preserved opaquely until broader captures establish its semantics.
   status_7:       7
   status_18:     18
   shutdown:      20

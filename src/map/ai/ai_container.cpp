@@ -227,7 +227,10 @@ auto CAIContainer::Internal_Cast(EntityId target, SpellID spellid) -> bool
     auto* entity = dynamic_cast<CBattleEntity*>(PEntity);
     if (entity)
     {
-        if (const auto* PTarget = target.resolve<CBattleEntity>(); PTarget && PTarget->PAI->IsUntargetable())
+        // Untargetable actors still need to execute their own encounter-scripted
+        // self skills. Distorter packets prove Atomos starts Soul Infusion on
+        // itself while remaining externally untargetable; other targets stay blocked.
+        if (const auto* PTarget = target.resolve<CBattleEntity>(); PTarget && PTarget != entity && PTarget->PAI->IsUntargetable())
         {
             return false;
         }

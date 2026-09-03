@@ -163,19 +163,21 @@ INSERT INTO `instance_entities` VALUES (5601,17006611);
 INSERT INTO `instance_entities` VALUES (5601,17006809);
 INSERT INTO `instance_entities` VALUES (5601,17006810);
 INSERT INTO `instance_entities` VALUES (5601,17006837);
+-- Preserve Seagull Grounded's semantic _1k2-_1k4 membership after the
+-- packet-backed/mechanical Periqia door-ID correction below.
+INSERT INTO `instance_entities` VALUES (5601,17006841);
 INSERT INTO `instance_entities` VALUES (5601,17006842);
 INSERT INTO `instance_entities` VALUES (5601,17006843);
-INSERT INTO `instance_entities` VALUES (5601,17006844);
+INSERT INTO `instance_entities` VALUES (5601,17006845);
 INSERT INTO `instance_entities` VALUES (5601,17006846);
-INSERT INTO `instance_entities` VALUES (5601,17006847);
-INSERT INTO `instance_entities` VALUES (5601,17006849);
-INSERT INTO `instance_entities` VALUES (5601,17006853);
-INSERT INTO `instance_entities` VALUES (5601,17006869);
-INSERT INTO `instance_entities` VALUES (5601,17006871);
-INSERT INTO `instance_entities` VALUES (5601,17006873);
-INSERT INTO `instance_entities` VALUES (5601,17006875);
-INSERT INTO `instance_entities` VALUES (5601,17006877);
-INSERT INTO `instance_entities` VALUES (5601,17006879);
+INSERT INTO `instance_entities` VALUES (5601,17006848);
+INSERT INTO `instance_entities` VALUES (5601,17006852);
+INSERT INTO `instance_entities` VALUES (5601,17006868);
+INSERT INTO `instance_entities` VALUES (5601,17006870);
+INSERT INTO `instance_entities` VALUES (5601,17006872);
+INSERT INTO `instance_entities` VALUES (5601,17006874);
+INSERT INTO `instance_entities` VALUES (5601,17006876);
+INSERT INTO `instance_entities` VALUES (5601,17006878);
 
 -- Requiem
 -- mobs
@@ -205,12 +207,55 @@ INSERT INTO `instance_entities` VALUES (5602,17006634);
 -- npcs
 INSERT INTO `instance_entities` VALUES (5602,17006809);
 INSERT INTO `instance_entities` VALUES (5602,17006810);
-INSERT INTO `instance_entities` VALUES (5602,17006857);
-INSERT INTO `instance_entities` VALUES (5602,17006869);
+INSERT INTO `instance_entities` VALUES (5602,17006856);
+INSERT INTO `instance_entities` VALUES (5602,17006868);
+INSERT INTO `instance_entities` VALUES (5602,17006880);
 INSERT INTO `instance_entities` VALUES (5602,17006881);
 INSERT INTO `instance_entities` VALUES (5602,17006882);
-INSERT INTO `instance_entities` VALUES (5602,17006883);
-INSERT INTO `instance_entities` VALUES (5602,17006893);
+INSERT INTO `instance_entities` VALUES (5602,17006892);
+
+-- Saving Private Ryaaf
+-- Complete capture actor envelope: 15 Cursed Chigoes, eight Experimental
+-- Undead (including two disguises), completion actors, five figures/switches,
+-- and the four packet-observed door IDs.  Mobile observations do not alter homes.
+-- mobs
+INSERT INTO `instance_entities` VALUES (5603,17006635);
+INSERT INTO `instance_entities` VALUES (5603,17006636);
+INSERT INTO `instance_entities` VALUES (5603,17006637);
+INSERT INTO `instance_entities` VALUES (5603,17006638);
+INSERT INTO `instance_entities` VALUES (5603,17006639);
+INSERT INTO `instance_entities` VALUES (5603,17006640);
+INSERT INTO `instance_entities` VALUES (5603,17006641);
+INSERT INTO `instance_entities` VALUES (5603,17006642);
+INSERT INTO `instance_entities` VALUES (5603,17006643);
+INSERT INTO `instance_entities` VALUES (5603,17006644);
+INSERT INTO `instance_entities` VALUES (5603,17006645);
+INSERT INTO `instance_entities` VALUES (5603,17006646);
+INSERT INTO `instance_entities` VALUES (5603,17006647);
+INSERT INTO `instance_entities` VALUES (5603,17006648);
+INSERT INTO `instance_entities` VALUES (5603,17006649);
+INSERT INTO `instance_entities` VALUES (5603,17006650);
+INSERT INTO `instance_entities` VALUES (5603,17006651);
+INSERT INTO `instance_entities` VALUES (5603,17006652);
+INSERT INTO `instance_entities` VALUES (5603,17006653);
+INSERT INTO `instance_entities` VALUES (5603,17006654);
+INSERT INTO `instance_entities` VALUES (5603,17006655);
+INSERT INTO `instance_entities` VALUES (5603,17006656);
+INSERT INTO `instance_entities` VALUES (5603,17006657);
+-- npcs
+INSERT INTO `instance_entities` VALUES (5603,17006809);
+INSERT INTO `instance_entities` VALUES (5603,17006810);
+INSERT INTO `instance_entities` VALUES (5603,17006811);
+INSERT INTO `instance_entities` VALUES (5603,17006812);
+INSERT INTO `instance_entities` VALUES (5603,17006813);
+INSERT INTO `instance_entities` VALUES (5603,17006814);
+INSERT INTO `instance_entities` VALUES (5603,17006815);
+INSERT INTO `instance_entities` VALUES (5603,17006816);
+INSERT INTO `instance_entities` VALUES (5603,17006817);
+INSERT INTO `instance_entities` VALUES (5603,17006840);
+INSERT INTO `instance_entities` VALUES (5603,17006841);
+INSERT INTO `instance_entities` VALUES (5603,17006842);
+INSERT INTO `instance_entities` VALUES (5603,17006843);
 
 -- ------------------------------------------------------------
 -- The Ashu Talif (Zone 60)
@@ -234,6 +279,21 @@ INSERT INTO `instance_entities` VALUES (6000,17022989);
 -- Against All Odds COR AF2
 INSERT INTO `instance_entities` VALUES (6001,17022977);
 INSERT INTO `instance_entities` VALUES (6001,17022978);
+
+-- Targeting the Captain.  The 2019 capture used pre-DAT-shift IDs for the
+-- lockboxes/gate; these are their current npc_list identities.
+-- npcs
+INSERT INTO `instance_entities` VALUES (6004,17023024);
+INSERT INTO `instance_entities` VALUES (6004,17023025);
+INSERT INTO `instance_entities` VALUES (6004,17023040);
+INSERT INTO `instance_entities` VALUES (6004,17023064);
+INSERT INTO `instance_entities` VALUES (6004,17023065);
+INSERT INTO `instance_entities` VALUES (6004,17023066);
+-- mobs
+INSERT INTO `instance_entities` VALUES (6004,17023026);
+INSERT INTO `instance_entities` VALUES (6004,17023027);
+INSERT INTO `instance_entities` VALUES (6004,17023028);
+INSERT INTO `instance_entities` VALUES (6004,17023029);
 
 -- ------------------------------------------------------------
 -- Lebros Cavern (Zone 63)
@@ -330,22 +390,32 @@ INSERT INTO `instance_entities` VALUES (6302,17035519);
 INSERT INTO `instance_entities` VALUES (6302,17035522);
 
 -- Wamoura Farm Raid
--- mobs
+-- 17 initial Campa plus their four dormant Eclosion replacements.  Audit artifact
+-- SHA-256 21d26ebbad3037e2ce5b52562b8df4b34895b09ac287e5a96a29c06de56dc305
+-- binds 63->64; DB adjacency/mixin semantics identify 65->66, 74->75 and 78->79.
+-- The child substitutes for its parent and never adds another objective.
 INSERT INTO `instance_entities` VALUES (6306,17035359);
 INSERT INTO `instance_entities` VALUES (6306,17035360);
 INSERT INTO `instance_entities` VALUES (6306,17035361);
 INSERT INTO `instance_entities` VALUES (6306,17035362);
 INSERT INTO `instance_entities` VALUES (6306,17035363);
+INSERT INTO `instance_entities` VALUES (6306,17035364); -- Eclosion child of 17035363
 INSERT INTO `instance_entities` VALUES (6306,17035365);
+INSERT INTO `instance_entities` VALUES (6306,17035366); -- Eclosion child of 17035365
 INSERT INTO `instance_entities` VALUES (6306,17035367);
 INSERT INTO `instance_entities` VALUES (6306,17035368);
 INSERT INTO `instance_entities` VALUES (6306,17035369);
 INSERT INTO `instance_entities` VALUES (6306,17035370);
 INSERT INTO `instance_entities` VALUES (6306,17035371);
 INSERT INTO `instance_entities` VALUES (6306,17035372);
+INSERT INTO `instance_entities` VALUES (6306,17035373);
+INSERT INTO `instance_entities` VALUES (6306,17035374);
+INSERT INTO `instance_entities` VALUES (6306,17035375); -- Eclosion child of 17035374
 INSERT INTO `instance_entities` VALUES (6306,17035376);
 INSERT INTO `instance_entities` VALUES (6306,17035377);
 INSERT INTO `instance_entities` VALUES (6306,17035378);
+INSERT INTO `instance_entities` VALUES (6306,17035379); -- Eclosion child of 17035378
+-- completion and map actors
 INSERT INTO `instance_entities` VALUES (6306,17035478);
 INSERT INTO `instance_entities` VALUES (6306,17035479);
 INSERT INTO `instance_entities` VALUES (6306,17035509);
@@ -434,6 +504,48 @@ INSERT INTO `instance_entities` VALUES (6601,17047870);
 INSERT INTO `instance_entities` VALUES (6601,17047871);
 INSERT INTO `instance_entities` VALUES (6601,17047875);
 INSERT INTO `instance_entities` VALUES (6601,17047876);
+
+-- Breaking Morale
+-- PacketViewer incoming entity updates bind the 18 mobile actors, eight supply
+-- crates, Viscous Liquid, Quhaaja, completion actors, and these six map doors.
+-- mobs
+INSERT INTO `instance_entities` VALUES (6603,17047610);
+INSERT INTO `instance_entities` VALUES (6603,17047611);
+INSERT INTO `instance_entities` VALUES (6603,17047612);
+INSERT INTO `instance_entities` VALUES (6603,17047613);
+INSERT INTO `instance_entities` VALUES (6603,17047614);
+INSERT INTO `instance_entities` VALUES (6603,17047615);
+INSERT INTO `instance_entities` VALUES (6603,17047616);
+INSERT INTO `instance_entities` VALUES (6603,17047617);
+INSERT INTO `instance_entities` VALUES (6603,17047618);
+INSERT INTO `instance_entities` VALUES (6603,17047619);
+INSERT INTO `instance_entities` VALUES (6603,17047620);
+INSERT INTO `instance_entities` VALUES (6603,17047621);
+INSERT INTO `instance_entities` VALUES (6603,17047622);
+INSERT INTO `instance_entities` VALUES (6603,17047623);
+INSERT INTO `instance_entities` VALUES (6603,17047624);
+INSERT INTO `instance_entities` VALUES (6603,17047625);
+INSERT INTO `instance_entities` VALUES (6603,17047626);
+INSERT INTO `instance_entities` VALUES (6603,17047627);
+-- npcs
+INSERT INTO `instance_entities` VALUES (6603,17047808);
+INSERT INTO `instance_entities` VALUES (6603,17047809);
+INSERT INTO `instance_entities` VALUES (6603,17047812);
+INSERT INTO `instance_entities` VALUES (6603,17047813);
+INSERT INTO `instance_entities` VALUES (6603,17047814);
+INSERT INTO `instance_entities` VALUES (6603,17047815);
+INSERT INTO `instance_entities` VALUES (6603,17047816);
+INSERT INTO `instance_entities` VALUES (6603,17047817);
+INSERT INTO `instance_entities` VALUES (6603,17047818);
+INSERT INTO `instance_entities` VALUES (6603,17047819);
+INSERT INTO `instance_entities` VALUES (6603,17047820);
+INSERT INTO `instance_entities` VALUES (6603,17047821);
+INSERT INTO `instance_entities` VALUES (6603,17047871);
+INSERT INTO `instance_entities` VALUES (6603,17047872);
+INSERT INTO `instance_entities` VALUES (6603,17047908);
+INSERT INTO `instance_entities` VALUES (6603,17047909);
+INSERT INTO `instance_entities` VALUES (6603,17047910);
+INSERT INTO `instance_entities` VALUES (6603,17047911);
 
 -- ------------------------------------------------------------
 -- Leujaoam Sanctum (Zone 69)
@@ -1878,6 +1990,8 @@ INSERT INTO `instance_entities` VALUES (7600,17088822);
 INSERT INTO `instance_entities` VALUES (7600,17088823);
 INSERT INTO `instance_entities` VALUES (7600,17089352);
 INSERT INTO `instance_entities` VALUES (7600,17089353);
+-- The same retail 0x00E evidence bound the usable door sequence to 17089385-17089418;
+-- 17089419 was the displaced duplicate tail and has no corrected npc_list row.
 INSERT INTO `instance_entities` VALUES (7600,17089385);
 INSERT INTO `instance_entities` VALUES (7600,17089386);
 INSERT INTO `instance_entities` VALUES (7600,17089387);
@@ -1912,7 +2026,6 @@ INSERT INTO `instance_entities` VALUES (7600,17089415);
 INSERT INTO `instance_entities` VALUES (7600,17089416);
 INSERT INTO `instance_entities` VALUES (7600,17089417);
 INSERT INTO `instance_entities` VALUES (7600,17089418);
-INSERT INTO `instance_entities` VALUES (7600,17089419);
 INSERT INTO `instance_entities` VALUES (7600,17089421);
 
 -- ------------------------------------------------------------
@@ -2536,6 +2649,174 @@ INSERT INTO `instance_entities` VALUES (7704,17093430); -- Rune of Transfer
 INSERT INTO `instance_entities` VALUES (7704,17093431); -- Vending box
 
 -- ------------------------------------------------------------
+-- Everbloom Hollow (Zone 86)
+-- ------------------------------------------------------------
+
+-- A Nation on the Brink (8603)
+-- Exact physical-zone-86 packet actor IDs 0x01056059..0x01056080; 0x00A
+-- independently identifies the active ZoneSubNo/overlay as 653.  Source SHA-256
+-- c33ef97da0f8fc30ca7a10af8f3cd60d0044cc8d080df3d73be13b719e826d9b.
+INSERT INTO `instance_entities` VALUES (8603,17129561);
+INSERT INTO `instance_entities` VALUES (8603,17129562);
+INSERT INTO `instance_entities` VALUES (8603,17129563);
+INSERT INTO `instance_entities` VALUES (8603,17129564);
+INSERT INTO `instance_entities` VALUES (8603,17129565);
+INSERT INTO `instance_entities` VALUES (8603,17129566);
+INSERT INTO `instance_entities` VALUES (8603,17129567);
+INSERT INTO `instance_entities` VALUES (8603,17129568);
+INSERT INTO `instance_entities` VALUES (8603,17129569);
+INSERT INTO `instance_entities` VALUES (8603,17129570);
+INSERT INTO `instance_entities` VALUES (8603,17129571);
+INSERT INTO `instance_entities` VALUES (8603,17129572);
+INSERT INTO `instance_entities` VALUES (8603,17129573);
+INSERT INTO `instance_entities` VALUES (8603,17129574);
+INSERT INTO `instance_entities` VALUES (8603,17129575);
+INSERT INTO `instance_entities` VALUES (8603,17129576);
+INSERT INTO `instance_entities` VALUES (8603,17129577);
+INSERT INTO `instance_entities` VALUES (8603,17129578);
+INSERT INTO `instance_entities` VALUES (8603,17129579);
+INSERT INTO `instance_entities` VALUES (8603,17129580);
+INSERT INTO `instance_entities` VALUES (8603,17129581);
+INSERT INTO `instance_entities` VALUES (8603,17129582);
+INSERT INTO `instance_entities` VALUES (8603,17129583);
+INSERT INTO `instance_entities` VALUES (8603,17129584);
+INSERT INTO `instance_entities` VALUES (8603,17129585);
+INSERT INTO `instance_entities` VALUES (8603,17129586);
+INSERT INTO `instance_entities` VALUES (8603,17129587);
+INSERT INTO `instance_entities` VALUES (8603,17129588);
+INSERT INTO `instance_entities` VALUES (8603,17129589);
+INSERT INTO `instance_entities` VALUES (8603,17129590);
+INSERT INTO `instance_entities` VALUES (8603,17129591);
+INSERT INTO `instance_entities` VALUES (8603,17129592);
+INSERT INTO `instance_entities` VALUES (8603,17129593);
+INSERT INTO `instance_entities` VALUES (8603,17129594);
+INSERT INTO `instance_entities` VALUES (8603,17129595);
+INSERT INTO `instance_entities` VALUES (8603,17129596);
+INSERT INTO `instance_entities` VALUES (8603,17129597);
+INSERT INTO `instance_entities` VALUES (8603,17129598);
+INSERT INTO `instance_entities` VALUES (8603,17129599);
+INSERT INTO `instance_entities` VALUES (8603,17129600);
+
+-- Dungeons and Dancers (8604)
+-- Retail 0x00A identifies overlay 662 while 0x00E/0x034 actors retain physical
+-- zone-86 IDs.  instance_entities is therefore an exact physical-row allowlist;
+-- instance_loader preserves each low 0x000-0xFFF runtime index under the overlay.
+-- Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
+-- normalized SHA 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e.
+-- Packet-observed mobs 17129607-09/11; paired ground-drop qms 17129634-35; architecture
+-- 17129644-97; puzzle/event actors, switches, decorations, exit, and Naoi
+-- 17129722-70.
+INSERT INTO `instance_entities` VALUES (8604,17129607);
+INSERT INTO `instance_entities` VALUES (8604,17129608);
+INSERT INTO `instance_entities` VALUES (8604,17129609);
+INSERT INTO `instance_entities` VALUES (8604,17129611);
+INSERT INTO `instance_entities` VALUES (8604,17129634);
+INSERT INTO `instance_entities` VALUES (8604,17129635);
+INSERT INTO `instance_entities` VALUES (8604,17129644);
+INSERT INTO `instance_entities` VALUES (8604,17129645);
+INSERT INTO `instance_entities` VALUES (8604,17129646);
+INSERT INTO `instance_entities` VALUES (8604,17129647);
+INSERT INTO `instance_entities` VALUES (8604,17129648);
+INSERT INTO `instance_entities` VALUES (8604,17129649);
+INSERT INTO `instance_entities` VALUES (8604,17129650);
+INSERT INTO `instance_entities` VALUES (8604,17129651);
+INSERT INTO `instance_entities` VALUES (8604,17129652);
+INSERT INTO `instance_entities` VALUES (8604,17129653);
+INSERT INTO `instance_entities` VALUES (8604,17129654);
+INSERT INTO `instance_entities` VALUES (8604,17129655);
+INSERT INTO `instance_entities` VALUES (8604,17129656);
+INSERT INTO `instance_entities` VALUES (8604,17129657);
+INSERT INTO `instance_entities` VALUES (8604,17129658);
+INSERT INTO `instance_entities` VALUES (8604,17129659);
+INSERT INTO `instance_entities` VALUES (8604,17129660);
+INSERT INTO `instance_entities` VALUES (8604,17129661);
+INSERT INTO `instance_entities` VALUES (8604,17129662);
+INSERT INTO `instance_entities` VALUES (8604,17129663);
+INSERT INTO `instance_entities` VALUES (8604,17129664);
+INSERT INTO `instance_entities` VALUES (8604,17129665);
+INSERT INTO `instance_entities` VALUES (8604,17129666);
+INSERT INTO `instance_entities` VALUES (8604,17129667);
+INSERT INTO `instance_entities` VALUES (8604,17129668);
+INSERT INTO `instance_entities` VALUES (8604,17129669);
+INSERT INTO `instance_entities` VALUES (8604,17129670);
+INSERT INTO `instance_entities` VALUES (8604,17129671);
+INSERT INTO `instance_entities` VALUES (8604,17129672);
+INSERT INTO `instance_entities` VALUES (8604,17129673);
+INSERT INTO `instance_entities` VALUES (8604,17129674);
+INSERT INTO `instance_entities` VALUES (8604,17129675);
+INSERT INTO `instance_entities` VALUES (8604,17129676);
+INSERT INTO `instance_entities` VALUES (8604,17129677);
+INSERT INTO `instance_entities` VALUES (8604,17129678);
+INSERT INTO `instance_entities` VALUES (8604,17129679);
+INSERT INTO `instance_entities` VALUES (8604,17129680);
+INSERT INTO `instance_entities` VALUES (8604,17129681);
+INSERT INTO `instance_entities` VALUES (8604,17129682);
+INSERT INTO `instance_entities` VALUES (8604,17129683);
+INSERT INTO `instance_entities` VALUES (8604,17129684);
+INSERT INTO `instance_entities` VALUES (8604,17129685);
+INSERT INTO `instance_entities` VALUES (8604,17129686);
+INSERT INTO `instance_entities` VALUES (8604,17129687);
+INSERT INTO `instance_entities` VALUES (8604,17129688);
+INSERT INTO `instance_entities` VALUES (8604,17129689);
+INSERT INTO `instance_entities` VALUES (8604,17129690);
+INSERT INTO `instance_entities` VALUES (8604,17129691);
+INSERT INTO `instance_entities` VALUES (8604,17129692);
+INSERT INTO `instance_entities` VALUES (8604,17129693);
+INSERT INTO `instance_entities` VALUES (8604,17129694);
+INSERT INTO `instance_entities` VALUES (8604,17129695);
+INSERT INTO `instance_entities` VALUES (8604,17129696);
+INSERT INTO `instance_entities` VALUES (8604,17129697);
+INSERT INTO `instance_entities` VALUES (8604,17129722);
+INSERT INTO `instance_entities` VALUES (8604,17129723);
+INSERT INTO `instance_entities` VALUES (8604,17129724);
+INSERT INTO `instance_entities` VALUES (8604,17129725);
+INSERT INTO `instance_entities` VALUES (8604,17129726);
+INSERT INTO `instance_entities` VALUES (8604,17129727);
+INSERT INTO `instance_entities` VALUES (8604,17129728);
+INSERT INTO `instance_entities` VALUES (8604,17129729);
+INSERT INTO `instance_entities` VALUES (8604,17129730);
+INSERT INTO `instance_entities` VALUES (8604,17129731);
+INSERT INTO `instance_entities` VALUES (8604,17129732);
+INSERT INTO `instance_entities` VALUES (8604,17129733);
+INSERT INTO `instance_entities` VALUES (8604,17129734);
+INSERT INTO `instance_entities` VALUES (8604,17129735);
+INSERT INTO `instance_entities` VALUES (8604,17129736);
+INSERT INTO `instance_entities` VALUES (8604,17129737);
+INSERT INTO `instance_entities` VALUES (8604,17129738);
+INSERT INTO `instance_entities` VALUES (8604,17129739);
+INSERT INTO `instance_entities` VALUES (8604,17129740);
+INSERT INTO `instance_entities` VALUES (8604,17129741);
+INSERT INTO `instance_entities` VALUES (8604,17129742);
+INSERT INTO `instance_entities` VALUES (8604,17129743);
+INSERT INTO `instance_entities` VALUES (8604,17129744);
+INSERT INTO `instance_entities` VALUES (8604,17129745);
+INSERT INTO `instance_entities` VALUES (8604,17129746);
+INSERT INTO `instance_entities` VALUES (8604,17129747);
+INSERT INTO `instance_entities` VALUES (8604,17129748);
+INSERT INTO `instance_entities` VALUES (8604,17129749);
+INSERT INTO `instance_entities` VALUES (8604,17129750);
+INSERT INTO `instance_entities` VALUES (8604,17129751);
+INSERT INTO `instance_entities` VALUES (8604,17129752);
+INSERT INTO `instance_entities` VALUES (8604,17129753);
+INSERT INTO `instance_entities` VALUES (8604,17129754);
+INSERT INTO `instance_entities` VALUES (8604,17129755);
+INSERT INTO `instance_entities` VALUES (8604,17129756);
+INSERT INTO `instance_entities` VALUES (8604,17129757);
+INSERT INTO `instance_entities` VALUES (8604,17129758);
+INSERT INTO `instance_entities` VALUES (8604,17129759);
+INSERT INTO `instance_entities` VALUES (8604,17129760);
+INSERT INTO `instance_entities` VALUES (8604,17129761);
+INSERT INTO `instance_entities` VALUES (8604,17129762);
+INSERT INTO `instance_entities` VALUES (8604,17129763);
+INSERT INTO `instance_entities` VALUES (8604,17129764);
+INSERT INTO `instance_entities` VALUES (8604,17129765);
+INSERT INTO `instance_entities` VALUES (8604,17129766);
+INSERT INTO `instance_entities` VALUES (8604,17129767);
+INSERT INTO `instance_entities` VALUES (8604,17129768);
+INSERT INTO `instance_entities` VALUES (8604,17129769);
+INSERT INTO `instance_entities` VALUES (8604,17129770);
+
+-- ------------------------------------------------------------
 -- Ruhotz Silvermines (Zone 93)
 -- ------------------------------------------------------------
 
@@ -2563,6 +2844,32 @@ INSERT INTO `instance_entities` VALUES (9300,17158395); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158396); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158397); -- csnpc
 INSERT INTO `instance_entities` VALUES (9300,17158398); -- csnpc
+
+-- Fire in the Hole (9301)
+-- Entity IDs are packet-observed in the pinned win/fail captures summarized by
+-- retail-audit artifact fd3fa91c86b5d1a25051a0dd8a53ab8d8c80a4095bef0ef24428d59ebe7da17f.
+INSERT INTO `instance_entities` VALUES (9301,17158219); -- Adelheid
+INSERT INTO `instance_entities` VALUES (9301,17158220); -- Quadav Turret
+INSERT INTO `instance_entities` VALUES (9301,17158221); -- Ancient Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158222); -- Gold Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158223); -- Ancient Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158224); -- Gold Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158225); -- Iron Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158226); -- Iron Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158227); -- Ancient Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158228); -- Magnes Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158229); -- Gold Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158231); -- Iron Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158232); -- Iron Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158233); -- Magnes Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158234); -- Magnes Quadav
+INSERT INTO `instance_entities` VALUES (9301,17158235); -- Magnes Quadav
+
+-- Distorter of Time (9302)
+-- Packet entity IDs are stable across the captured failed and successful attempts.
+INSERT INTO `instance_entities` VALUES (9302,17158293); -- Lilisette
+INSERT INTO `instance_entities` VALUES (9302,17158294); -- Cait Sith Ceithir
+INSERT INTO `instance_entities` VALUES (9302,17158295); -- Atomos
 
 -- ------------------------------------------------------------
 -- Rala Waterways (Zone 258)

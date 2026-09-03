@@ -12,7 +12,10 @@ mobskillObject.onMobSkillCheck = function(target, mob, skill)
 
     if
         mob:isInDynamis() or
-        zone == xi.zone.ULEGUERAND_RANGE
+        zone == xi.zone.ULEGUERAND_RANGE or
+        -- Packet-observed: Temenos Kindred Dark Knight uses Condemnation; see the module README
+        -- pinned combat-availability audit (legacy-limbus-mob-skills-v8).
+        zone == xi.zone.TEMENOS
     then
         return 0
     end

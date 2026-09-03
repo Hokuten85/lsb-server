@@ -1,0 +1,91 @@
+xi =
+{
+    item =
+    {
+        METAL_CHIP    = 1,
+        SMALT_CHIP    = 2,
+        SMOKY_CHIP    = 3,
+        CHARCOAL_CHIP = 4,
+        MAGENTA_CHIP  = 5,
+        IVORY_CHIP    = 6,
+        SCARLET_CHIP  = 7,
+        EMERALD_CHIP  = 8,
+    },
+
+    limbus =
+    {
+        isEnabled = function()
+            return true
+        end,
+    },
+}
+
+npcUtil =
+{
+    tradeHas = function()
+        return false
+    end,
+}
+
+local serverVariables =
+{
+    ['[SW_APOLLYON]Time']               = 11,
+    ['[NW_APOLLYON]Time']               = 12,
+    ['[SE_APOLLYON]Time']               = 13,
+    ['[NE_APOLLYON]Time']               = 14,
+    ['[CENTRAL_APOLLYON]Time']          = 15,
+    ['[CS_Apollyon]Time']               = 16,
+    ['[TEMENOS_NORTHERN_TOWER]Time']    = 21,
+    ['[TEMENOS_EASTERN_TOWER]Time']     = 22,
+    ['[TEMENOS_WESTERN_TOWER]Time']     = 23,
+    ['[CENTRAL_TEMENOS_4TH_FLOOR]Time'] = 24,
+}
+
+function GetServerVariable(name)
+    local value = assert(serverVariables[name], 'unexpected server variable: ' .. tostring(name))
+    return value
+end
+
+local update = nil
+local started = nil
+local player =
+{
+    getZoneID = function(self)
+        return self.zoneId
+    end,
+
+    updateEvent = function(self, ...)
+        update = { ... }
+    end,
+
+    startEvent = function(self, eventId, ...)
+        started =
+        {
+            eventId = eventId,
+            parameters = { ... },
+        }
+    end,
+}
+
+local apollyon = assert(loadfile('scripts/zones/Apollyon/npcs/Sentinel_Column.lua'))()
+player.zoneId = 38
+apollyon.onTrigger(player, {})
+assert(started.eventId == 221, 'Apollyon entry must start event 221')
+assert(#started.parameters == 7, 'Apollyon event 221 must send its mask and six battlefield-state words')
+assert(started.parameters[1] == 31, 'Apollyon event 221 word 0 must contain the ordinary-entry mask')
+assert(started.parameters[2] == 11 and started.parameters[5] == 14 and started.parameters[7] == 16,
+    'Apollyon initial battlefield-state words changed order')
+
+apollyon.onEventUpdate(player, 221, 4, {})
+assert(#update == 7, 'Apollyon event update must send its seven explicit work values')
+assert(update[1] == 38, 'Apollyon event-work word 0 must contain zone 38')
+assert(update[2] == 11 and update[5] == 14 and update[7] == 16, 'Apollyon occupancy values changed order')
+
+local temenos = assert(loadfile('scripts/zones/Temenos/npcs/Scanning_Device.lua'))()
+player.zoneId = 37
+temenos.onEventUpdate(player, 121, 3, {})
+assert(#update == 8, 'Temenos event update must send eight work values')
+assert(update[1] == 37, 'Temenos event-work word 0 must contain zone 37')
+assert(update[2] == 23, 'Temenos selected-area value must remain in event-work word 1')
+
+print('entry_event_packet_words=passed')

@@ -45,6 +45,7 @@ zones[xi.zone.THE_ASHU_TALIF] =
         FOR_THE_BLACK_COFFIN          = 7596, -- For the Black Coffin!
         FOR_EPHRAMAD                  = 7597, -- For Ephramad!
         TROUBLESOME_SQUABS            = 7598, -- Troublesome squabs...
+        CAPTAIN_SURPRISED             = 7615, -- Huh? Where did you come from!?
     },
 
     mob =
@@ -54,10 +55,20 @@ zones[xi.zone.THE_ASHU_TALIF] =
         ASHU_CAPTAIN_OFFSET = GetFirstID('Ashu_Talif_Captain'),
         GOWAM               = GetFirstID('Gowam'),
         YAZQUHL             = GetFirstID('Yazquhl'),
+        TARGET_IMP_OFFSET   = GetFirstID('Windjammer_Imp'),
+        TARGET_BUBBLY       = GetFirstID('Bubbly'),
+        TARGET_CAPTAIN      = GetFirstID('Cutthroat_Kabsalah'),
     },
 
     npc =
     {
+        -- The community sources disagree about which side lockbox represents
+        -- Bubbly versus a surprise pull.  Keep semantic names here so changing
+        -- that current-DAT mapping does not alter encounter state or rewards.
+        TARGET_CRATE_BUBBLY   = 17023024,
+        TARGET_CRATE_SURPRISE = 17023025,
+        TARGET_CRATE_CAPTAIN  = 17023040,
+        TARGET_GATE           = 17023066,
     },
 }
 

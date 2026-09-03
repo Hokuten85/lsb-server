@@ -578,7 +578,7 @@ INSERT INTO `mob_skills` VALUES (546,916,'noctoshield',0,0.0,7.0,2000,1500,1,0,0
 INSERT INTO `mob_skills` VALUES (547,917,'ultimate_terror',1,0.0,10.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (548,292,'blindeye',0,0.0,7.0,1400,3000,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (549,293,'eyes_on_me',0,0.0,13.0,1233,3000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (550,294,'hypnosis',0,0.0,10.0,3583,3000,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (550,294,'hypnosis',4,0.0,10.0,3583,3000,4,0,0,0,0,0,0); -- Conal; captured Limbus use includes two targets.
 INSERT INTO `mob_skills` VALUES (551,295,'mind_break',4,0.0,15.0,2016,3000,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (552,296,'binding_wave',1,0.0,15.0,2333,1000,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (553,297,'airy_shield',0,0.0,7.0,3250,1000,1,0,0,0,0,0,0);
@@ -679,7 +679,7 @@ INSERT INTO `mob_skills` VALUES (647,391,'chaos_blade',0,0.0,9.5,2000,1500,4,0,0
 INSERT INTO `mob_skills` VALUES (648,392,'petro_eyes',4,0.0,9.5,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (649,393,'voidsong',1,0.0,20.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (650,394,'thornsong',0,0.0,15.0,2000,1500,1,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (651,395,'lodesong',1,0.0,20.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (651,395,'lodesong',1,0.0,20.0,2000,1000,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (652,396,'blaster',0,0.0,7.0,2400,1000,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (653,397,'chaotic_eye',0,0.0,10.0,2133,1000,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (654,980,'double_whammy',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
@@ -790,11 +790,11 @@ INSERT INTO `mob_skills` VALUES (755,909,'fission',0,0.0,7.0,2000,1500,4,0,0,0,0
 -- INSERT INTO `mob_skills` VALUES (759,503,'howl',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (760,504,'howl',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (761,505,'howl',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (762,354,'howl',1,0.0,20.0,1500,500,1,0,0,0,0,0,0);-- Quadav
+INSERT INTO `mob_skills` VALUES (762,354,'howl',1,0.0,20.0,1500,1500,1,0,0,0,0,0,0);-- Quadav
 -- INSERT INTO `mob_skills` VALUES (763,507,'howl',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (764,354,'howl',1,0.0,20.0,1500,500,1,0,0,0,0,0,0); -- Yagudo
+INSERT INTO `mob_skills` VALUES (764,354,'howl',1,0.0,20.0,1500,1500,1,0,0,0,0,0,0); -- Yagudo
 -- INSERT INTO `mob_skills` VALUES (765,509,'howl',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (766,354,'howl',1,0.0,20.0,1500,500,1,0,0,0,0,0,0); -- Orc
+INSERT INTO `mob_skills` VALUES (766,354,'howl',1,0.0,20.0,1500,1500,1,0,0,0,0,0,0); -- Orc
 -- INSERT INTO `mob_skills` VALUES (767,511,'bow',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (768,512,'jumping_strike',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (769,513,'flying_punch',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
@@ -1297,7 +1297,7 @@ INSERT INTO `mob_skills` VALUES (1265,950,'smoke_discharger',4,0.0,10.0,2000,800
 INSERT INTO `mob_skills` VALUES (1266,951,'high-tension_discharger',4,0.0,10.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1267,952,'hydro_cannon',4,0.0,10.0,2000,800,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1268,953,'nuclear_waste',1,0.0,10.0,2000,800,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (1269,954,'chemical_bomb',0,0.0,10.0,2000,800,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (1269,954,'chemical_bomb',1,0.0,10.0,2000,800,4,0,0,0,0,0,0); -- AoE; five captured Proto-Ultima uses include multiple targets.
 INSERT INTO `mob_skills` VALUES (1270,955,'particle_shield',0,0.0,7.0,2000,800,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1271,933,'empty_cutter',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (1272,1016,'negative_whirl',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
@@ -1564,7 +1564,7 @@ INSERT INTO `mob_skills` VALUES (1532,1124,'pod_ejection',0,0.0,7.0,4500,1,1,0,0
 INSERT INTO `mob_skills` VALUES (1533,1117,'pile_pitch',0,0.0,10.0,2000,800,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1534,1118,'guided_missile',2,10.0,10.0,2000,800,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1535,1119,'hyper_pulse',2,10.0,10.0,2000,1200,4,0,0,0,0,0,0); -- Omega
-INSERT INTO `mob_skills` VALUES (1536,1120,'target_analysis',1,0.0,20.0,2000,800,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (1536,1120,'target_analysis',1,0.0,20.0,2000,800,4,0,0,0,0,0,0); -- AoE; captured Proto-Omega use includes two targets.
 INSERT INTO `mob_skills` VALUES (1537,1121,'discharger',0,0.0,7.0,2000,1200,1,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1538,1122,'ion_efflux',4,0.0,10.0,2000,800,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (1539,1123,'rear_lasers',8,0.0,15.0,2000,800,4,0,0,0,0,0,0);
@@ -2270,6 +2270,7 @@ INSERT INTO `mob_skills` VALUES (2221,1965,'hell_scissors',0,0.0,7.0,2000,1500,4
 -- INSERT INTO `mob_skills` VALUES (2239,1983,'volant_angon',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2240,1984,'warden_of_terror',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2241,1985,'call_to_arms',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2226,1560,'shell_guard',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2242,432,'mighty_strikes',0,0.0,18.0,2000,0,1,4,30,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2243,1987,'hundred_fists',0,0.0,7.0,2000,0,1,4,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2244,1988,'benediction',1,0.0,7.0,2000,0,1,4,0,0,0,0,0);
@@ -2470,22 +2471,22 @@ INSERT INTO `mob_skills` VALUES (2438,1700,'frozen_mist',1,0.0,18.0,2000,1000,4,
 INSERT INTO `mob_skills` VALUES (2439,1701,'hydro_wave',1,0.0,18.0,2000,1000,4,@SKILLFLAG_ALWAYS_ANIMATE,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2440,2184,'ice_guillotine',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2441,2185,'aqua_cannon',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2442,1714,'thorned_stance',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2442,1714,'thorned_stance',1,0.0,18.0,2000,1000,1,0,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2443,1715,'sensual_dance',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2444,1712,'dancers_fury',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2445,1713,'whirling_edge',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2446,1716,'rousing_samba',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2447,1717,'vivifying_waltz',1,0.0,18.0,2000,1000,4,0,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2448,1686,'regal_scratch',1,0.0,18.0,2000,1000,4,64,0,0,4,0,0); -- Scission (4)
+INSERT INTO `mob_skills` VALUES (2444,1712,'dancers_fury',1,0.0,18.0,2000,1000,4,0,0,0,12,4,0); -- Fragmentation / Scission
+INSERT INTO `mob_skills` VALUES (2445,1713,'whirling_edge',1,0.0,18.0,2000,1000,4,0,0,0,10,5,0); -- Distortion / Reverberation
+INSERT INTO `mob_skills` VALUES (2446,1716,'rousing_samba',1,0.0,18.0,2000,1000,1,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2447,1717,'vivifying_waltz',1,0.0,18.0,2000,1000,1,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2448,1686,'regal_scratch',0,0.0,7.0,2000,1000,4,64,0,0,4,0,0); -- Scission (4)
 INSERT INTO `mob_skills` VALUES (2449,1687,'mewing_lullaby',1,0.0,18.0,2000,1000,4,128,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2450,1688,'eerie_eye',1,0.0,18.0,2000,1000,4,128,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2451,1689,'divine_favor',1,0.0,18.0,2000,1000,1,128,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2452,1690,'level-1-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2453,1691,'level-2-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2454,1692,'level-3-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2455,1693,'level-4-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2456,1694,'level-5-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
-INSERT INTO `mob_skills` VALUES (2457,1695,'level-6-holy',1,0.0,18.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2452,1690,'level-1-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2453,1691,'level-2-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2454,1692,'level-3-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2455,1693,'level-4-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2456,1694,'level-5-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2457,1695,'level-6-holy',2,25.0,25.0,2000,1000,4,64,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2458,2202,'soul_vacuum',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2459,2203,'soul_infusion',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2460,1696,'',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
@@ -2519,6 +2520,8 @@ INSERT INTO `mob_skills` VALUES (2457,1695,'level-6-holy',1,0.0,18.0,2000,1000,4
 -- INSERT INTO `mob_skills` VALUES (2488,2232,'divine_malison',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2489,2233,'divine_malison',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2490,1728,'fire_overload',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2458,2202,'soul_vacuum',2,25.0,25.0,2000,1500,4,4,0,0,0,0,0);
+INSERT INTO `mob_skills` VALUES (2459,2203,'soul_infusion',1,25.0,25.0,2000,1500,1,4,0,0,0,0,0);
 INSERT INTO `mob_skills` VALUES (2491,1729,'ice_overload',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2492,1730,'wind_overload',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);
 -- INSERT INTO `mob_skills` VALUES (2493,1731,'earth_overload',0,0.0,7.0,2000,1500,4,0,0,0,0,0,0);

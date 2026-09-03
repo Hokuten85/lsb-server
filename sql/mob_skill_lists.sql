@@ -4423,13 +4423,32 @@ INSERT INTO `mob_skill_lists` VALUES ('DynamisDemon',2111,1147); -- Demonic Howl
 INSERT INTO `mob_skill_lists` VALUES ('DynamisDemon',2111,1148); -- Condemation
 INSERT INTO `mob_skill_lists` VALUES ('DynamisDemon',2111,1150); -- Quadrastrike
 
--- Next ID : 2112
 -- ------------------------------------------------------------
 -- Start of Ambuscade section
 -- NOTE: The mobs are changed every update in the DATs, so using out-of-date
 --       mob entries will result in the current update's names being shown.
 
 -- April 2021 V1: Meebles
+INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2112,2450); -- Eerie Eye
+INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2112,2451); -- Divine Favor
+INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2112,2452); -- Level ? Holy (action 2452)
+INSERT INTO `mob_skill_lists` VALUES ('Cait_Sith_Champion',2112,2453); -- Level ? Holy (action 2453)
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Rongelouts',2113,34); -- Red Lotus Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Zazarg',2114,5);      -- Raging Fists
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Zazarg',2114,7);      -- Howling Fist
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Romaa',2115,35);      -- Flat Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Romaa',2115,38);      -- Circle Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Iron_Ram',2116,33);   -- Burning Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Iron_Ram',2116,38);   -- Circle Blade
+INSERT INTO `mob_skill_lists` VALUES ('Nation_7th_Cohors',2117,64); -- Raging Axe
+INSERT INTO `mob_skill_lists` VALUES ('Nation_7th_Cohors',2117,66); -- Gale Axe
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Cobra',2118,160);     -- Shining Strike
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Cobra',2118,165);     -- Skullbreaker
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Cobra',2118,166);     -- True Strike
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Gwajboj',2119,609);   -- Battle Dance
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Nickel',2120,614);    -- Shell Guard
+INSERT INTO `mob_skill_lists` VALUES ('Nation_Nickel',2120,2226);   -- Campaign Shell Guard
+-- Next ID : 2121
 INSERT INTO `mob_skill_lists` VALUES ('Bozzetto_Breadwinner',30000,3974); -- thrashing_assault
 INSERT INTO `mob_skill_lists` VALUES ('Bozzetto_Breadwinner',30000,3975); -- drill_claw
 

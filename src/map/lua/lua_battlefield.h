@@ -68,6 +68,7 @@ public:
     void setStatus(uint8 status);
     void setLocalVar(const std::string& name, uint64_t value);
     auto insertEntity(uint16 targid, bool ally, bool inBattlefield) -> CBaseEntity*;
+    auto insertAllyEntity(uint16 targid, bool inBattlefield) -> CBaseEntity*;
     bool cleanup(bool cleanup);
     void win();
     void lose();

@@ -396,6 +396,7 @@ xi.mobSkill =
 
     SHOULDER_TACKLE_2             =  606,
     SLAM_DUNK_1                   =  607,
+    BATTLE_DANCE_1                =  609, -- One-eyed Gwajboj, WotG mission 14 packet action 609
 
     NETHER_BLAST_1                =  610,
 
@@ -1253,6 +1254,9 @@ xi.mobSkill =
     AQUA_BLAST                    = 2437,
 
     HYDRO_WAVE                    = 2439,
+
+    SOUL_VACUUM                   = 2458,
+    SOUL_INFUSION                 = 2459,
 
     INFERNO_4                     = 2480, -- Unknown usage.
     TIDAL_WAVE_4                  = 2481, -- Unknown usage.

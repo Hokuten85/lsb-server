@@ -239,6 +239,12 @@ xi.settings.main =
     FRIGICITE_TIME  = 30,    -- When OLDSCHOOL_G2 is enabled, this is the time (in seconds) you have from killing Boreal NMs to click the '???' target.
     ASSAULT_MINIMUM = 1,     -- Minimum amount of people needed to start an assault mission. TOAU era is 3, Default is 1.
 
+    -- Targeting the Captain: the two available retail runs prove that Cutthroat
+    -- Kabsalah uses Wild Card and immediately follows it with a TP move, but do
+    -- not establish its cadence.  Keep the provisional cadence tunable until
+    -- more runs narrow it.  Set to 0 to disable the scheduled use.
+    TARGETING_CAPTAIN_WILD_CARD_INTERVAL = 90,
+
     -- SPELL SPECIFIC SETTINGS
     STONESKIN_CAP                   = 350,   -- Soft cap for hp absorbed by stoneskin
     SNEAK_INVIS_DURATION_MULTIPLIER = 1,     -- multiplies duration of sneak, invis, deodorize to reduce player torture. 1 = retail behavior.

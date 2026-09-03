@@ -26,9 +26,10 @@ mission.sections =
             {
                 onTrigger = function(player, npc)
                     if mission:getVar(player, 'Status') == 1 then
-                        -- TODO: Compare the last parameter if the player is aligned to Bastok
-                        -- or Windurst for Campaign Allegiance.  This value may change.
-                        return mission:progressEvent(18, 0, 5, 0, 0, 0, 0, 0, 1)
+                        -- Retail 0x034 observation 3784 proves all eight parameters.
+                        -- Packet SHA: 566b3c56480bc9bbb4f82e29d2ee54a49da9ab8b2d01173abb8c78e77df45b61
+                        -- Normalized SHA: aa87a3a4cadb6ed9ff6a51deff9457cf38755997cb5da97e079b0fe7a7b17abc
+                        return mission:progressEvent(18, 0, 23, 2963, 0, 67108863, 42243105, 4095, 0)
                     end
                 end,
             },

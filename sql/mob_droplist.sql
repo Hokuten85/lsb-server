@@ -8845,6 +8845,10 @@ INSERT INTO `mob_droplist` VALUES (2805,4,0,1000,842,0);         -- Giant Bird F
 INSERT INTO `mob_droplist` VALUES (2806,0,0,1000,5374,@ALWAYS); -- Opacus Cell (Always, 100%)
 INSERT INTO `mob_droplist` VALUES (2806,0,0,1000,5375,@ALWAYS); -- Praecipitatio Cell (Always, 100%)
 
+-- ZoneID:  37 - Temenos
+-- ZoneID:  38 - Temenos
+INSERT INTO `mob_droplist` VALUES (2861,0,0,1000,1875,@ALWAYS); -- Ancient Beastcoin (Always, 100%)
+
 -- ZoneID:  65 - Zizzy Zillah
 
 -- ZoneID:  90 - Zombie Blm

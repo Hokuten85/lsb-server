@@ -145,15 +145,10 @@ quest.sections =
                     quest:setVar(player, 'Prog', 4)
                 end,
 
-                -- Bonds of Mythril battlefield is not implemented currently.
-                [32001] = function(player, csid, option, npc)
-                    if
-                        player:getLocalVar('battlefieldWin') == xi.battlefield.id.BONDS_OF_MYTHRIL and
-                        quest:getVar(player, 'Prog') == 4
-                    then
-                        quest:setVar(player, 'Prog', 5)
-                    end
-                end,
+                -- Battlefield 354 owns packet-observed victory event 32001 and its Prog 4 -> 5
+                -- transition.  Keeping the handler on that container prevents duplicate interaction
+                -- subscribers from alternating on retransmitted finishes.  Evidence report SHA-256:
+                -- 1fdbed92a6955f0e1266a18e6e7849e45f012bfc88655276c7ee03297e6aab68.
             },
         },
     },
