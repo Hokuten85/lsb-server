@@ -333,7 +333,7 @@ instanceObject.onInstanceTimeUpdate = function(instance, elapsed)
         instance:setLocalVar('fireFailureCause', 1)
         failInstance(instance)
         return
-    elseif elapsed >= 1800000 then
+    elseif elapsed >= 1800 then
         failInstance(instance)
         return
     end
@@ -360,10 +360,10 @@ instanceObject.onInstanceTimeUpdate = function(instance, elapsed)
                 -- after the prior wave clears, forcibly by about 30s if it survives.
                 -- Use the conservative observed upper bounds until more runs refine
                 -- the distributions; do not infer the unrelated 7511 message here.
-                instance:setLocalVar('fireNextWaveAt', elapsed + 4000)
+                instance:setLocalVar('fireNextWaveAt', elapsed + 4)
             elseif
                 (nextWaveAt > 0 and elapsed >= nextWaveAt) or
-                elapsed >= instance:getLocalVar('fireWaveStartedAt') + 30000
+                elapsed >= instance:getLocalVar('fireWaveStartedAt') + 30
             then
                 waveNumber = waveNumber + 1
                 spawnWave(instance, phase.waves[waveNumber])

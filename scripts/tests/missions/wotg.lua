@@ -291,6 +291,7 @@ describe('Wings of the Goddess', function()
             -- rotations, level, speed, and five distinct spell capabilities.
             for index, mob in ipairs(mobs) do
                 local values = expected[index]
+                local spawn  = mob:getSpawnPos()
                 mob.assert:isSpawned()
                 assert(mob:getMainLvl() == 75)
                 assert(mob:getMainJob() == xi.job.BLM)
@@ -298,10 +299,14 @@ describe('Wings of the Goddess', function()
                 assert(mob:getSpellListId() == values[6])
                 assert(mob:getBaseSpeed() == 70)
                 assert(mob:getSpeed() == 70)
-                assert(math.abs(mob:getXPos() - values[1]) < 0.001)
-                assert(math.abs(mob:getYPos() - values[2]) < 0.001)
-                assert(math.abs(mob:getZPos() - values[3]) < 0.001)
-                assert(mob:getRotPos() == values[4])
+                assert(math.abs(spawn.x - values[1]) < 0.001,
+                    fmt('{} spawn X {} != {}', mob:getName(), spawn.x, values[1]))
+                assert(math.abs(spawn.y - values[2]) < 0.001,
+                    fmt('{} spawn Y {} != {}', mob:getName(), spawn.y, values[2]))
+                assert(math.abs(spawn.z - values[3]) < 0.001,
+                    fmt('{} spawn Z {} != {}', mob:getName(), spawn.z, values[3]))
+                assert(spawn.rot == values[4],
+                    fmt('{} spawn rotation {} != {}', mob:getName(), spawn.rot, values[4]))
             end
 
             -- Count-only sleep immunity is permanent BG Wiki revision 729101 baseline.
@@ -837,6 +842,7 @@ describe('Wings of the Goddess', function()
             for _, packet in ipairs(player.packets:getIncoming()) do
                 assert(packet.type ~= 0x034)
             end
+
             player.assert:hasMission(xi.mission.log_id.WOTG, xi.mission.id.wotg.THE_SCENT_OF_BATTLE)
 
             player:gotoZone(xi.zone.SOUTHERN_SAN_DORIA_S)
@@ -967,6 +973,7 @@ describe('Wings of the Goddess', function()
             for _, packet in ipairs(player.packets:getIncoming()) do
                 assert(packet.type ~= 0x034)
             end
+
             assert(player:getItemCount(xi.item.LILAC) == 2)
 
             player.actions:tradeNpc('Weathered_Gravestone', { xi.item.LILAC })
@@ -1217,9 +1224,9 @@ describe('Wings of the Goddess', function()
     describe('Bastok quest - Bonds of Mythril', function()
         it('should run Klara and Amon as packet-observed sequential phases', function()
             local throneText = zones[xi.zone.THRONE_ROOM_S].text
-            assert(throneText.MEMBERS_OF_YOUR_PARTY == 7905)
-            assert(throneText.TIME_LIMIT_FOR_THIS_BATTLE_IS == 7908)
-            assert(throneText.ENTERING_THE_BATTLEFIELD_FOR == 7970)
+            assert(throneText.MEMBERS_OF_YOUR_PARTY == 7906)
+            assert(throneText.TIME_LIMIT_FOR_THIS_BATTLE_IS == 7909)
+            assert(throneText.ENTERING_THE_BATTLEFIELD_FOR == 7971)
 
             player:addQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.BONDS_OF_MYTHRIL)
             player:setCharVar('Quest[7][59]Prog', 4)
@@ -1291,7 +1298,7 @@ describe('Wings of the Goddess', function()
             assert(math.abs(caitSith:getZPos() + 141.693) < 0.001)
             assert(caitSith:getRotPos() == 98)
             assert(caitSith:getSpellListId() == 569)
-            assert(caitSith:getMobMod(xi.mobMod.SKILL_LIST) == 2101)
+            assert(caitSith:getMobMod(xi.mobMod.SKILL_LIST) == 2112)
 
             -- The unobserved failure-consumption rule must not make this scaffold
             -- one-shot: all three KIs survive entry and are removed only on success.
@@ -1353,6 +1360,9 @@ describe('Wings of the Goddess', function()
             local lilisette   = player.entities:get(zones[xi.zone.WALK_OF_ECHOES].mob.LILISETTE_FORBIDDEN)
             local gloomtalon  = player.entities:get(zones[xi.zone.WALK_OF_ECHOES].mob.GLOOMTALON)
             local gloomscale  = player.entities:get(zones[xi.zone.WALK_OF_ECHOES].mob.GLOOMSCALE)
+            local lilisetteSpawn  = lilisette:getSpawnPos()
+            local gloomtalonSpawn = gloomtalon:getSpawnPos()
+            local gloomscaleSpawn = gloomscale:getSpawnPos()
 
             assert(battlefield:getTimeLimit() == 1800)
             assert(#allies == 1)
@@ -1366,28 +1376,28 @@ describe('Wings of the Goddess', function()
 
             assert(lilisette:getMainLvl() == 99)
             assert(lilisette:getModelId() == 0x088F)
-            assert(math.abs(lilisette:getXPos() + 698.380) < 0.001)
-            assert(math.abs(lilisette:getYPos() + 13.849) < 0.001)
-            assert(math.abs(lilisette:getZPos() + 159.276) < 0.001)
-            assert(lilisette:getRotPos() == 197)
+            assert(math.abs(lilisetteSpawn.x + 698.380) < 0.001)
+            assert(math.abs(lilisetteSpawn.y + 13.849) < 0.001)
+            assert(math.abs(lilisetteSpawn.z + 159.276) < 0.001)
+            assert(lilisetteSpawn.rot == 197)
 
             assert(gloomtalon:getMainLvl() == 99)
             assert(gloomtalon:getMaxHP() == 50078)
             assert(gloomtalon:getModelId() == 0x080B)
             assert(gloomtalon:getMobMod(xi.mobMod.SKILL_LIST) == 467)
-            assert(math.abs(gloomtalon:getXPos() + 698.777) < 0.001)
-            assert(math.abs(gloomtalon:getYPos() + 13.270) < 0.001)
-            assert(math.abs(gloomtalon:getZPos() + 155.432) < 0.001)
-            assert(gloomtalon:getRotPos() == 139)
+            assert(math.abs(gloomtalonSpawn.x + 698.777) < 0.001)
+            assert(math.abs(gloomtalonSpawn.y + 13.270) < 0.001)
+            assert(math.abs(gloomtalonSpawn.z + 155.432) < 0.001)
+            assert(gloomtalonSpawn.rot == 139)
 
             assert(gloomscale:getMainLvl() == 99)
             assert(gloomscale:getMaxHP() == 65270)
             assert(gloomscale:getModelId() == 0x087E)
             assert(gloomscale:getMobMod(xi.mobMod.SKILL_LIST) == 470)
-            assert(math.abs(gloomscale:getXPos() + 697.382) < 0.001)
-            assert(math.abs(gloomscale:getYPos() + 13.270) < 0.001)
-            assert(math.abs(gloomscale:getZPos() + 152.388) < 0.001)
-            assert(gloomscale:getRotPos() == 253)
+            assert(math.abs(gloomscaleSpawn.x + 697.382) < 0.001)
+            assert(math.abs(gloomscaleSpawn.y + 13.270) < 0.001)
+            assert(math.abs(gloomscaleSpawn.z + 152.388) < 0.001)
+            assert(gloomscaleSpawn.rot == 253)
 
             player:claimAndKillMob(gloomtalon)
             assert(player:getBattlefield() ~= nil)

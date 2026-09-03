@@ -163,7 +163,7 @@ instanceObject.onInstanceTimeUpdate = function(instance, elapsed)
         -- player engages sooner, Lilisette joins on the next one-second instance tick.
         if
             caitSith:getStatus() == xi.status.ENGAGED or
-            elapsed >= 150000
+            elapsed >= 150
         then
             lilisette:updateEnmity(caitSith)
             caitSith:updateEnmity(lilisette)
@@ -172,7 +172,7 @@ instanceObject.onInstanceTimeUpdate = function(instance, elapsed)
             -- Captured first-vacuum delays differ materially (about 29s and 146s),
             -- so the provisional scheduler samples that observed interval instead of
             -- freezing a false exact timer.  Further runs should refine this lead.
-            instance:setLocalVar('nextAtomos', elapsed + math.randomInt(29000, 146000))
+            instance:setLocalVar('nextAtomos', elapsed + math.randomInt(29, 146))
         end
     else
         if lilisette:getStatus() ~= xi.status.ENGAGED then
@@ -185,7 +185,7 @@ instanceObject.onInstanceTimeUpdate = function(instance, elapsed)
 
             -- The full failed attempt supplies two repeat intervals (173s and 139s).
             -- Treat this as a bounded provisional range until the corpus grows.
-            instance:setLocalVar('nextAtomos', elapsed + math.randomInt(139000, 173000))
+            instance:setLocalVar('nextAtomos', elapsed + math.randomInt(139, 173))
         end
     end
 end

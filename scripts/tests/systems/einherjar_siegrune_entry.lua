@@ -94,7 +94,35 @@ describe('Einherjar Siegrune entry packet fidelity', function()
 
     it('sends the captured event-2 zone and Rhapsody re-entry parameters', function()
         local player = makeEligiblePlayer(xi.zone.HAZHALM_TESTING_GROUNDS, true)
-        local gate   = GetNPCByID(17097342)
+        local expectedActors =
+        {
+            { 17097342, '_260' },
+            { 17097343, nil },
+            { 17097344, '_261' },
+            { 17097345, '_262' },
+            { 17097346, '_263' },
+            { 17097347, '_264' },
+            { 17097348, '_265' },
+            { 17097349, '_266' },
+            { 17097350, '_267' },
+            { 17097351, '_268' },
+            { 17097352, '_269' },
+            { 17097353, 'Ramblix' },
+        }
+
+        -- The captured gate replaces the former Moogle at 17097342; historical
+        -- DAT-derived IDs leave 17097343 vacant and retain every later actor ID.
+        for _, expected in ipairs(expectedActors) do
+            local actor = GetNPCByID(expected[1])
+            if expected[2] then
+                assert(actor and actor:getName() == expected[2],
+                    fmt('Hazhalm actor {} was not {}', expected[1], expected[2]))
+            else
+                assert(not actor, fmt('Hazhalm actor {} should be vacant', expected[1]))
+            end
+        end
+
+        local gate = GetNPCByID(17097342)
         assert(gate and gate:getName() == '_260')
         assert(gate:getRotPos() == 0)
         assert(gate:getAnimation() == 9)

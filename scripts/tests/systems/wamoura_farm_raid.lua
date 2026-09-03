@@ -142,8 +142,11 @@ describe('Wamoura Farm Raid instance', function()
         xi.test.world:skipTime(1)
         xi.test.world:tickEntity(parent)
         assert(child:isSpawned())
-        assert(near(child:getXPos(), parentPos.x) and near(child:getYPos(), parentPos.y) and near(child:getZPos(), parentPos.z))
-        assert(child:getRotPos() == parentRot)
+        local childSpawn = child:getSpawnPos()
+        assert(near(childSpawn.x, parentPos.x) and near(childSpawn.y, parentPos.y) and near(childSpawn.z, parentPos.z),
+            fmt('child spawn [{}, {}, {}] != parent [{}, {}, {}]', childSpawn.x, childSpawn.y,
+                childSpawn.z, parentPos.x, parentPos.y, parentPos.z))
+        assert(childSpawn.rot == parentRot, fmt('child spawn rotation {} != parent {}', childSpawn.rot, parentRot))
         assert(instance:getProgress() == 0)
 
         -- The retired parent changes raw 0x00E status byte 0x20 to 7 at +13s

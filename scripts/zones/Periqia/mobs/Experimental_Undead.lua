@@ -7,10 +7,10 @@ local entity = {}
 
 local function configureMob(mob)
     -- The community baseline is true sound plus job-ability detection.  LSB's
-    -- detection engine has a dedicated JOBABILITY flag, so this is mechanically
+    -- detection engine has a dedicated ABILITY flag, so this is mechanically
     -- represented instead of left as prose.  Capture exact aggro ranges later.
     mob:setTrueDetection(true)
-    mob:setMobMod(xi.mobMod.DETECTION, bit.bor(xi.detects.HEARING, xi.detects.JOBABILITY))
+    mob:setMobMod(xi.mobMod.DETECTION, bit.bor(xi.detects.HEARING, xi.detects.ABILITY))
 end
 
 entity.onMobInitialize = configureMob

@@ -18,7 +18,7 @@ local instanceObject = {}
 
 local allyCount       = 9
 local enemyCount      = 30
-local observedMarchMs = 132000
+local observedMarchSeconds = 132
 
 -- NPC/entity packets establish the two five-enemy wings for each allied trio.
 -- The permanent wiki independently supplies the same composition and ordering.
@@ -209,7 +209,7 @@ instanceObject.onInstanceTimeUpdate = function(instance, elapsed)
     -- Allied entities appeared at 20:35:38 and began their autonomous march at
     -- 20:37:50 in the retail run.  This exact 132-second sample is compatible with
     -- the wiki's approximate two-minute description and remains easy to refine.
-    if elapsed < observedMarchMs then
+    if elapsed < observedMarchSeconds then
         return
     end
 

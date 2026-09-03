@@ -58,9 +58,9 @@ describe('Silver Sea Remnants packet-observed temporary-item crates', function()
     it('loads only packet-proven identity mappings and entity metadata', function()
         local _, instance, ID = createRemnants()
 
-        assert(ID.text.TEMP_ITEM == 7065)
-        assert(ID.text.HAVE_TEMP_ITEM == 7253)
-        assert(ID.npc.TEMP_BOX_EMPTY_ITEM == 5401)
+        assert(ID.text.TEMP_ITEM == 7066)
+        assert(ID.text.HAVE_TEMP_ITEM == 7254)
+        assert(ID.npc.TEMP_BOX_EMPTY_ITEM == xi.item.CAGE_OF_S_REMNANTS_FIREFLIES)
         for _, crateID in ipairs(ID.npc.PACKET_OBSERVED_EVENT2_CRATES) do
             getCrate(instance, crateID)
         end

@@ -24,9 +24,11 @@
 #include "ai/controllers/mob_controller.h"
 #include "ai/controllers/pet_controller.h"
 #include "ai/controllers/player_controller.h"
+#include "ai/helpers/targetfind.h"
 #include "entities/base_entity.h"
 #include "entities/battle_entity.h"
 #include "entities/char_entity.h"
+#include "mobskill.h"
 #include "states/ability_state.h"
 #include "states/attack_state.h"
 #include "states/death_state.h"
@@ -41,6 +43,7 @@
 #include "states/trigger_state.h"
 #include "states/weaponskill_state.h"
 #include "status_effect_container.h"
+#include "utils/battleutils.h"
 
 CAIContainer::CAIContainer(CBaseEntity* _PEntity)
 : CAIContainer(_PEntity, nullptr, nullptr, nullptr)
@@ -227,10 +230,7 @@ auto CAIContainer::Internal_Cast(EntityId target, SpellID spellid) -> bool
     auto* entity = dynamic_cast<CBattleEntity*>(PEntity);
     if (entity)
     {
-        // Untargetable actors still need to execute their own encounter-scripted
-        // self skills. Distorter packets prove Atomos starts Soul Infusion on
-        // itself while remaining externally untargetable; other targets stay blocked.
-        if (const auto* PTarget = target.resolve<CBattleEntity>(); PTarget && PTarget != entity && PTarget->PAI->IsUntargetable())
+        if (const auto* PTarget = target.resolve<CBattleEntity>(); PTarget && PTarget->PAI->IsUntargetable())
         {
             return false;
         }
@@ -291,7 +291,17 @@ auto CAIContainer::Internal_MobSkill(const EntityId& target, uint16 wsid, Maybe<
     {
         if (const auto* PTarget = target.resolve<CBattleEntity>(); PTarget && PTarget->PAI->IsUntargetable())
         {
-            return false;
+            const auto* PSkill = battleutils::GetMobSkill(wsid);
+            const bool  isUntargetableSelfSkill =
+                PTarget == entity &&
+                PSkill &&
+                PSkill->getAoe() == static_cast<uint8>(AOE_RADIUS::ATTACKER) &&
+                PSkill->getValidTargets() == TARGET_SELF;
+
+            if (!isUntargetableSelfSkill)
+            {
+                return false;
+            }
         }
 
         return ChangeState<CMobSkillState>(entity, target, wsid, castTimeOverride);

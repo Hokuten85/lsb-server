@@ -85,7 +85,7 @@ describe('Dungeons and Dancers packet-backed instance', function()
     it('registers the observed actors and grants two separate temporary explosives', function()
         local player, instance = createMissionAttempt()
 
-        assert(instance:getTimeLimit() == 30)
+        assert(instance:getTimeLimit() == 1800)
         assert(#instance:getMobs() == 4)
         player.assert.no:hasKI(xi.ki.AROMA_BUG)
         assert(tempRatstails(player) == 2)

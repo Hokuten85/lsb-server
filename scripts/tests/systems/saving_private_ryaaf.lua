@@ -48,7 +48,7 @@ describe('Saving Private Ryaaf packet-backed instance', function()
 
     it('registers the complete actor envelope without replacing roaming homes', function()
         local player, instance = createAttempt()
-        assert(instance:getTimeLimit() == 30)
+        assert(instance:getTimeLimit() == 1800)
         assert(#instance:getMobs() == 23)
 
         for mobId = 17006635, 17006657 do
@@ -105,7 +105,7 @@ describe('Saving Private Ryaaf packet-backed instance', function()
 
         local undead = GetMobByID(17006650, instance)
         assert(bit.band(undead:getMobMod(xi.mobMod.DETECTION), xi.detects.HEARING) ~= 0)
-        assert(bit.band(undead:getMobMod(xi.mobMod.DETECTION), xi.detects.JOBABILITY) ~= 0)
+        assert(bit.band(undead:getMobMod(xi.mobMod.DETECTION), xi.detects.ABILITY) ~= 0)
     end)
 
     it('maps all five community patterns and preserves captured pattern 5 IDs', function()
@@ -241,7 +241,9 @@ describe('Saving Private Ryaaf packet-backed instance', function()
         local pointsBefore = player:getAssaultPoint(xi.assault.assaultArea.PERIQIA)
         runeScript.onEventFinish(player, 100, 1, rune)
         local pointsAfter = player:getAssaultPoint(xi.assault.assaultArea.PERIQIA)
-        assert(pointsAfter - pointsBefore == 1210)
+        -- Entry already credited 100 AP.  Rune completion adds the remainder of
+        -- the displayed 1,210-point leader award.
+        assert(pointsAfter - pointsBefore == 1110)
 
         runeScript.onEventFinish(player, 100, 1, rune)
         assert(player:getAssaultPoint(xi.assault.assaultArea.PERIQIA) == pointsAfter)
@@ -278,11 +280,11 @@ describe('Saving Private Ryaaf packet-backed instance', function()
     it('fails at the time limit and exits event 102 to Caedarva Mire', function()
         local player, instance = createAttempt()
         local pointsBefore     = player:getAssaultPoint(xi.assault.assaultArea.PERIQIA)
-        GetCachedInstanceScript(xi.assault.instance.SAVING_PRIVATE_RYAAF).onInstanceTimeUpdate(instance, 1800001)
+        GetCachedInstanceScript(xi.assault.instance.SAVING_PRIVATE_RYAAF).onInstanceTimeUpdate(instance, 1801)
 
         assert(instance:failed())
         assert(player:getCharVar('AssaultFailed') == 1)
-        assert(player:getAssaultPoint(xi.assault.assaultArea.PERIQIA) - pointsBefore == 100)
+        assert(player:getAssaultPoint(xi.assault.assaultArea.PERIQIA) - pointsBefore == 0)
 
         player.events:expect({ eventId = 102, finishOption = 0 })
         assert(player:isPendingZone())

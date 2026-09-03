@@ -59,11 +59,18 @@ auto CMobSkillState::init() -> StateErrorOr<void>
         return RefuseSilently();
     }
 
-    // Self-centered AoE: validate mob can target itself, but keep original targid for allegiance
-    const bool   isSelfCenteredAoE = skill->getAoe() == static_cast<uint8>(AOE_RADIUS::ATTACKER);
-    const uint16 validTargets      = isSelfCenteredAoE ? static_cast<uint16>(TARGET_SELF) : skill->getValidTargets();
-    const uint16 validateTargid    = isSelfCenteredAoE ? m_PEntity->targid : target().ActIndex;
-    auto*        PTarget           = m_PEntity->IsValidTarget(validateTargid, validTargets, m_errorMsg);
+    // Self-centered AoE: validate mob can target itself, but keep original targid for allegiance.
+    // An untargetable encounter actor may still use a true self buff: untargetability protects it
+    // from external actions and must not make its own TARGET_SELF action invalid.
+    const bool isSelfCenteredAoE = skill->getAoe() == static_cast<uint8>(AOE_RADIUS::ATTACKER);
+    const bool isUntargetableSelfSkill =
+        isSelfCenteredAoE &&
+        skill->getValidTargets() == TARGET_SELF &&
+        target().resolve() == m_PEntity &&
+        (m_PEntity->GetUntargetable() || m_PEntity->PAI->IsUntargetable());
+    const uint16 validTargets   = isSelfCenteredAoE ? static_cast<uint16>(TARGET_SELF) : skill->getValidTargets();
+    const uint16 validateTargid = isSelfCenteredAoE ? m_PEntity->targid : target().ActIndex;
+    auto*        PTarget        = isUntargetableSelfSkill ? m_PEntity : m_PEntity->IsValidTarget(validateTargid, validTargets, m_errorMsg);
 
     if (!PTarget || this->HasErrorMsg())
     {

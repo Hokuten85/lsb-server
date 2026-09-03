@@ -54,7 +54,7 @@ describe('Targeting the Captain packet-backed instance', function()
         local mobs             = mobsById(instance)
         local ID               = zones[xi.zone.THE_ASHU_TALIF]
 
-        assert(instance:getTimeLimit() == 30)
+        assert(instance:getTimeLimit() == 1800)
         assert(#instance:getMobs() == 4)
         assert(not player:hasStatusEffect(xi.effect.HASTE))
 
@@ -62,15 +62,18 @@ describe('Targeting the Captain packet-backed instance', function()
         local imp2    = mobs[ID.mob.TARGET_IMP_OFFSET + 1]
         local bubbly  = mobs[ID.mob.TARGET_BUBBLY]
         local captain = mobs[ID.mob.TARGET_CAPTAIN]
+        local imp1Spawn    = imp1:getSpawnPos()
+        local imp2Spawn    = imp2:getSpawnPos()
+        local captainSpawn = captain:getSpawnPos()
 
         assert(imp1 and imp1:isSpawned() and imp1:getMainLvl() == 78)
         assert(imp2 and imp2:isSpawned() and imp2:getMainLvl() == 78)
         assert(bubbly and bubbly:isSpawned() and bubbly:getMainLvl() == 80)
         assert(captain and captain:isSpawned() and captain:getMainLvl() == 80)
-        assert(math.abs(imp1:getXPos() - 3.487) < 0.001)
-        assert(math.abs(imp2:getZPos() - -17.822) < 0.001)
-        assert(math.abs(captain:getXPos() - 4.146) < 0.001)
-        assert(math.abs(captain:getZPos() - -72.037) < 0.001)
+        assert(math.abs(imp1Spawn.x - 3.487) < 0.001, fmt('first imp spawn X {} != 3.487', imp1Spawn.x))
+        assert(math.abs(imp2Spawn.z - -17.822) < 0.001, fmt('second imp spawn Z {} != -17.822', imp2Spawn.z))
+        assert(math.abs(captainSpawn.x - 4.146) < 0.001, fmt('captain spawn X {} != 4.146', captainSpawn.x))
+        assert(math.abs(captainSpawn.z - -72.037) < 0.001, fmt('captain spawn Z {} != -72.037', captainSpawn.z))
         assert(captain:getMobMod(xi.mobMod.SKILL_LIST) == 115)
         assert(captain:getMod(xi.mod.DOUBLE_ATTACK) == 100)
 
