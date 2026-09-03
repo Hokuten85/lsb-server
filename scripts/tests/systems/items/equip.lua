@@ -52,9 +52,14 @@ describe('Equipment', function()
     end)
 
     it('loads corroborated retail item-level weapon skills', function()
-        -- The authenticated retained client DAT 75 record-only snapshot (build/date/locale unknown)
-        -- and both retained wiki revisions independently agree on
-        -- these static skill values. Exact source revisions are retained beside the SQL rows.
+        -- These static values are independently declared by the authenticated retained client DAT 75
+        -- record-only snapshot and both retained wikis. The original rows have page revisions beside SQL.
+        -- The numeric-ID extension is bound to these immutable SHA-256 evidence identities:
+        -- DAT raw: 20f37f29d912a02d82c1a33e2127adf9c8e1dbc6c95fcbf9bb66a3b95e7f12d8
+        -- DAT projection: 7c90d07df2d46f78595d99ed30bb7186c395a11c667c4564e0e48bd673ad3c68
+        -- BG identity: 4287a5e742d6c7c3dcd7e5109a599ff147f85cfaf0e92cf69b258cffd0adab16
+        -- T05 FFXIclopedia comparison: b949a6cffd2e016b0bd48782907b3cc7e213378af2bbe52f5d5960092f3d0ad8
+        -- Items without accepted BG triples are excluded.
         local cases =
         {
             { id = xi.item.CREPUSCULAR_SCYTHE, job = xi.job.DRK, skill = 248 },
@@ -62,6 +67,63 @@ describe('Equipment', function()
             { id = xi.item.YAGYU_DARKBLADE,     job = xi.job.NIN, skill = 269 },
             { id = xi.item.GENSHITANTO,         job = xi.job.NIN, skill = 252 },
             { id = xi.item.DOKOKU,              job = xi.job.NIN, skill = 252 },
+            { id = 20663, job = xi.job.RDM, skill = 269 }, -- Ice Brand
+            { id = 20664, job = xi.job.WAR, skill = 269 }, -- Flametongue
+            { id = 21590, job = xi.job.RDM, skill = 277 }, -- Mpu Gandring
+            { id = 21593, job = xi.job.THF, skill = 269 }, -- Air Knife
+            { id = 21602, job = xi.job.WAR, skill = 269 }, -- Onion Sword III
+            { id = 21603, job = xi.job.PLD, skill = 269 }, -- Save the Queen III
+            { id = 21641, job = xi.job.PLD, skill = 269 }, -- Save the Queen III
+            { id = 21642, job = xi.job.RDM, skill = 252 }, -- Prime Sword
+            { id = 21643, job = xi.job.RDM, skill = 252 }, -- Caliburnus stage 1
+            { id = 21644, job = xi.job.RDM, skill = 260 }, -- Caliburnus stage 2
+            { id = 21645, job = xi.job.RDM, skill = 269 }, -- Caliburnus stage 3
+            { id = 21646, job = xi.job.RDM, skill = 277 }, -- Caliburnus stage 4
+            { id = 21649, job = xi.job.WAR, skill = 277 }, -- Helheim final
+            { id = 21650, job = xi.job.WAR, skill = 252 }, -- Prime Blade
+            { id = 21651, job = xi.job.WAR, skill = 252 }, -- Helheim stage 1
+            { id = 21652, job = xi.job.WAR, skill = 260 }, -- Helheim stage 2
+            { id = 21653, job = xi.job.WAR, skill = 269 }, -- Helheim stage 3
+            { id = 21676, job = xi.job.PLD, skill = 269 }, -- Brave Blade III
+            { id = 21677, job = xi.job.PLD, skill = 269 }, -- Brave Blade III variant
+            { id = 21726, job = xi.job.BST, skill = 252 }, -- Prime Pickaxe
+            { id = 21727, job = xi.job.BST, skill = 252 }, -- Spalirisos stage 1
+            { id = 21728, job = xi.job.BST, skill = 260 }, -- Spalirisos stage 2
+            { id = 21729, job = xi.job.BST, skill = 269 }, -- Spalirisos stage 3
+            { id = 21730, job = xi.job.BST, skill = 277 }, -- Spalirisos stage 4
+            { id = 21781, job = xi.job.WAR, skill = 252 }, -- Prime Great Axe
+            { id = 21782, job = xi.job.WAR, skill = 252 }, -- Laphria stage 1
+            { id = 21783, job = xi.job.WAR, skill = 260 }, -- Laphria stage 2
+            { id = 21784, job = xi.job.WAR, skill = 269 }, -- Laphria stage 3
+            { id = 21785, job = xi.job.WAR, skill = 277 }, -- Laphria stage 4
+            { id = 21789, job = xi.job.WAR, skill = 269 }, -- Drastic Axe
+            { id = 21833, job = xi.job.DRK, skill = 252 }, -- Prime Scythe
+            { id = 21834, job = xi.job.DRK, skill = 252 }, -- Foenaria stage 1
+            { id = 21835, job = xi.job.DRK, skill = 260 }, -- Foenaria stage 2
+            { id = 21836, job = xi.job.DRK, skill = 269 }, -- Foenaria stage 3
+            { id = 21837, job = xi.job.DRK, skill = 277 }, -- Foenaria stage 4
+            { id = 21887, job = xi.job.DRG, skill = 252 }, -- Prime Lance
+            { id = 21888, job = xi.job.DRG, skill = 252 }, -- Gae Buide stage 1
+            { id = 21889, job = xi.job.DRG, skill = 260 }, -- Gae Buide stage 2
+            { id = 21890, job = xi.job.DRG, skill = 269 }, -- Gae Buide stage 3
+            { id = 21891, job = xi.job.DRG, skill = 277 }, -- Gae Buide stage 4
+            { id = 21930, job = xi.job.NIN, skill = 260 }, -- Dokoku stage 2
+            { id = 21931, job = xi.job.NIN, skill = 269 }, -- Dokoku stage 3
+            { id = 21932, job = xi.job.NIN, skill = 277 }, -- Dokoku stage 4
+            { id = 21936, job = xi.job.NIN, skill = 269 }, -- Yagyu Darkblade variant
+            { id = 21952, job = xi.job.SAM, skill = 269 }, -- Zanmato +2
+            { id = 21980, job = xi.job.SAM, skill = 269 }, -- Zanmato +2 variant
+            { id = 21982, job = xi.job.SAM, skill = 252 }, -- Genshito
+            { id = 21998, job = xi.job.WHM, skill = 277 }, -- Lorg Mor final
+            { id = 21999, job = xi.job.WHM, skill = 252 }, -- Prime Maul
+            { id = 22000, job = xi.job.WHM, skill = 252 }, -- Lorg Mor stage 1
+            { id = 22001, job = xi.job.WHM, skill = 260 }, -- Lorg Mor stage 2
+            { id = 22002, job = xi.job.WHM, skill = 269 }, -- Lorg Mor stage 3
+            { id = 22102, job = xi.job.BLM, skill = 252 }, -- Prime Staff
+            { id = 22103, job = xi.job.BLM, skill = 252 }, -- Opashoro stage 1
+            { id = 22104, job = xi.job.BLM, skill = 260 }, -- Opashoro stage 2
+            { id = 22105, job = xi.job.BLM, skill = 269 }, -- Opashoro stage 3
+            { id = 22106, job = xi.job.BLM, skill = 277 }, -- Opashoro stage 4
         }
 
         for _, case in ipairs(cases) do
@@ -73,14 +135,26 @@ describe('Equipment', function()
                 })
 
             local item = player:addItem(case.id)
-            assert(item)
+            assert(item, string.format('failed to add weapon item %d', case.id))
 
             player:equipItem(case.id, nil, xi.slot.MAIN)
 
-            assert(player:getEquippedItem(xi.slot.MAIN):getID() == case.id)
-            assert(player:getILvlSkill() == case.skill)
-            assert(player:getILvlParry() == case.skill)
-            assert(player:getILvlMacc() == case.skill)
+            local equipped = player:getEquippedItem(xi.slot.MAIN)
+            assert(equipped, string.format('weapon item %d did not equip', case.id))
+            assert(equipped:getID() == case.id, string.format(
+                'weapon item %d equipped unexpected item %d', case.id, equipped:getID()))
+
+            local skill = player:getILvlSkill()
+            assert(skill == case.skill, string.format(
+                'weapon item %d ilvl_skill expected %d, got %d', case.id, case.skill, skill))
+
+            local parry = player:getILvlParry()
+            assert(parry == case.skill, string.format(
+                'weapon item %d ilvl_parry expected %d, got %d', case.id, case.skill, parry))
+
+            local macc = player:getILvlMacc()
+            assert(macc == case.skill, string.format(
+                'weapon item %d ilvl_macc expected %d, got %d', case.id, case.skill, macc))
         end
     end)
 
