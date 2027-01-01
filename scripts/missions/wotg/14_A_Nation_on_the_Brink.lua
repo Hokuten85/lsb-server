@@ -51,8 +51,34 @@ mission.sections =
             ['Underpass_Hatch'] =
             {
                 onTrigger = function(player, npc)
-                    -- Alternate Args Observed: 24, 23, 1756, -1397785, -821297285, 3, 4095
-                    return mission:progressEvent(3, 24, 5, 0, 120, 0, 0, 0, 0)
+                    local missionStatus = player:getMissionStatus(mission.areaId)
+
+                    if missionStatus == 0 then
+                        -- 0x034 observation 268 supplies all eight parameters.
+                        -- Packet SHA c33ef97da0f8fc30ca7a10af8f3cd60d0044cc8d080df3d73be13b719e826d9b;
+                        -- normalized SHA fb0b512b692dfbca81324b3cdd99b66deca2313fa12e929afd7b370114d33286.
+                        return mission:progressEvent(3, 24, 5, 1600963, 120, 0, 8519700, 0, 0)
+                    elseif
+                        missionStatus == 1 and
+                        player:hasKeyItem(xi.keyItem.UNDERPASS_HATCH_KEY)
+                    then
+                        xi.instance.onTrigger(player, npc, xi.zone.EVERBLOOM_HOLLOW)
+                    end
+                end,
+            },
+
+            onEventUpdate =
+            {
+                [204] = function(player, csid, option, npc)
+                    xi.instance.onEventUpdate(player, csid, option, npc)
+                end,
+
+                [4] = function(player, csid, option, npc)
+                    if option == 1 then
+                        -- EventView SHA d38ac3ab248a97555ae7819291a6712b6eb62d49e5a50cd88ce72e802bbcc8c1
+                        -- records event 4 option 1 and this vector; only allegiance varies.
+                        player:updateEvent(player:getCampaignAllegiance(), 1726914, 2963, 0, 0, 0, 0, 0)
+                    end
                 end,
             },
 
@@ -70,21 +96,25 @@ mission.sections =
                 end
             end,
 
-            onEventUpdate =
-            {
-                [4] = function(player, csid, option, npc)
-                    if option == 1 then
-                        -- Alternate Args Observed: 2, 0, 2963
-
-                        player:updateEvent(player:getCampaignAllegiance(), 0, 1756, 0, 0, 0, 0, 0)
-                    end
-                end,
-            },
-
             onEventFinish =
             {
                 [3] = function(player, csid, option, npc)
                     player:setMissionStatus(mission.areaId, 1)
+                end,
+
+                [204] = function(player, csid, option, npc)
+                    local requested = player:getData().requestedInstance
+                    if
+                        option == 4 and
+                        requested and
+                        requested.zoneID == xi.zone.EVERBLOOM_HOLLOW and
+                        requested.name == 'a_nation_on_the_brink'
+                    then
+                        -- 0x034 observation 4085 plus its following 0x05B option 4
+                        -- (packet SHA c33ef97da0f8fc30ca7a10af8f3cd60d0044cc8d080df3d73be13b719e826d9b)
+                        -- precede the observed zone-in.
+                        xi.instance.onEventFinish(player, csid, option, npc)
+                    end
                 end,
 
                 [4] = function(player, csid, option, npc)
@@ -117,11 +147,10 @@ mission.sections =
             onEventFinish =
             {
                 [10000] = function(player, csid, option, npc)
-                    -- TODO: The assumption for this mission script is to catch Event 10000 which is
-                    -- sent once the battlefield has been cleared.  This needs to be verified upon
-                    -- implementation of the instance.
-
-                    player:setMissionStatus(mission.areaId, 2)
+                    -- 0x034 observations 18491/18500 emit the identical success tuple.
+                    -- Packet SHA c33ef97da0f8fc30ca7a10af8f3cd60d0044cc8d080df3d73be13b719e826d9b;
+                    -- normalized SHA fb0b512b692dfbca81324b3cdd99b66deca2313fa12e929afd7b370114d33286.
+                    -- Completion owns mission state; failure parameters are absent.
                     player:setPos(302.747, -1, -174.367, 31, xi.zone.BATALLIA_DOWNS_S)
                 end,
             },

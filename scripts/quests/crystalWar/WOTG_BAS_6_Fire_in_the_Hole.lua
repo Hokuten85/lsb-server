@@ -114,15 +114,9 @@ quest.sections =
 
         [xi.zone.RUHOTZ_SILVERMINES] =
         {
-            -- Fire in the Hole instance is not implemented currently
-            onEventFinish =
-            {
-                [10000] = function(player, csid, option, npc)
-                    if quest:getVar(player, 'Prog') == 2 then
-                        quest:setVar(player, 'Prog', 3)
-                    end
-                end,
-            },
+            -- Retail uses event 10000 for both success and failure.  The packet-
+            -- backed instance controller therefore owns outcome progression; a
+            -- shared quest event handler would incorrectly advance failed runs.
         },
 
         [xi.zone.BASTOK_MARKETS_S] =
