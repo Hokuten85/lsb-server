@@ -661,9 +661,11 @@ auto CBattlefield::RemoveEntity(CBaseEntity* PEntity, uint8 leavecode) -> bool
         }
         else if (PEntity->objtype == TYPE_MOB || PEntity->objtype == TYPE_PET)
         {
-            // todo: probably need to check allegiance too cause besieged will prolly use > 0x700 too
-            // allies targid >= 0x700
-            if (PEntity->targid >= 0x700)
+            auto* PMobEntity = dynamic_cast<CMobEntity*>(PEntity);
+
+            // Dynamic allies normally have target IDs >= 0x700, but retail battlefields can
+            // use a static zone entity as an ally.  Membership is authoritative for both.
+            if (PMobEntity && std::ranges::contains(m_AllyList, PMobEntity))
             {
                 // Disappear pets that do not belong to players
                 auto* PPetEntity = dynamic_cast<CPetEntity*>(PEntity);
@@ -672,21 +674,15 @@ auto CBattlefield::RemoveEntity(CBaseEntity* PEntity, uint8 leavecode) -> bool
                     PEntity->status = xi::Status::Disappear;
                 }
 
-                if (auto* PMobEntity = dynamic_cast<CMobEntity*>(PEntity))
+                // We should not put an isAlive check here because some ally can be dead at cleanup
+                // but not despawned (for example Prishe in Dawn fight).
+                if (PMobEntity->PAI->IsSpawned())
                 {
-                    if (std::ranges::contains(m_AllyList, PMobEntity))
-                    {
-                        // We should not put an isAlive check here because some ally can be dead at cleanup
-                        // but not despawned (for example Prishe in Dawn fight)
-                        if (PMobEntity->PAI->IsSpawned())
-                        {
-                            PEntity->status = xi::Status::Disappear;
-                            PEntity->loc.zone->UpdateEntityPacket(PEntity, ENTITY_DESPAWN, UPDATE_NONE);
-                        }
-
-                        std::erase_if(m_AllyList, check);
-                    }
+                    PEntity->status = xi::Status::Disappear;
+                    PEntity->loc.zone->UpdateEntityPacket(PEntity, ENTITY_DESPAWN, UPDATE_NONE);
                 }
+
+                std::erase_if(m_AllyList, check);
             }
             else
             {
@@ -704,10 +700,9 @@ auto CBattlefield::RemoveEntity(CBaseEntity* PEntity, uint8 leavecode) -> bool
             }
 
             // Clear the mob's enmity
-            auto* PMob = dynamic_cast<CMobEntity*>(PEntity);
-            if (PMob)
+            if (PMobEntity)
             {
-                PMob->PEnmityContainer->Clear();
+                PMobEntity->PEnmityContainer->Clear();
             }
         }
         PEntity->loc.zone->PushPacket(PEntity, CHAR_INRANGE, std::make_unique<GP_SERV_COMMAND_SCHEDULOR>(PEntity, PEntity, FourCC::FadeOut));

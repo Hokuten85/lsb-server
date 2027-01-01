@@ -146,15 +146,21 @@ auto convertInstance(const std::string& name, const wire::Instance& source) -> I
         throw std::runtime_error(fmt::format("instance '{}' has no time limit", name));
     }
 
+    if (source.packet_overlay && *source.packet_overlay == 0)
+    {
+        throw std::runtime_error(fmt::format("instance '{}' has a zero packet overlay override", name));
+    }
+
     const auto music = source.music.value_or(wire::Music{});
 
     return {
-        .Name      = name,
-        .Entrance  = yaml::resolveEnum(source.entrance),
-        .Overlay   = yaml::resolveEnum(source.overlay),
-        .TimeLimit = source.time_limit,
-        .Start     = shared::toPosition(source.start, fmt::format("instance '{}'", name)),
-        .Music     = {
+        .Name          = name,
+        .Entrance      = yaml::resolveEnum(source.entrance),
+        .Overlay       = yaml::resolveEnum(source.overlay),
+        .PacketOverlay = source.packet_overlay,
+        .TimeLimit     = source.time_limit,
+        .Start         = shared::toPosition(source.start, fmt::format("instance '{}'", name)),
+        .Music         = {
             .Day         = music.day,
             .Night       = music.night,
             .BattleSolo  = music.battle_solo,

@@ -302,9 +302,13 @@ auto CInstance::GetBackgroundMusicNight() -> uint16
     return record_.Data.Music.Night.value_or(GetZone()->GetBackgroundMusicNight());
 }
 
-// Certain instances with multiple sub-maps use alternative entity lists replacing the base list
-// The client needs it to know which DATs to load.
+// Some instances load an alternative entity list in place of the base zone list.
 auto CInstance::overlay() const -> xi::ZoneOverlay
 {
     return record_.Data.Overlay;
+}
+
+auto CInstance::zoneSubNo() const -> uint16
+{
+    return record_.Data.zoneSubNo();
 }

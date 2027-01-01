@@ -275,6 +275,20 @@ auto CLuaBattlefield::insertAlly(const std::string& name) -> CBaseEntity*
     return PAlly;
 }
 
+auto CLuaBattlefield::insertAllyEntity(uint16 targid, bool inBattlefield) -> CBaseEntity*
+{
+    constexpr auto filter = static_cast<ENTITYTYPE>(TYPE_MOB | TYPE_PET);
+    auto*          entity = m_PLuaBattlefield->GetZone()->GetEntity(targid, filter);
+
+    if (entity && m_PLuaBattlefield->InsertEntity(entity, inBattlefield, CONDITION_NONE, true))
+    {
+        return entity;
+    }
+
+    ShowError("CLuaBattlefield::insertAllyEntity - targid ID %u not found or already assigned!", targid);
+    return nullptr;
+}
+
 auto CLuaBattlefield::cleanup(bool cleanup) -> bool
 {
     return m_PLuaBattlefield->CanCleanup(cleanup);
@@ -766,6 +780,7 @@ void CLuaBattlefield::Register()
     SOL_REGISTER("setStatus", CLuaBattlefield::setStatus);
     SOL_REGISTER("insertEntity", CLuaBattlefield::insertEntity);
     SOL_REGISTER("insertAlly", CLuaBattlefield::insertAlly);
+    SOL_REGISTER("insertAllyEntity", CLuaBattlefield::insertAllyEntity);
     SOL_REGISTER("cleanup", CLuaBattlefield::cleanup);
     SOL_REGISTER("win", CLuaBattlefield::win);
     SOL_REGISTER("lose", CLuaBattlefield::lose);
