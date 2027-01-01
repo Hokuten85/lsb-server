@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- Distorter of Time
 -- Wings of the Goddess mission 24

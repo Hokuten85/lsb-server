@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/toau.md#einherjar-siegrune-entry
 -----------------------------------
 -- Area: Hazhalm_Testing_Grounds
 -- NPC: Entry Gate (_260)

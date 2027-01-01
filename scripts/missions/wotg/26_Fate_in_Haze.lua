@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- Fate in Haze
 -- Wings of the Goddess Mission 26

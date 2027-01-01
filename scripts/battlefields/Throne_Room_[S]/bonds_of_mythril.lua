@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#bastok-quests
 -----------------------------------
 -- Bonds of Mythril
 -- Throne Room [S] quest battlefield

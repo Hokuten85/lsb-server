@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#bastok-quests
 -----------------------------------
 -- Fire in the Hole (WOTG Nation Quests - Bastok 6)
 -----------------------------------

@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/assault.md#runic-seal-entry
 local instances = require('scripts.tests.helpers.instances')
 
 describe('Lamia No.13 Runic Seal', function()

@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- Proof of Valor
 -- Wings of the Goddess Mission 21

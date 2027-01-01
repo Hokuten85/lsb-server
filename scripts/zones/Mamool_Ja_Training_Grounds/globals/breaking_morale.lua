@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/assault.md#breaking-morale
 -----------------------------------
 -- Breaking Morale shared mechanics
 -----------------------------------

@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/assault.md#wamoura-farm-raid
 describe('Wamoura Farm Raid instance', function()
     local campaIDs =
     {

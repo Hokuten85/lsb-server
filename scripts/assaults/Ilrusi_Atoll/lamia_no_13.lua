@@ -1,9 +1,10 @@
+-- Evidence: docs/retail-evidence/assault.md#lamia-no-13
 -----------------------------------
 -- Assault: Lamia No.13
 -- Instance: 5501
 --
 -- Retail packet evidence:
--- D:/ffxi-evidence/analysis/toau-lamia-no13-analysis-v1.1.0-lsb1be4e2a-20260718.json
+-- Analysis artifact toau-lamia-no13-analysis-v1.1.0-lsb1be4e2a-20260718.json
 -- SHA-256: 90e0616aa4bc8c051fe7547ddb081d332b432e7e8740ccbf8930ab89803770ec
 -- Two runs bind entry, effect-17 removal/reapplication, Lamia defeat, Rune event
 -- 100, exit event 102, and the observed lockbox items below.  BG Wiki permanent

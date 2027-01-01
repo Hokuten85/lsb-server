@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/assault.md#breaking-morale
 -- Run with Lua 5.1 from the repository root. Exercise the targetless zone fallback.
 local zoneID = 66
 local name   = 'breaking_morale'

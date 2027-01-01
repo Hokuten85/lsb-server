@@ -163,6 +163,7 @@ GP_SERV_COMMAND_LOGIN::GP_SERV_COMMAND_LOGIN(CCharEntity* PChar, const EventInfo
     packet.ZoneNo = static_cast<uint16>(PChar->getZone());
     if (PChar->PInstance)
     {
+        // Evidence: docs/retail-evidence/server.md#instances
         packet.ZoneSubNo = PChar->PInstance->zoneSubNo();
     }
 

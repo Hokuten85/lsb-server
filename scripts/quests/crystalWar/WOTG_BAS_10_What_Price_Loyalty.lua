@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#bastok-quests
 -----------------------------------
 -- What Price Loyalty (WOTG Nation Quests - Bastok 10)
 -----------------------------------
