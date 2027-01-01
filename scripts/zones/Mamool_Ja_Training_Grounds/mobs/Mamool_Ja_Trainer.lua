@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/assault.md#breaking-morale
 -----------------------------------
 -- Area: Mamool Ja Training Grounds
 -- Mob: Mamool Ja Trainer (Breaking Morale)

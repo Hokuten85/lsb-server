@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- Affairs of State
 -- Wings of the Goddess Mission 12

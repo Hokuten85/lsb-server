@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/server.md#shared-behavior
 -----------------------------------
 -- Enfeebling Spell Utilities
 -- Used for spells that deal negative status effects upon targets.

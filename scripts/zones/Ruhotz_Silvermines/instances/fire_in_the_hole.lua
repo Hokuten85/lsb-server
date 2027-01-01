@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#bastok-quests
 -----------------------------------
 -- Fire in the Hole
 -- Wings of the Goddess Bastok quest 6

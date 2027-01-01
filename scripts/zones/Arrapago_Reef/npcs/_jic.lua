@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/assault.md#lamia-no-13
 -----------------------------------
 -- Area: Arrapago Reef
 -- Door: Runic Seal

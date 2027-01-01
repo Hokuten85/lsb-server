@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/assault.md#wamoura-farm-raid
 -----------------------------------
 -- Assault: Wamoura Farm Raid
 -- Instance: 6306

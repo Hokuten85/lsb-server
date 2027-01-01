@@ -54,6 +54,7 @@ xi.assault.areaData =
 
 -- With lazy zone loading, a Runic Seal can be used before the destination
 -- has registered its Assaults. Only name scripts that register containers.
+-- Evidence: docs/retail-evidence/assault.md#runic-seal-entry
 xi.assault.instanceNames =
 {
     [xi.assault.mission.LEUJAOAM_CLEANSING]    = 'leujaoam_cleansing',

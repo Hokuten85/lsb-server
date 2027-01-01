@@ -52,6 +52,7 @@ describe('Equipment', function()
     end)
 
     -- BEGIN RETAIL-AUDIT GENERATED WEAPON PROMOTIONS
+    -- Evidence: docs/retail-evidence/server.md#equipment
     it('loads evidence-generated retail weapon skills', function()
         -- plan semantic: 7fa14782490e66f07047564d5a5ea2001714bdb9704ae5af06d2d466f08d42c5
         -- dossier artifact: 29a9ffaaab81cab51fda7555bd162d1197f059612c309fc284d3c49d6e0c27b3

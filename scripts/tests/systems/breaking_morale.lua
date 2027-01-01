@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/assault.md#breaking-morale
 local breakingMorale = require('scripts/zones/Mamool_Ja_Training_Grounds/globals/breaking_morale')
 local viscousScript  = require('scripts/zones/Mamool_Ja_Training_Grounds/npcs/Viscous_Liquid')
 local quhaajaScript  = require('scripts/zones/Mamool_Ja_Training_Grounds/npcs/Quhaaja')

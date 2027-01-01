@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#walk-of-echoes-epilogue
 -----------------------------------
 -- Champion of the Dawn
 -----------------------------------

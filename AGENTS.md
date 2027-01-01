@@ -36,6 +36,11 @@ python tools/build.py --target xi_map      # one target
 
 ## Retail accuracy
 
+For owner-fork additions, link the source to the supporting note as shown in
+[the retail evidence guide](docs/retail-evidence/README.md). Cite the exact
+revision or artifact, separate inherited assumptions from direct observations,
+and run `python -B tools/retail_evidence.py`. Keep raw evidence out of Git.
+
 Gameplay values, event ids and packet fields must match retail. Check retail captures, event
 dumps and the wikis (JP wiki, BG Wiki, FFXIclopedia), and note where they disagree. Tell the user
 which sources you checked, and say plainly when no capture backs a change.

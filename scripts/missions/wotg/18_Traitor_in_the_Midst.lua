@@ -1,3 +1,4 @@
+-- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- Traitor in the Midst
 -- Wings of the Goddess Mission 18
