@@ -1,4 +1,28 @@
 describe('Interaction Framework', function()
+    it('runs an event after-start callback once after queuing the event packet', function()
+        local callbackCount = 0
+        local callOrder = {}
+        local fakePlayer =
+        {
+            startEvent = function(self, eventId)
+                assert(eventId == 123)
+                table.insert(callOrder, 'start')
+            end,
+        }
+
+        local action = Event:new(123):openDoor():afterStart(function(callbackPlayer)
+            assert(callbackPlayer == fakePlayer)
+            callbackCount = callbackCount + 1
+            table.insert(callOrder, 'callback')
+        end)
+
+        assert(action:perform(fakePlayer, nil) == -1)
+        assert(callbackCount == 1)
+        assert(callOrder[1] == 'start')
+        assert(callOrder[2] == 'callback')
+        assert(#callOrder == 2)
+    end)
+
     it('completes Shady Business quest with zinc ore trade', function()
         ---@type CClientEntityPair
         local player = xi.test.world:spawnPlayer()

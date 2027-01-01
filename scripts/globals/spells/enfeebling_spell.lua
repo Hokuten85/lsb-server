@@ -502,6 +502,25 @@ xi.spells.enfeebling.useEnfeeblingSpell = function(caster, target, spell)
     elseif spellEffect == xi.effect.NONE then
         spellEffect = target:dispelStatusEffect()
 
+        -- Retail packet evidence: Lamia No.13 run 2 contains thirteen spell-260
+        -- result-value-17 removals from the three fallen NPCs before Belly Dance
+        -- reapplies effect 17.  Keep this exception mechanically scoped to instance
+        -- 5501; Charm is not normally dispellable.  Evidence report SHA-256:
+        -- 90e0616aa4bc8c051fe7547ddb081d332b432e7e8740ccbf8930ab89803770ec.
+        -- A normal dispellable buff is removed first, matching the BG Wiki warning
+        -- that buffs can be selected before the special Charm effect.
+        -- TODO: Bind Finale, Dark Shot, Lunar Roar, Geist Wall, Blank Gaze, and
+        -- Benediction result packets before routing them through this exception.
+        if
+            spellEffect == xi.effect.NONE and
+            spellId == xi.magic.spell.DISPEL and
+            xi.assault and
+            xi.assault.lamiaNo13 and
+            xi.assault.lamiaNo13.tryRemoveCharm(target)
+        then
+            spellEffect = xi.effect.CHARM_II
+        end
+
         if spellEffect == xi.effect.NONE then
             spell:setMsg(xi.msg.basic.MAGIC_NO_EFFECT)
         else
