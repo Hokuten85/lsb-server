@@ -1,0 +1,2255 @@
+npcs:
+  16932865:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -400.0
+      - -0.55
+      - -527.0
+      - 64
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932866:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -403.0
+      - -0.55
+      - -527.0
+      - 64
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932878:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -120.0
+      - -0.5
+      - -542.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932879:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -117.0
+      - -0.5
+      - -542.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932896:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 655.0
+      - -2.0
+      - -610.0
+      - 222
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 0
+      entity_flags: 3203
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932897:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 655.0
+      - -2.0
+      - -610.0
+      - 222
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 0
+      entity_flags: 3203
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932909:
+    script: SW_Loot_Crate
+    display_name: Armoury Crate
+    at:
+      - -520.0
+      - -1.0
+      - -320.0
+      - 64
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932934:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -400.0
+      - -0.55
+      - 73.0
+      - 68
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932935:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -460.0
+      - -0.5
+      - 24.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932945:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -444.0
+      - -0.5
+      - -19.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932946:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -474.0
+      - -0.5
+      - 26.0
+      - 64
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932947:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -286.0
+      - -0.6
+      - 360.0
+      - 232
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932948:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -338.0
+      - -1.22
+      - 267.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 6
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932958:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -372.0
+      - -1.23
+      - 302.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 6
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932959:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -378.0
+      - -0.5
+      - 271.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 6
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932960:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -247.0
+      - -0.55
+      - 520.0
+      - 198
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932961:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -298.0
+      - -2.23
+      - 539.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932971:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -212.0
+      - -0.5
+      - 548.0
+      - 96
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932972:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -323.0
+      - -0.5
+      - 614.0
+      - 64
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932973:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -527.0
+      - -0.55
+      - 640.0
+      - 99
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932974:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -600.0
+      - -0.5
+      - 605.0
+      - 192
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 6
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932975:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -538.0
+      - -0.38
+      - 543.0
+      - 125
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 6
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932982:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -609.0
+      - -0.5
+      - 589.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 6
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932984:
+    script: NW_Loot_Crate
+    display_name: Armoury Crate
+    at:
+      - -560.0
+      - -1.0
+      - 360.0
+      - 64
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932989:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 404.0
+      - -0.5
+      - -532.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16932991:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 404.0
+      - -0.5
+      - -534.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933003:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 121.0
+      - -0.5
+      - -530.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933005:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 118.0
+      - -0.5
+      - -530.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933017:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 356.0
+      - -0.5
+      - -275.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933019:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 310.0
+      - -0.5
+      - -334.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933031:
+    script: SE_Loot_Crate
+    display_name: Armoury Crate
+    at:
+      - 520.0
+      - -1.0
+      - -320.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 0
+      entity_flags: 1
+      animation: none
+      animation_sub: 4
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933041:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 460.0
+      - -0.5
+      - 23.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933042:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 455.0
+      - -0.55
+      - 30.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933043:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 480.0
+      - -0.5
+      - -40.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933054:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 455.0
+      - -0.55
+      - 17.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933059:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 287.0
+      - -0.55
+      - 360.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933060:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 316.0
+      - -0.5
+      - 361.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933074:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 407.0
+      - -0.5
+      - 280.0
+      - 64
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933075:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 352.0
+      - -0.5
+      - 245.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933076:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 285.051
+      - -0.5
+      - 556.355
+      - 107
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933077:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 307.0
+      - -0.5
+      - 534.0
+      - 192
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933079:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 356.0
+      - -0.62
+      - 550.0
+      - 128
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933080:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 211.0
+      - -0.5
+      - 555.0
+      - 64
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933096:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 582.915
+      - -0.491
+      - 581.733
+      - 248
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 6
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933097:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 594.0
+      - -0.691
+      - 525.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933110:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 567.0
+      - -0.607
+      - 566.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933111:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 557.0
+      - -0.5
+      - 644.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933112:
+    script: NE_Loot_Crate
+    display_name: Armoury Crate
+    at:
+      - 560.0
+      - -1.0
+      - 360.0
+      - 64
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 6
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933123:
+    script: Central_Loot_Crate
+    display_name: Armoury Crate
+    at:
+      - 0.0
+      - -0.5
+      - 138.0
+      - 192
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933126:
+    script: CS_Loot_Crate
+    display_name: Armoury Crate
+    at:
+      - 0.0
+      - -0.5
+      - -130.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 6
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933127:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 0.0
+      - -0.5
+      - -132.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933128:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 0.0
+      - -0.5
+      - -128.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 962
+      moving: 7
+      entity_flags: 131
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933153:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 0.0
+      - -0.5
+      - -212.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: cutscene_only
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933165:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - -69.017
+      - -0.5
+      - -93.395
+      - 233
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: cutscene_only
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933177:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 68.0
+      - -0.5
+      - -87.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: cutscene_only
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933191:
+    script: Armoury_Crate
+    display_name: Armoury Crate
+    at:
+      - 0.0
+      - -0.5
+      - 138.0
+      - 192
+    render:
+      look:
+        type: standard
+        model: 961
+      moving: 7
+      entity_flags: 1155
+      animation: none
+      animation_sub: 8
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933202:
+    script: Sentinel_Column
+    display_name: Sentinel Column
+    at:
+      - -597.5
+      - -2.0
+      - -602.5
+      - 0
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 32769
+      entity_flags: 3
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933203:
+    script: Sentinel_Column
+    display_name: Sentinel Column
+    at:
+      - 597.5
+      - -2.0
+      - -602.5
+      - 0
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 32769
+      entity_flags: 3
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933204:
+    script: Achieve_Master
+    display_name: Achieve Master
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 50
+      moving: 0
+      entity_flags: 3
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 50
+    animation_speed: 50
+    content: soa
+    widescan: false
+  16933206:
+    script: Unity_Master
+    display_name: Unity Master
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 0
+      entity_flags: 2051
+      animation: none
+      animation_sub: 0
+      name_vis: 96
+      name_prefix: 0
+    status: disappear
+    speed: 50
+    animation_speed: 50
+    content: soa
+    widescan: false
+  16933219:
+    script: _127
+    display_name: Swirling Vortex
+    at:
+      - -600.0
+      - -0.5
+      - -600.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 926036319
+      moving: 1
+      entity_flags: 4099
+      animation: open_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933220:
+    script: _12i
+    display_name: Swirling Vortex
+    at:
+      - 600.0
+      - -0.5
+      - -600.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1764897119
+      moving: 1
+      entity_flags: 4099
+      animation: open_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933221:
+    script: Swirling_Vortex
+    display_name: Swirling Vortex
+    at:
+      - -520.0
+      - -1.5
+      - -320.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 1
+      entity_flags: 3
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933222:
+    script: Swirling_Vortex
+    display_name: Swirling Vortex
+    at:
+      - -560.0
+      - -0.5
+      - 360.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 1
+      entity_flags: 3
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933223:
+    script: Swirling_Vortex
+    display_name: Swirling Vortex
+    at:
+      - 520.0
+      - -0.5
+      - -320.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 1
+      entity_flags: 3
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933224:
+    script: Swirling_Vortex
+    display_name: Swirling Vortex
+    at:
+      - 560.0
+      - -0.5
+      - 360.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 1
+      entity_flags: 3
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933225:
+    script: _121
+    display_name: ''
+    at:
+      - -520.0
+      - 0.0
+      - 640.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 825373023
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933226:
+    script: _122
+    display_name: ''
+    at:
+      - -560.0
+      - 0.0
+      - 360.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 842150239
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933227:
+    script: _123
+    display_name: ''
+    at:
+      - -400.0
+      - 0.0
+      - 80.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 858927455
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933228:
+    script: _124
+    display_name: ''
+    at:
+      - -280.0
+      - 0.0
+      - 360.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 875704671
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933229:
+    script: _125
+    display_name: ''
+    at:
+      - -240.0
+      - 0.0
+      - 520.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 892481887
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933230:
+    script: _126
+    display_name: ''
+    at:
+      - -520.0
+      - 0.0
+      - -320.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 909259103
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933231:
+    script: _128
+    display_name: ''
+    at:
+      - -400.0
+      - 0.0
+      - -520.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 942813535
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933232:
+    script: _129
+    display_name: ''
+    at:
+      - -120.0
+      - 0.0
+      - -440.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 959590751
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933233:
+    script: _12a
+    display_name: ''
+    at:
+      - -280.0
+      - 0.0
+      - -280.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1630679391
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933234:
+    script: _12b
+    display_name: ''
+    at:
+      - 240.0
+      - 0.0
+      - 520.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1647456607
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933235:
+    script: _12c
+    display_name: ''
+    at:
+      - 280.0
+      - 0.0
+      - 360.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1664233823
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933236:
+    script: _12d
+    display_name: ''
+    at:
+      - 400.0
+      - 0.0
+      - 80.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1681011039
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933237:
+    script: _12e
+    display_name: ''
+    at:
+      - 560.0
+      - 0.0
+      - 360.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1697788255
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933238:
+    script: _12f
+    display_name: ''
+    at:
+      - 520.0
+      - 0.0
+      - 640.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1714565471
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933239:
+    script: _12g
+    display_name: ''
+    at:
+      - 120.0
+      - 0.0
+      - -440.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1731342687
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933240:
+    script: _12h
+    display_name: ''
+    at:
+      - 400.0
+      - 0.0
+      - -520.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1748119903
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933241:
+    script: _12j
+    display_name: ''
+    at:
+      - 520.0
+      - 0.0
+      - -320.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1781674335
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933242:
+    script: _12k
+    display_name: ''
+    at:
+      - 280.0
+      - 0.0
+      - -280.0
+      - 0
+    render:
+      look:
+        type: door
+      door_id: 1798451551
+      moving: 1
+      entity_flags: 6147
+      animation: close_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933243:
+    script: Radiant_Aureole
+    display_name: Radiant Aureole
+    at:
+      - -640.0
+      - -1.0
+      - -640.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 1
+      entity_flags: 2051
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933244:
+    script: Radiant_Aureole
+    display_name: Radiant Aureole
+    at:
+      - 640.0
+      - -1.0
+      - -640.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 1
+      entity_flags: 2051
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 50
+    animation_speed: 50
+    content: cop
+    widescan: true
+  16933246:
+    script: Moogle
+    display_name: Moogle
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 82
+      moving: 0
+      entity_flags: 4194307
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: false
+  16933247:
+    script: Moogle
+    display_name: Moogle
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 82
+      moving: 0
+      entity_flags: 4194307
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: false
+  16933248:
+    script: Moogle
+    display_name: Moogle
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 82
+      moving: 0
+      entity_flags: 4194307
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: false
+  16933249:
+    script: Moogle
+    display_name: Moogle
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 82
+      moving: 0
+      entity_flags: 4194307
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: false
+  16933250:
+    script: Moogle
+    display_name: Moogle
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 82
+      moving: 0
+      entity_flags: 4194307
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: false
+  16933251:
+    script: Moogle
+    display_name: Moogle
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 82
+      moving: 0
+      entity_flags: 4194307
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: false
+  16933252:
+    script: Moogle
+    display_name: Moogle
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 82
+      moving: 0
+      entity_flags: 4194307
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: false
+  16933253:
+    script: Moogle
+    display_name: Moogle
+    at:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0
+    render:
+      look:
+        type: standard
+        model: 82
+      moving: 0
+      entity_flags: 4194307
+      animation: none
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: disappear
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: false
+  16933254:
+    script: blank
+    display_name: ''
+    at:
+      - -67.0
+      - -0.5
+      - -45.0
+      - 222
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 0
+      entity_flags: 3
+      animation: open_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933255:
+    script: blank
+    display_name: ''
+    at:
+      - -67.0
+      - -0.5
+      - -45.0
+      - 222
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 0
+      entity_flags: 3
+      animation: open_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933256:
+    script: blank
+    display_name: ''
+    at:
+      - -67.0
+      - -0.5
+      - -45.0
+      - 222
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 0
+      entity_flags: 3
+      animation: open_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true
+  16933257:
+    script: blank
+    display_name: ''
+    at:
+      - -67.0
+      - -0.5
+      - -45.0
+      - 222
+    render:
+      look:
+        type: standard
+        model: 52
+      moving: 0
+      entity_flags: 3
+      animation: open_door
+      animation_sub: 0
+      name_vis: 0
+      name_prefix: 0
+    status: normal
+    speed: 40
+    animation_speed: 40
+    content: cop
+    widescan: true

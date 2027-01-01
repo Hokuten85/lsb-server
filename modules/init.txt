@@ -39,6 +39,6 @@
 # Live example:
 
 custom/lua/test_npcs_in_gm_home.lua
-# Disabled pending migration of the legacy profile to native zone data.
+# Disabled pending review of shared actors and door identities.
 # Gameplay evidence and provenance: modules/legacy_limbus/README.md, "Pinned evidence index".
 # legacy_limbus/

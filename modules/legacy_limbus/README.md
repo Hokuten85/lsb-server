@@ -1,39 +1,78 @@
-# Legacy level-75 Limbus archive
+# Legacy level-75 Limbus profile
 
-**Disabled.** The historical Apollyon and Temenos profile depended on retired
-SQL tables. Current zones use native YAML. The ten `*.sql.legacy` files and
-rollback record are historical evidence. Do not import them or rename them
-for automatic loading. The module selector is commented out, and the Lua
-bootstrap keeps both `enabled` and `serverGameplayReady` false.
+**Disabled by default.** The historical Apollyon and Temenos tables have
+been converted to native YAML patches in `data/`. Keep the module selector
+commented out. The bootstrap leaves both `enabled` and `serverGameplayReady`
+false. The ten `*.sql.legacy` files and the rollback procedure are historical
+inputs. Never import them as a deployment step.
+
+## Native conversion
+
+| Archive | Native representation |
+| --- | --- |
+| 010 species | Ecosystem additions and historical variants. Resolve species names before using native IDs. |
+| 014, 015, 016 lists and actions | 24 spell lists, 34 skill lists, two skill definitions. Shared timing changes stay in `reference/`. |
+| 020 pools, 030 groups | 179 source pools and 217 zone templates. Unreferenced pool 10593 stays in the archive. |
+| 025 rewards | 49 independent rolls across 16 lists, attached to the owning templates. List 2861 covers 17 groups and 39 spawns. |
+| 040 mob slots | 531 placed mobs and six unplaced script reservations. A null deletes an inherited field or slot. |
+| 050 NPCs | 193 NPCs including 72 doors. The patch also removes the 193 current mob slots with those IDs. |
+| 090 swap and rollback | The native module loader combines the selected patches with core data. The core zone files are unchanged. |
+
+The SQL loader at `38d04f84e3` excluded all-zero coordinates when placing
+actors and kept them for ID lookup. The six Apollyon reservations have
+neither a position nor an inherited region. The patch retains the other
+103 Temenos and 313 Apollyon mob slots and all current NPC slots.
+
+The pre-renumbering family table at `5539d8c8fb` identifies Moblin 184,
+which now maps to species 127. Resistance inputs come from `049c167029`.
+The original Limbus membership snapshot at `b1f50aa4ae` keeps the Orc
+abilities on list 334. Later data reused that number for a fly. The
+converter gives shared and high-numbered lists separate native IDs where
+needed and resolves their references by name.
 
 ## Offline validation
 
-Run from the repository root with Python 3.11 or newer and PyYAML. Lua 5.1
-and luac on PATH enable the mocked behavior and syntax checks.
+Use a local Git clone with the revisions above, Python 3.11 or newer,
+the repository's Python requirements and a current build of
+`xi_data_schema`. Code generation reads top-level module enums even when
+the module is disabled. After updating data in an existing build, run
+`python -m tools.codegen build` before the incremental build. The
+native verifier reads one explicit folder independently of `modules/init.txt`.
 
 ```sh
-python -B -m unittest discover -s modules/legacy_limbus/tests -p test_disabled_profile.py
+python tools/build.py --target xi_data_schema
+# Run the resulting xi_data_schema executable from the repository root.
+xi_data_schema --verify-data
+xi_data_schema --module-data modules/legacy_limbus/data
+python -B modules/legacy_limbus/migration/extract_profiles.py --repo .
+python -B modules/legacy_limbus/migration/replay.py
+python -B modules/legacy_limbus/migration/test_archive.py
+python -B modules/legacy_limbus/migration/test_mobs.py
+python -B modules/legacy_limbus/migration/test_lists.py --repo . --module modules/legacy_limbus
+python -B -m unittest discover -s modules/legacy_limbus/tests
 python -B modules/legacy_limbus/tests/validate_content.py
 ```
 
-The validator reads the archived records as text. It checks their references,
-the native enum sources, skill targeting and timing, disabled guards and quiet
-ID lookup binding. The final line reports skipped Lua checks when either tool
-is unavailable. The Lua fixtures use test doubles. These commands do not
-launch a game, connect to a database, or invoke the client installer.
+The replay checks every generated document. Pass `--output` with a new
+directory outside the repository to generate review copies. Lua 5.1 and
+luac on PATH enable the mocked behavior and syntax checks. These commands
+do not run SQL, start a server or install client data.
 
-## Migration gaps
+## Before any activation
 
-- All 193 historical NPC slots now identify mobs. The 537 historical mob
-  slots have no matching native ID and script pair. These slots cannot
-  identify current rewards or behavior without a separate mapping.
-- Current Temenos still selects the two shared script names on 35 spawns.
-  The legacy handlers must remain inert before loading any mixins.
-- Retired drop list 2861 provided one guaranteed Ancient Beastcoin to 17
-  historical groups covering 39 spawns. Native item 1875 exists. The
-  historical reward has no validated native binding.
-- This audit checks the disabled state. It cannot certify playable content,
-  client compatibility, routing, rollback or reward parity.
+- Check the 45 Temenos and 13 Apollyon door identities also present on
+  surviving NPCs, and the shared script names on current actors. Matching
+  a numeric slot does not establish that the client displays the right actor.
+- Historical detection bit 8 was unused. The archived behavior bit 16
+  and mob type bit 64 have no named native equivalent. The converter
+  reports these and the 136 legacy pool flag values ignored by the old
+  loader. Stun and gravity ranks absent from the authored table use zero.
+- Review the 26 ready-time entries in `reference/mob_skills.yaml` and
+  shared animation locks separately. The shared settings affect other
+  zones. The two restored actions retain current native animation locks.
+- Verify entry, actor placement, battles, rewards and client routing in
+  isolation before deployment. Passing offline checks does not establish
+  gameplay or client compatibility.
 
 ## Historical scope and evidence
 

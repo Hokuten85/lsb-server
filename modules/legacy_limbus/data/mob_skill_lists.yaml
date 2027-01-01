@@ -1,0 +1,246 @@
+mob_skill_lists:
+  legacy_limbus_skill_list_37:
+    id: 37
+    skills:
+      - claw
+      - aero_ii
+      - whispering_wind
+      - hastega
+      - aerial_armor
+      - aero_iv
+      - predator_claws
+      - wind_blade
+  legacy_limbus_skill_list_40:
+    id: 40
+    skills:
+      - barracuda_dive
+      - water_ii
+      - tail_whip
+      - spring_water
+      - slowga
+      - water_iv
+      - spinning_dive
+      - grand_fall
+  legacy_limbus_skill_list_43:
+    id: 43
+    skills:
+      - shock_strike
+      - thunder_ii
+      - rolling_thunder
+      - thunderspark
+      - lightning_armor
+      - thunder_iv
+      - chaotic_strike
+      - thunderstorm
+  legacy_limbus_skill_list_45:
+    id: 45
+    skills:
+      - rock_throw
+      - stone_ii
+      - rock_buster
+      - megalith_throw
+      - earthen_ward
+      - stone_iv
+      - mountain_buster
+      - geocrush
+  legacy_limbus_skill_list_99:
+    id: 99
+    skills: []
+  legacy_limbus_skill_list_100:
+    id: 100
+    skills: []
+  legacy_limbus_skill_list_101:
+    id: 101
+    skills: []
+  legacy_limbus_skill_list_102:
+    id: 102
+    skills: []
+  legacy_limbus_skill_list_103:
+    id: 103
+    skills: []
+  legacy_limbus_skill_list_104:
+    id: 104
+    skills: []
+  legacy_limbus_skill_list_105:
+    id: 105
+    skills: []
+  legacy_limbus_skill_list_106:
+    id: 106
+    skills: []
+  legacy_limbus_skill_list_130:
+    id: 130
+    skills:
+      - lightning_roar
+      - ice_roar_1
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_unarmed
+      - power_attack_armed_1
+  legacy_limbus_skill_list_219:
+    id: 219
+    skills:
+      - tentacle
+      - ink_jet_1
+      - hard_membrane_1
+      - cross_attack_1
+      - regeneration_1
+      - maelstrom_1
+      - whirlwind
+  legacy_limbus_skill_list_261:
+    id: 261
+    skills:
+      - hurricane_wing_1
+      - spike_flail_1
+      - dragon_breath_1
+      - horrid_roar_1
+  legacy_limbus_skill_list_325:
+    id: 325
+    skills:
+      - lunar_cry
+      - lunar_roar
+      - eclipse_bite
+      - howling_moon_1
+  legacy_limbus_skill_list_334:
+    id: 334
+    skills:
+      - aerial_wheel
+      - shoulder_tackle_2
+      - slam_dunk_1
+      - arm_block
+      - battle_dance
+      - fanatic_dance
+  legacy_limbus_skill_list_727:
+    id: 727
+    skills:
+      - pile_pitch_2
+      - guided_missile_2
+      - hyper_pulse_3
+      - target_analysis_2
+      - ion_efflux_2
+      - rear_lasers_2
+  legacy_limbus_skill_list_729:
+    id: 729
+    skills:
+      - antimatter
+      - wire_cutter
+      - chemical_bomb
+  legacy_limbus_skill_list_1188:
+    id: 1188
+    skills:
+      - guided_missile_ii
+      - floodlight
+      - hyper_pulse_2
+      - stun_cannon
+  legacy_limbus_skill_list_1189:
+    id: 1189
+    skills:
+      - colossal_blow
+      - laser_shower
+  legacy_limbus_skill_list_1193:
+    id: 1193
+    skills:
+      - antimatter
+      - wire_cutter
+      - nuclear_waste
+      - chemical_bomb
+  legacy_limbus_skill_list_1194:
+    id: 1194
+    skills:
+      - antimatter
+      - equalizer
+      - nuclear_waste
+  legacy_limbus_skill_list_1195:
+    id: 1195
+    skills:
+      - antimatter
+      - equalizer
+      - armor_buster
+      - energy_screen
+      - mana_screen
+  legacy_limbus_skill_list_1196:
+    id: 1196
+    skills:
+      - armor_buster
+      - energy_screen
+      - mana_screen
+  legacy_limbus_antica:
+    id: 2126
+    skills:
+      - magnetite_cloud
+      - sandstorm
+      - sand_veil
+      - sand_shield
+      - sand_trap
+      - jamming_wave
+      - spikeball
+      - shoulder_slam
+  legacy_limbus_avatar_carbuncle:
+    id: 2127
+    skills:
+      - healing_ruby
+      - poison_nails
+      - meteorite
+      - healing_ruby_ii
+      - searing_light_1
+      - shining_ruby
+      - glittering_ruby
+  legacy_limbus_opo_opo:
+    id: 2128
+    skills:
+      - vicious_claw
+      - spinning_claw
+      - claw_storm
+      - stone_throw
+      - blank_gaze_dispel
+      - eye_scratch
+      - magic_fruit
+  legacy_limbus_goblin_slaughterman:
+    id: 2129
+    skills:
+      - goblin_rush
+      - bomb_toss_1
+      - bomb_toss_suicide
+      - frypan_1
+  legacy_limbus_beli:
+    id: 2130
+    skills:
+      - lightning_roar
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_armed_1
+      - catapult
+  legacy_limbus_telchines_dragoon:
+    id: 2131
+    skills:
+      - hydro_ball
+      - bubble_armor
+      - hydro_shot
+      - spinning_fin
+      - jumping_thrust
+  legacy_limbus_kindred_dark_knight:
+    id: 2132
+    skills:
+      - soul_drain
+      - hecatomb_wave
+      - demonic_howl
+      - condemnation
+      - quadrastrike
+      - legacy_limbus_condemnation_564
+  legacy_limbus_abyssdweller_jhabdebb:
+    id: 2133
+    skills:
+      - aerial_wheel
+      - shoulder_tackle_2
+      - slam_dunk_1
+      - arm_block
+      - battle_dance
+      - fanatic_dance
+      - howl_766
+  legacy_limbus_cronos:
+    id: 2134
+    skills:
+      - lightning_roar
+      - impact_roar_1
+      - grand_slam_1
+      - power_attack_unarmed
+      - ice_roar_1

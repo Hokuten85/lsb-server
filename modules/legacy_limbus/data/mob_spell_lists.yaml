@@ -1,0 +1,2024 @@
+mob_spell_lists:
+  legacy_limbus_spell_list_30:
+    id: 30
+    spells:
+      fire_spirit:
+        min_level: 1
+        max_level: 255
+      air_spirit:
+        min_level: 1
+        max_level: 255
+      earth_spirit:
+        min_level: 1
+        max_level: 255
+  legacy_limbus_spell_list_32:
+    id: 32
+    spells:
+      fire_spirit:
+        min_level: 1
+        max_level: 255
+      water_spirit:
+        min_level: 1
+        max_level: 255
+      light_spirit:
+        min_level: 1
+        max_level: 255
+  legacy_limbus_spell_list_103:
+    id: 103
+    spells:
+      holy_ii:
+        min_level: 75
+        max_level: 255
+  legacy_limbus_spell_list_126:
+    id: 126
+    spells:
+      meteor:
+        min_level: 1
+        max_level: 255
+  legacy_limbus_temenos_ghrah:
+    id: 4920
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - stone_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - blizzaga_iii
+      - aeroga_iii
+      - stonega_iii
+      - thundaga_iii
+      - waterga_iii
+      - sleep_ii
+      - sleepga_ii
+  legacy_limbus_elemental_air:
+    id: 4921
+    spells:
+      blink:
+        min_level: 19
+        max_level: 255
+      silence:
+        min_level: 15
+        max_level: 255
+      enaero:
+        min_level: 20
+        max_level: 255
+      aero:
+        min_level: 9
+        max_level: 33
+      aero_ii:
+        min_level: 34
+        max_level: 58
+      aero_iii:
+        min_level: 59
+        max_level: 71
+      aero_iv:
+        min_level: 72
+        max_level: 82
+      aero_v:
+        min_level: 83
+        max_level: 255
+      aeroga:
+        min_level: 23
+        max_level: 47
+      aeroga_ii:
+        min_level: 48
+        max_level: 66
+      aeroga_iii:
+        min_level: 67
+        max_level: 255
+      tornado:
+        min_level: 52
+        max_level: 255
+      gravity:
+        min_level: 21
+        max_level: 255
+      choke:
+        min_level: 20
+        max_level: 255
+  legacy_limbus_elemental_earth:
+    id: 4922
+    spells:
+      stoneskin:
+        min_level: 28
+        max_level: 255
+      slow:
+        min_level: 13
+        max_level: 255
+      slow_ii:
+        min_level: 75
+        max_level: 255
+      enstone:
+        min_level: 18
+        max_level: 255
+      stone:
+        min_level: 1
+        max_level: 25
+      stone_ii:
+        min_level: 26
+        max_level: 50
+      stone_iii:
+        min_level: 51
+        max_level: 67
+      stone_iv:
+        min_level: 68
+        max_level: 76
+      stone_v:
+        min_level: 77
+        max_level: 255
+      stonega:
+        min_level: 15
+        max_level: 39
+      stonega_ii:
+        min_level: 40
+        max_level: 62
+      stonega_iii:
+        min_level: 63
+        max_level: 255
+      quake:
+        min_level: 54
+        max_level: 255
+      rasp:
+        min_level: 18
+        max_level: 255
+  legacy_limbus_elemental_ice:
+    id: 4923
+    spells:
+      paralyze:
+        min_level: 4
+        max_level: 255
+      enblizzard:
+        min_level: 22
+        max_level: 255
+      blizzard:
+        min_level: 17
+        max_level: 41
+      blizzard_ii:
+        min_level: 42
+        max_level: 63
+      blizzard_iii:
+        min_level: 64
+        max_level: 73
+      blizzard_iv:
+        min_level: 74
+        max_level: 88
+      blizzard_v:
+        min_level: 89
+        max_level: 255
+      blizzaga:
+        min_level: 32
+        max_level: 56
+      blizzaga_ii:
+        min_level: 57
+        max_level: 70
+      blizzaga_iii:
+        min_level: 71
+        max_level: 255
+      freeze:
+        min_level: 50
+        max_level: 255
+      frost:
+        min_level: 22
+        max_level: 255
+      ice_spikes:
+        min_level: 20
+        max_level: 255
+      bind:
+        min_level: 7
+        max_level: 255
+  legacy_limbus_elemental_water:
+    id: 4924
+    spells:
+      aquaveil:
+        min_level: 10
+        max_level: 255
+      enwater:
+        min_level: 27
+        max_level: 255
+      water:
+        min_level: 5
+        max_level: 29
+      water_ii:
+        min_level: 30
+        max_level: 54
+      water_iii:
+        min_level: 55
+        max_level: 69
+      water_iv:
+        min_level: 70
+        max_level: 79
+      water_v:
+        min_level: 80
+        max_level: 255
+      waterga:
+        min_level: 19
+        max_level: 43
+      waterga_ii:
+        min_level: 44
+        max_level: 64
+      waterga_iii:
+        min_level: 65
+        max_level: 255
+      flood:
+        min_level: 58
+        max_level: 255
+      poison:
+        min_level: 3
+        max_level: 42
+      poison_ii:
+        min_level: 43
+        max_level: 255
+      poisonga:
+        min_level: 24
+        max_level: 59
+      poisonga_ii:
+        min_level: 0
+        max_level: 255
+      drown:
+        min_level: 27
+        max_level: 255
+  legacy_limbus_elem_thunder:
+    id: 4925
+    spells:
+      enthunder:
+        min_level: 16
+        max_level: 255
+      thunder:
+        min_level: 21
+        max_level: 45
+      thunder_ii:
+        min_level: 46
+        max_level: 65
+      thunder_iii:
+        min_level: 66
+        max_level: 74
+      thunder_iv:
+        min_level: 75
+        max_level: 91
+      thunder_v:
+        min_level: 92
+        max_level: 255
+      thundaga:
+        min_level: 36
+        max_level: 60
+      thundaga_ii:
+        min_level: 61
+        max_level: 72
+      thundaga_iii:
+        min_level: 73
+        max_level: 255
+      burst:
+        min_level: 56
+        max_level: 255
+      shock:
+        min_level: 16
+        max_level: 255
+      shock_spikes:
+        min_level: 30
+        max_level: 255
+      stun:
+        min_level: 37
+        max_level: 255
+  legacy_limbus_elemental_fire:
+    id: 4926
+    spells:
+      enfire:
+        min_level: 24
+        max_level: 255
+      fire:
+        min_level: 13
+        max_level: 37
+      fire_ii:
+        min_level: 38
+        max_level: 61
+      fire_iii:
+        min_level: 62
+        max_level: 72
+      fire_iv:
+        min_level: 73
+        max_level: 85
+      fire_v:
+        min_level: 86
+        max_level: 255
+      firaga:
+        min_level: 28
+        max_level: 52
+      firaga_ii:
+        min_level: 53
+        max_level: 68
+      firaga_iii:
+        min_level: 69
+        max_level: 255
+      flare:
+        min_level: 60
+        max_level: 255
+      burn:
+        min_level: 24
+        max_level: 255
+      blaze_spikes:
+        min_level: 10
+        max_level: 255
+  legacy_limbus_elemental_light:
+    id: 4927
+    spells:
+      cure:
+        min_level: 1
+        max_level: 10
+      cure_ii:
+        min_level: 11
+        max_level: 20
+      cure_iii:
+        min_level: 21
+        max_level: 40
+      cure_iv:
+        min_level: 41
+        max_level: 60
+      cure_v:
+        min_level: 61
+        max_level: 79
+      cure_vi:
+        min_level: 80
+        max_level: 255
+      holy:
+        min_level: 50
+        max_level: 94
+      holy_ii:
+        min_level: 95
+        max_level: 255
+      dia:
+        min_level: 1
+        max_level: 30
+      dia_ii:
+        min_level: 31
+        max_level: 255
+      dia_iii:
+        min_level: 60
+        max_level: 255
+      banish:
+        min_level: 5
+        max_level: 29
+      banish_ii:
+        min_level: 30
+        max_level: 64
+      banish_iii:
+        min_level: 65
+        max_level: 89
+      banish_iv:
+        min_level: 90
+        max_level: 255
+      diaga_ii:
+        min_level: 0
+        max_level: 255
+      banishga:
+        min_level: 15
+        max_level: 39
+      banishga_ii:
+        min_level: 40
+        max_level: 70
+      banishga_iii:
+        min_level: 71
+        max_level: 255
+      protect:
+        min_level: 7
+        max_level: 26
+      protect_ii:
+        min_level: 27
+        max_level: 46
+      protect_iii:
+        min_level: 47
+        max_level: 62
+      protect_iv:
+        min_level: 63
+        max_level: 255
+      protect_v:
+        min_level: 76
+        max_level: 255
+      shell:
+        min_level: 17
+        max_level: 36
+      shell_ii:
+        min_level: 37
+        max_level: 56
+      shell_iii:
+        min_level: 57
+        max_level: 67
+      shell_iv:
+        min_level: 68
+        max_level: 255
+      shell_v:
+        min_level: 76
+        max_level: 255
+      blink:
+        min_level: 0
+        max_level: 255
+      stoneskin:
+        min_level: 0
+        max_level: 255
+      aquaveil:
+        min_level: 0
+        max_level: 255
+      haste:
+        min_level: 0
+        max_level: 255
+      regen:
+        min_level: 21
+        max_level: 255
+      regen_ii:
+        min_level: 44
+        max_level: 65
+      regen_iii:
+        min_level: 66
+        max_level: 85
+      flash:
+        min_level: 45
+        max_level: 255
+      regen_iv:
+        min_level: 86
+        max_level: 255
+  legacy_limbus_blm:
+    id: 4928
+    spells:
+      - fire_iv
+      - blizzard_iv
+      - aero_iv
+      - thunder_iv
+      - water_iv
+      - firaga_iii
+      - aeroga_iii
+      - thundaga_iii
+      - flood
+      - poisonga_ii
+      - bio_ii
+      - burn
+      - frost
+      - drown
+      - drain
+      - aspir
+      - blaze_spikes
+      - ice_spikes
+      - stun
+      - sleep
+      - blind
+      - bind
+      - sleep_ii
+      - sleepga
+      - sleepga_ii
+      - foe_lullaby
+  legacy_limbus_rdm:
+    id: 4929
+    spells:
+      cure:
+        min_level: 3
+        max_level: 13
+      cure_ii:
+        min_level: 14
+        max_level: 25
+      cure_iii:
+        min_level: 26
+        max_level: 48
+      cure_iv:
+        min_level: 48
+        max_level: 255
+      dia:
+        min_level: 1
+        max_level: 30
+      dia_ii:
+        min_level: 0
+        max_level: 255
+      dia_iii:
+        min_level: 60
+        max_level: 255
+      diaga:
+        min_level: 15
+        max_level: 54
+      diaga_ii:
+        min_level: 0
+        max_level: 255
+      diaga_iii:
+        min_level: 71
+        max_level: 255
+      protect:
+        min_level: 7
+        max_level: 26
+      protect_ii:
+        min_level: 27
+        max_level: 46
+      protect_iii:
+        min_level: 47
+        max_level: 62
+      protect_iv:
+        min_level: 0
+        max_level: 255
+      protect_v:
+        min_level: 80
+        max_level: 255
+      shell:
+        min_level: 17
+        max_level: 36
+      shell_ii:
+        min_level: 37
+        max_level: 56
+      shell_iii:
+        min_level: 57
+        max_level: 67
+      shell_iv:
+        min_level: 68
+        max_level: 86
+      shell_v:
+        min_level: 87
+        max_level: 255
+      blink:
+        min_level: 23
+        max_level: 255
+      stoneskin:
+        min_level: 34
+        max_level: 255
+      aquaveil:
+        min_level: 12
+        max_level: 255
+      slow:
+        min_level: 13
+        max_level: 255
+      haste:
+        min_level: 48
+        max_level: 255
+      paralyze:
+        min_level: 6
+        max_level: 255
+      silence:
+        min_level: 18
+        max_level: 255
+      enfire:
+        min_level: 24
+        max_level: 255
+      enblizzard:
+        min_level: 22
+        max_level: 255
+      enaero:
+        min_level: 20
+        max_level: 255
+      enstone:
+        min_level: 18
+        max_level: 255
+      enthunder:
+        min_level: 16
+        max_level: 255
+      enwater:
+        min_level: 27
+        max_level: 255
+      regen:
+        min_level: 0
+        max_level: 255
+      regen_ii:
+        min_level: 80
+        max_level: 255
+      fire:
+        min_level: 19
+        max_level: 49
+      fire_ii:
+        min_level: 50
+        max_level: 70
+      fire_iii:
+        min_level: 71
+        max_level: 85
+      fire_iv:
+        min_level: 86
+        max_level: 255
+      blizzard:
+        min_level: 24
+        max_level: 54
+      blizzard_ii:
+        min_level: 55
+        max_level: 72
+      blizzard_iii:
+        min_level: 73
+        max_level: 88
+      blizzard_iv:
+        min_level: 89
+        max_level: 255
+      aero:
+        min_level: 14
+        max_level: 44
+      aero_ii:
+        min_level: 45
+        max_level: 68
+      aero_iii:
+        min_level: 69
+        max_level: 82
+      aero_iv:
+        min_level: 83
+        max_level: 255
+      stone:
+        min_level: 4
+        max_level: 34
+      stone_ii:
+        min_level: 35
+        max_level: 64
+      stone_iii:
+        min_level: 65
+        max_level: 76
+      stone_iv:
+        min_level: 77
+        max_level: 255
+      thunder:
+        min_level: 29
+        max_level: 59
+      thunder_ii:
+        min_level: 60
+        max_level: 74
+      thunder_iii:
+        min_level: 75
+        max_level: 91
+      thunder_iv:
+        min_level: 89
+        max_level: 255
+      water:
+        min_level: 9
+        max_level: 39
+      water_ii:
+        min_level: 40
+        max_level: 66
+      water_iii:
+        min_level: 67
+        max_level: 88
+      water_iv:
+        min_level: 80
+        max_level: 255
+      gravity:
+        min_level: 21
+        max_level: 255
+      poison:
+        min_level: 5
+        max_level: 45
+      poison_ii:
+        min_level: 46
+        max_level: 255
+      bio:
+        min_level: 10
+        max_level: 35
+      bio_ii:
+        min_level: 36
+        max_level: 70
+      bio_iii:
+        min_level: 71
+        max_level: 255
+      sleep:
+        min_level: 0
+        max_level: 255
+      blind:
+        min_level: 8
+        max_level: 255
+      bind:
+        min_level: 11
+        max_level: 255
+      sleep_ii:
+        min_level: 46
+        max_level: 255
+      dispel:
+        min_level: 32
+        max_level: 255
+  legacy_limbus_pld:
+    id: 4930
+    spells:
+      cure:
+        min_level: 5
+        max_level: 16
+      cure_ii:
+        min_level: 17
+        max_level: 29
+      cure_iii:
+        min_level: 30
+        max_level: 54
+      cure_iv:
+        min_level: 55
+        max_level: 255
+      banish:
+        min_level: 7
+        max_level: 33
+      banish_ii:
+        min_level: 0
+        max_level: 255
+      protect:
+        min_level: 10
+        max_level: 29
+      protect_ii:
+        min_level: 30
+        max_level: 49
+      protect_iii:
+        min_level: 50
+        max_level: 69
+      protect_iv:
+        min_level: 70
+        max_level: 89
+      protect_v:
+        min_level: 90
+        max_level: 255
+      shell:
+        min_level: 20
+        max_level: 39
+      shell_ii:
+        min_level: 40
+        max_level: 59
+      shell_iii:
+        min_level: 60
+        max_level: 79
+      shell_iv:
+        min_level: 80
+        max_level: 255
+      flash:
+        min_level: 37
+        max_level: 255
+  legacy_limbus_drk:
+    id: 4931
+    spells:
+      fire:
+        min_level: 23
+        max_level: 34
+      fire_ii:
+        min_level: 0
+        max_level: 255
+      fire_iii:
+        min_level: 88
+        max_level: 255
+      blizzard:
+        min_level: 29
+        max_level: 41
+      blizzard_ii:
+        min_level: 0
+        max_level: 255
+      blizzard_iii:
+        min_level: 92
+        max_level: 255
+      aero:
+        min_level: 17
+        max_level: 28
+      aero_ii:
+        min_level: 0
+        max_level: 255
+      aero_iii:
+        min_level: 84
+        max_level: 91
+      stone:
+        min_level: 5
+        max_level: 16
+      stone_ii:
+        min_level: 42
+        max_level: 53
+      stone_iii:
+        min_level: 76
+        max_level: 83
+      thunder:
+        min_level: 35
+        max_level: 71
+      thunder_ii:
+        min_level: 72
+        max_level: 83
+      thunder_iii:
+        min_level: 96
+        max_level: 255
+      water:
+        min_level: 11
+        max_level: 22
+      water_ii:
+        min_level: 0
+        max_level: 255
+      water_iii:
+        min_level: 80
+        max_level: 87
+      poison:
+        min_level: 0
+        max_level: 255
+      poison_ii:
+        min_level: 46
+        max_level: 255
+      poisonga:
+        min_level: 26
+        max_level: 50
+      bio:
+        min_level: 15
+        max_level: 39
+      bio_ii:
+        min_level: 40
+        max_level: 255
+      absorb_acc:
+        min_level: 61
+        max_level: 255
+      drain:
+        min_level: 10
+        max_level: 255
+      aspir:
+        min_level: 20
+        max_level: 255
+      stun:
+        min_level: 37
+        max_level: 255
+      sleep:
+        min_level: 30
+        max_level: 55
+      bind:
+        min_level: 20
+        max_level: 255
+      sleep_ii:
+        min_level: 56
+        max_level: 255
+      absorb_str:
+        min_level: 43
+        max_level: 255
+      absorb_dex:
+        min_level: 41
+        max_level: 255
+      absorb_vit:
+        min_level: 35
+        max_level: 255
+      absorb_agi:
+        min_level: 37
+        max_level: 255
+      absorb_int:
+        min_level: 39
+        max_level: 255
+      absorb_mnd:
+        min_level: 31
+        max_level: 255
+      absorb_chr:
+        min_level: 33
+        max_level: 255
+      absorb_tp:
+        min_level: 45
+        max_level: 255
+  legacy_limbus_brd:
+    id: 4932
+    spells:
+      foe_requiem:
+        min_level: 7
+        max_level: 16
+      foe_requiem_ii:
+        min_level: 17
+        max_level: 36
+      foe_requiem_iii:
+        min_level: 37
+        max_level: 46
+      foe_requiem_iv:
+        min_level: 47
+        max_level: 56
+      foe_requiem_v:
+        min_level: 57
+        max_level: 66
+      foe_requiem_vi:
+        min_level: 67
+        max_level: 75
+      foe_requiem_vii:
+        min_level: 76
+        max_level: 255
+      horde_lullaby:
+        min_level: 27
+        max_level: 91
+      horde_lullaby_ii:
+        min_level: 92
+        max_level: 255
+      armys_paeon:
+        min_level: 5
+        max_level: 14
+      armys_paeon_ii:
+        min_level: 15
+        max_level: 34
+      armys_paeon_iii:
+        min_level: 35
+        max_level: 44
+      armys_paeon_iv:
+        min_level: 45
+        max_level: 64
+      armys_paeon_v:
+        min_level: 65
+        max_level: 77
+      armys_paeon_vi:
+        min_level: 78
+        max_level: 255
+      knights_minne:
+        min_level: 1
+        max_level: 20
+      knights_minne_ii:
+        min_level: 21
+        max_level: 40
+      knights_minne_iii:
+        min_level: 41
+        max_level: 60
+      knights_minne_iv:
+        min_level: 61
+        max_level: 255
+      valor_minuet:
+        min_level: 3
+        max_level: 22
+      valor_minuet_ii:
+        min_level: 23
+        max_level: 42
+      valor_minuet_iii:
+        min_level: 43
+        max_level: 62
+      valor_minuet_iv:
+        min_level: 63
+        max_level: 255
+      sword_madrigal:
+        min_level: 11
+        max_level: 50
+      blade_madrigal:
+        min_level: 51
+        max_level: 255
+      sheepfoe_mambo:
+        min_level: 13
+        max_level: 52
+      dragonfoe_mambo:
+        min_level: 53
+        max_level: 255
+      advancing_march:
+        min_level: 29
+        max_level: 59
+      victory_march:
+        min_level: 60
+        max_level: 255
+      battlefield_elegy:
+        min_level: 0
+        max_level: 255
+      carnage_elegy:
+        min_level: 59
+        max_level: 255
+      massacre_elegy:
+        min_level: 0
+        max_level: 255
+      dextrous_etude:
+        min_level: 32
+        max_level: 255
+      quick_etude:
+        min_level: 28
+        max_level: 255
+      uncanny_etude:
+        min_level: 72
+        max_level: 255
+      swift_etude:
+        min_level: 68
+        max_level: 255
+      magic_finale:
+        min_level: 33
+        max_level: 255
+      foe_lullaby:
+        min_level: 16
+        max_level: 255
+  legacy_limbus_nin:
+    id: 4933
+    spells:
+      katon_ichi:
+        min_level: 15
+        max_level: 39
+      katon_ni:
+        min_level: 0
+        max_level: 255
+      katon_san:
+        min_level: 73
+        max_level: 255
+      hyoton_ichi:
+        min_level: 15
+        max_level: 39
+      hyoton_ni:
+        min_level: 0
+        max_level: 255
+      hyoton_san:
+        min_level: 73
+        max_level: 255
+      huton_ichi:
+        min_level: 15
+        max_level: 39
+      huton_ni:
+        min_level: 0
+        max_level: 255
+      huton_san:
+        min_level: 73
+        max_level: 255
+      doton_ichi:
+        min_level: 15
+        max_level: 39
+      doton_ni:
+        min_level: 0
+        max_level: 255
+      doton_san:
+        min_level: 73
+        max_level: 255
+      raiton_ichi:
+        min_level: 15
+        max_level: 39
+      raiton_ni:
+        min_level: 0
+        max_level: 255
+      raiton_san:
+        min_level: 73
+        max_level: 255
+      suiton_ichi:
+        min_level: 15
+        max_level: 39
+      suiton_ni:
+        min_level: 0
+        max_level: 255
+      suiton_san:
+        min_level: 73
+        max_level: 255
+      utsusemi_ichi:
+        min_level: 12
+        max_level: 36
+      utsusemi_ni:
+        min_level: 0
+        max_level: 255
+      utsusemi_san:
+        min_level: 73
+        max_level: 255
+      jubaku_ichi:
+        min_level: 30
+        max_level: 64
+      jubaku_ni:
+        min_level: 65
+        max_level: 255
+      hojo_ichi:
+        min_level: 23
+        max_level: 47
+      hojo_ni:
+        min_level: 0
+        max_level: 255
+      hojo_san:
+        min_level: 76
+        max_level: 255
+      kurayami_ichi:
+        min_level: 19
+        max_level: 43
+      kurayami_ni:
+        min_level: 0
+        max_level: 255
+      kurayami_san:
+        min_level: 73
+        max_level: 255
+      dokumori_ichi:
+        min_level: 27
+        max_level: 55
+      dokumori_ni:
+        min_level: 0
+        max_level: 255
+      dokumori_san:
+        min_level: 76
+        max_level: 255
+  legacy_limbus_ahriman:
+    id: 4934
+    spells:
+      fire:
+        min_level: 13
+        max_level: 22
+      fire_ii:
+        min_level: 38
+        max_level: 47
+      fire_iii:
+        min_level: 62
+        max_level: 67
+      fire_iv:
+        min_level: 73
+        max_level: 85
+      fire_v:
+        min_level: 86
+        max_level: 255
+      blizzard_iv:
+        min_level: 0
+        max_level: 255
+      aero:
+        min_level: 9
+        max_level: 16
+      aero_ii:
+        min_level: 34
+        max_level: 41
+      aero_iii:
+        min_level: 59
+        max_level: 64
+      aero_iv:
+        min_level: 72
+        max_level: 82
+      aero_v:
+        min_level: 83
+        max_level: 255
+      thunder:
+        min_level: 21
+        max_level: 34
+      thunder_ii:
+        min_level: 46
+        max_level: 54
+      thunder_iii:
+        min_level: 66
+        max_level: 70
+      thunder_iv:
+        min_level: 75
+        max_level: 91
+      thunder_v:
+        min_level: 92
+        max_level: 255
+      blizzaga:
+        min_level: 32
+        max_level: 39
+      blizzaga_ii:
+        min_level: 57
+        max_level: 62
+      blizzaga_iii:
+        min_level: 71
+        max_level: 255
+      aeroga:
+        min_level: 23
+        max_level: 31
+      aeroga_ii:
+        min_level: 48
+        max_level: 57
+      aeroga_iii:
+        min_level: 67
+        max_level: 255
+      thundaga:
+        min_level: 36
+        max_level: 43
+      thundaga_ii:
+        min_level: 61
+        max_level: 66
+      thundaga_iii:
+        min_level: 73
+        max_level: 255
+      waterga:
+        min_level: 19
+        max_level: 27
+      waterga_ii:
+        min_level: 44
+        max_level: 53
+      waterga_iii:
+        min_level: 65
+        max_level: 70
+      bio:
+        min_level: 10
+        max_level: 34
+      bio_ii:
+        min_level: 35
+        max_level: 255
+      burn:
+        min_level: 0
+        max_level: 255
+      choke:
+        min_level: 0
+        max_level: 255
+      drain:
+        min_level: 12
+        max_level: 255
+      aspir:
+        min_level: 0
+        max_level: 255
+      blaze_spikes:
+        min_level: 10
+        max_level: 255
+      bind:
+        min_level: 7
+        max_level: 255
+      sleep_ii:
+        min_level: 0
+        max_level: 255
+      sleepga:
+        min_level: 0
+        max_level: 255
+      sleepga_ii:
+        min_level: 56
+        max_level: 255
+  legacy_limbus_whm:
+    id: 4935
+    spells:
+      cure:
+        min_level: 1
+        max_level: 10
+      cure_ii:
+        min_level: 11
+        max_level: 20
+      cure_iii:
+        min_level: 21
+        max_level: 40
+      cure_iv:
+        min_level: 41
+        max_level: 60
+      cure_v:
+        min_level: 0
+        max_level: 255
+      cure_vi:
+        min_level: 80
+        max_level: 255
+      curaga_iv:
+        min_level: 0
+        max_level: 255
+      poisona:
+        min_level: 6
+        max_level: 255
+      paralyna:
+        min_level: 9
+        max_level: 255
+      blindna:
+        min_level: 14
+        max_level: 255
+      silena:
+        min_level: 19
+        max_level: 255
+      stona:
+        min_level: 39
+        max_level: 255
+      viruna:
+        min_level: 34
+        max_level: 255
+      cursna:
+        min_level: 29
+        max_level: 255
+      holy:
+        min_level: 50
+        max_level: 94
+      holy_ii:
+        min_level: 95
+        max_level: 255
+      dia:
+        min_level: 3
+        max_level: 35
+      dia_ii:
+        min_level: 0
+        max_level: 255
+      dia_iii:
+        min_level: 65
+        max_level: 255
+      banish:
+        min_level: 5
+        max_level: 29
+      banish_ii:
+        min_level: 30
+        max_level: 60
+      banish_iii:
+        min_level: 0
+        max_level: 255
+      banish_iv:
+        min_level: 73
+        max_level: 255
+      diaga:
+        min_level: 18
+        max_level: 54
+      diaga_ii:
+        min_level: 0
+        max_level: 255
+      diaga_iii:
+        min_level: 74
+        max_level: 255
+      banishga:
+        min_level: 15
+        max_level: 39
+      banishga_ii:
+        min_level: 40
+        max_level: 68
+      banishga_iii:
+        min_level: 69
+        max_level: 255
+      protect:
+        min_level: 7
+        max_level: 26
+      protect_ii:
+        min_level: 27
+        max_level: 46
+      protect_iii:
+        min_level: 47
+        max_level: 62
+      protect_iv:
+        min_level: 0
+        max_level: 255
+      protect_v:
+        min_level: 80
+        max_level: 255
+      shell:
+        min_level: 17
+        max_level: 36
+      shell_ii:
+        min_level: 37
+        max_level: 56
+      shell_iii:
+        min_level: 57
+        max_level: 67
+      shell_iv:
+        min_level: 68
+        max_level: 75
+      shell_v:
+        min_level: 80
+        max_level: 255
+      blink:
+        min_level: 19
+        max_level: 255
+      stoneskin:
+        min_level: 28
+        max_level: 255
+      aquaveil:
+        min_level: 10
+        max_level: 255
+      slow:
+        min_level: 13
+        max_level: 255
+      haste:
+        min_level: 40
+        max_level: 255
+      paralyze:
+        min_level: 4
+        max_level: 255
+      silence:
+        min_level: 15
+        max_level: 255
+      regen:
+        min_level: 21
+        max_level: 43
+      regen_ii:
+        min_level: 44
+        max_level: 65
+      regen_iii:
+        min_level: 66
+        max_level: 255
+      flash:
+        min_level: 45
+        max_level: 255
+      erase:
+        min_level: 32
+        max_level: 255
+      regen_iv:
+        min_level: 86
+        max_level: 255
+  legacy_limbus_undead:
+    id: 4936
+    spells:
+      fire:
+        min_level: 13
+        max_level: 20
+      fire_ii:
+        min_level: 38
+        max_level: 45
+      fire_iii:
+        min_level: 62
+        max_level: 72
+      fire_iv:
+        min_level: 73
+        max_level: 85
+      fire_v:
+        min_level: 86
+        max_level: 255
+      blizzard:
+        min_level: 17
+        max_level: 25
+      blizzard_ii:
+        min_level: 42
+        max_level: 54
+      blizzard_iii:
+        min_level: 64
+        max_level: 67
+      blizzard_iv:
+        min_level: 74
+        max_level: 88
+      blizzard_v:
+        min_level: 89
+        max_level: 255
+      aero:
+        min_level: 9
+        max_level: 15
+      aero_ii:
+        min_level: 34
+        max_level: 41
+      aero_iii:
+        min_level: 59
+        max_level: 63
+      aero_iv:
+        min_level: 72
+        max_level: 82
+      aero_v:
+        min_level: 83
+        max_level: 255
+      stone:
+        min_level: 1
+        max_level: 8
+      stone_ii:
+        min_level: 26
+        max_level: 34
+      stone_iii:
+        min_level: 51
+        max_level: 58
+      stone_iv:
+        min_level: 68
+        max_level: 72
+      stone_v:
+        min_level: 77
+        max_level: 255
+      thunder:
+        min_level: 21
+        max_level: 30
+      thunder_ii:
+        min_level: 46
+        max_level: 54
+      thunder_iii:
+        min_level: 66
+        max_level: 69
+      thunder_iv:
+        min_level: 75
+        max_level: 92
+      thunder_v:
+        min_level: 92
+        max_level: 255
+      water:
+        min_level: 5
+        max_level: 29
+      water_ii:
+        min_level: 30
+        max_level: 37
+      water_iii:
+        min_level: 55
+        max_level: 61
+      water_iv:
+        min_level: 0
+        max_level: 255
+      water_v:
+        min_level: 80
+        max_level: 255
+      firaga:
+        min_level: 28
+        max_level: 35
+      firaga_ii:
+        min_level: 53
+        max_level: 60
+      firaga_iii:
+        min_level: 69
+        max_level: 255
+      blizzaga:
+        min_level: 32
+        max_level: 39
+      blizzaga_ii:
+        min_level: 57
+        max_level: 61
+      blizzaga_iii:
+        min_level: 71
+        max_level: 255
+      aeroga:
+        min_level: 23
+        max_level: 31
+      aeroga_ii:
+        min_level: 48
+        max_level: 55
+      aeroga_iii:
+        min_level: 67
+        max_level: 255
+      stonega:
+        min_level: 15
+        max_level: 22
+      stonega_ii:
+        min_level: 40
+        max_level: 47
+      stonega_iii:
+        min_level: 63
+        max_level: 72
+      thundaga:
+        min_level: 36
+        max_level: 44
+      thundaga_ii:
+        min_level: 61
+        max_level: 64
+      thundaga_iii:
+        min_level: 73
+        max_level: 255
+      waterga:
+        min_level: 19
+        max_level: 27
+      waterga_ii:
+        min_level: 44
+        max_level: 47
+      freeze:
+        min_level: 50
+        max_level: 255
+      quake:
+        min_level: 54
+        max_level: 255
+      gravity:
+        min_level: 21
+        max_level: 255
+      poison:
+        min_level: 3
+        max_level: 25
+      poison_ii:
+        min_level: 43
+        max_level: 64
+      poisonga:
+        min_level: 24
+        max_level: 69
+      poisonga_ii:
+        min_level: 70
+        max_level: 255
+      bio:
+        min_level: 10
+        max_level: 34
+      bio_ii:
+        min_level: 35
+        max_level: 82
+      bio_iii:
+        min_level: 83
+        max_level: 255
+      frost:
+        min_level: 0
+        max_level: 255
+      choke:
+        min_level: 0
+        max_level: 255
+      rasp:
+        min_level: 0
+        max_level: 255
+      drain:
+        min_level: 12
+        max_level: 255
+      aspir:
+        min_level: 25
+        max_level: 82
+      aspir_ii:
+        min_level: 83
+        max_level: 255
+      ice_spikes:
+        min_level: 20
+        max_level: 255
+      stun:
+        min_level: 45
+        max_level: 255
+      sleep:
+        min_level: 20
+        max_level: 255
+      blind:
+        min_level: 4
+        max_level: 255
+      bind:
+        min_level: 7
+        max_level: 255
+      sleep_ii:
+        min_level: 41
+        max_level: 255
+      sleepga:
+        min_level: 31
+        max_level: 55
+      sleepga_ii:
+        min_level: 56
+        max_level: 255
+  legacy_limbus_magic_pot:
+    id: 4937
+    spells:
+      fire:
+        min_level: 13
+        max_level: 22
+      fire_ii:
+        min_level: 38
+        max_level: 47
+      fire_iii:
+        min_level: 62
+        max_level: 67
+      fire_iv:
+        min_level: 73
+        max_level: 85
+      fire_v:
+        min_level: 86
+        max_level: 255
+      blizzard:
+        min_level: 17
+        max_level: 27
+      blizzard_ii:
+        min_level: 42
+        max_level: 53
+      blizzard_iii:
+        min_level: 64
+        max_level: 68
+      blizzard_iv:
+        min_level: 74
+        max_level: 88
+      blizzard_v:
+        min_level: 89
+        max_level: 255
+      aero:
+        min_level: 9
+        max_level: 18
+      aero_ii:
+        min_level: 34
+        max_level: 44
+      aero_iii:
+        min_level: 59
+        max_level: 66
+      aero_iv:
+        min_level: 72
+        max_level: 82
+      aero_v:
+        min_level: 83
+        max_level: 255
+      stone:
+        min_level: 1
+        max_level: 10
+      stone_ii:
+        min_level: 26
+        max_level: 35
+      stone_iii:
+        min_level: 51
+        max_level: 60
+      stone_iv:
+        min_level: 68
+        max_level: 73
+      stone_v:
+        min_level: 77
+        max_level: 255
+      thunder:
+        min_level: 21
+        max_level: 46
+      thunder_ii:
+        min_level: 46
+        max_level: 55
+      thunder_iii:
+        min_level: 66
+        max_level: 70
+      thunder_iv:
+        min_level: 75
+        max_level: 92
+      thunder_v:
+        min_level: 92
+        max_level: 255
+      water:
+        min_level: 5
+        max_level: 12
+      water_ii:
+        min_level: 30
+        max_level: 40
+      water_iii:
+        min_level: 55
+        max_level: 61
+      water_iv:
+        min_level: 70
+        max_level: 78
+      water_v:
+        min_level: 80
+        max_level: 255
+      firaga:
+        min_level: 28
+        max_level: 35
+      firaga_ii:
+        min_level: 53
+        max_level: 60
+      firaga_iii:
+        min_level: 69
+        max_level: 90
+      blizzaga:
+        min_level: 32
+        max_level: 39
+      blizzaga_ii:
+        min_level: 57
+        max_level: 62
+      blizzaga_iii:
+        min_level: 71
+        max_level: 255
+      aeroga:
+        min_level: 23
+        max_level: 31
+      aeroga_ii:
+        min_level: 48
+        max_level: 56
+      aeroga_iii:
+        min_level: 67
+        max_level: 71
+      stonega:
+        min_level: 15
+        max_level: 22
+      stonega_ii:
+        min_level: 40
+        max_level: 47
+      stonega_iii:
+        min_level: 63
+        max_level: 67
+      thundaga:
+        min_level: 36
+        max_level: 43
+      thundaga_ii:
+        min_level: 61
+        max_level: 65
+      thundaga_iii:
+        min_level: 73
+        max_level: 255
+      waterga:
+        min_level: 19
+        max_level: 27
+      waterga_ii:
+        min_level: 44
+        max_level: 52
+      waterga_iii:
+        min_level: 65
+        max_level: 255
+      flare:
+        min_level: 60
+        max_level: 255
+      tornado:
+        min_level: 52
+        max_level: 255
+      flood:
+        min_level: 58
+        max_level: 255
+      poison:
+        min_level: 3
+        max_level: 17
+      poison_ii:
+        min_level: 43
+        max_level: 64
+      poisonga:
+        min_level: 24
+        max_level: 71
+      poisonga_ii:
+        min_level: 72
+        max_level: 255
+      bio:
+        min_level: 10
+        max_level: 34
+      bio_ii:
+        min_level: 35
+        max_level: 255
+      choke:
+        min_level: 0
+        max_level: 255
+      drown:
+        min_level: 0
+        max_level: 255
+      aspir:
+        min_level: 25
+        max_level: 82
+      aspir_ii:
+        min_level: 83
+        max_level: 255
+      blaze_spikes:
+        min_level: 10
+        max_level: 255
+      stun:
+        min_level: 45
+        max_level: 255
+      sleep:
+        min_level: 0
+        max_level: 255
+      blind:
+        min_level: 4
+        max_level: 255
+      bind:
+        min_level: 7
+        max_level: 255
+      sleep_ii:
+        min_level: 41
+        max_level: 255
+      sleepga:
+        min_level: 31
+        max_level: 55
+      sleepga_ii:
+        min_level: 56
+        max_level: 255
+  legacy_limbus_weapon:
+    id: 4938
+    spells:
+      cure:
+        min_level: 3
+        max_level: 13
+      cure_ii:
+        min_level: 14
+        max_level: 25
+      cure_iii:
+        min_level: 26
+        max_level: 48
+      cure_iv:
+        min_level: 48
+        max_level: 255
+      dia:
+        min_level: 1
+        max_level: 30
+      dia_ii:
+        min_level: 31
+        max_level: 72
+      dia_iii:
+        min_level: 73
+        max_level: 255
+      diaga:
+        min_level: 15
+        max_level: 54
+      diaga_ii:
+        min_level: 0
+        max_level: 255
+      diaga_iii:
+        min_level: 71
+        max_level: 255
+      protect:
+        min_level: 7
+        max_level: 26
+      protect_ii:
+        min_level: 27
+        max_level: 46
+      protect_iii:
+        min_level: 47
+        max_level: 62
+      protect_iv:
+        min_level: 63
+        max_level: 76
+      protect_v:
+        min_level: 80
+        max_level: 255
+      shell:
+        min_level: 17
+        max_level: 36
+      shell_ii:
+        min_level: 37
+        max_level: 56
+      shell_iii:
+        min_level: 57
+        max_level: 67
+      shell_iv:
+        min_level: 68
+        max_level: 86
+      shell_v:
+        min_level: 87
+        max_level: 255
+      blink:
+        min_level: 23
+        max_level: 255
+      stoneskin:
+        min_level: 34
+        max_level: 255
+      aquaveil:
+        min_level: 12
+        max_level: 255
+      slow:
+        min_level: 13
+        max_level: 255
+      haste:
+        min_level: 48
+        max_level: 255
+      paralyze:
+        min_level: 6
+        max_level: 255
+      silence:
+        min_level: 18
+        max_level: 255
+      enthunder:
+        min_level: 16
+        max_level: 255
+      enwater:
+        min_level: 27
+        max_level: 255
+      regen:
+        min_level: 21
+        max_level: 75
+      regen_ii:
+        min_level: 80
+        max_level: 255
+      fire:
+        min_level: 19
+        max_level: 49
+      fire_ii:
+        min_level: 50
+        max_level: 70
+      fire_iii:
+        min_level: 71
+        max_level: 85
+      fire_iv:
+        min_level: 86
+        max_level: 255
+      blizzard:
+        min_level: 24
+        max_level: 54
+      blizzard_ii:
+        min_level: 55
+        max_level: 72
+      blizzard_iii:
+        min_level: 73
+        max_level: 88
+      blizzard_iv:
+        min_level: 89
+        max_level: 255
+      aero:
+        min_level: 14
+        max_level: 44
+      aero_ii:
+        min_level: 45
+        max_level: 68
+      aero_iii:
+        min_level: 69
+        max_level: 82
+      aero_iv:
+        min_level: 83
+        max_level: 255
+      stone:
+        min_level: 4
+        max_level: 34
+      stone_ii:
+        min_level: 35
+        max_level: 64
+      stone_iii:
+        min_level: 65
+        max_level: 76
+      stone_iv:
+        min_level: 77
+        max_level: 255
+      thunder:
+        min_level: 29
+        max_level: 59
+      thunder_ii:
+        min_level: 60
+        max_level: 74
+      thunder_iii:
+        min_level: 75
+        max_level: 91
+      thunder_iv:
+        min_level: 89
+        max_level: 255
+      water:
+        min_level: 9
+        max_level: 39
+      water_ii:
+        min_level: 40
+        max_level: 66
+      water_iii:
+        min_level: 67
+        max_level: 88
+      water_iv:
+        min_level: 80
+        max_level: 255
+      gravity:
+        min_level: 21
+        max_level: 255
+      poison_ii:
+        min_level: 0
+        max_level: 255
+      bio:
+        min_level: 10
+        max_level: 35
+      bio_ii:
+        min_level: 36
+        max_level: 72
+      bio_iii:
+        min_level: 73
+        max_level: 255
+      sleep:
+        min_level: 25
+        max_level: 45
+      blind:
+        min_level: 0
+        max_level: 255
+      bind:
+        min_level: 0
+        max_level: 255
+      sleep_ii:
+        min_level: 46
+        max_level: 255
+      dispel:
+        min_level: 32
+        max_level: 255
+  legacy_limbus_elemental_dark:
+    id: 4939
+    spells:
+      bio:
+        min_level: 10
+        max_level: 35
+      bio_ii:
+        min_level: 36
+        max_level: 74
+      bio_iii:
+        min_level: 75
+        max_level: 255
+      absorb_acc:
+        min_level: 61
+        max_level: 255
+      drain:
+        min_level: 12
+        max_level: 255
+      aspir:
+        min_level: 25
+        max_level: 255
+      stun:
+        min_level: 37
+        max_level: 255
+      dispel:
+        min_level: 32
+        max_level: 255
+      absorb_str:
+        min_level: 43
+        max_level: 255
+      absorb_dex:
+        min_level: 41
+        max_level: 255
+      absorb_vit:
+        min_level: 35
+        max_level: 255
+      absorb_agi:
+        min_level: 37
+        max_level: 255
+      absorb_int:
+        min_level: 39
+        max_level: 255
+      absorb_mnd:
+        min_level: 31
+        max_level: 255
+      absorb_chr:
+        min_level: 33
+        max_level: 255
+      sleepga:
+        min_level: 31
+        max_level: 55
+      sleepga_ii:
+        min_level: 56
+        max_level: 255
+      absorb_tp:
+        min_level: 45
+        max_level: 255
