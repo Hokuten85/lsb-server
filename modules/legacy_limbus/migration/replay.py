@@ -39,6 +39,39 @@ def load(path):
     return yaml.load(path.read_bytes(), Loader=lists.StrictLoader)
 
 
+def npc_patch(zone, current, archived):
+    """A client door identity must have exactly one owner in a selected profile."""
+    def index(entities, selected=None):
+        result = {}
+        for entity, row in entities.items():
+            door = row.get("render", {}).get("door_id")
+            if door is None or (selected is not None and door not in selected):
+                continue
+            require(door not in result, "duplicate client door")
+            result[door] = entity
+        return result
+
+    require(not (current.keys() & archived.keys()), "unexpected NPC slot collision")
+    legacy = index(archived)
+    existing = index(current, legacy)
+    replacements = existing.keys() & legacy.keys()
+    require(len(replacements) == {"temenos": 45, "apollyon": 13}[zone], "door identity drift")
+    patch = dict(archived)
+    for door in sorted(replacements):
+        before = current[existing[door]]
+        after = archived[legacy[door]]
+        require(before["script"] == after["script"], "door script changed")
+        x, y, z = before["at"][:3]
+        ax, ay, az = after["at"][:3]
+        # Eleven Apollyon doors moved half a unit vertically in the current data.
+        offsets = {0} if zone == "temenos" else {0, 0.5}
+        require((x, z) == (ax, az) and ay - y in offsets, "door moved beyond reviewed positions")
+        patch[existing[door]] = None
+    owners = index(apply(current, patch), legacy)
+    require(owners == legacy, "door owner mismatch")
+    return {"npcs": patch}
+
+
 def verify_slots(zone, patch, entities):
     base = ROOT / "data/zones" / zone
     current = load(base / "mobs.yaml")
@@ -60,8 +93,7 @@ def verify_slots(zone, patch, entities):
         require(spawn["template"] in patch["templates"], "missing historical template")
     for key in current["spawns"].keys() - patch["spawns"].keys():
         require(actors["spawns"][key] == current["spawns"][key], "unrelated slot changed")
-    old_doors = {v["render"]["door_id"] for v in current_npcs.values() if "door_id" in v.get("render", {})}
-    return sum(v["render"].get("door_id") in old_doors for v in entities.values())
+    return npc_patch(zone, current_npcs, entities)
 
 
 def build():
@@ -75,9 +107,10 @@ def build():
     overlaps = {}
     for zone, patch in zones.items():
         npcs = npc_zones[zone]
-        overlaps[zone] = verify_slots(zone, patch, npcs["npcs"])
+        resolved = verify_slots(zone, patch, npcs["npcs"])
+        overlaps[zone] = len(resolved["npcs"]) - len(npcs["npcs"])
         files[f"data/zones/{zone}/mobs.yaml"] = patch
-        files[f"data/zones/{zone}/npcs.yaml"] = npcs
+        files[f"data/zones/{zone}/npcs.yaml"] = resolved
     counts = {
         "templates": sum(len(p["templates"]) for p in zones.values()),
         "spawns": sum(sum(row is not None for row in p["spawns"].values()) for p in zones.values()),
@@ -86,7 +119,7 @@ def build():
     }
     require(counts == dict(templates=217, spawns=537, npcs=193, loot_rolls=49), "profile census changed")
     print("Native archive", counts, lists_report["counts"])
-    print("Review before activation", dict(overlapping_door_identities=overlaps,
+    print("Review before activation", dict(reassigned_client_doors=overlaps,
                                            warnings=dict(Counter(w["reason"] for w in report["warnings"])),
                                            pools_without_group=report["poolsWithoutArchivedGroups"]))
     return files

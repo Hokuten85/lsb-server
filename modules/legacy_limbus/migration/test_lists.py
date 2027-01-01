@@ -18,6 +18,9 @@ import lists
 
 
 class ConverterTests(unittest.TestCase):
+    module = Path(__file__).resolve().parents[1]
+    repo = module.parents[1]
+
     @classmethod
     def setUpClass(cls):
         cls.docs, cls.mapping, cls.report = lists.build(cls.repo, cls.module)

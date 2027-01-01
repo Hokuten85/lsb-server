@@ -5,7 +5,7 @@ import unittest
 import drops
 import mobs
 import npc
-from replay import MODULE, ROOT, apply, load, verify_slots
+from replay import MODULE, ROOT, apply, load, verify_slots, npc_patch
 
 
 class ArchiveTests(unittest.TestCase):
@@ -50,10 +50,22 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(sum(entry["doors"] for entry in report["zones"].values()), 72)
         for zone, count in [("temenos", 45), ("apollyon", 13)]:
             path = MODULE / "data/zones" / zone
-            self.assertEqual(load(path / "npcs.yaml"), npc_zones[zone])
+            checked_in = load(path / "npcs.yaml")
             delta = load(path / "mobs.yaml")
             entities = npc_zones[zone]["npcs"]
-            self.assertEqual(verify_slots(zone, delta, entities), count)
+            self.assertEqual(verify_slots(zone, delta, entities), checked_in)
+            suppressed = {i for i, row in checked_in["npcs"].items() if row is None}
+            self.assertEqual(len(suppressed), count)
+            base = load(ROOT / "data/zones" / zone / "npcs.yaml")["npcs"]
+            merged = apply(base, checked_in["npcs"])
+            for i, row in (base | entities).items():
+                if i not in suppressed:
+                    self.assertEqual(merged[i], row)
+            slot = min(suppressed)
+            self.assertNotIn(slot, merged)
+            base[slot]["at"][0] += 1
+            with self.assertRaisesRegex(ValueError, "door moved"):
+                npc_patch(zone, base, entities)
             delta["spawns"].pop(next(iter(entities)))
             with self.assertRaises(ValueError):
                 verify_slots(zone, delta, entities)
