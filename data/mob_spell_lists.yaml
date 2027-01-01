@@ -1830,3 +1830,155 @@ mob_spell_lists:
       - absorb_mnd
       - absorb_chr
       - absorb_tp
+
+  cait_sith_ceithir_distorter:
+    id: 570
+    spells:
+      silence:
+        min_level: 75
+        max_level: 75
+      fire_iv:
+        min_level: 75
+        max_level: 75
+      blizzard_iv:
+        min_level: 75
+        max_level: 75
+      water_iv:
+        min_level: 75
+        max_level: 75
+      aeroga_iii:
+        min_level: 75
+        max_level: 75
+      thundaga_iii:
+        min_level: 75
+        max_level: 75
+      flare:
+        min_level: 75
+        max_level: 75
+      aspir:
+        min_level: 75
+        max_level: 75
+      sleepga_ii:
+        min_level: 75
+        max_level: 75
+
+  cait_sith_champion:
+    id: 571
+    spells:
+      slow:
+        min_level: 80
+        max_level: 80
+      paralyze:
+        min_level: 80
+        max_level: 80
+      silence:
+        min_level: 80
+        max_level: 80
+      fire_v:
+        min_level: 80
+        max_level: 80
+      blizzard_v:
+        min_level: 80
+        max_level: 80
+      aero_v:
+        min_level: 80
+        max_level: 80
+      thunder_v:
+        min_level: 80
+        max_level: 80
+      water_v:
+        min_level: 80
+        max_level: 80
+      firaga_iv:
+        min_level: 80
+        max_level: 80
+      stonega_iv:
+        min_level: 80
+        max_level: 80
+      waterga_iv:
+        min_level: 80
+        max_level: 80
+      shock_spikes:
+        min_level: 80
+        max_level: 80
+      bind:
+        min_level: 80
+        max_level: 80
+      sleep_ii:
+        min_level: 80
+        max_level: 80
+      blindga:
+        min_level: 80
+        max_level: 80
+      bindga:
+        min_level: 80
+        max_level: 80
+      stoneja:
+        min_level: 80
+        max_level: 80
+
+  nation_one_eyed_gwajboj:
+    id: 572
+    spells:
+      cure_iv:
+        min_level: 78
+        max_level: 78
+      protect_iv:
+        min_level: 78
+        max_level: 78
+      shell_iv:
+        min_level: 78
+        max_level: 78
+
+  count_halphas:
+    id: 573
+    spells:
+      fire_iv:
+        min_level:   1
+        max_level: 255
+      blizzard_iv:
+        min_level:   1
+        max_level: 255
+      aero_iv:
+        min_level:   1
+        max_level: 255
+      stone_iv:
+        min_level:   1
+        max_level: 255
+      firaga_iii:
+        min_level:   1
+        max_level: 255
+      aeroga_iii:
+        min_level:   1
+        max_level: 255
+      stonega_iii:
+        min_level:   1
+        max_level: 255
+
+  dark_demon_fire:
+    id: 574
+    spells:
+      fire_iv:
+        min_level:   1
+        max_level: 255
+
+  dark_demon_ice:
+    id: 575
+    spells:
+      blizzard_iv:
+        min_level:   1
+        max_level: 255
+
+  dark_demon_wind:
+    id: 576
+    spells:
+      aero_iv:
+        min_level:   1
+        max_level: 255
+
+  dark_demon_earth:
+    id: 577
+    spells:
+      stone_iv:
+        min_level:   1
+        max_level: 255

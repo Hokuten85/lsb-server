@@ -4341,3 +4341,58 @@ mob_skill_lists:
       - level_5_petrify
 
   # Next ID : 2117
+
+  cait_sith_champion:
+    id: 2117
+    skills:
+      - eerie_eye
+      - divine_favor
+      - levelm1_holy
+      - levelm2_holy
+
+  nation_rongelouts:
+    id: 2118
+    skills:
+      - red_lotus_blade_1
+
+  nation_zazarg:
+    id: 2119
+    skills:
+      - raging_fists_1
+      - howling_fist_1
+
+  nation_romaa:
+    id: 2120
+    skills:
+      - flat_blade_1
+      - circle_blade_1
+
+  nation_iron_ram:
+    id: 2121
+    skills:
+      - burning_blade_1
+      - circle_blade_1
+
+  nation_7th_cohors:
+    id: 2122
+    skills:
+      - raging_axe
+      - gale_axe
+
+  nation_cobra:
+    id: 2123
+    skills:
+      - shining_strike_1
+      - skullbreaker_1
+      - true_strike_1
+
+  nation_gwajboj:
+    id: 2124
+    skills:
+      - battle_dance
+
+  nation_nickel:
+    id: 2125
+    skills:
+      - shell_guard
+      - shell_guard_2226

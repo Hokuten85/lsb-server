@@ -3523,7 +3523,12 @@ mob_skills:
     name:       hypnosis
     animation:  294
     ready_time: 3000
-    range:      10
+    aoe:
+      affects:
+        - hostile
+      cone:
+        origin:   front
+        distance: 10
 
   mind_break_1:
     id:         551
@@ -4214,6 +4219,7 @@ mob_skills:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 20}
+    ready_time: 1000
 
   blaster:
     id:          652
@@ -4809,7 +4815,7 @@ mob_skills:
     id:         762    # Quadav
     name:       howl
     animation:  354
-    ready_time: 500
+    ready_time: 1500
     target:     [self]
     range:      20
     aoe:
@@ -4820,7 +4826,7 @@ mob_skills:
     id:         764    # Yagudo
     name:       howl
     animation:  354
-    ready_time: 500
+    ready_time: 1500
     target:     [self]
     range:      20
     aoe:
@@ -4831,7 +4837,7 @@ mob_skills:
     id:         766    # Orc
     name:       howl
     animation:  354
-    ready_time: 500
+    ready_time: 1500
     target:     [self]
     range:      20
     aoe:
@@ -8069,6 +8075,12 @@ mob_skills:
     animation:   954
     ready_time:  800
     range:        10
+    aoe:
+      affects:
+        - hostile
+      sphere:
+        origin: caster
+        radius: 10
 
   particle_shield:
     id:         1270
@@ -13989,8 +14001,9 @@ mob_skills:
     ready_time: 1000
     range:        18
     aoe:
-      affects: [hostile]
+      affects: [self, party]
       sphere:  {origin: caster, radius: 18}
+    target: [self]
 
   sensual_dance:
     id:         2443
@@ -14009,6 +14022,7 @@ mob_skills:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
+    skillchain: [fragmentation, scission]
 
   whirling_edge:
     id:         2445
@@ -14018,6 +14032,7 @@ mob_skills:
     aoe:
       affects: [hostile]
       sphere:  {origin: caster, radius: 18}
+    skillchain: [distortion, reverberation]
 
   rousing_samba:
     id:         2446
@@ -14025,8 +14040,9 @@ mob_skills:
     ready_time: 1000
     range:        18
     aoe:
-      affects: [hostile]
+      affects: [self, party]
       sphere:  {origin: caster, radius: 18}
+    target: [self]
 
   vivifying_waltz:
     id:         2447
@@ -14034,19 +14050,17 @@ mob_skills:
     ready_time: 1000
     range:        18
     aoe:
-      affects: [hostile]
+      affects: [self, party]
       sphere:  {origin: caster, radius: 18}
+    target: [self]
 
   regal_scratch:
     id:         2448             # Scission (4)
     animation:  1686
     ready_time: 1000
-    range:      18
+    range:      7
     flags:      [bloodpact_rage]
     skillchain: [scission]
-    aoe:
-      affects: [hostile]
-      sphere:  {origin: caster, radius: 18}
 
   mewing_lullaby:
     id:         2449
@@ -14084,66 +14098,78 @@ mob_skills:
     name:       level-1-holy
     animation:  1690
     ready_time: 1000
-    range:      18
+    range:      25
     flags:      [bloodpact_rage]
     aoe:
       affects: [hostile]
-      sphere:  {origin: caster, radius: 18}
+      sphere:
+        origin: target
+        radius: 25
 
   levelm2_holy:
     id:         2453
     name:       level-2-holy
     animation:  1691
     ready_time: 1000
-    range:      18
+    range:      25
     flags:      [bloodpact_rage]
     aoe:
       affects: [hostile]
-      sphere:  {origin: caster, radius: 18}
+      sphere:
+        origin: target
+        radius: 25
 
   levelm3_holy:
     id:         2454
     name:       level-3-holy
     animation:  1692
     ready_time: 1000
-    range:      18
+    range:      25
     flags:      [bloodpact_rage]
     aoe:
       affects: [hostile]
-      sphere:  {origin: caster, radius: 18}
+      sphere:
+        origin: target
+        radius: 25
 
   levelm4_holy:
     id:         2455
     name:       level-4-holy
     animation:  1693
     ready_time: 1000
-    range:      18
+    range:      25
     flags:      [bloodpact_rage]
     aoe:
       affects: [hostile]
-      sphere:  {origin: caster, radius: 18}
+      sphere:
+        origin: target
+        radius: 25
 
   levelm5_holy:
     id:         2456
     name:       level-5-holy
     animation:  1694
     ready_time: 1000
-    range:      18
+    range:      25
     flags:      [bloodpact_rage]
     aoe:
       affects: [hostile]
-      sphere:  {origin: caster, radius: 18}
+      sphere:
+        origin: target
+        radius: 25
 
   levelm6_holy:
     id:         2457
     name:       level-6-holy
     animation:  1695
     ready_time: 1000
-    range:      18
+    range:      25
     flags:      [bloodpact_rage]
     aoe:
       affects: [hostile]
-      sphere:  {origin: caster, radius: 18}
+      sphere:
+        origin: target
+        radius: 25
 
   inferno_3:
     id:         2480
@@ -20081,3 +20107,47 @@ mob_skills:
     aoe:
       affects: [self, party]
       sphere:  {origin: caster, radius: 14}
+
+  soul_vacuum:
+    id:        2458
+    name:      soul_vacuum
+    animation: 2202
+    flags:
+      - no_tp_cost
+    ready_time: 1500
+    target:
+      - enemy
+    range: 25
+    aoe:
+      affects:
+        - hostile
+      sphere:
+        origin: target
+        radius: 25
+
+  soul_infusion:
+    id:        2459
+    name:      soul_infusion
+    animation: 2203
+    flags:
+      - no_tp_cost
+    ready_time: 1500
+    target:
+      - self
+    range: 25
+    aoe:
+      affects:
+        - self
+        - party
+      sphere:
+        origin: caster
+        radius: 25
+
+  shell_guard_2226:
+    id:         2226
+    name:       shell_guard
+    animation:  1560
+    ready_time: 1500
+    target:
+      - enemy
+    range: 7
