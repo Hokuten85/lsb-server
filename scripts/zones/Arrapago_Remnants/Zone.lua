@@ -16,6 +16,13 @@ zoneObject.onInitialize = function(zone)
     zone:registerCylindricalTriggerArea(9, -300, -461, 4)
     zone:registerCylindricalTriggerArea(10, -339, -99, 4)
     zone:registerCylindricalTriggerArea(11, -339, 300, 4)
+
+    -- Packet evidence artifact SHA256:
+    -- 605D7D5CD603C6B5FA660A8F881F4125FF302243019553380625762BDD303963
+    -- The completed retail run begins exit event 211 after approaching
+    -- (-379.67, -1.00, 580.42).  LSB previously stopped at the floor-7
+    -- transport and therefore had no reachable completion telepad.
+    zone:registerCylindricalTriggerArea(12, -380, 580, 4)
 end
 
 zoneObject.onInstanceZoneIn = function(player, instance)

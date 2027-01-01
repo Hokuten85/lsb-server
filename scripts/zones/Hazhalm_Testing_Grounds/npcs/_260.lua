@@ -27,11 +27,14 @@ entity.onTrade = function(player, npc, trade)
             return
         end
 
+        -- The complete Siegrune run's raw event-2 0x034 begins with zone 78 and
+        -- sends the Rhapsody-adjusted one-hour re-entry value (PacketViewer
+        -- SHA-256: 4fcade5fbf856aa7889e8139562fd4b59a8f7c1bbc0a1b709cc6fcbab24e79e9).
         player:startEvent(2,
-                0,
+                xi.zone.HAZHALM_TESTING_GROUNDS,
                 xi.besieged.getMercenaryRank(player),
                 xi.einherjar.settings.EINHERJAR_KO_EXPEL_TIME,
-                xi.einherjar.settings.EINHERJAR_REENTRY_TIME,
+                xi.einherjar.getReentryTime(player),
                 0, -- Unknown
                 xi.einherjar.getChambersMenu(player),
                 xi.item.SMOLDERING_LAMP,
@@ -60,11 +63,13 @@ entity.onTrade = function(player, npc, trade)
         player:setLocalVar('[ein]requestedChamber', lampData.chamberId)
         player:setLocalVar('[ein]requestedStart', lampData.startTime)
 
+        -- The same raw source sends re-entry=1 in Siegrune event 3; use the
+        -- shared effective value instead of the configured non-Rhapsody default.
         player:startEvent(3,
                 0x1D + lampData.chamberId,
                 xi.besieged.getMercenaryRank(player),
                 xi.einherjar.settings.EINHERJAR_KO_EXPEL_TIME,
-                xi.einherjar.settings.EINHERJAR_REENTRY_TIME,
+                xi.einherjar.getReentryTime(player),
                 0, -- Unknown
                 xi.einherjar.getChambersMenu(player),
                 xi.item.SMOLDERING_LAMP,
@@ -100,10 +105,11 @@ entity.onEventUpdate = function(player, csid, option, npc)
             return
         end
 
+        -- Retail repeats the effective one-hour value in the event-2 update.
         player:updateEvent(0,
             10,
             xi.einherjar.settings.EINHERJAR_KO_EXPEL_TIME,
-            xi.einherjar.settings.EINHERJAR_REENTRY_TIME,
+            xi.einherjar.getReentryTime(player),
             0,
             xi.einherjar.getChambersMenu(player),
             xi.item.SMOLDERING_LAMP,

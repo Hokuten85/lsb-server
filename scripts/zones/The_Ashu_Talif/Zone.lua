@@ -19,6 +19,17 @@ zoneObject.onInstanceZoneIn = function(player, instance)
         player:setPos(entrypos.x, entrypos.y, entrypos.z, entrypos.rot)
     end
 
+    if
+        instance:getZone():getID() == xi.zone.THE_ASHU_TALIF and
+        instance:getName() == 'targeting_the_captain'
+    then
+        -- Current community documentation says entry buffs wear for Targeting
+        -- the Captain.  Apply this after the zone transfer because status state
+        -- can be restored as the character is inserted into the instance zone.
+        player:delStatusEffectsByFlag(xi.effectFlag.DISPELABLE)
+        player:delStatusEffect(xi.effect.RERAISE)
+    end
+
     player:addTempItem(5349)
 end
 

@@ -36,12 +36,13 @@ entity.onTrigger = function(player, npc)
     local ichor               = player:getCurrency('therion_ichor')
     local allowValkyrieBuying = 29360128 -- set this to 0 if you wish to allow players to buy feather key items without KI
     local lampCost            = xi.einherjar.settings.SMOLDERING_LAMP_BASE_COST -- base cost without RHAPSODY_IN_AZURE key item
-    local reentryTime         = xi.einherjar.settings.EINHERJAR_REENTRY_TIME -- in hours
+    -- Keep Kilusha's explanation synchronized with Entry Gate events and the
+    -- persisted lockout through the packet-backed shared rule in lockout.lua.
+    local reentryTime         = xi.einherjar.getReentryTime(player) -- in hours
     local toau                = player:hasCompletedMission(xi.mission.log_id.TOAU, xi.mission.id.toau.IMMORTAL_SENTRIES)
 
     if player:hasKeyItem(xi.keyItem.RHAPSODY_IN_AZURE) then
         lampCost = 1000
-        reentryTime = 1
     end
 
     if player:hasKeyItem(xi.keyItem.MARK_OF_THE_EINHERJAR) then -- June 2012 update added Valkyrie items

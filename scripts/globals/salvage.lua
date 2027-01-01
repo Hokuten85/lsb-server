@@ -356,16 +356,27 @@ xi.salvage.deSpawnStage = function(instance)
     end
 end
 
-xi.salvage.resetTempBoxes = function(player)
-    local ID          = zones[player:getZoneID()]
-    local instance    = player:getInstance()
-    local tempBoxes   = utils.slice(ID.npc.ARMOURY_CRATE, 2, #ID.npc.ARMOURY_CRATE)
+local function getTempBoxIDs(ID)
+    if ID.npc.TEMP_ARMOURY_CRATES then
+        return ID.npc.TEMP_ARMOURY_CRATES
+    end
+
+    if ID.npc.ARMOURY_CRATE then
+        return utils.slice(ID.npc.ARMOURY_CRATE, 2, #ID.npc.ARMOURY_CRATE)
+    end
+
+    return {}
+end
+
+xi.salvage.resetTempBoxesForInstance = function(instance, zoneID)
+    local ID          = zones[zoneID]
+    local tempBoxes   = getTempBoxIDs(ID)
     local staticBoxes = ID.npc.STATIC_TEMP_BOX
 
     if tempBoxes then
         for _, casketID in ipairs(tempBoxes) do
             local casket = GetNPCByID(casketID, instance)
-            if casket and casket:getStatus() == xi.status.NORMAL then
+            if casket then
                 casket:setStatus(xi.status.DISAPPEAR)
                 casket:resetLocalVars()
                 casket:setAnimationSub(8)
@@ -376,13 +387,17 @@ xi.salvage.resetTempBoxes = function(player)
     if staticBoxes then
         for _, casketID in ipairs(staticBoxes) do
             local casket = GetNPCByID(casketID, instance)
-            if casket and casket:getStatus() == xi.status.NORMAL then
+            if casket then
                 casket:setStatus(xi.status.DISAPPEAR)
                 casket:resetLocalVars()
                 casket:setAnimationSub(8)
             end
         end
     end
+end
+
+xi.salvage.resetTempBoxes = function(player)
+    xi.salvage.resetTempBoxesForInstance(player:getInstance(), player:getZoneID())
 end
 
 xi.salvage.spawnTempChest = function(mob, params)
@@ -412,7 +427,7 @@ xi.salvage.spawnTempChest = function(mob, params)
         params.itemID_1 = false
     end
 
-    for _, casketID in ipairs(utils.slice(ID.npc.ARMOURY_CRATE, 2, #ID.npc.ARMOURY_CRATE)) do
+    for _, casketID in ipairs(getTempBoxIDs(ID)) do
         local casket = GetNPCByID(casketID, instance)
         if casket and casket:getStatus() == xi.status.DISAPPEAR then
             local pos = mob:getPos()
@@ -435,6 +450,29 @@ xi.salvage.spawnTempChest = function(mob, params)
     end
 end
 
+xi.salvage.getTempBoxEventArgs = function(npc, emptyItem)
+    local eventArgs = {}
+
+    -- Packet evidence artifact SHA256:
+    -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+    -- Event 2 carries eight `(quantity << 16) | itemId` parameters.  Arrapago
+    -- fills unused slots with its fireflies item; depleted slots retain their
+    -- original item ID, so only never-assigned slots receive the sentinel.
+    for slot = 1, 8 do
+        local itemVar = 'itemID_' .. slot
+        local itemID  = npc:getLocalVar(itemVar)
+
+        if itemID == 0 and emptyItem and emptyItem ~= 0 then
+            itemID = emptyItem
+            npc:setLocalVar(itemVar, itemID)
+        end
+
+        eventArgs[slot - 1] = itemID + npc:getLocalVar('itemAmount_' .. slot) * 65536
+    end
+
+    return eventArgs
+end
+
 xi.salvage.tempBoxTrigger = function(player, npc)
     if npc:getLocalVar('itemsPicked') == 0 then
         npc:setLocalVar('itemsPicked', 1)
@@ -445,16 +483,21 @@ xi.salvage.tempBoxTrigger = function(player, npc)
         end
     end
 
-    player:startEvent(2,
-    {
-        [0] = (npc:getLocalVar('itemID_1') + (npc:getLocalVar('itemAmount_1') * 65536)),
-        [1] = (npc:getLocalVar('itemID_2') + (npc:getLocalVar('itemAmount_2') * 65536)),
-        [2] = (npc:getLocalVar('itemID_3') + (npc:getLocalVar('itemAmount_3') * 65536)),
-        [3] = (npc:getLocalVar('itemID_4') + (npc:getLocalVar('itemAmount_4') * 65536)),
-        [4] = (npc:getLocalVar('itemID_5') + (npc:getLocalVar('itemAmount_5') * 65536)),
-        [5] = (npc:getLocalVar('itemID_6') + (npc:getLocalVar('itemAmount_6') * 65536)),
-        [6] = (npc:getLocalVar('itemID_7') + (npc:getLocalVar('itemAmount_7') * 65536))
-    })
+    local ID        = zones[player:getZoneID()]
+    local emptyItem = ID.npc.TEMP_BOX_EMPTY_ITEM or 0
+
+    player:startEvent(2, xi.salvage.getTempBoxEventArgs(npc, emptyItem))
+end
+
+xi.salvage.getArrapagoTempBoxSlotCount = function()
+    -- Packet evidence artifact SHA256:
+    -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+    -- Provisional empirical resampling distribution from the first observed
+    -- menus of seven unique crates (n = 7).  The true distribution remains a
+    -- lead to be refined as independent Arrapago runs are accumulated.
+    local observedSlotCounts = { 3, 3, 3, 3, 1, 2, 5 }
+
+    return observedSlotCounts[math.randomInt(1, #observedSlotCounts)]
 end
 
 xi.salvage.tempBoxPickItems = function(npc)
@@ -481,17 +524,50 @@ xi.salvage.tempBoxPickItems = function(npc)
         [19] = { itemID = xi.item.BOTTLE_OF_VICARS_DRINK,     amount = math.randomInt(1, 3) },
         [20] = { itemID = xi.item.DUSTY_POTION,               amount = math.randomInt(1, 10) },
         [21] = { itemID = xi.item.DUSTY_ETHER,                amount = math.randomInt(1, 10) },
-        [22] = { itemID = xi.item.DUSTY_ELIXIR,               amount = 1 }
+        [22] = { itemID = xi.item.DUSTY_ELIXIR,               amount = 1 },
     }
-    local chosen1      = math.randomInt(1, #tempBoxItems)
-    local item1        = tempBoxItems[chosen1]
+
+    if npc:getZoneID() == xi.zone.ARRAPAGO_REMNANTS then
+        -- Packet evidence artifact SHA256:
+        -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+        -- These candidates occur in Arrapago event-2 slots but were absent
+        -- from the shared pool.  Observed Hermes quantities span one to five;
+        -- the other two were observed as single/depleted retained slots.
+        table.insert(tempBoxItems, { itemID = xi.item.BOTTLE_OF_BODY_BOOST,    amount = 1 })
+        table.insert(tempBoxItems, { itemID = xi.item.HERMES_QUENCHER,         amount = math.randomInt(1, 5) })
+        table.insert(tempBoxItems, { itemID = xi.item.DUSTY_SCROLL_OF_RERAISE, amount = 1 })
+
+        local slotCount = xi.salvage.getArrapagoTempBoxSlotCount()
+        for slot = 1, slotCount do
+            local item = tempBoxItems[math.randomInt(1, #tempBoxItems)]
+
+            npc:setLocalVar('itemID_' .. slot, item.itemID)
+            npc:setLocalVar('itemAmount_' .. slot, item.amount)
+        end
+
+        -- Packet evidence artifact SHA256:
+        -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+        -- Retail placed Dusty Ether in two independently selectable slots, so
+        -- selections intentionally remain in the candidate pool for later slots.
+        return
+    end
+
+    local allowDuplicates = npc:getZoneID() == xi.zone.ARRAPAGO_REMNANTS
+    local chosen1         = math.randomInt(1, #tempBoxItems)
+    local item1           = tempBoxItems[chosen1]
     local item2random = math.randomInt(1, 10) > 4
     local item3random = math.randomInt(1, 10) > 8
 
+    -- Packet evidence artifact SHA256:
+    -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+    -- Retail placed Dusty Ether in two independently selectable slots, so
+    -- selections intentionally remain in the candidate pool for later slots.
     if npc:getLocalVar('itemID_1') == 0 then
         npc:setLocalVar('itemID_1', item1.itemID)
         npc:setLocalVar('itemAmount_1', item1.amount)
-        table.remove(tempBoxItems, chosen1)
+        if not allowDuplicates then
+            table.remove(tempBoxItems, chosen1)
+        end
     end
 
     if item2random then
@@ -500,7 +576,9 @@ xi.salvage.tempBoxPickItems = function(npc)
 
         npc:setLocalVar('itemID_2', item2.itemID)
         npc:setLocalVar('itemAmount_2', item2.amount)
-        table.remove(tempBoxItems, chosen2)
+        if not allowDuplicates then
+            table.remove(tempBoxItems, chosen2)
+        end
     end
 
     if item3random then
@@ -509,7 +587,9 @@ xi.salvage.tempBoxPickItems = function(npc)
 
         npc:setLocalVar('itemID_3', item3.itemID)
         npc:setLocalVar('itemAmount_3', item3.amount)
-        table.remove(tempBoxItems, chosen3)
+        if not allowDuplicates then
+            table.remove(tempBoxItems, chosen3)
+        end
     end
 end
 
@@ -517,16 +597,24 @@ xi.salvage.tempBoxFinish = function(player, csid, option, npc)
     local ID = zones[player:getZoneID()]
 
     if csid == 2 then
+        -- Packet evidence artifact SHA256:
+        -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+        -- Arrapago sends 0x40000000 when the menu is cancelled.  Do not run
+        -- depletion or lifecycle handling for that non-selection transaction.
+        if option == 0x40000000 then
+            return
+        end
+
         for choice = 1, 8 do
             if option == choice then
-                local item = npc:getLocalVar('itemID_'..choice)
-                local itemQnty = npc:getLocalVar('itemAmount_'..choice)
+                local item     = npc:getLocalVar('itemID_' .. choice)
+                local itemQnty = npc:getLocalVar('itemAmount_' .. choice)
 
                 if item > 0 and itemQnty > 0 then
                     if not player:hasItem(item, xi.inv.TEMP_ITEMS) then
                         player:addTempItem(item)
                         player:messageSpecial(ID.text.TEMP_ITEM, item)
-                        npc:setLocalVar('itemAmount_'..choice, itemQnty - 1)
+                        npc:setLocalVar('itemAmount_' .. choice, itemQnty - 1)
                     else
                         player:messageSpecial(ID.text.HAVE_TEMP_ITEM)
                     end
@@ -542,7 +630,8 @@ xi.salvage.tempBoxFinish = function(player, csid, option, npc)
             npc:getLocalVar('itemAmount_4') == 0 and
             npc:getLocalVar('itemAmount_5') == 0 and
             npc:getLocalVar('itemAmount_6') == 0 and
-            npc:getLocalVar('itemAmount_7') == 0
+            npc:getLocalVar('itemAmount_7') == 0 and
+            npc:getLocalVar('itemAmount_8') == 0
         then
             npc:queue(10000, function(npcArg)
                 npcArg:entityAnimationPacket('kesu')
@@ -550,7 +639,7 @@ xi.salvage.tempBoxFinish = function(player, csid, option, npc)
 
             npc:queue(12000, function(npcArg)
                 npcArg:setStatus(xi.status.DISAPPEAR)
-                npc:setAnimationSub(8)
+                npcArg:setAnimationSub(8)
             end)
         end
     end
