@@ -1,0 +1,24 @@
+package.preload['scripts/globals/battlefield'] = function()
+    return {}
+end
+
+package.preload['scripts/globals/interaction/container'] = function()
+    return {}
+end
+
+package.preload['modules/module_utils'] = function()
+    return {}
+end
+
+xi = {}
+Battlefield = {}
+
+assert(loadfile('scripts/globals/limbus.lua'))()
+assert(xi.limbus.isEnabled() == false, 'legacy Limbus must be disabled before its module loads')
+
+local module = assert(loadfile('modules/legacy_limbus/lua/bootstrap.lua'))()
+assert(module.name == 'legacy_limbus_bootstrap', 'module bootstrap returned the wrong identity')
+assert(xi.limbus.isEnabled() == false, 'bootstrap must stay disabled until native zone data is ready')
+assert(xi.legacyLimbus.serverGameplayReady == false, 'the historical SQL profile cannot be used')
+
+print('module_activation_toggle=passed')

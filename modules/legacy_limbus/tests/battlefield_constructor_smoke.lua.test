@@ -1,0 +1,162 @@
+local function constants(seed)
+    local nextValue = seed or 1
+    return setmetatable({}, {
+        __index = function(tableValue, key)
+            nextValue = nextValue + 1
+            rawset(tableValue, key, nextValue)
+            return nextValue
+        end,
+    })
+end
+
+xi =
+{
+    zone            = { APOLLYON = 38, TEMENOS = 37 },
+    battlefield     = { id = constants(100) },
+    keyItem         = constants(200),
+    item            = constants(300),
+    mod             = constants(400),
+    loot            = { weight = constants(500) },
+    status          = constants(600),
+    animation       = constants(700),
+    race            = constants(800),
+    mobMod          = constants(900),
+    element         = constants(1000),
+    animationString = constants(1100),
+    detects         = constants(1200),
+    drop_rate       = constants(1300),
+    title           =
+    {
+        TEMENOS_LIBERATOR = 467,
+        APOLLYON_RAVAGER  = 468,
+    },
+    limbus          = {},
+}
+
+xi.limbus.isEnabled = function()
+    return true
+end
+
+zones = {}
+local firstIds = {}
+local nextId   = 16900000
+
+function GetFirstID(name)
+    if not firstIds[name] then
+        nextId = nextId + 100
+        firstIds[name] = nextId
+    end
+
+    return firstIds[name]
+end
+
+GetFirstIDOrZero = GetFirstID
+
+utils =
+{
+    minutes = function(value)
+        return value * 60
+    end,
+
+    bind = function(func, ...)
+        return func
+    end,
+}
+
+bit =
+{
+    bor = function(...)
+        return 1
+    end,
+
+    band = function(...)
+        return 1
+    end,
+
+    bnot = function(...)
+        return 1
+    end,
+
+    lshift = function(...)
+        return 1
+    end,
+
+    rshift = function(...)
+        return 1
+    end,
+}
+
+for _, name in ipairs({
+    'scripts/mixins/job_special',
+    'scripts/mixins/families/aern',
+    'scripts/mixins/families/avatar',
+}) do
+    package.preload[name] = function()
+        return {}
+    end
+end
+
+Limbus = {}
+
+function Limbus:new(data)
+    data.register = function(self)
+        return self
+    end
+
+    data.openDoor = function()
+    end
+
+    data.extendTimeLimit = function()
+    end
+
+    data.handleLootRolls = function()
+    end
+
+    return data
+end
+
+assert(loadfile('scripts/zones/Apollyon/IDs.lua'))()
+assert(loadfile('scripts/zones/Temenos/IDs.lua'))()
+
+local files =
+{
+    'scripts/battlefields/Apollyon/central_apollyon.lua',
+    'scripts/battlefields/Apollyon/cs_apollyon.lua',
+    'scripts/battlefields/Apollyon/ne_apollyon.lua',
+    'scripts/battlefields/Apollyon/nw_apollyon.lua',
+    'scripts/battlefields/Apollyon/se_apollyon.lua',
+    'scripts/battlefields/Apollyon/sw_apollyon.lua',
+    'scripts/battlefields/Temenos/central_temenos_1st_floor.lua',
+    'scripts/battlefields/Temenos/central_temenos_2nd_floor.lua',
+    'scripts/battlefields/Temenos/central_temenos_3rd_floor.lua',
+    'scripts/battlefields/Temenos/central_temenos_4th_floor.lua',
+    'scripts/battlefields/Temenos/central_temenos_basement.lua',
+    'scripts/battlefields/Temenos/temenos_eastern_tower.lua',
+    'scripts/battlefields/Temenos/temenos_northern_tower.lua',
+    'scripts/battlefields/Temenos/temenos_western_tower.lua',
+}
+
+local expectedTitles =
+{
+    ['scripts/battlefields/Apollyon/central_apollyon.lua'] = xi.title.APOLLYON_RAVAGER,
+    ['scripts/battlefields/Temenos/central_temenos_4th_floor.lua'] = xi.title.TEMENOS_LIBERATOR,
+}
+
+for _, file in ipairs(files) do
+    local chunk, loadError = loadfile(file)
+    assert(chunk, file .. ': ' .. tostring(loadError))
+
+    local ok, content = pcall(chunk)
+    assert(ok, file .. ': ' .. tostring(content))
+    assert(type(content) == 'table', file .. ': registration did not return a table')
+    assert(type(content.groups) == 'table', file .. ': missing battlefield groups')
+    assert(type(content.loot) == 'table', file .. ': missing loot groups')
+
+    if expectedTitles[file] then
+        assert(content.title == expectedTitles[file], file .. ': missing packet-observed completion title')
+    else
+        assert(content.title == nil, file .. ': ordinary Limbus battlefield inherited a central-boss title')
+    end
+end
+
+print('battlefield_constructor_loads=' .. #files)

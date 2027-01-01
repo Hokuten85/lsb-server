@@ -1,0 +1,99 @@
+-- Focused executable/static checks for the approved Central Temenos Basement P1 policy.
+package.preload['scripts/globals/mixins'] = function()
+    return {}
+end
+
+xi =
+{
+    job    = { BST = 1, DRG = 2, SMN = 3 },
+    mobMod = { NO_DROPS = 1 },
+}
+
+math.randomInt = function()
+    return 100
+end
+
+local aernMixin = assert(loadfile('scripts/mixins/families/aern.lua'))()
+
+local target =
+{
+    isPet = function()
+        return false
+    end,
+
+    getID = function()
+        return 1
+    end,
+}
+
+local function makeMob(values)
+    local mob =
+    {
+        listeners = {},
+        timers    = {},
+        values    = values or {},
+    }
+
+    mob.addListener = function(self, event, name, callback)
+        self.listeners[event] = callback
+    end
+
+    mob.getLocalVar = function(self, name)
+        return self.values[name] or 0
+    end
+
+    mob.setLocalVar = function(self, name, value)
+        self.values[name] = value
+    end
+
+    mob.setMobMod = function()
+    end
+
+    mob.getTarget = function()
+        return target
+    end
+
+    mob.timer = function(self, delay, callback)
+        self.timers[#self.timers + 1] = { delay = delay, callback = callback }
+    end
+
+    aernMixin(mob)
+    return mob
+end
+
+local killer = {}
+
+local basement = makeMob({ AERN_RERAISE_MAX = 3, AERN_RERAISE_DELAY_MS = 10000 })
+basement.listeners.DEATH(basement, killer)
+assert(basement.timers[1].delay == 10000, 'Basement override must revive after 10 seconds')
+
+local capped = makeMob({ AERN_RERAISE_MAX = 3, AERN_RERAISES = 3, AERN_RERAISE_DELAY_MS = 10000 })
+capped.listeners.DEATH(capped, killer)
+assert(#capped.timers == 0, 'Basement Aerns must not schedule a fourth reraise')
+
+local shared = makeMob()
+shared.listeners.DEATH(shared, killer)
+assert(shared.timers[1].delay == 12000, 'other Aerns must retain the shared 12-second default')
+
+math.randomInt = function()
+    return 60
+end
+
+local chanceControl = makeMob({ AERN_RERAISE_MAX = 3, AERN_RERAISE_DELAY_MS = 10000 })
+chanceControl.listeners.DEATH(chanceControl, killer)
+assert(#chanceControl.timers == 0, 'the existing 40% continuation boundary must remain unchanged')
+
+local sourceFile = assert(io.open('scripts/battlefields/Temenos/central_temenos_basement.lua', 'r'))
+local source     = sourceFile:read('*a')
+sourceFile:close()
+
+local rewardListener = assert(source:match("'ITEM_DROPS_AERN'.-function%([^)]-%)%s*(.-)%s*end%)"))
+assert(rewardListener:find("math%.min%(3, mob:getLocalVar%('AERN_RERAISES'%)%)"))
+assert(rewardListener:find('if quantity < 3 then'))
+assert(rewardListener:find('xi%.drop_rate%.UNCOMMON'))
+assert(not rewardListener:find('addItemFixed'), 'optional coin must use LSB Treasure Hunter processing')
+local _, optionalCalls = rewardListener:gsub('xi%.drop_rate%.UNCOMMON', '')
+assert(optionalCalls == 1, 'optional coin must enter the TH-adjusted loot path exactly once')
+assert(not source:find('AERN_RERAISE_CHANCE'), 'unproven 51/56 percent policies must not be installed')
+
+return true

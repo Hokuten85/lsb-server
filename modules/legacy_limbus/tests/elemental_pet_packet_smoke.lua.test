@@ -1,0 +1,82 @@
+-- These two script names also occur on the current native Temenos spawns.
+-- Loading either script with the module off must leave no callbacks or mixins.
+local mobRoot = 'scripts/zones/Temenos/mobs/'
+local mixinLoads = 0
+local jobSpecial = {}
+package.preload['scripts/mixins/job_special'] = function()
+    mixinLoads = mixinLoads + 1
+    return jobSpecial
+end
+
+local function checkDisabled()
+    for _, name in ipairs({ 'Temenos_Aern', 'Yagudos_Elemental' }) do
+        local entity = assert(loadfile(mobRoot .. name .. '.lua'))()
+        assert(next(entity) == nil, name .. ' installed callbacks while disabled')
+        assert(mixins == nil and mixinLoads == 0, name .. ' loaded a mixin while disabled')
+    end
+end
+
+xi = {}
+checkDisabled()
+xi.legacyLimbus = { enabled = false }
+checkDisabled()
+
+-- Exercise the legacy branch entirely with local test doubles.
+xi.legacyLimbus.enabled = true
+local aern = assert(loadfile(mobRoot .. 'Temenos_Aern.lua'))()
+assert(mixinLoads == 1 and mixins[1] == jobSpecial, 'enabled Aern lost the job special mixin')
+assert(type(aern.onMobInitialize) == 'function' and type(aern.onMobSpawn) == 'function')
+mixins = nil
+
+utils = {}
+
+local chosenIndex = 1
+utils.randomEntry = function(entries)
+    return entries[chosenIndex]
+end
+
+local expectedProfiles =
+{
+    Aerns_Elemental =
+    {
+        { 15, 4939, 1 }, { 14, 4927, 7 }, { 12, 4924, 8 },
+        { 8, 4926, 2 }, { 13, 4925, 6 }, { 10, 4921, 3 }, { 11, 4922, 4 },
+    },
+    Kindreds_Elemental =
+    {
+        { 15, 4939, 1 }, { 9, 4923, 5 }, { 13, 4925, 6 },
+    },
+    Yagudos_Elemental =
+    {
+        { 8, 4926, 2 }, { 10, 4921, 3 }, { 11, 4922, 4 },
+    },
+}
+
+for mobName, expected in pairs(expectedProfiles) do
+    local script = assert(loadfile('scripts/zones/Temenos/mobs/' .. mobName .. '.lua'))()
+
+    for index, profile in ipairs(expected) do
+        local actual = {}
+        local mob = {}
+
+        function mob:setModelId(value)
+            actual.model = value
+        end
+
+        function mob:setSpellList(value)
+            actual.spellList = value
+        end
+
+        function mob:setLocalVar(name, value)
+            actual[name] = value
+        end
+
+        chosenIndex = index
+        script.onMobSpawn(mob)
+        assert(actual.model == profile[1], mobName .. ' selected the wrong model')
+        assert(actual.spellList == profile[2], mobName .. ' selected the wrong spell list')
+        assert(actual.legacyLimbusElement == profile[3], mobName .. ' did not expose its selected element')
+    end
+end
+
+print('elemental_pet_profiles=passed')

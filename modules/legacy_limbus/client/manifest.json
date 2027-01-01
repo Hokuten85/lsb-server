@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "name": "legacy-limbus-phoenix-era-dats",
+  "source": {
+    "repository": "https://github.com/phoenixffxi/Era-DATs.git",
+    "commit": "3a9eece69dd801f9fd90ec3d02bc9a9a628aec3b"
+  },
+  "allocation": {
+    "source_profile": 501,
+    "selected_profile": 400,
+    "reason": "Phoenix profile 501 conflicts with the July 2026 retail client tables; profile 400 was verified empty",
+    "retail_audit": {
+      "date": "2026-07-18",
+      "vtable_sha256": "0fe26704ee8693656ea8510e017255fc1a92bb40d8aae2db45f9b1bdef39ede5",
+      "ftable_sha256": "c009e42c25df89286f559d0c726380a2e5b5a6273b22653f31dd7a0362791f9e",
+      "source_profile_501": {
+        "event": { "rom": 0, "word": 0 },
+        "message": { "rom": 1, "word": 24599 },
+        "classification": "incompatible"
+      },
+      "selected_profile_400": {
+        "event": { "rom": 0, "word": 0 },
+        "message": { "rom": 0, "word": 0 },
+        "classification": "empty"
+      }
+    }
+  },
+  "routing": {
+    "profile": 400,
+    "rom": 255,
+    "folder": 1,
+    "event": {
+      "vtable_index": 58281,
+      "ftable_index": 58281,
+      "file": 1,
+      "formula": "profile + 57881"
+    },
+    "message": {
+      "vtable_index": 58345,
+      "ftable_index": 58345,
+      "file": 2,
+      "formula": "57945 + profile"
+    }
+  },
+  "assets": [
+    { "source": "Limbus/ROM/175/35.DAT", "destination": "ROM/175/35.DAT", "size": 2243564, "sha256": "c0620b545407e1e62daf136936b513289c5da27a6e59622d8c4c267befca1839" },
+    { "source": "Limbus/ROM3/0/103.DAT", "destination": "ROM3/0/103.DAT", "size": 7132, "sha256": "3ab520a0d30054cabbb0d7fe8a598d3fd8634d3190e2be0c5d4e545ae1cbbc9f" },
+    { "source": "Limbus/ROM3/0/104.DAT", "destination": "ROM3/0/104.DAT", "size": 7376, "sha256": "a461c0030b9fa28d22a51514fc8fcf50d987ea940f1267d6baa3063ec150703e" },
+    { "source": "Limbus/ROM3/1/75.DAT", "destination": "ROM3/1/75.DAT", "size": 1073024, "sha256": "a526d03d334a1772cf2ae6bc1235ae8cc1ce79197b5dbad2afcab54c07e7b30e" },
+    { "source": "Limbus/ROM3/1/76.DAT", "destination": "ROM3/1/76.DAT", "size": 1400928, "sha256": "2746037d9c6c1d15ac254fded71705230935d73a482ed22a1884d6fca0e8c571" },
+    { "source": "Limbus/ROM3/2/47.DAT", "destination": "ROM3/2/47.DAT", "size": 839972, "sha256": "610fc7fbdad3cd25ecaa2a910833d14dae9657e94a4b0955b1a0c3d3a21f9dae" },
+    { "source": "Limbus/ROM3/2/48.DAT", "destination": "ROM3/2/48.DAT", "size": 839004, "sha256": "70a0d6ac39d50915cad2de00116c9b27423c2cf14c9fafe7f87827151a90b5a8" },
+    { "source": "Limbus/ROM3/3/19.DAT", "destination": "ROM3/3/19.DAT", "size": 13280, "sha256": "e682a13306820971a53d4f37c2de7ec0026bd7d9109cd3ac6c5b24887e26f247" },
+    { "source": "Limbus/ROM3/3/20.DAT", "destination": "ROM3/3/20.DAT", "size": 11264, "sha256": "a4019ab657eeea827f7152ac1cc552204bbe51a17a9137e1c4db17d519479d25" },
+    { "source": "Limbus/ROM3/3/82.DAT", "destination": "ROM3/3/82.DAT", "size": 6646656, "sha256": "7b29bd7bfd29783c90d72296053804c2d2e0f5c6a4251cc690be5d5485c69065" },
+    { "source": "Limbus/ROM3/5/1.DAT", "destination": "ROM3/5/1.DAT", "size": 14180448, "sha256": "0caa269696c4257a2a626f97a21aa3a1d0efec714445f3b28186a10fb3104f0e" },
+    { "source": "XIDivert/ROM255/1/1.DAT", "destination": "ROM255/1/1.DAT", "size": 122060, "sha256": "8654f2d7a80f7b85ec764f63667e95aafddc539d86e2f84f9dea5fb98a0755de", "exclusive": true },
+    { "source": "XIDivert/ROM255/1/2.DAT", "destination": "ROM255/1/2.DAT", "size": 107924, "sha256": "5cdbcffc49f3f1a5a1a2c27da8e7cc12b68fc3af55cbc29ae795baa8260bbb94", "exclusive": true }
+  ]
+}
