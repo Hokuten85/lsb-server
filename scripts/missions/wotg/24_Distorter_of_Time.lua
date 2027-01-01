@@ -33,7 +33,19 @@ mission.sections =
                         -- Timer var should be set to VanadielUniqueDay() + 1
 
                         return mission:progressEvent(26, 136, 23, 1756)
+                    elseif player:hasKeyItem(xi.keyItem.UMBRA_BUG) then
+                        -- Retail packet evidence (WotG mission-24 capture, observations 94 and
+                        -- 21167) identifies this Regal Pawprints actor's instance registration
+                        -- as event 24 with numeric arguments 0, 23, 0.
+                        xi.instance.onTrigger(player, npc, xi.zone.RUHOTZ_SILVERMINES)
                     end
+                end,
+            },
+
+            onEventUpdate =
+            {
+                [24] = function(player, csid, option, npc)
+                    xi.instance.onEventUpdate(player, csid, option, npc)
                 end,
             },
 
@@ -49,6 +61,20 @@ mission.sections =
                     mission:complete(player)
                 end,
 
+                [24] = function(player, csid, option, npc)
+                    local requested = player:getData().requestedInstance
+                    if
+                        option == 4 and
+                        requested and
+                        requested.zoneID == xi.zone.RUHOTZ_SILVERMINES and
+                        requested.name == 'distorter_of_time'
+                    then
+                        -- Both captured registrations finish event 24 with option 4 immediately
+                        -- before zoning into Ruhotz Silvermines.
+                        xi.instance.onEventFinish(player, csid, option, npc)
+                    end
+                end,
+
                 [26] = function(player, csid, option, npc)
                     npcUtil.giveKeyItem(player, xi.keyItem.UMBRA_BUG)
                 end,
@@ -60,11 +86,11 @@ mission.sections =
             onEventFinish =
             {
                 [10000] = function(player, csid, option, npc)
-                    -- TODO: The assumption for this mission script is to catch Event 10000 which is
-                    -- sent once the battlefield has been cleared.  This needs to be verified upon
-                    -- implementation of the instance.
-
-                    mission:setVar(player, 'Status', 1)
+                    -- Retail packet evidence (wotg-distorter-outcome-v1, capture mission-24)
+                    -- records event 10000 after both failure (param 0 = 500) and success
+                    -- (param 0 = 300), with finish option 0 in both cases.  Outcome state is
+                    -- therefore owned by the instance completion/failure callbacks and must
+                    -- never be inferred here from this shared exit event.
                     player:setPos(51.641, -41.230, 98.680, 0, xi.zone.BEAUCEDINE_GLACIER_S)
                 end,
             },

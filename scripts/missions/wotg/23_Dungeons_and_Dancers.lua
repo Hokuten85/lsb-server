@@ -27,7 +27,10 @@ mission.sections =
             {
                 onTrigger = function(player, npc)
                     if mission:getVar(player, 'Status') == 0 then
-                        return mission:progressEvent(20, 36, 5, 1756)
+                        -- Incoming 0x034 observation 136 supplies all eight retail
+                        -- parameters.  Packet SHA 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44;
+                        -- normalized SHA 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e.
+                        return mission:progressEvent(20, 36, 2290392, 2963, -1342750770, -1073741957, -570462209, 3, 0)
                     end
                 end,
             },
@@ -36,14 +39,23 @@ mission.sections =
             {
                 onTrigger = function(player, npc)
                     if
-                        not player:hasKeyItem(xi.keyItem.AROMA_BUG) and
-                        mission:getVar(player, 'Timer') <= VanadielUniqueDay()
+                        mission:getVar(player, 'Status') == 1 and
+                        not player:hasKeyItem(xi.keyItem.AROMA_BUG)
                     then
-                        -- TODO: For future Instance implementation, on instance fail,
-                        -- Timer var should be set to VanadielUniqueDay() + 1
-
+                        -- BG Wiki permanent revision 732849 states that a failed
+                        -- attempt can reacquire the Aroma Bug here; it does not
+                        -- establish the previous speculative one-day lockout.
                         return mission:progressEvent(25, 136, 23, 1756, 0, 0, 7995412, 0, 0)
+                    elseif mission:getVar(player, 'Status') == 1 then
+                        xi.instance.onTrigger(player, npc, xi.zone.EVERBLOOM_HOLLOW)
                     end
+                end,
+            },
+
+            onEventUpdate =
+            {
+                [23] = function(player, csid, option, npc)
+                    xi.instance.onEventUpdate(player, csid, option, npc)
                 end,
             },
 
@@ -64,7 +76,23 @@ mission.sections =
                 end,
 
                 [25] = function(player, csid, option, npc)
-                    npcUtil.giveKeyItem(player, xi.keyItem.AROMA_BUG)
+                    if mission:getVar(player, 'Status') == 1 then
+                        npcUtil.giveKeyItem(player, xi.keyItem.AROMA_BUG)
+                    end
+                end,
+
+                [23] = function(player, csid, option, npc)
+                    local requested = player:getData().requestedInstance
+                    if
+                        option == 4 and
+                        requested and
+                        requested.zoneID == xi.zone.EVERBLOOM_HOLLOW and
+                        requested.name == 'dungeons_and_dancers'
+                    then
+                        -- 0x034 observation 791 and its 0x05B option 4 prove the
+                        -- accepted registration lifecycle.  Source hashes above.
+                        xi.instance.onEventFinish(player, csid, option, npc)
+                    end
                 end,
             },
         },
@@ -74,11 +102,10 @@ mission.sections =
             onEventFinish =
             {
                 [10000] = function(player, csid, option, npc)
-                    -- TODO: The assumption for this mission script is to catch Event 10000 which is
-                    -- sent once the battlefield has been cleared.  This needs to be verified upon
-                    -- implementation of the instance.
-
-                    mission:setVar(player, 'Status', 2)
+                    -- Instance completion, not event 10000 alone, owns Status=2.
+                    -- Retail observations 19710/19716 prove success args
+                    -- 300,1,6,3 and this post-event return.  Failure is absent
+                    -- from the corpus and must never enter this handler.
                     player:setPos(-148.078, -61.320, -176.608, 32, xi.zone.BEAUCEDINE_GLACIER_S)
                 end,
             },

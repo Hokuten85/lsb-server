@@ -86,6 +86,10 @@ local impData =
     },
 }
 
+-- Retail 0x034 observations 38823/44446/52468/60108 encode the imp result vectors
+-- as (155, 23, selector), not (155, 0, selector), in normalized observation SHA
+-- c125a8e81f8ce02ac25a4bec4f70e8fa463054f9d40b3833a981bd6841bb1d34.
+
 local function getCurrentImpScenario()
     -- The active scenario rotates by Vana'diel day.
     return impScenarios[(VanadielUniqueDay() % #impScenarios) + 1]
@@ -104,7 +108,7 @@ local function handleImpPuzzleTrigger(player, impNumber)
         local tradeSucceeded = quest:getVar(player, 'TradeSuccess')
 
         if quest:getVar(player, 'TradeImp') == impNumber then
-            return quest:event(imp.selfTrade, 155, 0, tradeSucceeded)
+            return quest:event(imp.selfTrade, 155, 23, tradeSucceeded)
         end
 
         return quest:event(imp.otherTrade, tradeSucceeded)
@@ -113,39 +117,47 @@ local function handleImpPuzzleTrigger(player, impNumber)
     local param3 = getCurrentImpScenario().statements[impNumber]
 
     if quest:getVar(player, imp.dayVar) == VanadielUniqueDay() then
-        return quest:event(imp.reminder, 155, 0, param3)
+        return quest:event(imp.reminder, 155, 23, param3)
     end
 
     quest:setVar(player, imp.dayVar, VanadielUniqueDay())
-    return quest:event(imp.initial, 155, 0, param3)
+    return quest:event(imp.initial, 155, 23, param3)
 end
 
 local function handleImpTrade(player, impNumber, trade)
     local imp = impData[impNumber]
 
+    -- Retail retained the Elixir after both the failed and successful trades: incoming
+    -- 0x01F sequence 60101 still reports item 4145 x1 immediately before event 13 in
+    -- normalized observation SHA c125a8e81f8ce02ac25a4bec4f70e8fa463054f9d40b3833a981bd6841bb1d34.
+    -- Do not use npcUtil.tradeHasExactly here because it confirms (and reserves) the item.
     if
-        npcUtil.tradeHasExactly(trade, xi.item.ELIXIR) and
-        quest:getVar(player, 'TradeDay') ~= VanadielUniqueDay()
+        quest:getVar(player, 'TradeDay') ~= VanadielUniqueDay() and
+        trade:getSlotCount() == 1 and
+        trade:getItemId(0) == xi.item.ELIXIR and
+        trade:getItemQty(xi.item.ELIXIR) == 1
     then
         local isCorrect = getCurrentImpScenario().honestImp == impNumber
         setImpTradeState(player, impNumber, isCorrect)
 
         if isCorrect then
-            return quest:progressEvent(imp.trade, 155, 0, 1)
+            return quest:progressEvent(imp.trade, 155, 23, 1)
         end
 
-        return quest:event(imp.trade, 155, 0, 0)
+        return quest:event(imp.trade, 155, 23, 0)
     end
 end
 
-local function handleSolvedImpTrigger(impNumber)
+local function handleSolvedImpTrigger(player, impNumber)
     local imp = impData[impNumber]
 
-    if getCurrentImpScenario().honestImp == impNumber then
-        return quest:event(imp.selfTrade, 155, 0, 1)
+    -- Preserve the actual solved state across a Vana'diel day rollover.  Recomputing the
+    -- rotating scenario here could make a different imp claim the already completed trade.
+    if quest:getVar(player, 'TradeImp') == impNumber then
+        return quest:event(imp.selfTrade, 155, 23, quest:getVar(player, 'TradeSuccess'))
     end
 
-    return quest:event(imp.otherTrade, 1)
+    return quest:event(imp.otherTrade, quest:getVar(player, 'TradeSuccess'))
 end
 
 quest.sections =
@@ -154,6 +166,10 @@ quest.sections =
         check = function(player, status, vars)
             return status == xi.questStatus.QUEST_AVAILABLE and
                 player:hasCompletedQuest(xi.questLog.CRYSTAL_WAR, xi.quest.id.crystalWar.WHAT_PRICE_LOYALTY) and
+                -- Permanent BG Wiki revision 729040 requires one Vana'diel day and a rezone
+                -- after What Price Loyalty.  Its predecessor installs both gates on completion.
+                vars.Timer <= VanadielUniqueDay() and
+                not quest:getMustZone(player) and
                 player:getCurrentMission(xi.mission.log_id.WOTG) >= xi.mission.id.wotg.ADIEU_LILISETTE
         end,
 
@@ -202,6 +218,10 @@ quest.sections =
 
         [xi.zone.CASTLE_ZVAHL_KEEP_S] =
         {
+            -- TODO(retail-lead): FFXIclopedia says these imp cutscenes shed aggro, while
+            -- normalized SHA c125a8e81f8ce02ac25a4bec4f70e8fa463054f9d40b3833a981bd6841bb1d34
+            -- contains no hate transition.  Keep normal event behavior until a targeted
+            -- capture distinguishes quest-specific hate loss from generic cutscene handling.
             ['Rikke'] =
             {
                 onTrade = function(player, npc, trade)
@@ -268,21 +288,21 @@ quest.sections =
             ['Rikke'] =
             {
                 onTrigger = function(player, npc)
-                    return handleSolvedImpTrigger(1)
+                    return handleSolvedImpTrigger(player, 1)
                 end,
             },
 
             ['Rakke'] =
             {
                 onTrigger = function(player, npc)
-                    return handleSolvedImpTrigger(2)
+                    return handleSolvedImpTrigger(player, 2)
                 end,
             },
 
             ['Rokke'] =
             {
                 onTrigger = function(player, npc)
-                    return handleSolvedImpTrigger(3)
+                    return handleSolvedImpTrigger(player, 3)
                 end,
             },
 

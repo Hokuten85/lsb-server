@@ -28,7 +28,10 @@ mission.sections =
             ['Lion_Springs'] =
             {
                 onTrigger = function(player, npc)
-                    return mission:progressEvent(151, player:getCampaignAllegiance(), 0, 1, 0)
+                    -- Retail packet SHA-256
+                    -- 2ddfe1d00ba5e492edc85e78c4bfed7fc3f2812b4519713d8d9f3a54f75728ed,
+                    -- canonical observation 91: event 151 starts with this exact tuple.
+                    return mission:progressEvent(151, player:getCampaignAllegiance(), 0, 1757, 0, 0, 0, 0, 0)
                 end,
             },
 
@@ -49,8 +52,6 @@ mission.sections =
 
                 if missionStatus == 1 then
                     return 154
-                elseif missionStatus == 2 then
-                    return 155
                 end
             end,
 
@@ -58,13 +59,8 @@ mission.sections =
             {
                 [154] = function(player, csid, option, npc)
                     if option == 1 then
-                        player:updateEvent(player:getCampaignAllegiance(), 0, 1756)
-                    end
-                end,
-
-                [155] = function(player, csid, option, npc)
-                    if option == 1 then
-                        player:updateEvent(player:getCampaignAllegiance(), 0, 1756)
+                        -- Same source, canonical observations 1350-1351.
+                        player:updateEvent(player:getCampaignAllegiance(), 0, 2963, 0, 0, 0, 0, 0)
                     end
                 end,
             },
@@ -72,17 +68,31 @@ mission.sections =
             onEventFinish =
             {
                 [151] = function(player, csid, option, npc)
-                    mission:setVar(player, 'Status', 1)
-                    player:setPos(100.801, 1, 103.211, 31, xi.zone.SOUTHERN_SAN_DORIA_S)
+                    if option == 0 then
+                        mission:setVar(player, 'Status', 1)
+                        player:setPos(100.801, 1, 103.211, 31, xi.zone.SOUTHERN_SAN_DORIA_S)
+                    end
                 end,
 
                 [154] = function(player, csid, option, npc)
-                    mission:setVar(player, 'Status', 2)
-                    player:setPos(100.801, 1, 103.211, 31, xi.zone.SOUTHERN_SAN_DORIA_S)
-                end,
-
-                [155] = function(player, csid, option, npc)
-                    mission:complete(player)
+                    if
+                        option == 1 and
+                        player:advanceMission(
+                            mission.areaId,
+                            mission.missionId,
+                            xi.mission.id.wotg.THE_SCENT_OF_BATTLE,
+                            false)
+                    then
+                        -- Same source, canonical observations 1369-1474: event 154
+                        -- finish persists mission 26 complete/current 27 before the
+                        -- second same-zone load, while the load itself carries no
+                        -- partial 0x056 pair.  Event 155 is therefore owned by M27.
+                        player:setCharVar(
+                            Mission.getVarPrefix(mission.areaId, xi.mission.id.wotg.THE_SCENT_OF_BATTLE) .. 'Status',
+                            1)
+                        mission:cleanup(player)
+                        player:setPos(100.801, 1, 103.211, 31, xi.zone.SOUTHERN_SAN_DORIA_S)
+                    end
                 end,
             },
         },

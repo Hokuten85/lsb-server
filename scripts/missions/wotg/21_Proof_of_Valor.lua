@@ -150,7 +150,10 @@ mission.sections =
             {
                 onTrigger = function(player, npc)
                     if not mission:isVarBitsSet(player, 'Status', 3) then
-                        return mission:progressEvent(118, player:getCampaignAllegiance(), 19, 6, 0, 0, 0, 8, 0)
+                        -- Retail observation 4241 in normalized SHA
+                        -- 970ab56dff4339d4d198c8db2854c72843a057c91c9b3a0cdcc6b1ea8ff35c73
+                        -- sends event 118 work values (campaign allegiance, 9, 1, 0, 0, 0, 0, 0).
+                        return mission:progressEvent(118, player:getCampaignAllegiance(), 9, 1)
                     end
                 end,
             },
@@ -159,7 +162,9 @@ mission.sections =
             {
                 onTrigger = function(player, npc)
                     if not mission:isVarBitsSet(player, 'Status', 6) then
-                        return mission:progressEvent(116, player:getCampaignAllegiance(), 23, 2964, 32747, 1073741823, 3, 10, 0)
+                        -- Retail observation 5209 in the same capture sends event 116
+                        -- work values (campaign allegiance, 7, 1, 0, 0, 0, 0, 0).
+                        return mission:progressEvent(116, player:getCampaignAllegiance(), 7, 1)
                     end
                 end,
             },
@@ -233,7 +238,9 @@ mission.sections =
             {
                 onTrigger = function(player, npc)
                     if not mission:isVarBitsSet(player, 'Status', 1) then
-                        return mission:progressEvent(115, player:getCampaignAllegiance(), 22)
+                        -- Retail observation 3571 in the same capture sends event 115
+                        -- work values (campaign allegiance, 5, 1, 0, 0, 0, 0, 0).
+                        return mission:progressEvent(115, player:getCampaignAllegiance(), 5, 1)
                     end
                 end,
             },
@@ -414,28 +421,37 @@ mission.sections =
 
                 [125] = function(player, csid, option, npc)
                     if option == 1 then
-                        local numSignatures = mission:getVar(player, 'numCorrect')
+                        -- Packet evidence report SHA-256 4e7c41a3798741d2bdace44516c4322476209fcb5412229cb256451394d837be:
+                        -- event 125 selections raise the petition total 11 -> 17.  updateGameRound stores
+                        -- this score locally, so the finish handler must read the same namespace.
+                        local numSignatures = mission:getLocalVar(player, 'numCorrect')
                         completePetition(player, 10, numSignatures)
                     end
                 end,
 
                 [126] = function(player, csid, option, npc)
                     if option == 1 then
-                        local numSignatures = mission:getVar(player, 'numCorrect')
+                        -- The same report measures event 126's partial score as 1 -> 5, proving that
+                        -- the locally accumulated value (four) must survive into event completion.
+                        local numSignatures = mission:getLocalVar(player, 'numCorrect')
                         completePetition(player, 13, numSignatures)
                     end
                 end,
 
                 [127] = function(player, csid, option, npc)
                     if option == 1 then
-                        local numSignatures = mission:getVar(player, 'numCorrect')
+                        -- The same report measures event 127 selections raising the petition total
+                        -- 29 -> 35; there is no persistent numCorrect writer in this mission.
+                        local numSignatures = mission:getLocalVar(player, 'numCorrect')
                         completePetition(player, 11, numSignatures)
                     end
                 end,
 
                 [128] = function(player, csid, option, npc)
                     if option == 1 then
-                        local numSignatures = mission:getVar(player, 'numCorrect')
+                        -- The same report measures event 128 selections raising the petition total
+                        -- 36 -> 42, completing the four-event local-storage proof.
+                        local numSignatures = mission:getLocalVar(player, 'numCorrect')
                         completePetition(player, 12, numSignatures)
                     end
                 end,
