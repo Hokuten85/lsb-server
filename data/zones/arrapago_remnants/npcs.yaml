@@ -5,16 +5,18 @@ npcs:
   17080586:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [340.000, -8.500, -380.000, 192]
     render:
       look:
         type:  standard
-        model: 961
-      animation_sub: 8
-      moving:        1
-    status:   normal
-    widescan: true
-    content:  toau
+        model: 965
+      entity_flags:  1155
+      animation_sub:    8
+      name_vis:         4
+      moving:           1
+    speed:           40
+    animation_speed: 40
+    widescan:        true
+    content:         toau
 
   17080587:
     script:       Armoury_Crate
@@ -22,7 +24,11 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
+      entity_flags: 1155
+      name_vis:        4
+    speed:           40
+    animation_speed: 40
 
   17080588:
     script:       Armoury_Crate
@@ -30,7 +36,11 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
+      entity_flags: 1155
+      name_vis:        4
+    speed:           40
+    animation_speed: 40
 
   17080589:
     script:       Armoury_Crate
@@ -38,7 +48,11 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
+      entity_flags: 1155
+      name_vis:        4
+    speed:           40
+    animation_speed: 40
 
   17080590:
     script:       Armoury_Crate
@@ -46,7 +60,11 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
+      entity_flags: 1155
+      name_vis:        4
+    speed:           40
+    animation_speed: 40
 
   17080591:
     script:       Armoury_Crate
@@ -54,7 +72,11 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
+      entity_flags: 1155
+      name_vis:        4
+    speed:           40
+    animation_speed: 40
 
   17080592:
     script:       Armoury_Crate
@@ -62,7 +84,11 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
+        model: 965
+      entity_flags: 1155
+      name_vis:        4
+    speed:           40
+    animation_speed: 40
 
   17080593:
     script:       Armoury_Crate
@@ -70,8 +96,12 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
-    widescan: true
+        model: 965
+      entity_flags: 1155
+      name_vis:        4
+    speed:           40
+    animation_speed: 40
+    widescan:        true
 
   17080594:
     script:       Armoury_Crate
@@ -79,19 +109,25 @@ npcs:
     render:
       look:
         type:  standard
-        model: 50
-    widescan: true
+        model: 965
+      entity_flags: 1155
+      name_vis:        4
+    speed:           40
+    animation_speed: 40
+    widescan:        true
 
   17080595:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [329.661, -4.900, 543.067, 126]
     render:
       look:
         type:  standard
         model: 965
-      name_vis: 4
-    widescan: true
+      entity_flags: 1155
+      name_vis:        4
+    speed:           40
+    animation_speed: 40
+    widescan:        true
 
   17080598:
     script:       Armoury_Crate
@@ -101,8 +137,13 @@ npcs:
       look:
         type:  standard
         model: 961
-      entity_flags: 1155
-    widescan: true
+      entity_flags:  1155
+      animation_sub:    8
+      moving:           7
+    status:          normal
+    speed:           40
+    animation_speed: 40
+    widescan:        true
 
   17080941:
     script:       Socket

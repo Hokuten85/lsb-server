@@ -19,22 +19,38 @@ instances:
       - Debaucher
       - Periqia_Pugil: [17006604, 17006605, 17006606, 17006607, 17006608]
     npcs:
-      - Ancient_Lockbox
-      - Rune_of_Release
-      - Moogle: [17006837]
-      - _1k2
-      - _1k3
-      - _1k4
-      - _1k6
-      - _1k7
-      - _1k9
-      - _1kd
-      - _1kt
-      - _1kv
-      - _1kx
-      - _1kz
-      - _jk1
-      - _jk3
+      - Ancient_Lockbox:
+          - 17006809
+      - Rune_of_Release:
+          - 17006810
+      - Moogle:
+          - 17006837
+      - _1k2:
+          - 17006841
+      - _1k3:
+          - 17006842
+      - _1k4:
+          - 17006843
+      - _1k6:
+          - 17006845
+      - _1k7:
+          - 17006846
+      - _1k9:
+          - 17006848
+      - _1kd:
+          - 17006852
+      - _1kt:
+          - 17006868
+      - _1kv:
+          - 17006870
+      - _1kx:
+          - 17006872
+      - _1kz:
+          - 17006874
+      - _jk1:
+          - 17006876
+      - _jk3:
+          - 17006878
 
   requiem:
     entrance:   caedarva_mire
@@ -47,12 +63,78 @@ instances:
       - Draconic_Draugar
       - Draugars_Wyvern
     npcs:
-      - Ancient_Lockbox
-      - Rune_of_Release
-      - _1kh
-      - _1kt
-      - _jk5
-      - _jk6
-      - _jk7
-      - _jkh
-      - _jki
+      - Ancient_Lockbox:
+          - 17006809
+      - Rune_of_Release:
+          - 17006810
+      - _1kh:
+          - 17006856
+      - _1kt:
+          - 17006868
+      - _jk5:
+          - 17006880
+      - _jk6:
+          - 17006881
+      - _jk7:
+          - 17006882
+      - _jkh:
+          - 17006892
+
+  saving_private_ryaaf:
+    entrance:   caedarva_mire
+    time_limit: 30
+    start:
+      - 20.0
+      - -15.644
+      - 548.0
+      - 64
+    mobs:
+      - Cursed_Chigoe:
+          - 17006635
+          - 17006636
+          - 17006637
+          - 17006638
+          - 17006639
+          - 17006640
+          - 17006641
+          - 17006642
+          - 17006643
+          - 17006644
+          - 17006645
+          - 17006646
+          - 17006647
+          - 17006648
+          - 17006649
+      - Experimental_Undead:
+          - 17006650
+          - 17006651
+          - 17006652
+          - 17006653
+          - 17006654
+          - 17006655
+          - 17006656
+          - 17006657
+    npcs:
+      - Ancient_Lockbox:
+          - 17006809
+      - Rune_of_Release:
+          - 17006810
+      - Ryaaf:
+          - 17006811
+      - Balarahb:
+          - 17006812
+      - Rhagmakah:
+          - 17006813
+      - Bridge_Switch:
+          - 17006814
+          - 17006815
+          - 17006816
+          - 17006817
+      - _1k1:
+          - 17006840
+      - _1k2:
+          - 17006841
+      - _1k3:
+          - 17006842
+      - _1k4:
+          - 17006843

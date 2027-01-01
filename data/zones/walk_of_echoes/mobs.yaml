@@ -544,6 +544,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      stats:
+        hp: 65090
 
   Gloomtalon:
     id:         5463
@@ -565,6 +567,8 @@ templates:
         aggressive: true
       spawn:
         type: [scripted]
+      stats:
+        hp: 49898
 
   Grenade_Syrup:
     id:         1813
@@ -913,7 +917,7 @@ templates:
       render:
         look:
           type:  standard
-          model: 2191
+          model: 2189
         entity_flags:  1
         hitbox:       17
       spawn:
@@ -1618,6 +1622,31 @@ templates:
         true_detection: true
       spawn:
         type: [scripted]
+
+  Cait_Sith_Champion:
+    id:           8190
+    display_name: Cait Sith
+    species:      cait_sith
+    type:         [notorious, battlefield]
+    spell_list:   cait_sith_champion
+    skill_list:   cait_sith_champion
+    attributes:
+      combat:
+        skill: dagger
+      jobs: [rdm, whm]
+      render:
+        look:
+          type:  standard
+          model: 2159
+        hitbox: 12
+      behaviors:
+        aggressive:     true
+        true_detection: true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 22472
+        mp:  9999
 
 spawns:
   17522689:
@@ -3478,26 +3507,28 @@ spawns:
     template: Elemental_Gyves
     level:    [80, 80]
   17523197:
-    template: Cait_Sith_Ceithir
+    template: Cait_Sith_Champion
     script:   Cait_Sith
-    at:       [-699.937, -18.100, -332.006, 56]
-    level:    [75, 75]
+    at:       [-701.063, -13.270, -141.693, 98]
+    level:    [80, 80]
   17523198:
     template: Lilisette
-    level:    [90, 92]
+    at:       [-698.380, -13.849, -159.276, 197]
+    level:    [99, 99]
   17523199:
     template: Lilisette_WoE_2
     script:   Lilisette
-    level:    [90, 92]
+    at:       [-698.380, -13.849, -159.276, 197]
+    level:    [99, 99]
   17523200:
     template: Lilisette
     level:    [90, 92]
   17523201:
     template: Gloomtalon
-    at:       [-707.000, -12.000, -134.000, 65]
-    level:    [125, 125]
+    at:       [-698.777, -13.270, -155.432, 139]
+    level:    [99, 99]
   17523202:
     template: GloomScale
     script:   Gloomscale
-    at:       [-692.000, -12.000, -134.000, 69]
-    level:    [125, 125]
+    at:       [-697.382, -13.270, -152.388, 253]
+    level:    [99, 99]
