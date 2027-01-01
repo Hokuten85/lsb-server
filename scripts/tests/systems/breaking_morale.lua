@@ -1,6 +1,7 @@
 local breakingMorale = require('scripts/zones/Mamool_Ja_Training_Grounds/globals/breaking_morale')
 local viscousScript  = require('scripts/zones/Mamool_Ja_Training_Grounds/npcs/Viscous_Liquid')
 local quhaajaScript  = require('scripts/zones/Mamool_Ja_Training_Grounds/npcs/Quhaaja')
+local trainerScript  = require('scripts/zones/Mamool_Ja_Training_Grounds/mobs/Mamool_Ja_Trainer')
 
 describe('Breaking Morale instance', function()
     local recruitIDs =
@@ -98,8 +99,11 @@ describe('Breaking Morale instance', function()
 
         assert(breakingMorale.acquireSupply(player, crate))
         assert(player:hasItem(xi.item.WILD_RABBIT_TAIL, xi.inv.TEMP_ITEMS))
-        player:setLocalVar('BreakingMoraleCatchPending', 17047612)
-        assert(breakingMorale.finishTrainerCatch(player))
+        local trainer = GetMobByID(17047612, instance)
+        trainerScript.onMobEngage(trainer, player)
+        assert(player:getLocalVar('BreakingMoraleCatchPending') == trainer:getID())
+        player.events:expect({ eventId = 104, finishOption = 0 })
+        assert(player:getLocalVar('BreakingMoraleCatchPending') == 0)
         assert(not breakingMorale.finishTrainerCatch(player))
 
         assert(player:getLocalVar(breakingMorale.carriedVar) == 0)
