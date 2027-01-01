@@ -27,15 +27,21 @@ zoneObject.onEventUpdate = function(player, csid, option, npc)
 end
 
 zoneObject.onEventFinish = function(player, csid, option, npc)
-    if csid == 102 then
-        local instance = player:getInstance()
-        if not instance then
-            return
-        end
+    local instance = player:getInstance()
+    if not instance then
+        return
+    end
 
+    if csid == 102 then
         local chars = instance:getChars()
         for _, entity in pairs(chars) do
             entity:setPos(0, 0, 0, 0, xi.zone.BHAFLAU_THICKETS)
+        end
+    elseif csid == 104 and instance:getName() == 'breaking_morale' then
+        -- Targetless events fall back here because the named Assault is outside zones/*/instances.
+        local script = GetCachedInstanceScript(xi.zone.MAMOOL_JA_TRAINING_GROUNDS, instance:getName())
+        if script and script.onEventFinish then
+            script.onEventFinish(player, csid, option, npc)
         end
     end
 end
