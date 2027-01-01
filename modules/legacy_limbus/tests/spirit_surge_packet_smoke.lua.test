@@ -1,0 +1,44 @@
+-- Packet-backed executable smoke test for Central Basement DRG Aern Spirit Surge.
+xi =
+{
+    effect = { SPIRIT_SURGE = 126 },
+    msg    = { basic = { USES = 1 } },
+}
+
+local pet =
+{
+    getTP     = function() return 700 end,
+    getHP     = function() return 800 end,
+    getMaxHP  = function() return 1000 end,
+    getMainLvl = function() return 80 end,
+    delTP     = function(self, value) self.removedTP = value end,
+}
+
+local mob =
+{
+    getPet = function() return pet end,
+    addTP = function(self, value) self.addedTP = value end,
+    despawnPet = function(self) self.petDespawned = true end,
+    addStatusEffect = function(self, effect, params)
+        self.effect = effect
+        self.effectParams = params
+    end,
+    addHP = function(self, value) self.addedHP = value end,
+}
+
+local skill =
+{
+    setMsg = function(self, value) self.message = value end,
+}
+
+local action = assert(loadfile('scripts/actions/mobskills/spirit_surge.lua'))()
+assert(action.onMobSkillCheck(nil, mob, skill) == 0)
+assert(action.onMobWeaponSkill(mob, nil, skill, nil) == xi.effect.SPIRIT_SURGE)
+assert(mob.addedTP == 700 and pet.removedTP == 700)
+assert(mob.petDespawned and mob.addedHP == 800)
+assert(mob.effect == xi.effect.SPIRIT_SURGE)
+assert(mob.effectParams.power == 250 and mob.effectParams.subPower == 17)
+assert(mob.effectParams.duration == 60 and mob.effectParams.origin == mob)
+assert(skill.message == xi.msg.basic.USES)
+
+return true

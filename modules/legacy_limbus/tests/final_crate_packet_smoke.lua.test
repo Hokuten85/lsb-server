@@ -1,0 +1,24 @@
+-- Packet-backed static checks for final-crate Beastcoin ranges.
+
+local function read(path)
+    local file = assert(io.open(path, 'r'))
+    local text = file:read('*a')
+    file:close()
+    return text
+end
+
+local c2 = read('scripts/battlefields/Temenos/central_temenos_2nd_floor.lua')
+local c3 = read('scripts/battlefields/Temenos/central_temenos_3rd_floor.lua')
+local cb = read('scripts/battlefields/Temenos/central_temenos_basement.lua')
+local ne = read('scripts/battlefields/Apollyon/ne_apollyon.lua')
+
+assert(c2:find('quantity%s*=%s*6'), 'Central Temenos 2F needs six guaranteed coins')
+assert(c2:find('xi%.item%.NONE.-xi%.item%.ANCIENT_BEASTCOIN'), 'Central Temenos 2F needs one optional coin')
+assert(c3:find('quantity%s*=%s*7'), 'Central Temenos 3F needs seven guaranteed coins')
+assert(cb:find('quantity%s*=%s*7'), 'Central Temenos Basement needs seven guaranteed coins')
+assert(cb:find('xi%.item%.NONE.-xi%.item%.ANCIENT_BEASTCOIN'), 'Central Temenos Basement needs one optional coin')
+
+local neFinal = assert(ne:match('%[ID%.npc%.NE_LOOT_CRATE%]%s*=%s*%{(.*)'))
+assert(neFinal:find('quantity%s*=%s*7'), 'NE Apollyon final crate needs seven guaranteed coins')
+
+return true

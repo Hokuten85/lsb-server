@@ -1,0 +1,132 @@
+local function constantTable()
+    return setmetatable({},
+    {
+        __index = function(_, key)
+            return key
+        end,
+    })
+end
+
+package.preload['modules/module_utils'] = function()
+    return {}
+end
+
+xi =
+{
+    item = constantTable(),
+    keyItem = constantTable(),
+    zone =
+    {
+        PORT_JEUNO = 246,
+    },
+    mission =
+    {
+        log_id =
+        {
+            COP = 6,
+        },
+        id =
+        {
+            cop =
+            {
+                GARDEN_OF_ANTIQUITY = 7,
+            },
+        },
+    },
+    limbus = {},
+}
+
+zones =
+{
+    [xi.zone.PORT_JEUNO] =
+    {
+        text = constantTable(),
+    },
+}
+
+utils =
+{
+    mask =
+    {
+        getBit = function()
+            return false
+        end,
+        setBit = function(value, bit)
+            return value + 2 ^ bit
+        end,
+    },
+}
+
+GetSystemTime = function()
+    return 1000
+end
+
+xi.limbus.isEnabled = function()
+    return xi.legacyLimbus ~= nil and xi.legacyLimbus.enabled == true
+end
+
+local function invokeSagheera()
+    local invocation = nil
+    local player =
+    {
+        getCurrentMission = function()
+            return xi.mission.id.cop.GARDEN_OF_ANTIQUITY
+        end,
+        getCurrency = function()
+            return 17
+        end,
+        getCharVar = function(_, name)
+            if name == 'Cosmo_Cleanse_TIME' then
+                return 0
+            end
+
+            return 0
+        end,
+        getGil = function()
+            return 1234
+        end,
+        hasKeyItem = function()
+            return false
+        end,
+        startEvent = function(_, ...)
+            invocation =
+            {
+                count = select('#', ...),
+                args = { ... },
+            }
+        end,
+    }
+
+    local sagheera = assert(loadfile('scripts/zones/Port_Jeuno/npcs/Sagheera.lua'))()
+    sagheera.onTrigger(player, {})
+    return assert(invocation, 'Sagheera did not emit an event')
+end
+
+local disabled = invokeSagheera()
+assert(disabled.count == 9, 'disabled legacy Limbus must emit the normal event without text_table')
+assert(disabled.args[1] == 310, 'disabled legacy Limbus emitted the wrong event')
+
+assert(loadfile('modules/legacy_limbus/lua/bootstrap.lua'))()
+assert(xi.legacyLimbus.serverGameplayReady == false, 'bootstrap must disclose missing native data')
+assert(invokeSagheera().count == 9, 'bootstrap must keep the normal event shape')
+-- Simulate the historical profile inside this test only.
+xi.legacyLimbus.enabled = true
+assert(xi.legacyLimbus.clientAssetsRequired == true, 'module must not claim client-independent playability')
+local profile = xi.legacyLimbus.clientRouting.profiles.SAGHEERA_LEGACY_MENU
+assert(profile.eventId == 310, 'Sagheera route metadata has the wrong event')
+assert(profile.zoneId == xi.zone.PORT_JEUNO, 'Sagheera route metadata has the wrong zone')
+assert(profile.textTable == 400, 'Sagheera route metadata must use the verified-empty managed text_table')
+assert(profile.sourceProfile == 501, 'Sagheera route metadata lost its Phoenix source-profile provenance')
+assert(profile.allocation == 'retail_2026_07_both_slots_empty', 'Sagheera route allocation basis changed')
+
+local enabled = invokeSagheera()
+assert(enabled.count == 10, 'enabled legacy Limbus must append exactly one text_table argument')
+assert(enabled.args[1] == profile.eventId, 'enabled legacy Limbus emitted the wrong event')
+assert(enabled.args[10] == profile.textTable, 'enabled legacy Limbus did not emit its route profile as text_table')
+assert(enabled.args[10] ~= profile.sourceProfile, 'Phoenix source profile must remain provenance and never be emitted')
+
+xi.legacyLimbus.enabled = false
+local explicitlyDisabled = invokeSagheera()
+assert(explicitlyDisabled.count == 9, 'disabled module state must restore the normal event shape')
+
+print('sagheera_client_route_contract=passed')

@@ -1,0 +1,19 @@
+-- Packet-backed static smoke checks for Central Temenos 4th Floor.
+-- Capture SHA-256: d0e8e203589dd7224845d98b1bdfec44b20280d0005e757dabc014efb15ed379
+-- The item crate at entity 16928982 produced eight Ancient Beastcoin pool
+-- entries followed by two AF+1 material entries.  This test prevents the
+-- optional coin rolls from regressing below that observed upper bound.
+
+local sourcePath = 'scripts/battlefields/Temenos/central_temenos_4th_floor.lua'
+local sourceFile = assert(io.open(sourcePath, 'r'))
+local source     = sourceFile:read('*a')
+sourceFile:close()
+
+local coinSection = assert(source:match("content%.loot%s*=%s*%{(.-)%[ID%.npc%.C4_LOOT_CRATE%]"))
+local finalSection = assert(source:match("%[ID%.npc%.C4_LOOT_CRATE%]%s*=%s*%{(.*)"))
+
+assert(coinSection:find('quantity%s*=%s*5'), 'expected five guaranteed Ancient Beastcoin rolls')
+assert(coinSection:find('quantity%s*=%s*3'), 'expected three optional Ancient Beastcoin rolls')
+assert(finalSection:find('quantity%s*=%s*4'), 'expected four final-crate Ancient Beastcoin rolls')
+
+return true

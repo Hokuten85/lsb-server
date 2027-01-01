@@ -1,0 +1,49 @@
+package.preload['scripts/globals/battlefield'] = function()
+    return {}
+end
+
+package.preload['scripts/globals/interaction/container'] = function()
+    return {}
+end
+
+xi =
+{
+    limbus = {},
+}
+
+Battlefield = {}
+
+assert(loadfile('scripts/globals/limbus.lua'))()
+
+local startedEvent = nil
+local player =
+{
+    startEvent = function(self, eventId, parameters)
+        startedEvent =
+        {
+            eventId = eventId,
+            parameters = parameters,
+        }
+    end,
+}
+
+local battlefield =
+{
+    getArea = function()
+        return 6
+    end,
+
+    getRemainingTime = function()
+        return 1753
+    end,
+}
+
+Limbus.onBattlefieldWin({ exitLocation = 1, zoneId = 38 }, player, battlefield)
+
+assert(startedEvent.eventId == 32001, 'Limbus wins must start event 32001')
+assert(startedEvent.parameters[0] == 1, 'win-event word 0 must preserve the exit location')
+assert(startedEvent.parameters[2] == 1753, 'win-event word 2 must contain remaining battlefield seconds')
+assert(startedEvent.parameters[4] == 38, 'win-event word 4 must contain the Limbus zone')
+assert(startedEvent.parameters[5] == 5, 'win-event word 5 must contain the zero-based battlefield area')
+
+print('lifecycle_packet_words=passed')
