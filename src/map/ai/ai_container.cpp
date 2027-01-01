@@ -24,11 +24,13 @@
 #include "ai/controllers/mob_controller.h"
 #include "ai/controllers/pet_controller.h"
 #include "ai/controllers/player_controller.h"
+#include "ai/helpers/targetfind.h"
 #include "entities/base_entity.h"
 #include "entities/battle_entity.h"
 #include "entities/char_entity.h"
 #include "entities/pet_entity.h"
 #include "lua/luautils.h"
+#include "mobskill.h"
 #include "states/ability_state.h"
 #include "states/attack_state.h"
 #include "states/death_state.h"
@@ -43,6 +45,7 @@
 #include "states/trigger_state.h"
 #include "states/weaponskill_state.h"
 #include "status_effect_container.h"
+#include "utils/battleutils.h"
 
 CAIContainer::CAIContainer(CBaseEntity* entity)
 : CAIContainer(entity, nullptr, nullptr, nullptr)
@@ -290,7 +293,17 @@ auto CAIContainer::Internal_MobSkill(const EntityId& target, xi::MobSkill wsid, 
     {
         if (const auto* PTarget = target.resolve<CBattleEntity>(); PTarget && PTarget->PAI->IsUntargetable())
         {
-            return false;
+            const auto* PSkill = battleutils::GetMobSkill(wsid);
+            const bool  isUntargetableSelfSkill =
+                PTarget == entity &&
+                PSkill &&
+                PSkill->getAoe() == static_cast<uint8>(AOE_RADIUS::ATTACKER) &&
+                PSkill->getValidTargets() == xi::TargetType::Self;
+
+            if (!isUntargetableSelfSkill)
+            {
+                return false;
+            }
         }
 
         return ChangeState<CMobSkillState>(entity, target, wsid, castTimeOverride, tpCostOverride);

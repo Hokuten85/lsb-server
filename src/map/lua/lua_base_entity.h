@@ -455,6 +455,8 @@ public:
     auto getCurrentMission(const sol::object& missionLogObj) const -> uint16;
     auto hasCompletedMission(MissionLog logId, uint16 missionID) const -> bool;
     void completeMission(MissionLog logId, uint16 missionID) const;
+    auto advanceMission(MissionLog logId, uint16 completedMissionID, uint16 nextMissionID, sol::optional<bool> sendPackets) const -> bool;
+    auto syncMission(MissionLog logId, uint16 expectedCurrentMissionID, uint16 expectedCompletedMissionID) const -> bool;
 
     void setMissionStatus(MissionLog logId, const sol::object& arg2Obj, const sol::object& arg3Obj) const;
     auto getMissionStatus(MissionLog logId, const sol::object& missionStatusPosObj) const -> uint32;

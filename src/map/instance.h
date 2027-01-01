@@ -88,6 +88,7 @@ public:
     auto GetBackgroundMusicNight() -> uint16;
 
     auto overlay() const -> xi::ZoneOverlay;
+    auto zoneSubNo() const -> uint16;
 
 private:
     const InstanceRecord& record_; // owned by instanceutils, which keeps it for the life of the process

@@ -1398,6 +1398,21 @@ void PopulateIDLookups(const xi::ZoneId zoneId, const std::string& zoneName, con
             return ids->front();
         });
 
+    // Optional modules can own every row referenced by an IDs.lua file.  Let those
+    // files build an inert default-off table without logging each expected absence.
+    lua.set_function(
+        "GetFirstIDOrZero",
+        [&](const std::string& name) -> uint32
+        {
+            const auto* ids = findIds(name, std::nullopt);
+            if (!ids || ids->empty())
+            {
+                return 0;
+            }
+
+            return ids->front();
+        });
+
     HashMap<std::string, sol::table> idLuaTables;
 
     lua.set_function(
@@ -1441,6 +1456,13 @@ void PopulateIDLookups(const xi::ZoneId zoneId, const std::string& zoneName, con
         [&](const std::string& name, const Maybe<std::string>& overlay)
         {
             ShowWarning("GetFirstID is designed to be used at load/reload-time only!");
+        });
+
+    lua.set_function(
+        "GetFirstIDOrZero",
+        [](const std::string&) -> void
+        {
+            ShowWarning("GetFirstIDOrZero is designed to be used at load/reload-time only!");
         });
 
     lua.set_function(
