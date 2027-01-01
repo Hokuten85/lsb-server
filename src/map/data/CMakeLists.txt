@@ -95,4 +95,8 @@ add_test(NAME data_schema_validate
     COMMAND ${Python_EXECUTABLE} -m tools.codegen ${CMAKE_BINARY_DIR} --validate
     WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
 )
-set_tests_properties(data_schema_verify data_schema_validate PROPERTIES LABELS "schema")
+add_test(NAME data_schema_module
+    COMMAND ${Python_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/schema/module_test.py $<TARGET_FILE:xi_data_schema>
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+)
+set_tests_properties(data_schema_verify data_schema_validate data_schema_module PROPERTIES LABELS "schema")
