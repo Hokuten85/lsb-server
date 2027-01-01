@@ -52,6 +52,23 @@ xi.assault.areaData =
     },
 }
 
+-- With lazy zone loading, a Runic Seal can be used before the destination
+-- has registered its Assaults. Only name scripts that register containers.
+xi.assault.instanceNames =
+{
+    [xi.assault.mission.LEUJAOAM_CLEANSING]    = 'leujaoam_cleansing',
+    [xi.assault.mission.IMPERIAL_AGENT_RESCUE] = 'imperial_agent_rescue',
+    [xi.assault.mission.BREAKING_MORALE]       = 'breaking_morale',
+    [xi.assault.mission.EXCAVATION_DUTY]       = 'excavation_duty',
+    [xi.assault.mission.TROLL_FUGITIVES]       = 'troll_fugitives',
+    [xi.assault.mission.WAMOURA_FARM_RAID]     = 'wamoura_farm_raid',
+    [xi.assault.mission.SEAGULL_GROUNDED]      = 'seagull_grounded',
+    [xi.assault.mission.REQUIEM]               = 'requiem',
+    [xi.assault.mission.SAVING_PRIVATE_RYAAF]  = 'saving_private_ryaaf',
+    [xi.assault.mission.GOLDEN_SALVAGE]        = 'golden_salvage',
+    [xi.assault.mission.LAMIA_NO_13]           = 'lamia_no_13',
+}
+
 xi.assault.zoneToArea =
 {
     [xi.zone.LEUJAOAM_SANCTUM]           = xi.assault.assaultArea.LEUJAOAM_SANCTUM,
