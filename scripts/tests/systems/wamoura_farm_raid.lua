@@ -122,6 +122,36 @@ describe('Wamoura Farm Raid instance', function()
         assert(instance:completed())
     end)
 
+    it('schedules only the four parents and transforms through the roam callback', function()
+        local _, instance = createRaid()
+        local parents     = {}
+
+        for _, childID in ipairs(wamouraIDs) do
+            parents[childID - 1] = true
+        end
+
+        for _, id in ipairs(campaIDs) do
+            local mob = getInstanceMob(instance, id)
+            assert((mob:getLocalVar('eclosionTime') > GetSystemTime()) == (parents[id] == true))
+        end
+
+        local parent = getInstanceMob(instance, 17035363)
+        local child  = getInstanceMob(instance, 17035364)
+        parent:setLocalVar('eclosionTime', GetSystemTime())
+        for _ = 1, 10 do
+            xi.test.world:skipTime(1)
+            xi.test.world:tickEntity(parent)
+            if child:isSpawned() then
+                break
+            end
+        end
+
+        assert(parent:getLocalVar('usedEclosion') == 1)
+        assert(parent:getLocalVar('eclosionTime') == 0)
+        assert(child:isSpawned())
+        assert(instance:getProgress() == 0)
+    end)
+
     it('preserves the packet-observed Eclosion replacement envelope', function()
         local player, instance = createRaid()
         local parent           = getInstanceMob(instance, 17035363)
