@@ -738,7 +738,7 @@ def main() -> None:
         f"{len(battlefield_files)} battlefields, {len(entity_ids)} entities, "
         f"{len(mob_names)} battlefield mob names, 10 SQL archives, 0 loadable SQL files. "
         f"Lua syntax: {'passed' if luac else 'skipped'}. Lua mocks: {'passed' if lua else 'skipped'}. "
-        "Retired drop list 2861 remains unbound (17 groups, 39 legacy spawns). No activation verified."
+        "Check native list 2861 bindings with migration/test_archive.py. No activation verified."
     )
 
 

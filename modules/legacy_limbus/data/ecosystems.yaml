@@ -1,0 +1,393 @@
+ecosystems:
+  vermin:
+    families:
+      bee:
+        species:
+          legacy_limbus_bee:
+            id: 10048
+            attributes:
+              speed: 40
+              element: wind
+              stats:
+                str: e
+                dex: d
+                vit: d
+                agi: c
+                int: d
+                mnd: d
+                chr: d
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - scent
+              charmable: true
+  arcana:
+    families:
+      doll:
+        species:
+          legacy_limbus_doll_sightmagicaggro:
+            id: 10084
+            attributes:
+              speed: 40
+              element: ice
+              stats:
+                str: a
+                dex: c
+                vit: c
+                agi: e
+                int: f
+                mnd: f
+                chr: e
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - magic
+              charmable: false
+  luminion:
+    families:
+      ghrah:
+        species:
+          legacy_limbus_ghrah:
+            id: 10122
+            attributes:
+              speed: 40
+              element: light
+              stats:
+                str: a
+                dex: a
+                vit: c
+                agi: c
+                int: a
+                mnd: c
+                chr: c
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - hearing
+              charmable: false
+  bird:
+    families:
+      greater_bird:
+        species:
+          legacy_limbus_greater_bird:
+            id: 10125
+            attributes:
+              speed: 40
+              element: light
+              stats:
+                str: c
+                dex: c
+                vit: c
+                agi: c
+                int: c
+                mnd: c
+                chr: c
+                att: a
+                def: b
+                acc: a
+                eva: c
+              detects:
+                - sight
+              charmable: false
+  lizard:
+    families:
+      lizard:
+        species:
+          legacy_limbus_lizard:
+            id: 10174
+            attributes:
+              speed: 40
+              element: fire
+              stats:
+                str: d
+                dex: c
+                vit: e
+                agi: d
+                int: d
+                mnd: d
+                chr: d
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - hearing
+              charmable: true
+  dragon:
+    families:
+      wyvern_pet:
+        species:
+          legacy_limbus_wyvern_pet:
+            id: 10193
+            attributes:
+              speed: 40
+              element: none
+              stats:
+                str: d
+                dex: b
+                vit: c
+                agi: d
+                int: f
+                mnd: c
+                chr: c
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+              charmable: false
+      wyrm:
+        species:
+          legacy_limbus_wyrm_cynoprosopi:
+            id: 10261
+            attributes:
+              speed: 40
+              element: ice
+              stats:
+                str: d
+                dex: a
+                vit: c
+                agi: b
+                int: b
+                mnd: c
+                chr: a
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+              charmable: false
+  beastmen:
+    families:
+      sahagin:
+        species:
+          legacy_limbus_sahagin:
+            id: 10213
+            attributes:
+              speed: 40
+              element: water
+              stats:
+                str: b
+                dex: b
+                vit: e
+                agi: b
+                int: b
+                mnd: e
+                chr: d
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - hearing
+              charmable: false
+  aquan:
+    families:
+      sea_monk:
+        species:
+          legacy_limbus_sea_monk:
+            id: 10219
+            attributes:
+              speed: 40
+              element: water
+              stats:
+                str: c
+                dex: e
+                vit: d
+                agi: d
+                int: d
+                mnd: d
+                chr: d
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - hearing
+              charmable: true
+  elemental:
+    families:
+      avatar:
+        species:
+          legacy_limbus_shiva:
+            id: 10319
+            attributes:
+              speed: 40
+              element: none
+              stats:
+                str: c
+                dex: c
+                vit: c
+                agi: c
+                int: c
+                mnd: c
+                chr: c
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - magic
+              charmable: false
+          legacy_limbus_ramuh:
+            id: 10320
+            attributes:
+              speed: 40
+              element: none
+              stats:
+                str: c
+                dex: c
+                vit: c
+                agi: c
+                int: c
+                mnd: c
+                chr: c
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - magic
+              charmable: false
+          legacy_limbus_titan:
+            id: 10321
+            attributes:
+              speed: 40
+              element: none
+              stats:
+                str: c
+                dex: c
+                vit: c
+                agi: c
+                int: c
+                mnd: c
+                chr: c
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - magic
+              charmable: false
+          legacy_limbus_ifrit:
+            id: 10322
+            attributes:
+              speed: 40
+              element: none
+              stats:
+                str: c
+                dex: c
+                vit: c
+                agi: c
+                int: c
+                mnd: c
+                chr: c
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - magic
+              charmable: false
+          legacy_limbus_leviathan:
+            id: 10323
+            attributes:
+              speed: 40
+              element: none
+              stats:
+                str: c
+                dex: c
+                vit: c
+                agi: c
+                int: c
+                mnd: c
+                chr: c
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - magic
+              charmable: false
+          legacy_limbus_garuda:
+            id: 10324
+            attributes:
+              speed: 40
+              element: none
+              stats:
+                str: c
+                dex: c
+                vit: c
+                agi: c
+                int: c
+                mnd: c
+                chr: c
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - magic
+              charmable: false
+          legacy_limbus_fenrir:
+            id: 10325
+            attributes:
+              speed: 84
+              element: none
+              stats:
+                str: c
+                dex: c
+                vit: c
+                agi: c
+                int: c
+                mnd: c
+                chr: c
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - magic
+              charmable: false
+  demon:
+    families:
+      demon:
+        species:
+          legacy_limbus_kindred:
+            id: 10358
+            attributes:
+              speed: 70
+              element: dark
+              stats:
+                str: a
+                dex: b
+                vit: d
+                agi: d
+                int: a
+                mnd: b
+                chr: d
+                att: a
+                def: c
+                acc: a
+                eva: c
+              detects:
+                - sight
+                - scent
+              charmable: false
