@@ -220838,6 +220838,10 @@ items:
       damage_type: slashing
       delay:       513
       damage:      360
+      item_level_skills:
+        weapon:         248
+        parrying:       248
+        magic_accuracy: 248
 
   colibri_scythe:
     id:    18567
@@ -250856,11 +250860,18 @@ items:
       item_level: 119
       jobs:       [rdm, pld, blu]
       slots:      [main, sub]
+      mods:
+        int:           40
+        magic_damage: 257
     weapon: # TODO: Not implemented
       skill:       sword
       damage_type: slashing
       delay:       264
       damage:      201
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   flametongue_20664:
     id:    20664
@@ -250872,11 +250883,17 @@ items:
       item_level: 119
       jobs:       [war, rdm, pld, blu]
       slots:      [main, sub]
+      mods:
+        str: 40
     weapon: # TODO: Not implemented
       skill:       sword
       damage_type: slashing
       delay:       264
       damage:      201
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   kamlanauts_sword:
     id:    20665
@@ -269054,11 +269071,14 @@ items:
         adds_weaponskill: 232
         # TODO: Aftermath: Physical damage limit
     weapon:
-      skill:             dagger
-      damage_type:       piercing
-      delay:             176
-      damage:            137
-      item_level_skills: {weapon: 269, parrying: 269, magic_accuracy: 269}
+      skill:       dagger
+      damage_type: piercing
+      delay:       176
+      damage:      137
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   dathaba_knife:
     id:    21591
@@ -269102,11 +269122,20 @@ items:
       item_level: 119
       jobs:       [thf, dnc]
       slots:      [main, sub]
+      mods:
+        agi:          40
+        acc:          50
+        eva:          50
+        haste_gear: 1000
     weapon: # TODO: Not implemented
       skill:       dagger
       damage_type: piercing
       delay:       150
       damage:      114
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   skia_knife:
     id:    21594                                 # TODO: Verify AH category and NPC sale price
@@ -269164,11 +269193,20 @@ items:
       superior_level: 4
       jobs:           [rdm, thf, brd, dnc]
       slots:          [main, sub]
+      mods:
+        acc:         30
+        racc:        30
+        macc:        30
+        haste_gear: 300
     weapon: # TODO: item_level_skills, damage_type
       skill:       dagger
       damage_type: piercing
       delay:       195
       damage:      126
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   daduchos_knife:
     id:    21598
@@ -269181,11 +269219,20 @@ items:
       superior_level: 4
       jobs:           [rdm, thf, brd, dnc]
       slots:          [main, sub]
+      mods:
+        acc:         31
+        racc:        31
+        macc:        31
+        haste_gear: 400
     weapon: # TODO: item_level_skills, damage_type
       skill:       dagger
       damage_type: piercing
       delay:       189
       damage:      127
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   telopanos_knife:
     id:    21599
@@ -269198,11 +269245,20 @@ items:
       superior_level: 5
       jobs:           [rdm, thf, brd, dnc]
       slots:          [main, sub]
+      mods:
+        acc:         32
+        racc:        32
+        macc:        32
+        haste_gear: 500
     weapon: # TODO: item_level_skills, damage_type
       skill:       dagger
       damage_type: piercing
       delay:       189
       damage:      128
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   prophetic_knife:
     id:    21600
@@ -269230,11 +269286,18 @@ items:
       item_level: 119
       jobs:       all
       slots:      [main, sub]
+      mods:
+        dex: 40
+        acc: 50
     weapon: # TODO: Not implemented
       skill:       sword
       damage_type: slashing
       delay:       240
       damage:      183
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   save_the_queen_iii_21603:
     id:    21603
@@ -269246,11 +269309,20 @@ items:
       item_level: 119
       jobs:       [pld]
       slots:      [main, sub]
+      mods:
+        mnd:    40
+        acc:    50
+        enmity: 10
+        macc:   50
     weapon: # TODO: Not implemented
       skill:       sword
       damage_type: slashing
       delay:       264
       damage:      201
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   arasy_sword:
     id:      21604
@@ -270064,11 +270136,19 @@ items:
       jobs:       [pld]
       slots:      [main, sub]
       model:      790
+      mods:
+        mnd:  30
+        acc:  40
+        macc: 40
     weapon: # TODO: Not implemented
       skill:       sword
       damage_type: slashing
       delay:       264
       damage:      182
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   prime_sword:
     id:    21642
@@ -270086,6 +270166,10 @@ items:
       damage_type: slashing
       delay:       233
       damage:      156
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   caliburnus:
     id:    21643
@@ -270103,6 +270187,10 @@ items:
       damage_type: slashing
       delay:       233
       damage:      156
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   caliburnus_21644:
     id:    21644
@@ -270115,11 +270203,22 @@ items:
       jobs:       [rdm, pld, blu]
       slots:      [main, sub]
       model:      545
+      mods:
+        dex:           25
+        mnd:           25
+        att:           50
+        acc:           25
+        macc:          25
+        magic_damage: 232
     weapon: # TODO: Not implemented
       skill:       sword
       damage_type: slashing
       delay:       233
       damage:      165
+      item_level_skills:
+        weapon:         260
+        parrying:       260
+        magic_accuracy: 260
 
   caliburnus_21645:
     id:    21645
@@ -270132,11 +270231,22 @@ items:
       jobs:       [rdm, pld, blu]
       slots:      [main, sub]
       model:      545
+      mods:
+        dex:           30
+        mnd:           30
+        att:           60
+        acc:           30
+        macc:          30
+        magic_damage: 248
     weapon: # TODO: Not implemented
       skill:       sword
       damage_type: slashing
       delay:       233
       damage:      172
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   caliburnus_21646:
     id:    21646
@@ -270149,11 +270259,22 @@ items:
       jobs:       [rdm, pld, blu]
       slots:      [main, sub]
       model:      919
+      mods:
+        dex:           35
+        mnd:           35
+        att:           70
+        acc:           35
+        macc:          35
+        magic_damage: 263
     weapon: # TODO: Not implemented
       skill:       sword
       damage_type: slashing
       delay:       233
       damage:      181
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   dathaba_hanger:
     id:    21647
@@ -270198,11 +270319,21 @@ items:
       jobs:       [war, pld, drk, run]
       slots:      [main]
       model:      546
+      mods:
+        str:     35
+        vit:     35
+        acc:     35
+        macc:    35
+        storetp: 10
     weapon: # TODO: Not implemented
       skill:       great_sword
       damage_type: slashing
       delay:       431
       damage:      336
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   prime_blade:
     id:    21650
@@ -270220,6 +270351,10 @@ items:
       damage_type: slashing
       delay:       431
       damage:      288
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   helheim_21651:
     id:    21651
@@ -270237,6 +270372,10 @@ items:
       damage_type: slashing
       delay:       431
       damage:      288
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   helheim_21652:
     id:    21652
@@ -270249,11 +270388,21 @@ items:
       jobs:       [war, pld, drk, run]
       slots:      [main]
       model:      546
+      mods:
+        str:     25
+        vit:     25
+        acc:     25
+        macc:    25
+        storetp:  5
     weapon: # TODO: Not implemented
       skill:       great_sword
       damage_type: slashing
       delay:       431
       damage:      306
+      item_level_skills:
+        weapon:         260
+        parrying:       260
+        magic_accuracy: 260
 
   helheim_21653:
     id:    21653
@@ -270266,11 +270415,21 @@ items:
       jobs:       [war, pld, drk, run]
       slots:      [main]
       model:      920
+      mods:
+        str:     30
+        vit:     30
+        acc:     30
+        macc:    30
+        storetp:  7
     weapon: # TODO: Not implemented
       skill:       great_sword
       damage_type: slashing
       delay:       431
       damage:      318
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   arasy_claymore:
     id:        21654
@@ -270799,11 +270958,20 @@ items:
       jobs:       [pld, drk, run]
       slots:      [main]
       model:      792
+      mods:
+        str:  30
+        acc:  40
+        mdef: 10
+        macc: 40
     weapon: # TODO: Not implemented
       skill:       great_sword
       damage_type: slashing
       delay:       480
       damage:      331
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   brave_blade_iii_21677:
     id:    21677
@@ -270815,11 +270983,20 @@ items:
       item_level: 119
       jobs:       [pld, drk, run]
       slots:      [main]
+      mods:
+        str:  40
+        acc:  50
+        mdef: 11
+        macc: 50
     weapon: # TODO: Not implemented
       skill:       great_sword
       damage_type: slashing
       delay:       480
       damage:      366
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   goujian:
     id:    21680
@@ -271772,6 +271949,10 @@ items:
       damage_type: slashing
       delay:       280
       damage:      187
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   spalirisos:
     id:    21727
@@ -271789,6 +271970,10 @@ items:
       damage_type: slashing
       delay:       280
       damage:      187
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   spalirisos_21728:
     id:    21728
@@ -271806,6 +271991,10 @@ items:
       damage_type: slashing
       delay:       280
       damage:      198
+      item_level_skills:
+        weapon:         260
+        parrying:       260
+        magic_accuracy: 260
 
   spalirisos_21729:
     id:    21729
@@ -271823,6 +272012,10 @@ items:
       damage_type: slashing
       delay:       280
       damage:      207
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   spalirisos_21730:
     id:    21730
@@ -271840,6 +272033,10 @@ items:
       damage_type: slashing
       delay:       280
       damage:      218
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   dathaba_axe:
     id:    21731
@@ -271929,11 +272126,19 @@ items:
       superior_level: 4
       jobs:           [bst]
       slots:          [main, sub]
+      mods:
+        acc:         30
+        macc:        30
+        haste_gear: 300
     weapon: # TODO: item_level_skills, damage_type
       skill:       axe
       damage_type: blunt
       delay:       276
       damage:      179
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   daduchos_axe:
     id:    21737
@@ -271946,11 +272151,19 @@ items:
       superior_level: 4
       jobs:           [bst]
       slots:          [main, sub]
+      mods:
+        acc:         31
+        macc:        31
+        haste_gear: 400
     weapon: # TODO: item_level_skills, damage_type
       skill:       axe
       damage_type: blunt
       delay:       268
       damage:      180
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   telopanos_axe:
     id:    21738
@@ -271963,11 +272176,19 @@ items:
       superior_level: 5
       jobs:           [bst]
       slots:          [main, sub]
+      mods:
+        acc:         32
+        macc:        32
+        haste_gear: 500
     weapon: # TODO: item_level_skills, damage_type
       skill:       axe
       damage_type: blunt
       delay:       268
       damage:      181
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   prophetic_axe:
     id:    21739
@@ -272854,6 +273075,10 @@ items:
       damage_type: slashing
       delay:       488
       damage:      326
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   laphria:
     id:    21782
@@ -272871,6 +273096,10 @@ items:
       damage_type: slashing
       delay:       488
       damage:      326
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   laphria_21783:
     id:    21783
@@ -272883,11 +273112,21 @@ items:
       jobs:       [war]
       slots:      [main]
       model:      548
+      mods:
+        str:           25
+        vit:           25
+        acc:           25
+        macc:          25
+        double_attack:  5
     weapon: # TODO: Not implemented
       skill:       great_axe
       damage_type: slashing
       delay:       488
       damage:      346
+      item_level_skills:
+        weapon:         260
+        parrying:       260
+        magic_accuracy: 260
 
   laphria_21784:
     id:    21784
@@ -272900,11 +273139,21 @@ items:
       jobs:       [war]
       slots:      [main]
       model:      548
+      mods:
+        str:           30
+        vit:           30
+        acc:           30
+        macc:          30
+        double_attack:  7
     weapon: # TODO: Not implemented
       skill:       great_axe
       damage_type: slashing
       delay:       488
       damage:      361
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   laphria_21785:
     id:    21785
@@ -272917,11 +273166,21 @@ items:
       jobs:       [war]
       slots:      [main]
       model:      922
+      mods:
+        str:           35
+        vit:           35
+        acc:           35
+        macc:          35
+        double_attack: 10
     weapon: # TODO: Not implemented
       skill:       great_axe
       damage_type: slashing
       delay:       488
       damage:      380
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   poison_axe:
     id:    21786
@@ -272981,11 +273240,18 @@ items:
       item_level: 119
       jobs:       [war]
       slots:      [main]
+      mods:
+        vit: 40
+        acc: 50
     weapon: # TODO: Not implemented
       skill:       great_axe
       damage_type: slashing
       delay:       504
       damage:      385
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   skia_chopper:
     id:    21790                                 # TODO: Verify AH category and NPC sale price
@@ -273043,11 +273309,19 @@ items:
       superior_level: 4
       jobs:           [war]
       slots:          [main]
+      mods:
+        acc:         30
+        macc:        30
+        haste_gear: 300
     weapon: # TODO: item_level_skills, damage_type
       skill:       great_axe
       damage_type: blunt
       delay:       504
       damage:      328
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   daduchos_chopper:
     id:    21794
@@ -273060,11 +273334,19 @@ items:
       superior_level: 4
       jobs:           [war]
       slots:          [main]
+      mods:
+        acc:         31
+        macc:        31
+        haste_gear: 400
     weapon: # TODO: item_level_skills, damage_type
       skill:       great_axe
       damage_type: blunt
       delay:       489
       damage:      329
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   telopanos_chopper:
     id:    21795
@@ -273077,11 +273359,19 @@ items:
       superior_level: 5
       jobs:           [war]
       slots:          [main]
+      mods:
+        acc:         32
+        macc:        32
+        haste_gear: 500
     weapon: # TODO: item_level_skills, damage_type
       skill:       great_axe
       damage_type: blunt
       delay:       489
       damage:      330
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   obschine:
     id:    21804
@@ -273729,6 +274019,10 @@ items:
       damage_type: slashing
       delay:       513
       damage:      343
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   foenaria:
     id:    21834
@@ -273746,6 +274040,10 @@ items:
       damage_type: slashing
       delay:       513
       damage:      343
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   foenaria_21835:
     id:    21835
@@ -273758,11 +274056,21 @@ items:
       jobs:       [drk]
       slots:      [main]
       model:      550
+      mods:
+        str:           25
+        int:           25
+        acc:           25
+        macc:          25
+        triple_attack:  3
     weapon: # TODO: Not implemented
       skill:       scythe
       damage_type: slashing
       delay:       513
       damage:      364
+      item_level_skills:
+        weapon:         260
+        parrying:       260
+        magic_accuracy: 260
 
   foenaria_21836:
     id:    21836
@@ -273775,11 +274083,21 @@ items:
       jobs:       [drk]
       slots:      [main]
       model:      550
+      mods:
+        str:           30
+        int:           30
+        acc:           30
+        macc:          30
+        triple_attack:  4
     weapon: # TODO: Not implemented
       skill:       scythe
       damage_type: slashing
       delay:       513
       damage:      379
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   foenaria_21837:
     id:    21837
@@ -273792,11 +274110,21 @@ items:
       jobs:       [drk]
       slots:      [main]
       model:      924
+      mods:
+        str:           35
+        int:           35
+        acc:           35
+        macc:          35
+        triple_attack:  6
     weapon: # TODO: Not implemented
       skill:       scythe
       damage_type: slashing
       delay:       513
       damage:      400
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   ethereal_scythe:
     id:    21838
@@ -273916,11 +274244,19 @@ items:
       superior_level: 4
       jobs:           [drk]
       slots:          [main]
+      mods:
+        acc:         30
+        macc:        30
+        haste_gear: 300
     weapon: # TODO: item_level_skills, damage_type
       skill:       scythe
       damage_type: slashing
       delay:       528
       damage:      343
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   daduchos_scythe:
     id:    21847
@@ -273933,11 +274269,19 @@ items:
       superior_level: 4
       jobs:           [drk]
       slots:          [main]
+      mods:
+        acc:         31
+        macc:        31
+        haste_gear: 400
     weapon: # TODO: item_level_skills, damage_type
       skill:       scythe
       damage_type: slashing
       delay:       513
       damage:      344
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   telopanos_scythe:
     id:    21848
@@ -273950,11 +274294,19 @@ items:
       superior_level: 5
       jobs:           [drk]
       slots:          [main]
+      mods:
+        acc:         32
+        macc:        32
+        haste_gear: 500
     weapon: # TODO: item_level_skills, damage_type
       skill:       scythe
       damage_type: slashing
       delay:       513
       damage:      345
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   reienkyo:
     id:    21854
@@ -274674,6 +275026,10 @@ items:
       damage_type: piercing
       delay:       492
       damage:      329
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   gae_buide:
     id:    21888
@@ -274691,6 +275047,10 @@ items:
       damage_type: piercing
       delay:       492
       damage:      329
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   gae_buide_21889:
     id:    21889
@@ -274708,6 +275068,10 @@ items:
       damage_type: piercing
       delay:       492
       damage:      349
+      item_level_skills:
+        weapon:         260
+        parrying:       260
+        magic_accuracy: 260
 
   gae_buide_21890:
     id:    21890
@@ -274725,6 +275089,10 @@ items:
       damage_type: piercing
       delay:       492
       damage:      364
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   gae_buide_21891:
     id:    21891
@@ -274742,6 +275110,10 @@ items:
       damage_type: piercing
       delay:       492
       damage:      383
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   dathaba_spear:
     id:    21892
@@ -274831,11 +275203,19 @@ items:
       superior_level: 4
       jobs:           [drg]
       slots:          [main]
+      mods:
+        acc:         30
+        macc:        30
+        haste_gear: 300
     weapon: # TODO: item_level_skills, damage_type
       skill:       polearm
       damage_type: piercing
       delay:       396
       damage:      257
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   daduchos_halberd:
     id:    21898
@@ -274848,11 +275228,19 @@ items:
       superior_level: 4
       jobs:           [drg]
       slots:          [main]
+      mods:
+        acc:         31
+        macc:        31
+        haste_gear: 400
     weapon: # TODO: item_level_skills, damage_type
       skill:       polearm
       damage_type: piercing
       delay:       385
       damage:      258
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   telopanos_halberd:
     id:    21899
@@ -274865,11 +275253,19 @@ items:
       superior_level: 5
       jobs:           [drg]
       slots:          [main]
+      mods:
+        acc:         32
+        macc:        32
+        haste_gear: 500
     weapon: # TODO: item_level_skills, damage_type
       skill:       polearm
       damage_type: piercing
       delay:       385
       damage:      259
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   kanaria:
     id:    21904
@@ -275344,11 +275740,27 @@ items:
       jobs:       [nin]
       slots:      [main, sub]
       model:      876
+      mods:
+        hp:            75
+        dex:           15
+        agi:           15
+        att:           30
+        acc:           40
+        racc:          40
+        macc:          40
+        eva:           20
+        storetp:        5
+        magic_damage: 217
+        haste_gear:   200
     weapon: # TODO: Not implemented
       skill:       katana
       damage_type: slashing
       delay:       227
       damage:      151
+      item_level_skills:
+        weapon:         248
+        parrying:       248
+        magic_accuracy: 248
 
   tsuru:
     id:    21926
@@ -275362,22 +275774,25 @@ items:
       slots:      [main, sub]
       model:      312
       mods:
-        hp:        114
-        vit:        15
-        agi:        15
-        acc:        40
-        racc:       40
-        enmity:     10
-        macc:       40
-        meva:       30
-        eva:        30
-        dmgphys:  -800
-        dmgrange: -800
+        hp:      114
+        vit:      15
+        agi:      15
+        acc:      40
+        racc:     40
+        enmity:   15
+        macc:     40
+        meva:     30
+        eva:      30
+        dmg:    -800
     weapon: # TODO: Not implemented
       skill:       katana
       damage_type: slashing
       delay:       190
       damage:      131
+      item_level_skills:
+        weapon:         242
+        parrying:       242
+        magic_accuracy: 242
 
   yagyu_darkblade:
     id:    21927
@@ -275390,11 +275805,20 @@ items:
       jobs:       [nin]
       slots:      [main, sub]
       model:      789
+      mods:
+        dex:  30
+        acc:  40
+        racc: 40
+        macc: 40
     weapon: # TODO: Not implemented
       skill:       katana
       damage_type: slashing
       delay:       227
       damage:      156
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   genshitanto:
     id:    21928
@@ -275412,6 +275836,10 @@ items:
       damage_type: slashing
       delay:       210
       damage:      140
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   dokoku:
     id:    21929
@@ -275429,6 +275857,10 @@ items:
       damage_type: slashing
       delay:       210
       damage:      140
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   dokoku_21930:
     id:    21930
@@ -275441,11 +275873,22 @@ items:
       jobs:       [nin]
       slots:      [main, sub]
       model:      551
+      mods:
+        dex:           25
+        agi:           25
+        acc:           25
+        macc:          25
+        storetp:        5
+        magic_damage: 232
     weapon: # TODO: Not implemented
       skill:       katana
       damage_type: slashing
       delay:       210
       damage:      149
+      item_level_skills:
+        weapon:         260
+        parrying:       260
+        magic_accuracy: 260
 
   dokoku_21931:
     id:    21931
@@ -275458,11 +275901,22 @@ items:
       jobs:       [nin]
       slots:      [main, sub]
       model:      551
+      mods:
+        dex:           30
+        agi:           30
+        acc:           30
+        macc:          30
+        storetp:        7
+        magic_damage: 248
     weapon: # TODO: Not implemented
       skill:       katana
       damage_type: slashing
       delay:       210
       damage:      155
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   dokoku_21932:
     id:    21932
@@ -275475,11 +275929,22 @@ items:
       jobs:       [nin]
       slots:      [main, sub]
       model:      925
+      mods:
+        dex:           35
+        agi:           35
+        acc:           35
+        macc:          35
+        storetp:       10
+        magic_damage: 263
     weapon: # TODO: Not implemented
       skill:       katana
       damage_type: slashing
       delay:       210
       damage:      163
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   yagyu_shortblade:
     id:    21933
@@ -275538,11 +276003,20 @@ items:
       item_level: 119
       jobs:       [nin]
       slots:      [main, sub]
+      mods:
+        dex:  40
+        acc:  50
+        racc: 50
+        macc: 50
     weapon: # TODO: Not implemented
       skill:       katana
       damage_type: slashing
       delay:       227
       damage:      173
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   skia_shinobi_gatana:
     id:    21937                                                  # TODO: Verify AH category and NPC sale price
@@ -275696,11 +276170,20 @@ items:
       superior_level: 4
       jobs:           [sam]
       slots:          [main]
+      mods:
+        acc:         30
+        racc:        30
+        macc:        30
+        haste_gear: 300
     weapon: # TODO: item_level_skills, damage_type
       skill:       great_katana
       damage_type: slashing
       delay:       450
       damage:      292
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   daduchos_katana:
     id:    21947
@@ -275713,11 +276196,20 @@ items:
       superior_level: 4
       jobs:           [sam]
       slots:          [main]
+      mods:
+        acc:         31
+        racc:        31
+        macc:        31
+        haste_gear: 400
     weapon: # TODO: item_level_skills, damage_type
       skill:       great_katana
       damage_type: slashing
       delay:       435
       damage:      293
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   telopanos_katana:
     id:    21948
@@ -275730,11 +276222,20 @@ items:
       superior_level: 5
       jobs:           [sam]
       slots:          [main]
+      mods:
+        acc:         32
+        racc:        32
+        macc:        32
+        haste_gear: 500
     weapon: # TODO: item_level_skills, damage_type
       skill:       great_katana
       damage_type: slashing
       delay:       435
       damage:      294
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   shaded_moogle_rod:
     id:    21949
@@ -275797,11 +276298,18 @@ items:
       item_level: 119
       jobs:       [sam]
       slots:      [main]
+      mods:
+        str: 40
+        acc: 50
     weapon: # TODO: Not implemented
       skill:       great_katana
       damage_type: slashing
       delay:       464
       damage:      354
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   mutsu_no_kami_yoshiyuki_21953:
     id:    21953
@@ -276389,11 +276897,18 @@ items:
       jobs:       [sam]
       slots:      [main]
       model:      788
+      mods:
+        str: 30
+        acc: 40
     weapon: # TODO: Not implemented
       skill:       great_katana
       damage_type: slashing
       delay:       464
       damage:      320
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   mutsu_no_kami_yoshiyuki:
     id:    21981
@@ -276428,6 +276943,10 @@ items:
       damage_type: slashing
       delay:       437
       damage:      292
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   kusanagi_no_tsurugi:
     id:    21983
@@ -276643,11 +277162,21 @@ items:
       jobs:       [whm, geo]
       slots:      [main, sub]
       model:      553
+      mods:
+        str:           35
+        mnd:           35
+        acc:           35
+        macc:          35
+        magic_damage: 263
     weapon: # TODO: Not implemented
       skill:       club
       damage_type: blunt
       delay:       308
       damage:      240
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   prime_maul:
     id:    21999
@@ -276665,6 +277194,10 @@ items:
       damage_type: blunt
       delay:       308
       damage:      206
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   lorg_mor_22000:
     id:    22000
@@ -276682,6 +277215,10 @@ items:
       damage_type: blunt
       delay:       308
       damage:      206
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   lorg_mor_22001:
     id:    22001
@@ -276694,11 +277231,21 @@ items:
       jobs:       [whm, geo]
       slots:      [main, sub]
       model:      553
+      mods:
+        str:           25
+        mnd:           25
+        acc:           25
+        macc:          25
+        magic_damage: 232
     weapon: # TODO: Not implemented
       skill:       club
       damage_type: blunt
       delay:       308
       damage:      218
+      item_level_skills:
+        weapon:         260
+        parrying:       260
+        magic_accuracy: 260
 
   lorg_mor_22002:
     id:    22002
@@ -276711,11 +277258,21 @@ items:
       jobs:       [whm, geo]
       slots:      [main, sub]
       model:      927
+      mods:
+        str:           30
+        mnd:           30
+        acc:           30
+        macc:          30
+        magic_damage: 248
     weapon: # TODO: Not implemented
       skill:       club
       damage_type: blunt
       delay:       308
       damage:      227
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   arthros_scepter:
     id:    22003
@@ -278843,6 +279400,10 @@ items:
       damage_type: blunt
       delay:       390
       damage:      261
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   opashoro:
     id:    22103
@@ -278860,6 +279421,10 @@ items:
       damage_type: blunt
       delay:       390
       damage:      261
+      item_level_skills:
+        weapon:         252
+        parrying:       252
+        magic_accuracy: 252
 
   opashoro_22104:
     id:    22104
@@ -278877,6 +279442,10 @@ items:
       damage_type: blunt
       delay:       390
       damage:      276
+      item_level_skills:
+        weapon:         260
+        parrying:       260
+        magic_accuracy: 260
 
   opashoro_22105:
     id:    22105
@@ -278894,6 +279463,10 @@ items:
       damage_type: blunt
       delay:       390
       damage:      288
+      item_level_skills:
+        weapon:         269
+        parrying:       269
+        magic_accuracy: 269
 
   opashoro_22106:
     id:    22106
@@ -278911,6 +279484,10 @@ items:
       damage_type: blunt
       delay:       390
       damage:      304
+      item_level_skills:
+        weapon:         277
+        parrying:       277
+        magic_accuracy: 277
 
   ullr:
     id:    22107
@@ -280520,11 +281097,19 @@ items:
       superior_level: 4
       jobs:           [war, pld, drk]
       slots:          [main, sub]
+      mods:
+        acc:         30
+        macc:        30
+        haste_gear: 300
     weapon: # TODO: item_level_skills, damage_type
       skill:       sword
       damage_type: slashing
       delay:       264
       damage:      171
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   daduchos_sword:
     id:    22181
@@ -280537,11 +281122,19 @@ items:
       superior_level: 4
       jobs:           [war, pld, drk]
       slots:          [main, sub]
+      mods:
+        acc:         31
+        macc:        31
+        haste_gear: 400
     weapon: # TODO: item_level_skills, damage_type
       skill:       sword
       damage_type: slashing
       delay:       258
       damage:      172
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   telopanos_sword:
     id:    22182
@@ -280554,11 +281147,19 @@ items:
       superior_level: 5
       jobs:           [war, pld, drk]
       slots:          [main, sub]
+      mods:
+        acc:         32
+        macc:        32
+        haste_gear: 500
     weapon: # TODO: item_level_skills, damage_type
       skill:       sword
       damage_type: slashing
       delay:       258
       damage:      173
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   skia_saber:
     id:    22183                                 # TODO: Verify AH category and NPC sale price
@@ -281411,11 +282012,19 @@ items:
       superior_level: 4
       jobs:           [war, pld, drk, run]
       slots:          [main]
+      mods:
+        acc:         30
+        macc:        30
+        haste_gear: 300
     weapon: # TODO: item_level_skills, damage_type
       skill:       great_sword
       damage_type: slashing
       delay:       480
       damage:      312
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   daduchos_claymore:
     id:    22236
@@ -281428,11 +282037,19 @@ items:
       superior_level: 4
       jobs:           [war, pld, drk, run]
       slots:          [main]
+      mods:
+        acc:         31
+        macc:        31
+        haste_gear: 400
     weapon: # TODO: item_level_skills, damage_type
       skill:       great_sword
       damage_type: slashing
       delay:       466
       damage:      313
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   telopanos_claymore:
     id:    22237
@@ -281445,11 +282062,19 @@ items:
       superior_level: 5
       jobs:           [war, pld, drk, run]
       slots:          [main]
+      mods:
+        acc:         32
+        macc:        32
+        haste_gear: 500
     weapon: # TODO: item_level_skills, damage_type
       skill:       great_sword
       damage_type: slashing
       delay:       466
       damage:      314
+      item_level_skills:
+        weapon:         255
+        parrying:       255
+        magic_accuracy: 255
 
   travesty:
     id:    22238
