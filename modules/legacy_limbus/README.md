@@ -49,9 +49,7 @@ xi_data_schema --verify-data
 xi_data_schema --module-data modules/legacy_limbus/data
 python -B modules/legacy_limbus/migration/extract_profiles.py --repo .
 python -B modules/legacy_limbus/migration/replay.py
-python -B modules/legacy_limbus/migration/test_archive.py
-python -B modules/legacy_limbus/migration/test_mobs.py
-python -B modules/legacy_limbus/migration/test_lists.py --repo . --module modules/legacy_limbus
+python -B -m unittest discover -s modules/legacy_limbus/migration
 python -B -m unittest discover -s modules/legacy_limbus/tests
 python -B modules/legacy_limbus/tests/validate_content.py
 ```
