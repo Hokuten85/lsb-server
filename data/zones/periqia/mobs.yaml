@@ -1101,32 +1101,32 @@ spawns:
     template: Experimental_Undead_thf
     script:   Experimental_Undead
     at:       [-40.990, -16.070, 458.704, 127]
-    level:    [77, 78]
+    level:    [81, 81]
   17006651:
     template: Experimental_Undead_brd
     script:   Experimental_Undead
     at:       [-20.010, -16.220, 456.817, 210]
-    level:    [77, 78]
+    level:    [81, 81]
   17006652:
     template: Experimental_Undead_thf
     script:   Experimental_Undead
     at:       [-24.360, -16.230, 347.897, 93]
-    level:    [77, 78]
+    level:    [82, 82]
   17006653:
     template: Experimental_Undead_thf
     script:   Experimental_Undead
     at:       [-141.900, -16.210, 339.234, 113]
-    level:    [77, 78]
+    level:    [81, 81]
   17006654:
     template: Experimental_Undead_brd
     script:   Experimental_Undead
     at:       [-94.140, -16.170, 502.050, 221]
-    level:    [77, 78]
+    level:    [81, 81]
   17006655:
     template: Experimental_Undead_thf
     script:   Experimental_Undead
     at:       [-26.400, -15.920, 455.917, 75]
-    level:    [77, 78]
+    level:    [82, 82]
   17006656:
     template: Experimental_Undead_blm
     script:   Experimental_Undead

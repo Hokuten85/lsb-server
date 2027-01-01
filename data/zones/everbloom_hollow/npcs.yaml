@@ -365,10 +365,16 @@ npcs:
   17129682:
     script:       _ke1
     display_name: _ke1
+    at:           [40.000, -3.350, -20.246]
     render:
       look:
-        type:  standard
-        model: 50
+        type: door
+      door_id:      828730207
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status:   normal
+    widescan: true
 
   17129683:
     script:       _ke2
@@ -381,34 +387,58 @@ npcs:
   17129684:
     script:       _ke3
     display_name: _ke3
+    at:           [120.000, 6.649, 59.753]
     render:
       look:
-        type:  standard
-        model: 50
+        type: door
+      door_id:      862284639
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status:   normal
+    widescan: true
 
   17129685:
     script:       _ke4
     display_name: _ke4
+    at:           [139.753, 6.649, 40.000]
     render:
       look:
-        type:  standard
-        model: 50
+        type: door
+      door_id:      879061855
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status:   normal
+    widescan: true
 
   17129686:
     script:       _ke5
     display_name: _ke5
+    at:           [179.753, -3.350, 80.000]
     render:
       look:
-        type:  standard
-        model: 50
+        type: door
+      door_id:      895839071
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status:   normal
+    widescan: true
 
   17129687:
     script:       _ke6
     display_name: _ke6
+    at:           [240.000, 6.649, 59.753]
     render:
       look:
-        type:  standard
-        model: 50
+        type: door
+      door_id:      912616287
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status:   normal
+    widescan: true
 
   17129688:
     script:       _ke7
@@ -421,10 +451,16 @@ npcs:
   17129689:
     script:       _ke8
     display_name: _ke8
+    at:           [360.000, 6.649, 59.753]
     render:
       look:
-        type:  standard
-        model: 50
+        type: door
+      door_id:      946170719
+      entity_flags: 6147
+      animation:    close_door
+      moving:       1
+    status:   normal
+    widescan: true
 
   17129690:
     script:       _ke9

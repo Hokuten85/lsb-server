@@ -1843,6 +1843,382 @@ templates:
       spawn:
         type: [scripted]
 
+  Nation_Rongelouts:
+    id:           8191
+    display_name: Rongelouts N Distaud
+    species:      elvaan
+    allegiance:   player
+    content:      wotg
+    spell_list:   beastmen_pld
+    skill_list:   nation_rongelouts
+    attributes:
+      combat:
+        skill: sword
+      jobs: [pld, pld]
+      render:
+        look:
+          type:  equipped
+          race:  3
+          face:  15
+          head:  4152
+          body:  8233
+          hands: 12505
+          legs:  16396
+          feet:  20492
+          main:  24863
+          sub:   28672
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5470
+
+  Nation_Zazarg:
+    id:           8192
+    display_name: Zazarg
+    species:      galks
+    allegiance:   player
+    content:      wotg
+    skill_list:   nation_zazarg
+    attributes:
+      combat:
+        skill: hand_to_hand
+        delay: 480
+      jobs: [mnk, war]
+      render:
+        look:
+          type:  equipped
+          race:  8
+          face:  15
+          head:  4122
+          body:  8221
+          hands: 12317
+          legs:  16413
+          feet:  20590
+          main:  24708
+          sub:   28804
+        model_size:  2
+        hitbox:     20
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 5220
+
+  Nation_Romaa_Mihgo:
+    id:           8193
+    display_name: Romaa Mihgo
+    species:      mithra
+    allegiance:   player
+    content:      wotg
+    skill_list:   nation_romaa
+    attributes:
+      combat:
+        skill: sword
+      jobs: [war, war]
+      render:
+        look:
+          type:  equipped
+          race:  7
+          face:  9
+          head:  4233
+          body:  8302
+          hands: 12304
+          legs:  16494
+          feet:  20493
+          main:  24957
+          sub:   28672
+        entity_flags:  537
+        animation_sub:   8
+        name_prefix:    32
+        hitbox:         12
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 2665
+
+  Nation_Iron_Ram_Knight:
+    id:           8194
+    display_name: Iron Ram Knight
+    species:      elvaan
+    allegiance:   player
+    content:      wotg
+    spell_list:   beastmen_pld
+    skill_list:   nation_iron_ram
+    attributes:
+      combat:
+        skill: sword
+      jobs: [pld, pld]
+      render:
+        look:
+          type:  equipped
+          race:  3
+          face:  2
+          head:  4152
+          body:  8205
+          hands: 12301
+          legs:  16397
+          feet:  20493
+          main:  24759
+          sub:   28699
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 2970
+
+  Nation_7th_Cohors:
+    id:           8195
+    display_name: 7th Cohors Legionnaire
+    species:      humes
+    allegiance:   player
+    content:      wotg
+    skill_list:   nation_7th_cohors
+    attributes:
+      combat:
+        skill: axe
+      jobs: [war, war]
+      render:
+        look:
+          type:  equipped
+          race:  1
+          face:  4
+          head:  4122
+          body:  8221
+          hands: 12317
+          legs:  16413
+          feet:  20509
+          main:  24654
+          sub:   28716
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 2940
+
+  Nation_Cobra_Mercenary:
+    id:           8196
+    display_name: Cobra Mercenary
+    species:      mithra
+    allegiance:   player
+    content:      wotg
+    skill_list:   nation_cobra
+    attributes:
+      combat:
+        skill: club
+      jobs: [war, war]
+      render:
+        look:
+          type:  equipped
+          race:  7
+          face:  15
+          head:  4233
+          body:  8208
+          hands: 12304
+          legs:  16494
+          feet:  20496
+          main:  24676
+          sub:   28708
+        model_size:  1
+        hitbox:     12
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 2940
+
+  Nation_One-eyed_Gwajboj:
+    id:           8197
+    display_name: One-eyed Gwajboj
+    species:      orc
+    type:         [notorious]
+    content:      wotg
+    spell_list:   nation_one_eyed_gwajboj
+    skill_list:   nation_gwajboj
+    attributes:
+      combat:
+        skill: sword
+      jobs: [pld, pld]
+      render:
+        look:
+          type:  standard
+          model: 2075
+        entity_flags: 157
+        name_prefix:   32
+        model_size:     2
+        hitbox:        17
+      behaviors:
+        aggressive: true
+        links:      true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 16616
+
+  Nation_Orcish_Gladiator:
+    id:           8198
+    display_name: Orcish Gladiator
+    species:      orc
+    content:      wotg
+    skill_list:   orc
+    attributes:
+      combat:
+        skill: hand_to_hand
+        delay: 250
+      jobs: [mnk, war]
+      render:
+        look:
+          type:  standard
+          model: 2048
+        entity_flags: 1155
+        model_size:      1
+        hitbox:         15
+      behaviors:
+        aggressive: true
+        links:      true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 1770
+
+  Nation_Orcish_Hexspinner:
+    id:           8199
+    display_name: Orcish Hexspinner
+    species:      orc
+    type:         [notorious, battlefield]
+    content:      wotg
+    spell_list:   beastmen_blm
+    skills:       [cursed_sphere_1, venom_1, somersault_1, debilitating_drone]
+    attributes:
+      combat:
+        skill: axe
+      jobs: [blm, war]
+      render:
+        look:
+          type:  standard
+          model: 628
+        entity_flags: 1157
+        model_size:      2
+        hitbox:         17
+      behaviors:
+        aggressive:     true
+        links:          true
+        true_detection: true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 2000
+
+  Nation_Nickel_Quadav:
+    id:           8200
+    display_name: Nickel Quadav
+    species:      quadav
+    content:      wotg
+    spell_list:   beastmen_pld
+    skill_list:   nation_nickel
+    attributes:
+      combat:
+        skill: sword
+        delay: 265
+      jobs: [pld, pld]
+      render:
+        look:
+          type:  standard
+          model: 2126
+        entity_flags: 131
+        model_size:     1
+        hitbox:        15
+      behaviors:
+        aggressive: true
+        links:      true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 2598
+
+  Nation_Ruby_Quadav:
+    id:           8201
+    display_name: Ruby Quadav
+    species:      quadav
+    type:         [notorious, battlefield]
+    content:      wotg
+    spell_list:   beastmen_rdm
+    skill_list:   quadav_3
+    attributes:
+      combat:
+        skill: great_sword
+        delay: 265
+      jobs: [rdm, war]
+      resists:
+        rank_element:
+          fire:     2
+          thunder: -1
+          water:    2
+        rank_status:
+          poison: 2
+      render:
+        look:
+          type:  standard
+          model: 667
+        entity_flags: 133
+        model_size:     2
+        hitbox:        17
+      behaviors:
+        aggressive:     true
+        links:          true
+        true_detection: true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 1745
+
+  Nation_Yagudo_Missionary:
+    id:           8202
+    display_name: Yagudo Missionary
+    species:      yagudo
+    content:      wotg
+    spell_list:   beastmen_nin
+    skill_list:   yagudo
+    attributes:
+      combat:
+        skill: dagger
+      jobs: [nin, nin]
+      render:
+        look:
+          type:  standard
+          model: 2079
+        entity_flags: 131
+        model_size:     1
+        hitbox:        15
+      behaviors:
+        aggressive: true
+        links:      true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 2481
+
+  Nation_Yagudo_Abbot:
+    id:           8203
+    display_name: Yagudo Abbot
+    species:      yagudo
+    content:      wotg
+    spell_list:   beastmen_whm
+    skill_list:   yagudo_nm
+    attributes:
+      combat:
+        skill: sword
+      jobs: [whm, war]
+      render:
+        look:
+          type:  standard
+          model: 583
+        entity_flags: 131
+        model_size:     1
+        hitbox:        15
+      behaviors:
+        aggressive: true
+        links:      true
+      spawn:
+        type: [scripted]
+      stats:
+        hp: 2510
+
 spawns:
   17129473:
     template: Orcish_Stormer
@@ -2029,99 +2405,205 @@ spawns:
   17129560:
     template: Norvallen_Knight
   17129561:
-    template: Rongelouts_N_Distaud
+    template: Nation_Rongelouts
+    script:   Rongelouts_N_Distaud
+    at:       [-154.876, 19.799, -154.559, 0]
+    level:    [70, 70]
   17129562:
-    template: Zazarg
+    template: Nation_Zazarg
+    script:   Zazarg
+    at:       [-163.507, 19.319, -152.238, 0]
+    level:    [70, 70]
   17129563:
-    template: Romaa_Mihgo
+    template: Nation_Romaa_Mihgo
+    script:   Romaa_Mihgo
+    at:       [-156.473, 19.685, -149.557, 0]
+    level:    [70, 70]
   17129564:
-    template: Iron_Ram_Knight
+    template: Nation_Iron_Ram_Knight
+    script:   Iron_Ram_Knight
+    at:       [-153.821, 19.734, -152.875, 58]
+    level:    [66, 66]
   17129565:
-    template: Iron_Ram_Knight
+    template: Nation_Iron_Ram_Knight
+    script:   Iron_Ram_Knight
+    at:       [-156.219, 20.024, -152.430, 29]
+    level:    [66, 66]
   17129566:
-    template: 7th_Cohors_Legionnaire
+    template: Nation_7th_Cohors
+    script:   7th_Cohors_Legionnaire
+    at:       [-161.992, 19.381, -153.431, 164]
+    level:    [66, 66]
   17129567:
-    template: 7th_Cohors_Legionnaire
+    template: Nation_7th_Cohors
+    script:   7th_Cohors_Legionnaire
+    at:       [-161.457, 19.416, -152.809, 141]
+    level:    [66, 66]
   17129568:
-    template: Cobra_Mercenary
+    template: Nation_Cobra_Mercenary
+    script:   Cobra_Mercenary
+    at:       [-157.367, 19.535, -151.001, 229]
+    level:    [66, 66]
   17129569:
-    template: Cobra_Mercenary
+    template: Nation_Cobra_Mercenary
+    script:   Cobra_Mercenary
+    at:       [-155.703, 19.932, -146.804, 8]
+    level:    [66, 66]
   17129570:
-    template: One-eyed_Gwajboj_S
+    template: Nation_One-eyed_Gwajboj
     script:   One-eyed_Gwajboj
+    at:       [-148.652, 19.658, -81.048, 0]
+    level:    [78, 78]
   17129571:
-    template: Orcish_Gladiator_past
+    template: Nation_Orcish_Gladiator
     script:   Orcish_Gladiator
+    at:       [-41.218, 10.605, -141.130, 24]
+    level:    [66, 66]
   17129572:
-    template: Orcish_Gladiator_past
+    template: Nation_Orcish_Gladiator
     script:   Orcish_Gladiator
+    at:       [-44.357, 10.442, -141.585, 116]
+    level:    [66, 66]
   17129573:
-    template: Orcish_Gladiator_past
+    template: Nation_Orcish_Gladiator
     script:   Orcish_Gladiator
+    at:       [-40.049, 10.729, -136.941, 206]
+    level:    [66, 66]
   17129574:
-    template: Orcish_Gladiator_past
+    template: Nation_Orcish_Gladiator
     script:   Orcish_Gladiator
+    at:       [-47.873, 10.386, -140.328, 33]
+    level:    [66, 66]
   17129575:
-    template: Orcish_Hexspinner_past
+    template: Nation_Orcish_Hexspinner
     script:   Orcish_Hexspinner
+    at:       [-46.425, 10.129, -136.861, 182]
+    level:    [68, 68]
   17129576:
-    template: Nickel_Quadav
+    template: Nation_Nickel_Quadav
+    script:   Nickel_Quadav
+    at:       [-200.648, 19.500, -78.689, 52]
+    level:    [66, 66]
   17129577:
-    template: Nickel_Quadav
+    template: Nation_Nickel_Quadav
+    script:   Nickel_Quadav
+    at:       [-196.535, 19.511, -73.056, 218]
+    level:    [66, 66]
   17129578:
-    template: Nickel_Quadav
+    template: Nation_Nickel_Quadav
+    script:   Nickel_Quadav
+    at:       [-195.786, 19.726, -83.564, 139]
+    level:    [66, 66]
   17129579:
-    template: Nickel_Quadav
+    template: Nation_Nickel_Quadav
+    script:   Nickel_Quadav
+    at:       [-197.578, 19.543, -72.246, 244]
+    level:    [66, 66]
   17129580:
-    template: Ruby_Quadav
+    template: Nation_Ruby_Quadav
+    script:   Ruby_Quadav
+    at:       [-203.394, 19.768, -82.741, 253]
+    level:    [68, 68]
   17129581:
-    template: Yagudo_Missionary
+    template: Nation_Yagudo_Missionary
+    script:   Yagudo_Missionary
+    at:       [-211.004, 10.061, -217.773, 195]
+    level:    [66, 66]
   17129582:
-    template: Yagudo_Missionary
+    template: Nation_Yagudo_Missionary
+    script:   Yagudo_Missionary
+    at:       [-209.223, 9.599, -217.297, 201]
+    level:    [66, 66]
   17129583:
-    template: Yagudo_Missionary
+    template: Nation_Yagudo_Missionary
+    script:   Yagudo_Missionary
+    at:       [-210.591, 9.359, -214.823, 170]
+    level:    [66, 66]
   17129584:
-    template: Yagudo_Missionary
+    template: Nation_Yagudo_Missionary
+    script:   Yagudo_Missionary
+    at:       [-207.651, 9.500, -217.557, 160]
+    level:    [66, 66]
   17129585:
-    template: Yagudo_Abbot_outdoor_S
+    template: Nation_Yagudo_Abbot
     script:   Yagudo_Abbot
+    at:       [-214.623, 10.082, -213.109, 186]
+    level:    [68, 68]
   17129586:
-    template: Orcish_Gladiator_past
+    template: Nation_Orcish_Gladiator
     script:   Orcish_Gladiator
+    at:       [-8.120, 12.564, -57.524, 235]
+    level:    [66, 66]
   17129587:
-    template: Orcish_Gladiator_past
+    template: Nation_Orcish_Gladiator
     script:   Orcish_Gladiator
+    at:       [-4.726, 11.450, -57.441, 139]
+    level:    [66, 66]
   17129588:
-    template: Orcish_Gladiator_past
+    template: Nation_Orcish_Gladiator
     script:   Orcish_Gladiator
+    at:       [-5.096, 11.661, -61.947, 109]
+    level:    [66, 66]
   17129589:
-    template: Orcish_Hexspinner_past
+    template: Nation_Orcish_Hexspinner
     script:   Orcish_Hexspinner
+    at:       [-2.694, 10.651, -63.294, 171]
+    level:    [68, 68]
   17129590:
-    template: Orcish_Hexspinner_past
+    template: Nation_Orcish_Hexspinner
     script:   Orcish_Hexspinner
+    at:       [-0.428, 10.167, -66.145, 198]
+    level:    [68, 68]
   17129591:
-    template: Nickel_Quadav
+    template: Nation_Nickel_Quadav
+    script:   Nickel_Quadav
+    at:       [-141.978, 10.611, -41.840, 246]
+    level:    [66, 66]
   17129592:
-    template: Nickel_Quadav
+    template: Nation_Nickel_Quadav
+    script:   Nickel_Quadav
+    at:       [-140.930, 9.947, -33.667, 175]
+    level:    [66, 66]
   17129593:
-    template: Nickel_Quadav
+    template: Nation_Nickel_Quadav
+    script:   Nickel_Quadav
+    at:       [-141.251, 10.624, -41.788, 246]
+    level:    [66, 66]
   17129594:
-    template: Ruby_Quadav
+    template: Nation_Ruby_Quadav
+    script:   Ruby_Quadav
+    at:       [-141.624, 13.814, -51.738, 61]
+    level:    [68, 68]
   17129595:
-    template: Ruby_Quadav
+    template: Nation_Ruby_Quadav
+    script:   Ruby_Quadav
+    at:       [-145.605, 9.664, -33.786, 199]
+    level:    [68, 68]
   17129596:
-    template: Yagudo_Missionary
+    template: Nation_Yagudo_Missionary
+    script:   Yagudo_Missionary
+    at:       [-172.356, 9.867, -252.905, 157]
+    level:    [66, 66]
   17129597:
-    template: Yagudo_Missionary
+    template: Nation_Yagudo_Missionary
+    script:   Yagudo_Missionary
+    at:       [-168.221, 10.389, -261.787, 155]
+    level:    [66, 66]
   17129598:
-    template: Yagudo_Missionary
+    template: Nation_Yagudo_Missionary
+    script:   Yagudo_Missionary
+    at:       [-175.647, 9.844, -248.089, 164]
+    level:    [66, 66]
   17129599:
-    template: Yagudo_Abbot_outdoor_S
+    template: Nation_Yagudo_Abbot
     script:   Yagudo_Abbot
+    at:       [-159.912, 9.925, -266.582, 80]
+    level:    [68, 68]
   17129600:
-    template: Yagudo_Abbot_outdoor_S
+    template: Nation_Yagudo_Abbot
     script:   Yagudo_Abbot
+    at:       [-171.353, 9.797, -253.101, 162]
+    level:    [68, 68]
   17129601:
     template: Young_Behemoth
   17129602:
@@ -2137,14 +2619,18 @@ spawns:
     template: Giddy_Bomb
   17129607:
     template: Giddy_Bomb
+    at:       [85.146, 10.516, 60.265, 4]
   17129608:
     template: Giddy_Bomb
+    at:       [149.350, 10.477, 18.135, 115]
   17129609:
     template: Giddy_Bomb
+    at:       [278.983, 10.544, 20.888, 180]
   17129610:
     template: Goblin_Reaver
   17129611:
     template: Goblin_Reaver
+    at:       [98.220, 10.545, 10.825, 143]
   17129612:
     script: Klara
     at:     [159.500, 0.750, -60.000, 128]

@@ -450,9 +450,9 @@ npcs:
       look:
         type:  standard
         model: 961
-      entity_flags: 0
-      name_vis:     6
-    status: cutscene_only
+    status:   cutscene_only
+    widescan: true
+    content:  toau
 
   17047816:
     script:       Supplies_Crate

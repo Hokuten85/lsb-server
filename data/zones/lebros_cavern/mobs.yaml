@@ -696,77 +696,77 @@ spawns:
     template: Broken_Troll_Soldier_pld
     script:   Broken_Troll_Soldier
     at:       [-367.600, -10.530, 230.561, 18]
-    level:    [77, 80]
+    level:    [76, 80]
   17035311:
     template: Broken_Troll_Soldier_war
     script:   Broken_Troll_Soldier
     at:       [-370.700, -10.490, 240.790, 177]
-    level:    [77, 80]
+    level:    [76, 80]
   17035312:
     template: Broken_Troll_Soldier_war
     script:   Broken_Troll_Soldier
     at:       [-348.100, -10.020, 232.170, 130]
-    level:    [77, 80]
+    level:    [76, 80]
   17035313:
     template: Broken_Troll_Soldier_rdm
     script:   Broken_Troll_Soldier
     at:       [-491.300, -10.570, 157.789, 74]
-    level:    [77, 80]
+    level:    [76, 80]
   17035314:
     template: Broken_Troll_Soldier_mnk
     script:   Broken_Troll_Soldier
     at:       [-473.500, -10.320, 159.927, 14]
-    level:    [78, 80]
+    level:    [76, 80]
   17035315:
     template: Broken_Troll_Soldier_mnk
     script:   Broken_Troll_Soldier
     at:       [-488.000, -10.520, 158.824, 209]
-    level:    [78, 80]
+    level:    [76, 80]
   17035316:
     template: Broken_Troll_Soldier_mnk
     script:   Broken_Troll_Soldier
     at:       [-294.200, -10.600, 183.402, 142]
-    level:    [78, 80]
+    level:    [76, 80]
   17035317:
     template: Broken_Troll_Soldier_pld
     script:   Broken_Troll_Soldier
     at:       [-460.700, -10.280, 89.837, 123]
-    level:    [77, 80]
+    level:    [76, 80]
   17035318:
     template: Broken_Troll_Soldier_rdm
     script:   Broken_Troll_Soldier
     at:       [-431.300, -10.440, -6.488, 200]
-    level:    [77, 80]
+    level:    [76, 80]
   17035319:
     template: Broken_Troll_Soldier_pld
     script:   Broken_Troll_Soldier
     at:       [-442.600, -10.390, 5.018, 45]
-    level:    [77, 80]
+    level:    [76, 80]
   17035320:
     template: Broken_Troll_Soldier_war
     script:   Broken_Troll_Soldier
     at:       [-503.700, -10.130, -17.160, 234]
-    level:    [77, 80]
+    level:    [76, 80]
   17035321:
     template: Broken_Troll_Soldier_rdm
     script:   Broken_Troll_Soldier
     at:       [-271.900, -10.090, 77.684, 221]
-    level:    [77, 80]
+    level:    [76, 80]
   17035322:
     template: Broken_Troll_Soldier_pld
     script:   Broken_Troll_Soldier
     at:       [-281.800, -10.390, 83.448, 16]
-    level:    [77, 80]
+    level:    [76, 80]
   17035323:
     template: Broken_Troll_Soldier_mnk
     script:   Broken_Troll_Soldier
     at:       [-273.500, -10.300, 77.054, 183]
-    level:    [78, 80]
+    level:    [76, 80]
   17035324:
     template: Broken_Troll_Soldier_rdm
     script:   Broken_Troll_Soldier
     at:       [-253.900, -24.060, 212.110, 218]
-    level:    [77, 80]
+    level:    [76, 80]
   17035325:
     template: Dahak
     level:    [75, 75]
@@ -843,6 +843,7 @@ spawns:
     level:    [75, 75]
   17035364:
     template: Ranch_Wamoura
+    at:       [448.410, -40.400, 119.551, 181]
     level:    [78, 78]
   17035365:
     template: Ranch_Wamouracampa
@@ -850,6 +851,7 @@ spawns:
     level:    [75, 75]
   17035366:
     template: Ranch_Wamoura
+    at:       [430.900, -40.110, 123.722, 92]
     level:    [78, 78]
   17035367:
     template: Ranch_Wamouracampa
@@ -885,6 +887,7 @@ spawns:
     level:    [75, 75]
   17035375:
     template: Ranch_Wamoura
+    at:       [480.590, -46.440, 423.104, 2]
     level:    [78, 78]
   17035376:
     template: Ranch_Wamouracampa
@@ -900,6 +903,7 @@ spawns:
     level:    [75, 75]
   17035379:
     template: Ranch_Wamoura
+    at:       [259.380, -40.470, 492.710, 195]
     level:    [78, 78]
   17035396:
     template: Qiqirn_Eggler

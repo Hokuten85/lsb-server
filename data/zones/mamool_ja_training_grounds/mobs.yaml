@@ -1077,58 +1077,76 @@ spawns:
     level:    [70, 70]
   17047610:
     template: Mamool_Ja_Recruit
-    level:    [77, 78]
+    level:    [70, 71]
+    at:       [33.847, 2.38, -199.55, 53]
   17047611:
     template: Mamool_Ja_Recruit
-    level:    [77, 78]
+    level:    [70, 71]
+    at:       [46.13, 2.188, -194.153, 172]
   17047612:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [48.964, 2.368, -211.733, 8]
   17047613:
     template: Mamool_Ja_Recruit
-    level:    [77, 78]
+    level:    [70, 71]
+    at:       [-15.723, 2.21, -220.545, 135]
   17047614:
     template: Mamool_Ja_Recruit
-    level:    [77, 78]
+    level:    [70, 71]
+    at:       [-38.415, 2.301, -207.307, 217]
   17047615:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [-39.908, 2.337, -222.39, 26]
   17047616:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [-41.095, 2.344, -209.762, 82]
   17047617:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [1.019, 2.374, -184.908, 231]
   17047618:
     template: Mamool_Ja_Recruit
-    level:    [77, 78]
+    level:    [70, 71]
+    at:       [2.149, 2.414, -285.746, 241]
   17047619:
     template: Mamool_Ja_Recruit
-    level:    [77, 78]
+    level:    [70, 71]
+    at:       [6.153, 2.337, -282.017, 214]
   17047620:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [-17.734, 2.532, -289.756, 237]
   17047621:
     template: Mamool_Ja_Recruit
-    level:    [77, 78]
+    level:    [70, 71]
+    at:       [-45.783, 2.498, -245.851, 5]
   17047622:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [-57.973, 2.422, -238.512, 90]
   17047623:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [23.986, -5.473, -262.926, 46]
   17047624:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [21.216, -5.334, -209.449, 142]
   17047625:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [-11.343, -5.341, -258.665, 79]
   17047626:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [-64.384, -5.464, -263.981, 47]
   17047627:
     template: Mamool_Ja_Trainer
     level:    [77, 78]
+    at:       [-61.708, -5.492, -213.725, 10]
   17047654:
     template: Puk_WW
     script:   Puk

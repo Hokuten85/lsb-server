@@ -20,3 +20,31 @@ instances:
     mobs:
       - Gowam
       - Yazquhl
+
+  targeting_the_captain:
+    entrance:   arrapago_reef
+    time_limit: 30
+    start:
+      - 11.556
+      - -22.0
+      - 4.937
+      - 0
+    mobs:
+      - Windjammer_Imp:
+          - 17023026
+          - 17023027
+      - Bubbly:
+          - 17023028
+      - Cutthroat_Kabsalah:
+          - 17023029
+    npcs:
+      - Ancient_Lockbox:
+          - 17023024
+          - 17023025
+          - 17023040
+      - _1o0:
+          - 17023064
+      - _1o1:
+          - 17023065
+      - _1o2:
+          - 17023066

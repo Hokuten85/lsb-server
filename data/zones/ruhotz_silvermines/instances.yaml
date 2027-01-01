@@ -17,4 +17,43 @@ instances:
   fire_in_the_hole:
     entrance:   north_gustaberg_s
     time_limit: 30
-    start:      [156.000, 0.000, -60.000]
+    start:      [156.0, 0.0, -60.0, 100]
+    mobs:
+      - Adelheid:
+          - 17158219
+      - Quadav_Turret:
+          - 17158220
+      - Ancient_Quadav:
+          - 17158221
+          - 17158223
+          - 17158227
+      - Gold_Quadav:
+          - 17158222
+          - 17158224
+          - 17158229
+      - Iron_Quadav:
+          - 17158225
+          - 17158226
+          - 17158231
+          - 17158232
+      - Magnes_Quadav:
+          - 17158228
+          - 17158233
+          - 17158234
+          - 17158235
+
+  distorter_of_time:
+    entrance:   beaucedine_glacier_s
+    time_limit: 30
+    start:
+      - 86.0
+      - 0.66
+      - 434.0
+      - 160
+    mobs:
+      - Lilisette:
+          - 17158293
+      - Cait_Sith_Ceithir:
+          - 17158294
+      - Atomos:
+          - 17158295

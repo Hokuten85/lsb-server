@@ -614,18 +614,6 @@ npcs:
     content:         toau
 
   17097342:
-    script:       Moogle
-    display_name: Moogle
-    render:
-      look:
-        type:  standard
-        model: 82
-      entity_flags: 4194307
-    speed:           40
-    animation_speed: 40
-    content:         toau
-
-  17097343:
     script:       _260
     display_name: Entry Gate
     at:           [486.000, -227.600, -20.000]

@@ -5,17 +5,20 @@ npcs:
   17088787:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [340.000, 15.500, -220.000, 192]
+    at:           [-352.500, -1.000, -287.500, 32]
     render:
       look:
         type:  standard
-        model: 961
-      entity_flags:  131
-      animation_sub:   8
-      moving:          7
-    status:   normal
-    widescan: true
-    content:  toau
+        model: 965
+      entity_flags:  1155
+      animation_sub:   12
+      name_vis:         4
+      moving:           7
+    status:          normal
+    speed:           40
+    animation_speed: 40
+    widescan:        true
+    content:         toau
 
   17088788:
     script:       Armoury_Crate
@@ -373,13 +376,18 @@ npcs:
   17088823:
     script:       Armoury_Crate
     display_name: Armoury Crate
-    at:           [340.000, 15.000, -220.000, 192]
+    at:           [340.000, 15.500, -220.000, 192]
     render:
       look:
         type:  standard
         model: 961
-      entity_flags: 1155
-    widescan: true
+      entity_flags:  1155
+      animation_sub:    8
+      moving:           7
+    status:          normal
+    speed:           40
+    animation_speed: 40
+    widescan:        true
 
   17089348:
     script: blank
@@ -692,7 +700,7 @@ npcs:
     widescan:        true
     content:         toau
 
-  17089386:
+  17089385:
     script:       _240
     display_name: Gilded Doors
     at:           [340.000, 13.987, -200.000]
@@ -706,7 +714,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089387:
+  17089386:
     script:       _241
     display_name: Gilded Doors
     at:           [320.000, 13.987, -220.000]
@@ -720,7 +728,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089388:
+  17089387:
     script:       _242
     display_name: Gilded Doors
     at:           [360.000, 13.987, -220.000]
@@ -734,7 +742,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089389:
+  17089388:
     script:       _243
     display_name: Gilded Doors
     at:           [220.000, 9.987, -360.000]
@@ -748,7 +756,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089390:
+  17089389:
     script:       _244
     display_name: Gilded Doors
     at:           [220.000, 1.987, -440.000]
@@ -762,7 +770,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089391:
+  17089390:
     script:       _245
     display_name: Gilded Doors
     at:           [320.000, 1.987, -500.000]
@@ -776,7 +784,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089392:
+  17089391:
     script:       _246
     display_name: Gilded Doors
     at:           [360.000, 1.987, -500.000]
@@ -790,7 +798,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089393:
+  17089392:
     script:       _247
     display_name: Gilded Doors
     at:           [460.000, 1.987, -440.000]
@@ -804,7 +812,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089394:
+  17089393:
     script:       _248
     display_name: Gilded Doors
     at:           [460.000, 9.987, -360.000]
@@ -818,7 +826,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089395:
+  17089394:
     script:       _249
     display_name: Gilded Doors
     at:           [339.899, -2.012, -440.000]
@@ -832,7 +840,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089396:
+  17089395:
     script:       _24a
     display_name: Gilded Doors
     at:           [340.000, -2.012, -320.000]
@@ -846,7 +854,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089397:
+  17089396:
     script:       _24b
     display_name: Gilded Doors
     at:           [260.000, 1.987, 360.000]
@@ -860,21 +868,21 @@ npcs:
     status:  normal
     content: toau
 
-  17089398:
-    script:       _24a
+  17089397:
+    script:       _24c
     display_name: Gilded Doors
     at:           [180.000, -2.012, 360.000]
     render:
       look:
         type: door
-      door_id:      1630810719
+      door_id:      1664365151
       entity_flags: 6147
       animation:    close_door
       moving:       1
     status:  normal
     content: toau
 
-  17089399:
+  17089398:
     script:       _24d
     display_name: Gilded Doors
     at:           [280.000, -6.012, 420.000]
@@ -888,7 +896,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089400:
+  17089399:
     script:       _24e
     display_name: Gilded Doors
     at:           [260.000, -2.012, 480.000]
@@ -902,7 +910,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089401:
+  17089400:
     script:       _24f
     display_name: Gilded Doors
     at:           [260.000, -2.012, 600.000]
@@ -916,7 +924,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089402:
+  17089401:
     script:       _24g
     display_name: Gilded Doors
     at:           [420.000, -2.012, 600.000]
@@ -930,7 +938,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089403:
+  17089402:
     script:       _24h
     display_name: Gilded Doors
     at:           [420.000, -2.012, 480.000]
@@ -944,7 +952,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089404:
+  17089403:
     script:       _24i
     display_name: Gilded Doors
     at:           [400.000, -6.012, 420.000]
@@ -958,7 +966,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089405:
+  17089404:
     script:       _24j
     display_name: Gilded Doors
     at:           [500.000, -2.012, 360.000]
@@ -972,7 +980,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089406:
+  17089405:
     script:       _24k
     display_name: Gilded Doors
     at:           [420.000, 1.987, 360.000]
@@ -986,7 +994,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089407:
+  17089406:
     script:       _24l
     display_name: Gilded Doors
     at:           [-400.000, -2.012, -540.000]
@@ -1000,7 +1008,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089408:
+  17089407:
     script:       _24m
     display_name: Gilded Doors
     at:           [-460.000, -6.012, -320.000]
@@ -1014,7 +1022,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089409:
+  17089408:
     script:       _24n
     display_name: Gilded Doors
     at:           [-400.000, -2.012, -300.000]
@@ -1028,7 +1036,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089410:
+  17089409:
     script:       _24o
     display_name: Gilded Doors
     at:           [-280.000, -2.012, -300.000]
@@ -1042,10 +1050,10 @@ npcs:
     status:  normal
     content: toau
 
-  17089411:
+  17089410:
     script:       _24p
     display_name: Gilded Doors
-    at:           [-219.990, -6.012, -320.000]
+    at:           [-219.999, -6.012, -320.000]
     render:
       look:
         type: door
@@ -1056,7 +1064,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089412:
+  17089411:
     script:       _24q
     display_name: Gilded Doors
     at:           [-280.000, -2.012, -540.000]
@@ -1070,7 +1078,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089413:
+  17089412:
     script:       _24r
     display_name: Gilded Doors
     at:           [-340.000, -2.012, -480.000]
@@ -1084,7 +1092,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089414:
+  17089413:
     script:       _24s
     display_name: Gilded Doors
     at:           [-340.000, -2.012, -360.000]
@@ -1098,7 +1106,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089415:
+  17089414:
     script:       _24t
     display_name: Gilded Doors
     at:           [-360.000, -2.012, 20.000]
@@ -1112,7 +1120,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089416:
+  17089415:
     script:       _24u
     display_name: Gilded Doors
     at:           [-320.000, -2.012, 20.000]
@@ -1126,7 +1134,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089417:
+  17089416:
     script:       _24v
     display_name: Gilded Doors
     at:           [-340.000, -2.012, 640.000]
@@ -1140,7 +1148,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089418:
+  17089417:
     script:       _24w
     display_name: _24w
     at:           [-340.000, -6.000, 600.000]
@@ -1154,7 +1162,7 @@ npcs:
     status:  normal
     content: toau
 
-  17089419:
+  17089418:
     script:       _24x
     display_name: Gilded Gateway
     at:           [-340.000, -6.000, 600.000]

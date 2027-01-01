@@ -498,13 +498,21 @@ spawns:
   17023023:
     script: Black_Bartholomew
   17023026:
-    script: Windjammer_Imp
+    template: Windjammer_Imp
+    at:       [3.487, -19.000, -26.214, 192]
+    level:    [78, 78]
   17023027:
-    script: Windjammer_Imp
+    template: Windjammer_Imp
+    at:       [-1.957, -15.000, -17.822, 192]
+    level:    [78, 78]
   17023028:
-    script: Bubbly
+    template: Bubbly
+    at:       [-5.561, -27.249, -69.535, 0]
+    level:    [80, 80]
   17023029:
-    script: Cutthroat_Kabsalah
+    template: Cutthroat_Kabsalah
+    at:       [4.146, -27.750, -72.037, 55]
+    level:    [80, 80]
   17023032:
     template: Flan_Princess
     level:    [139, 139]

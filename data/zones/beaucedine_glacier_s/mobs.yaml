@@ -718,10 +718,12 @@ templates:
   Count_Halphas:
     id:         815
     species:    kindred
+    spell_list: count_halphas
     skill_list: kindred_2
     attributes:
       combat:
         delay: 0
+      jobs: [blm, war]
       resists:
         immune_status: [gravity, bind, silence, paralyze, light_sleep, dark_sleep]
       render:
@@ -734,6 +736,8 @@ templates:
         hitbox:        17
       spawn:
         type: [scripted]
+      stats:
+        hp: 10880
 
   Cyhiraeth:
     id:         882
@@ -801,6 +805,7 @@ templates:
     attributes:
       combat:
         delay: 0
+      jobs: [blm, war]
       render:
         look:
           type:  standard
@@ -812,6 +817,8 @@ templates:
         links:      true
       spawn:
         type: [scripted]
+      stats:
+        hp: 2580
 
   Dark_Elemental:
     id:         913
@@ -4707,24 +4714,24 @@ spawns:
     level:    [82, 84]
   17334540:
     template: Count_Halphas
-    at:       [-20.189, -41.394, -213.315, 12]
-    level:    [1, 1]
+    at:       [-20.187, -41.398, -213.457, 32]
+    level:    [75, 75]
   17334541:
     template: Dark_Demon
-    at:       [-17.114, -40.808, -220.306, 107]
-    level:    [1, 1]
+    at:       [-18.810, -40.673, -217.777, 187]
+    level:    [75, 75]
   17334542:
     template: Dark_Demon
-    at:       [-18.286, -40.459, -222.663, 171]
-    level:    [1, 1]
+    at:       [-16.591, -40.861, -215.976, 50]
+    level:    [75, 75]
   17334543:
     template: Dark_Demon
-    at:       [-19.509, -40.302, -223.518, 196]
-    level:    [1, 1]
+    at:       [-18.039, -40.550, -215.431, 31]
+    level:    [75, 75]
   17334544:
     template: Dark_Demon
-    at:       [-16.621, -40.392, -222.532, 156]
-    level:    [1, 1]
+    at:       [-18.041, -41.726, -216.919, 101]
+    level:    [75, 75]
   17334545:
     template: Shesha
     level:    [1, 1]
