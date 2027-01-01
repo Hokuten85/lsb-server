@@ -701,7 +701,7 @@ xi.quest.id =
         -- JP ENTRIES OR INVALID
         SCOUTING_THE_ASHU_TALIF          = 101,
         ROYAL_PAINTER_ESCORT             = 102,
-        TARGETING_THE_CAPTAIN            = 103,
+        TARGETING_THE_CAPTAIN            = 103, -- + Converted; packet-backed implementation commit 01ea4f6bb0
     },
 
     -----------------------------------
@@ -782,9 +782,13 @@ xi.quest.id =
         HER_MEMORIES_AZURE_FOOTFALLS     = 70,
         HER_MEMORIES_VERDURE_FOOTFALLS   = 71,
         HER_MEMORIES_OF_MALIGN_MALADIES  = 72, -- + Converted
-        CHAMPION_OF_THE_DAWN             = 73,
+        -- Packet flow proof: full.log SHA-256
+        -- 0442113ab947fcf6cd36de78bb20dc441e64a17f87157d2ef78c897fc3fbc5fa.
+        CHAMPION_OF_THE_DAWN             = 73, -- + Converted
         THE_DAWN_ALSO_RISES              = 74,
-        A_FORBIDDEN_REUNION              = 75,
+        -- Packet flow proof: full.log SHA-256
+        -- b1e5c840fe3320df78a32431bfba07e9102b02a8353b2fe87f912155371824d4.
+        A_FORBIDDEN_REUNION              = 75, -- + Converted
         GUARDIAN_OF_THE_VOID             = 80,
         DRAFTED_BY_THE_DUCHY             = 81,
         BATTLE_ON_A_NEW_FRONT            = 82,
