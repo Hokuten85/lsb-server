@@ -21,7 +21,10 @@ inputs. Never import them as a deployment step.
 The SQL loader at `38d04f84e3` excluded all-zero coordinates when placing
 actors and kept them for ID lookup. The six Apollyon reservations have
 neither a position nor an inherited region. The patch retains the other
-103 Temenos and 313 Apollyon mob slots and all current NPC slots.
+103 Temenos and 313 Apollyon mob slots. For 45 Temenos and 13 Apollyon
+doors the same client door ID occurs at a different NPC slot. Only the
+optional profile removes the current slot after verifying the historical
+door ID, script and position. All unrelated NPCs survive the merge.
 
 The pre-renumbering family table at `5539d8c8fb` identifies Moblin 184,
 which now maps to species 127. Resistance inputs come from `049c167029`.
@@ -60,9 +63,9 @@ do not run SQL, start a server or install client data.
 
 ## Before any activation
 
-- Check the 45 Temenos and 13 Apollyon door identities also present on
-  surviving NPCs, and the shared script names on current actors. Matching
-  a numeric slot does not establish that the client displays the right actor.
+- Verify portals and doors on the client, especially the Apollyon doors
+  with a half-unit change in height. Review shared script names on
+  surviving actors. A matching name alone cannot identify a door.
 - Historical detection bit 8 was unused. The archived behavior bit 16
   and mob type bit 64 have no named native equivalent. The converter
   reports these and the 136 legacy pool flag values ignored by the old
