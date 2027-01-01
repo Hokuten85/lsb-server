@@ -1,5 +1,24 @@
 local instances = require('scripts.tests.helpers.instances')
 
+describe('Lamia No.13 Runic Seal', function()
+    it('enters Ilrusi Atoll without preloading the Assault script', function()
+        local player = xi.test.world:spawnPlayer({ zone = xi.zone.ARRAPAGO_REEF, level = 75 })
+        player:addAssault(xi.assault.mission.LAMIA_NO_13)
+        player:addKeyItem(xi.keyItem.ILRUSI_ASSAULT_ORDERS)
+        player:addKeyItem(xi.keyItem.ASSAULT_ARMBAND)
+        xi.test.world:setSetting('main.ASSAULT_MINIMUM', 1)
+
+        player.entities:gotoAndTrigger('_jic')
+        player.events:update(222, 0)
+        instances.awaitCreation(player, xi.zone.ILRUSI_ATOLL, 'lamia_no_13')
+        player.events:finish(222, 4)
+        instances.arrive(player, xi.zone.ILRUSI_ATOLL)
+
+        player.assert.no:hasKI(xi.keyItem.ASSAULT_ARMBAND)
+        assert(player:getCharVar('assaultEntered') == xi.assault.mission.LAMIA_NO_13)
+    end)
+end)
+
 describe('Requiem', function()
     ---@type CClientEntityPair
     local player
@@ -9,7 +28,6 @@ describe('Requiem', function()
         player:addAssault(xi.assault.mission.REQUIEM)
         player:addKeyItem(xi.keyItem.PERIQIA_ASSAULT_ORDERS)
         player:addKeyItem(xi.keyItem.ASSAULT_ARMBAND)
-        GetCachedInstanceScript(xi.zone.PERIQIA, 'requiem') -- the entrance needs the script, and tests load a zone only on first use
         xi.test.world:setSetting('main.ASSAULT_MINIMUM', 1)
     end)
 

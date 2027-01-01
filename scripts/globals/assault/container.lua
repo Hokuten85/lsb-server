@@ -236,6 +236,16 @@ end
 
 -- Search first for eligible assaults. If failed search instead for eligible instances
 xi.assault.onRunicTrigger = function(player, npc, zone)
+    local mission = player:getCurrentAssault()
+    local name    = xi.assault.instanceNames[mission]
+    if
+        name and
+        not xi.assault.contents[mission] and
+        xi.assault.missionToArea[mission] == xi.assault.zoneToArea[zone]
+    then
+        GetCachedInstanceScript(zone, name)
+    end
+
     local chosenAssault
     for _, eligibleAssault in ipairs(xi.assault.contentsByZone[zone] or {}) do
         if xi.assault.checkRequirements(player, eligibleAssault) then
