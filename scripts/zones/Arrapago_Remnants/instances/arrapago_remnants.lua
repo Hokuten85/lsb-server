@@ -28,6 +28,20 @@ instanceObject.onInstanceCreated = function(instance)
         end
     end
 
+    -- Packet evidence artifact SHA256:
+    -- 0B8F4BE2A13E5A5CA64803CE6091480AE76D0793EE3F3766C9EB795279CB960B
+    -- Reset the reusable pool through this instance so simultaneous Salvage
+    -- runs cannot share contents or visibility.  Only the entrance cell crate
+    -- starts visible; crate spawn eligibility remains an unresolved lead.
+    xi.salvage.resetTempBoxesForInstance(instance, xi.zone.ARRAPAGO_REMNANTS)
+
+    local initialCrate = GetNPCByID(ID.npc.INITIAL_ARMOURY_CRATE, instance)
+    if initialCrate then
+        initialCrate:resetLocalVars()
+        initialCrate:setAnimationSub(8)
+        initialCrate:setStatus(xi.status.NORMAL)
+    end
+
     instance:setStage(1)
     instance:setProgress(0)
 end
@@ -56,8 +70,27 @@ instanceObject.onInstanceComplete = function(instance)
 end
 
 instanceObject.onTriggerAreaEnter = function(player, triggerArea, instance)
-    if triggerArea:getTriggerAreaID() <= 11 then
-        player:startEvent(199 + triggerArea:getTriggerAreaID())
+    local areaID = triggerArea:getTriggerAreaID()
+
+    if areaID <= 11 then
+        player:startEvent(199 + areaID)
+    elseif
+        areaID == 12 and
+        instance:completed() and
+        player:getLocalVar('arrapagoExitPrompt') == 0
+    then
+        -- Packet evidence artifact SHA256:
+        -- 605D7D5CD603C6B5FA660A8F881F4125FF302243019553380625762BDD303963
+        -- Event 211 is observed at the final telepad after Armored Chariot's
+        -- defeat; accepting it is immediately followed by zone-exit event 1.
+        player:startOptionalCutscene(211, { cs_option = 1 })
+        player:setLocalVar('arrapagoExitPrompt', 1)
+    end
+end
+
+instanceObject.onTriggerAreaLeave = function(player, triggerArea, instance)
+    if triggerArea:getTriggerAreaID() == 12 then
+        player:setLocalVar('arrapagoExitPrompt', 0)
     end
 end
 
@@ -92,7 +125,12 @@ end
 instanceObject.onEventFinish = function(player, csid, option, npc)
     local instance = player:getInstance()
 
-    if csid >= 200 and csid <= 203 and option == 1 then
+    if csid == 1 then
+        -- Event 1 immediately follows the accepted packet-observed event 211.
+        for _, member in pairs(instance:getChars()) do
+            member:setPos(0, 0, 0, 0, xi.zone.ALZADAAL_UNDERSEA_RUINS)
+        end
+    elseif csid >= 200 and csid <= 203 and option == 1 then
         for id = ID.mob[2][csid - 199].mobs_start, ID.mob[2][csid - 199].mobs_end do
             SpawnMob(id, instance)
         end
@@ -114,7 +152,7 @@ instanceObject.onEventFinish = function(player, csid, option, npc)
             end
         DespawnMob(ID.mob[2][2].princess, instance)
         DespawnMob(ID.mob[2][3].wahzil, instance)
-    elseif csid == 205 or csid == 206 and option == 1 then
+    elseif (csid == 205 or csid == 206) and option == 1 then
         for id = ID.mob[4][csid - 204].mobs_start, ID.mob[4][csid - 204].mobs_end do
             SpawnMob(id, instance)
             SpawnMob(ID.mob[4][csid - 204].rampart2, instance)
@@ -124,7 +162,7 @@ instanceObject.onEventFinish = function(player, csid, option, npc)
         for id = ID.mob[3][1].mobs_start, ID.mob[3].qiqirn_mine_2 do
             DespawnMob(id, instance)
         end
-    elseif csid == 207 or csid == 208 and option == 1 then
+    elseif (csid == 207 or csid == 208) and option == 1 then
         for i = 1, 3 do
             for id = ID.mob[5][csid - 206][i].mobs_start, ID.mob[5][csid - 206][i].mobs_end do
                 SpawnMob(id, instance)
@@ -154,6 +192,11 @@ instanceObject.onEventFinish = function(player, csid, option, npc)
         instance:setProgress(csid - 209)
         for id = ID.mob[6].rampart1, ID.mob[6].rampart4 do
             DespawnMob(id, instance)
+        end
+    elseif csid == 211 and option == 1 then
+        -- The captured response to event 211 is followed by exit event 1.
+        for _, member in pairs(instance:getChars()) do
+            member:startCutscene(1)
         end
     end
 end

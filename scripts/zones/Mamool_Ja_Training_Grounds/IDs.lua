@@ -24,6 +24,18 @@ zones[xi.zone.MAMOOL_JA_TRAINING_GROUNDS] =
         TIME_REMAINING_MINUTES        = 7533, -- Time remaining: <number> [minute/minutes] (Earth time).
         TIME_REMAINING_SECONDS        = 7534, -- Time remaining: <number> [second/seconds] (Earth time).
         PARTY_FALLEN                  = 7536, -- All party members have fallen in battle. Mission failure in <number> [minute/minutes].
+        -- Breaking Morale PacketViewer full-log SHA-256
+        -- 48962f60bebe95c4d70e7309575760e8af588bc51eaafceafb4718664340ad46
+        -- binds these message IDs.  BRUJEEL_TEXT's legacy 7544 alias is retained
+        -- because Imperial Agent Rescue still consumes that unverified range.
+        TEMP_ITEM_OBTAINED            = 7527, -- <name> obtains the temporary item: <item>!
+        PECULIAR_SENSATION            = 7538, -- You are overcome by a peculiar sensation.
+        QUHAAJA_INTRO                 = 7541,
+        QUHAAJA_TAKES_SUPPLIES        = 7542,
+        SUPPLY_PACKAGES_SEIZED        = 7543,
+        STRANGE_MAGIC                 = 7545,
+        SUPPLIES_MISSING              = 7546,
+        TRAINER_CATCH_PHRASE          = 7547,
         BRUJEEL_TEXT                  = 7545, -- Am I glad to see you!
     },
 
@@ -40,6 +52,16 @@ zones[xi.zone.MAMOOL_JA_TRAINING_GROUNDS] =
                 17047580, 17047581, 17047582, 17047583, 17047584, 17047585, 17047586, 17047587, 17047588, 17047589,
             },
         },
+
+        [xi.assault.mission.BREAKING_MORALE] =
+        {
+            MOBS_START =
+            {
+                17047610, 17047611, 17047612, 17047613, 17047614, 17047615,
+                17047616, 17047617, 17047618, 17047619, 17047620, 17047621,
+                17047622, 17047623, 17047624, 17047625, 17047626, 17047627,
+            },
+        },
     },
 
     npc =
@@ -53,6 +75,17 @@ zones[xi.zone.MAMOOL_JA_TRAINING_GROUNDS] =
         _JUL            = GetFirstID('_jul'),
         _JUM            = GetFirstID('_jum'),
         _JUN            = GetFirstID('_jun'),
+        DOOR_1          = GetFirstID('_ju3'), -- north
+        DOOR_2          = GetFirstID('_ju5'), -- southwest
+        DOOR_3          = GetFirstID('_ju7'), -- southest
+        POT_HATCH       = GetFirstID('_jul'),
+        BREAKING_MORALE =
+        {
+            VISCOUS_LIQUID = 17047812,
+            SUPPLIES_START = 17047813,
+            SUPPLIES_END   = 17047820,
+            QUHAAJA        = 17047821,
+        },
     },
 }
 

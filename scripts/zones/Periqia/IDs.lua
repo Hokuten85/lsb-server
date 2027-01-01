@@ -31,6 +31,31 @@ zones[xi.zone.PERIQIA] =
         FADES_INTO_NOTHINGNESS        = 7535, -- The <keyitem> fades into nothingness...
         PARTY_FALLEN                  = 7536, -- All party members have fallen in battle. Mission failure in <number> [minute/minutes].
         EXCALIACE_MESSAGE_OFFSET      = 7545, -- Such a lot of trouble for one little corsair... Shall we be on our way?
+        -- Saving Private Ryaaf shares this DAT range with Seagull Grounded.
+        -- Packet SHA-256 582a55d9cdda4531c0a32678bd04029d9e6ad29bb36d87033e0776757e1369c8
+        -- binds each semantic sequence below;
+        -- retain legacy Excaliace aliases alongside the current message offset.
+        RYAAF_DIALOGUE_OFFSET         = 7544,
+        BALARAHB_DIALOGUE_OFFSET      = 7549,
+        RHAGMAKAH_DIALOGUE_OFFSET     = 7553,
+        EXCALIACE_START               = 7545, -- Such a lot of trouble for one little corsair... Shall we be on our way?
+        EXCALIACE_END1                = 7546, -- Yeah, I got it. Stay here and keep quiet.
+        EXCALIACE_END2                = 7547, -- Hey... It was a short trip, but nothing is ever dull around you, huh?
+        EXCALIACE_ESCAPE              = 7548, -- Heh. The Immortals really must be having troubles finding troops if they sent this bunch of slowpokes to watch over me...
+        EXCALIACE_PAIN1               = 7549, -- Oomph!
+        EXCALIACE_PAIN2               = 7550, -- Ouch!
+        EXCALIACE_PAIN3               = 7551, -- Youch!
+        EXCALIACE_PAIN4               = 7552, -- Damn, that's gonna leave a mark!
+        EXCALIACE_PAIN5               = 7553, -- Urggh!
+        EXCALIACE_CRAB1               = 7554, -- Over to you.
+        EXCALIACE_CRAB2               = 7555, -- What's this guy up to?
+        EXCALIACE_CRAB3               = 7556, -- Uh-oh.
+        EXCALIACE_DEBAUCHER1          = 7557, -- Wh-what the...!?
+        EXCALIACE_DEBAUCHER2          = 7558, -- H-help!!!
+        EXCALIACE_RUN                 = 7559, -- Now's my chance!
+        EXCALIACE_TOO_CLOSE           = 7560, -- Okay, okay, you got me! I promise I won't run again if you step back a bit...please. Someone's been eating too much garlic...
+        EXCALIACE_TIRED               = 7561, -- <Pant>...<wheeze>...
+        EXCALIACE_CAUGHT              = 7562, -- Damn...
     },
 
     mob =
