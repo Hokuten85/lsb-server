@@ -163,7 +163,7 @@ GP_SERV_COMMAND_LOGIN::GP_SERV_COMMAND_LOGIN(CCharEntity* PChar, const EventInfo
     packet.ZoneNo = static_cast<uint16>(PChar->getZone());
     if (PChar->PInstance)
     {
-        packet.ZoneSubNo = std::to_underlying(PChar->PInstance->overlay());
+        packet.ZoneSubNo = PChar->PInstance->zoneSubNo();
     }
 
     packet.MapNumber     = static_cast<uint16>(PChar->getZone());

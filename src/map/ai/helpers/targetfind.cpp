@@ -208,7 +208,22 @@ void CTargetFind::findWithinArea(CBattleEntity* PTarget, AOE_RADIUS radiusType, 
         // For self-centered AoEs, add caster first
         if (m_selfCenteredAoE)
         {
-            addEntity(m_PBattleEntity, false);
+            // Distorter packet evidence requires untargetable Atomos to remain
+            // the primary target of its Self-only Soul Infusion.  Limit that
+            // exception to self skills: hostile attacker-centered AoEs must still
+            // pass normal allegiance filtering and must not hit their own caster.
+            const bool isUntargetableSelfSkill =
+                (m_targetFlags & xi::TargetType::Self) != xi::TargetType::None &&
+                (m_PBattleEntity->GetUntargetable() || m_PBattleEntity->PAI->IsUntargetable());
+
+            if (isUntargetableSelfSkill)
+            {
+                m_targets.emplace_back(m_PBattleEntity);
+            }
+            else
+            {
+                addEntity(m_PBattleEntity, false);
+            }
         }
 
         if (m_findType == FIND_TYPE::MONSTER_PLAYER &&

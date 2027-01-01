@@ -53,6 +53,7 @@ TEST_CASE("instances: settings", "[data][instance]")
     const auto& darkness = findInstance(*instances, "path_of_darkness");
     CHECK(darkness.Entrance == xi::ZoneId::AlzadaalUnderseaRuins);
     CHECK(darkness.TimeLimit == 30);
+    CHECK(darkness.zoneSubNo() == 0);
     CHECK(darkness.Start.x == 500.0f);
     CHECK(darkness.Start.rotation == 192);
     CHECK(darkness.Music.Day == 143);
@@ -178,6 +179,7 @@ instances:
 )");
     const auto& instance  = instances.front();
     CHECK(instance.Overlay == xi::ZoneOverlay::SanitizationAlpha);
+    CHECK(instance.zoneSubNo() == static_cast<uint16>(xi::ZoneOverlay::SanitizationAlpha));
     CHECK_NOTHROW(InstancesDataset::verifyZone(instances, xi::ZoneId::EverbloomHollow));
 
     const auto npcs = xi::data::loadZoneFile<NpcsDataset>(xi::ZoneId::EverbloomHollow, instance.Overlay);
@@ -193,4 +195,42 @@ spawns:
   20873217: { template: Bomb, at: [1, 2, 3], level: [75, 75] }
 )");
     CHECK(xi::data::pickMobs(instance, mobs).size() == 1);
+}
+
+TEST_CASE("instances: a packet overlay keeps explicit physical zone actor ownership", "[data][instance]")
+{
+    const auto  instances = InstancesDataset::decode(R"(
+instances:
+  packet_653:
+    entrance: rolanberry_fields
+    packet_overlay: 653
+    time_limit: 30
+    start: [1, 2, 3]
+    mobs:
+      - Fixture: [17129561]
+  packet_662:
+    entrance: rolanberry_fields
+    packet_overlay: 662
+    time_limit: 30
+    start: [1, 2, 3]
+    npcs:
+      - Fixture: [17129607]
+)");
+    const auto& first     = findInstance(instances, "packet_653");
+    const auto& second    = findInstance(instances, "packet_662");
+    CHECK(first.Overlay == xi::ZoneOverlay::None);
+    CHECK(second.Overlay == xi::ZoneOverlay::None);
+    CHECK(first.zoneSubNo() == 653);
+    CHECK(second.zoneSubNo() == 662);
+    CHECK_NOTHROW(InstancesDataset::verifyZone(instances, xi::ZoneId::EverbloomHollow));
+    CHECK_THROWS(InstancesDataset::verifyZone(instances, xi::ZoneId::Periqia));
+
+    CHECK_THROWS(InstancesDataset::decode(R"(
+instances:
+  zero_override:
+    entrance: rolanberry_fields
+    packet_overlay: 0
+    time_limit: 30
+    start: [1, 2, 3]
+)"));
 }

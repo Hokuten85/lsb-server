@@ -54,12 +54,18 @@ struct InstanceData
 {
     std::string                     Name;
     xi::ZoneId                      Entrance{};
-    xi::ZoneOverlay                 Overlay{};   // None uses the zone's own entities
-    uint8                           TimeLimit{}; // minutes
+    xi::ZoneOverlay                 Overlay{};       // None uses the zone's own entities
+    Maybe<uint16>                   PacketOverlay{}; // Overrides the client zone sub-number only
+    uint8                           TimeLimit{};     // minutes
     position_t                      Start{};
     InstanceMusicData               Music{};
     std::vector<InstanceEntityData> Mobs;
     std::vector<InstanceEntityData> Npcs;
+
+    auto zoneSubNo() const -> uint16
+    {
+        return PacketOverlay.value_or(static_cast<uint16>(Overlay));
+    }
 };
 
 using Instances = std::vector<InstanceData>;

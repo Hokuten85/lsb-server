@@ -58,6 +58,7 @@ struct Instance
 {
     yaml::EnumToken<xi::ZoneId>                     entrance;
     std::optional<yaml::EnumToken<xi::ZoneOverlay>> overlay;
+    std::optional<uint16>                           packet_overlay;
     uint8                                           time_limit{};
     std::vector<float>                              start;
     std::optional<Music>                            music;
@@ -88,6 +89,7 @@ struct glz::json_schema<xi::data::datasets::zones::instances::wire::Instance>
 {
     glz::schema entrance{ .description = "Zone players enter the instance from." };
     glz::schema overlay{ .description = "Entity list that replaces the zone's own, from the zone's overlays directory. Omitted means none." };
+    glz::schema packet_overlay{ .description = "Client zone sub-number when it differs from the entity overlay. Does not select an entity list.", .minimum = 1L, .maximum = 65535L };
     glz::schema time_limit{ .description = "Minutes until the instance ends.", .minimum = 1L, .maximum = 255L };
     glz::schema start{ .description = "Where players arrive, as x, y, z and optionally a facing of 0-255." };
     glz::schema music{ .description = "Music that replaces the zone's. Omitted slots keep the zone's music." };
