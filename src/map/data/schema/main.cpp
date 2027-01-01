@@ -34,11 +34,13 @@
 #include <iostream>
 #include <iterator>
 #include <map>
+#include <set>
 #include <stdexcept>
 #include <string>
 #include <string_view>
 #include <type_traits>
 #include <utility>
+#include <vector>
 
 namespace xi::data::schema
 {
@@ -129,13 +131,37 @@ auto makeDatasetSchema() -> std::string
                            Dataset::kDescription);
 }
 
-template <datasets::DatasetDefinition Dataset>
-void verifyOne(const std::filesystem::path& dataDirectory)
+// An explicit module tree lets the offline verifier exercise the same merge
+// as the server without changing the operator's active module selection.
+struct VerificationInputs
 {
-    const auto path = dataDirectory / (std::string{ Dataset::kDataPath } + ".yaml");
+    std::filesystem::path           Core;
+    std::filesystem::path           Module;
+    std::set<std::filesystem::path> Pending;
+
+    auto load(const std::filesystem::path& path) -> std::string
+    {
+        std::vector<std::string> patches;
+        if (!Module.empty())
+        {
+            const auto relative = path.lexically_relative(Core);
+            if (Pending.erase(relative))
+            {
+                patches.push_back((Module / relative).string());
+                std::cout << "applying " << relative.string() << '\n';
+            }
+        }
+        return loadMergedYaml(path.string(), patches);
+    }
+};
+
+template <datasets::DatasetDefinition Dataset>
+void verifyOne(VerificationInputs& inputs)
+{
+    const auto path = inputs.Core / (std::string{ Dataset::kDataPath } + ".yaml");
     try
     {
-        const auto records = Dataset::decode(loadMergedYaml(path.string(), {}));
+        const auto records = Dataset::decode(inputs.load(path));
         std::cout << "verified " << path.string() << " (" << records.size() << " records)\n";
     }
     catch (const std::exception& error)
@@ -168,7 +194,7 @@ void publishOne(const std::filesystem::path& path, const std::string& content)
 }
 
 template <datasets::DatasetDefinition Dataset>
-void verifyZone(const std::filesystem::path& zoneDirectory, std::map<std::string_view, uint32>& counts)
+void verifyZone(VerificationInputs& inputs, const std::filesystem::path& zoneDirectory, std::map<std::string_view, uint32>& counts)
 {
     const auto path = zoneDirectory / (std::string{ Dataset::kDataPath } + ".yaml");
     if (!std::filesystem::exists(path))
@@ -178,7 +204,7 @@ void verifyZone(const std::filesystem::path& zoneDirectory, std::map<std::string
 
     try
     {
-        const auto records = Dataset::decode(readFile(path));
+        const auto records = Dataset::decode(inputs.load(path));
         if constexpr (requires { Dataset::verifyZone(records, xi::ZoneId{}); })
         {
             Dataset::verifyZone(records, EnumTraits<xi::ZoneId>::fromName(zoneDirectory.filename().generic_string()));
@@ -192,14 +218,14 @@ void verifyZone(const std::filesystem::path& zoneDirectory, std::map<std::string
     }
 }
 
-void verifyData(const std::filesystem::path& dataDirectory)
+void verifyData(VerificationInputs& inputs)
 {
     datasets::Catalog::forEach([&]<class Dataset>(std::type_identity<Dataset>)
                                {
-                                   verifyOne<Dataset>(dataDirectory);
+                                   verifyOne<Dataset>(inputs);
                                });
 
-    const auto zonesDirectory = dataDirectory / "zones";
+    const auto zonesDirectory = inputs.Core / "zones";
     if (!std::filesystem::is_directory(zonesDirectory))
     {
         return;
@@ -219,7 +245,7 @@ void verifyData(const std::filesystem::path& dataDirectory)
         datasets::ZoneCatalog::forEach(
             [&]<class Dataset>(std::type_identity<Dataset>)
             {
-                verifyZone<Dataset>(entry.path(), counts);
+                verifyZone<Dataset>(inputs, entry.path(), counts);
             });
     }
 
@@ -261,6 +287,7 @@ auto main(int argc, char** argv) -> int
 {
     std::filesystem::path outputDirectory{ "data/schemas" };
     std::filesystem::path dataDirectory{ "data" };
+    std::filesystem::path moduleDirectory;
     bool                  verify = false;
 
     for (int i = 1; i < argc; ++i)
@@ -268,6 +295,16 @@ auto main(int argc, char** argv) -> int
         const std::string_view argument{ argv[i] };
         if (argument == "--verify-data")
         {
+            verify = true;
+        }
+        else if (argument == "--module-data" && i + 1 < argc && moduleDirectory.empty())
+        {
+            moduleDirectory = argv[++i];
+            if (moduleDirectory.empty())
+            {
+                std::cerr << "missing module data directory\n";
+                return 2;
+            }
             verify = true;
         }
         else if (argument == "--output" && i + 1 < argc)
@@ -280,7 +317,7 @@ auto main(int argc, char** argv) -> int
         }
         else
         {
-            std::cerr << "usage: xi_data_schema [--verify-data] [--data DIR] [--output DIR]\n";
+            std::cerr << "usage: xi_data_schema [--verify-data] [--data DIR] [--module-data DIR] [--output DIR]\n";
             return 2;
         }
     }
@@ -289,7 +326,26 @@ auto main(int argc, char** argv) -> int
     {
         if (verify)
         {
-            xi::data::schema::verifyData(dataDirectory);
+            xi::data::schema::VerificationInputs inputs{ dataDirectory, moduleDirectory, {} };
+            if (!moduleDirectory.empty())
+            {
+                for (const auto& entry : std::filesystem::recursive_directory_iterator(moduleDirectory))
+                {
+                    if (entry.is_regular_file() && entry.path().extension() == ".yaml")
+                    {
+                        inputs.Pending.insert(entry.path().lexically_relative(moduleDirectory));
+                    }
+                }
+                if (inputs.Pending.empty())
+                {
+                    throw std::runtime_error("module has no YAML datasets");
+                }
+            }
+            xi::data::schema::verifyData(inputs);
+            if (!inputs.Pending.empty())
+            {
+                throw std::runtime_error("no matching core dataset for module file " + inputs.Pending.begin()->string());
+            }
         }
 
         xi::data::schema::publish(outputDirectory);
