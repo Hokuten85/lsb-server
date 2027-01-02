@@ -1,17 +1,25 @@
-# Migration path index
+# Retail evidence by path
 
 Paths are relative to the server root. Groups identify the last integration merge
 that touched each path through `f8880c15b9`. Each link identifies the relevant
-evidence or the limits of the historical migration. For later data changes,
-add the exact path with its note or update the target of an existing row.
+evidence or the limits of the historical migration. Newer sections also cover
+dataset tests and maintenance. A dataset can have several entries.
+Each links one change to the corresponding note.
+
+## Checking references
+
+- `tools/retail_evidence.py` [Reference checks](README.md#checking-references)
+- `tools/test_retail_evidence.py` [Reference tests](README.md#checking-references)
 
 ## Weapon timers
 
 - `data/items.yaml` [Dispel Couse reuse interval](dat-item-18095.md)
+- `src/test/tests/data/items_dataset_tests.cpp` [Dispel Couse dataset test](dat-item-18095.md)
 
 ## Euxine Hat
 
 - `data/items.yaml` [Euxine Hat base modifiers](dat-item-10902.md)
+- `src/test/tests/data/items_dataset_tests.cpp` [Euxine Hat dataset test](dat-item-10902.md)
 
 ## Equipment migration
 
@@ -23,14 +31,17 @@ add the exact path with its note or update the target of an existing row.
 ## Torrid Gages
 
 - `data/items.yaml` [Torrid Gages base modifiers](dat-item-11907.md)
+- `src/test/tests/data/items_dataset_tests.cpp` [Torrid Gages dataset test](dat-item-11907.md)
 
 ## Static armor modifiers
 
 - `data/items.yaml` [Item 11868 vitality](dat-item-11868.md)
+- `src/test/tests/data/items_dataset_tests.cpp` [Mekira Meikogai dataset test](dat-item-11868.md)
 
 ## Latria Sash
 
 - `data/items.yaml` [Latria Sash base modifiers](dat-item-26324.md)
+- `src/test/tests/data/items_dataset_tests.cpp` [Latria Sash dataset test](dat-item-26324.md)
 
 ## Mob actions and lists
 
@@ -86,12 +97,14 @@ add the exact path with its note or update the target of an existing row.
 ## Summoning costs
 
 - `data/spells.yaml` [Cait Sith base MP cost](dat-spell-307.md)
+- `src/test/tests/data/spells_dataset_tests.cpp` [Cait Sith dataset test](dat-spell-307.md)
 
 ## Native zone data
 
 [Merge 79f5119152](https://github.com/Hokuten85/lsb-server/commit/79f51191526c987d1be87ab56ff059dacf0756be)
 
 - `data/enums/status.yaml` [Shared behavior](server.md#shared-behavior)
+- `data/enums/status.yaml` [Wamoura Farm Raid](assault.md#wamoura-farm-raid)
 - `data/zones/arrapago_remnants/npcs.yaml` [Arrapago remnants](toau.md#arrapago-remnants)
 - `data/zones/beaucedine_glacier_s/mobs.yaml` [Mission progression and encounters](wotg.md#mission-progression-and-encounters)
 - `data/zones/everbloom_hollow/instances.yaml` [Mission progression and encounters](wotg.md#mission-progression-and-encounters)

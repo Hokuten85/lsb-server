@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- On Thin Ice
 -- Wings of the Goddess Mission 20

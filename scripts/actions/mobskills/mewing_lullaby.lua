@@ -11,11 +11,6 @@ mobskillObject.onMobSkillCheck = function(target, mob, skill)
 end
 
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
-    -- The two effects are documented by the pinned Cait Sith Ceithir page:
-    -- https://ffxiclopedia.fandom.com/wiki/Cait_Sith_Ceithir?oldid=1715884
-    -- A 2021-01-06 historical action capture confirms skill 2449/animation 1687
-    -- returns TP_REDUCED (message 362) with value zero.  Retail reports TP reset as
-    -- the primary result, so the secondary Sleep must not replace that action message.
     target:setTP(0)
 
     if

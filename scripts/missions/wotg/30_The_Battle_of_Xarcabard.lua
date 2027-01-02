@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- The Battle of Xarcabard
 -- Wings of the Goddess Mission 30

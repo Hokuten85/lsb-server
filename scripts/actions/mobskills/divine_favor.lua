@@ -11,11 +11,6 @@ mobskillObject.onMobSkillCheck = function(target, mob, skill)
 end
 
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
-    -- Full Erase is documented by the pinned Cait Sith Ceithir page:
-    -- https://ffxiclopedia.fandom.com/wiki/Cait_Sith_Ceithir?oldid=1715884
-    -- Historical 2021-02-22 action captures confirm skill 2451/animation 1689:
-    -- no removable effects use message 189, while 3- and 4-effect removals use
-    -- message 405 with the removed count.
     local effectCount = mob:eraseAllStatusEffect()
 
     if effectCount > 0 then

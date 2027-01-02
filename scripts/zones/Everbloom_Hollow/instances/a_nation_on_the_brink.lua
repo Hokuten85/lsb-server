@@ -1,16 +1,7 @@
--- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- A Nation on the Brink
 -- Wings of the Goddess mission 14
 -- !instance 8603
---
--- Retail packet/action source SHA-256:
--- c33ef97da0f8fc30ca7a10af8f3cd60d0044cc8d080df3d73be13b719e826d9b
--- Normalized observation source SHA-256:
--- fb0b512b692dfbca81324b3cdd99b66deca2313fa12e929afd7b370114d33286
---
--- Permanent community baseline:
--- https://www.bg-wiki.com/index.php?title=A_Nation_on_the_Brink&oldid=668354
 -----------------------------------
 local ID = zones[xi.zone.EVERBLOOM_HOLLOW]
 -----------------------------------

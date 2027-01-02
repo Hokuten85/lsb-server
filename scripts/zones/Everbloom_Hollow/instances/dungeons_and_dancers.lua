@@ -1,15 +1,7 @@
--- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- Dungeons and Dancers
 -- Wings of the Goddess mission 23
 -- !instance 8604
---
--- Retail packet source SHA-256:
--- 974ccf94637d0fb4975796a311fdf3530eac361d807b77be4530088975dfac44
--- Normalized observation SHA-256:
--- 4e193ae057ef1474873f97cb58936aef93566b60a570fe32762ce6665c5a326e
--- Permanent community baseline:
--- https://www.bg-wiki.com/index.php?title=Dungeons_and_Dancers&oldid=732849
 -----------------------------------
 local ID       = zones[xi.zone.EVERBLOOM_HOLLOW]
 local dungeons = require('scripts/zones/Everbloom_Hollow/dungeons_and_dancers')

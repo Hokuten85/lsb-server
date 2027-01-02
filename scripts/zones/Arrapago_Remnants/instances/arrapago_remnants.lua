@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/toau.md#arrapago-remnants
 -----------------------------------
 -- Salvage: Arrapago Remnants
 -----------------------------------

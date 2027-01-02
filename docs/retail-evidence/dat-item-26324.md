@@ -39,8 +39,10 @@ These revisions supply the citations required for the static
 description policy. They do not establish independent authorship
 or measure an effect on a live character.
 
-- [BG Wiki page 119192, revision 587052](https://www.bg-wiki.com/index.php?oldid=587052) has body SHA-256 `0a4be35a4570e2f46e48ee5db00d2595ed721e532f5ba5d8ca93c58fdb33c224`.
-- [FFXIclopedia page 256251, revision 1784330](https://ffxiclopedia.fandom.com/wiki/Latria_Sash?oldid=1784330) has body SHA-256 `884732f9ccdc30b7d783f590752fbf175b97117a4e0c16613430b3ade3150d64`.
+Links open current pages. The recorded revisions identify the snapshots.
+
+- [BG Wiki](https://www.bg-wiki.com/ffxi/Latria_Sash) page 119192, snapshot revision 587052, body SHA-256 `0a4be35a4570e2f46e48ee5db00d2595ed721e532f5ba5d8ca93c58fdb33c224`.
+- [FFXIclopedia](https://ffxiclopedia.fandom.com/wiki/Latria_Sash) page 256251, snapshot revision 1784330, body SHA-256 `884732f9ccdc30b7d783f590752fbf175b97117a4e0c16613430b3ade3150d64`.
 
 ## Scope of the check
 

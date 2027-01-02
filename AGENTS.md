@@ -36,7 +36,9 @@ python tools/build.py --target xi_map      # one target
 
 ## Retail accuracy
 
-For owner-fork additions, link the source to the supporting note as shown in
+For owner-fork additions, reuse existing server architecture. Ask the owner before adding
+new systems or architecture. Keep citations and evidence labels in documentation. List
+each changed path and its tests in [the path index](docs/retail-evidence/data.md) as shown in
 [the retail evidence guide](docs/retail-evidence/README.md). Cite the exact
 revision or artifact, separate inherited assumptions from direct observations,
 and run `python -B tools/retail_evidence.py`. Keep raw evidence out of Git.

@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/assault.md#wamoura-farm-raid
 -- Run with Lua 5.1 from the repository root. No game or database is needed.
 local now = 100
 local children = { 17035364, 17035366, 17035375, 17035379 }

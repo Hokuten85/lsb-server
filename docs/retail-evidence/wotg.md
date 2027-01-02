@@ -30,7 +30,7 @@ Observations 268 and 4085 cover the hatch and registration. The
 [Everbloom Hollow instance](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Everbloom_Hollow/instances/a_nation_on_the_brink.lua#L209) treats 18491 and 18500 as one
 success. The allied march began after 132 seconds in one run. Gwajboj
 used [Invincible](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Everbloom_Hollow/mobs/One-eyed_Gwajboj.lua#L12) near 58% HP once. Neither value establishes
-a general trigger. [BG Wiki 668354](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Everbloom_Hollow/instances/a_nation_on_the_brink.lua#L12) supplies the party and
+a general trigger. [BG Wiki](https://www.bg-wiki.com/ffxi/A_Nation_on_the_Brink) revision 668354 supplies the party and
 Sleep rules. [Mission tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L116) set victory state to check the
 4/20/21/22 event chain. [Instance tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/systems/instances.lua#L297) cover staging,
 wing order, ally victory and a failure safeguard. A retail failure
@@ -55,7 +55,7 @@ retry, success tracking and the finale.
 
 [Count Halphas](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Beaucedine_Glacier_%5BS%5D/mobs/Count_Halphas.lua#L12) and four adds share speed 70. The adds use
 distinct elements. Observations 39885-39940 show surviving adds reaching
-zero HP on victory. BG Wiki 729101 supplies the Count-only Sleep rule.
+zero HP on victory. [BG Wiki](https://www.bg-wiki.com/ffxi/Betrayal_at_Beaucedine) revision 729101 supplies the Count-only Sleep rule.
 Event 16 arguments, the full move pool and the single death message for
 two adds need more evidence. [Tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L261) cover the fight, surviving
 adds, reset and event 30.
@@ -100,7 +100,7 @@ re-entry and nonzero finish options remain open.
 Observations 136 and 791 cover introduction and entry. The
 [instance](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Everbloom_Hollow/instances/dungeons_and_dancers.lua#L114) follows two explosive slots at 1577-1578 and
 one success at 19710/19716. [Interaction logic](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Everbloom_Hollow/dungeons_and_dancers.lua#L17) accounts for
-shifted target IDs. [BG Wiki 732849](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Everbloom_Hollow/dungeons_and_dancers.lua#L9) supports retry and party
+shifted target IDs. [BG Wiki](https://www.bg-wiki.com/ffxi/Dungeons_and_Dancers) revision 732849 supports retry and party
 exit. The five-minute Goblin respawn is provisional. Red and blue
 detonation routes need captures. [Mission](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L552) and
 [system tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/systems/dungeons_and_dancers.lua#L85) cover reissue, seven walls, green detonation,
@@ -113,7 +113,7 @@ ratstails, party exit and failure.
 
 Observations 94 and 21167 identify registration event 24. Both
 attempts finish event 10000 with option 0. The [instance](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Ruhotz_Silvermines/instances/distorter_of_time.lua#L196)
-distinguishes failure code 500 from success code 300. BG Wiki 731438
+distinguishes failure code 500 from success code 300. [BG Wiki](https://www.bg-wiki.com/ffxi/Distorter_of_Time) revision 731438
 and the attempt order inform next-day retry. The [actor test](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/systems/instances.lua#L4)
 forces Soul Vacuum and Soul Infusion. Natural recurrence, Atomos
 targetability and the full failure-to-retry cycle need checks.
@@ -156,7 +156,7 @@ race and allegiance to isolate variable fields.
 
 Observation 3784 covers the eight Rally Point event 18 parameters.
 The [test](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L1009) checks the preceding event 17 and completion.
-Its two-scene description cites BG Wiki 667260. Independent evidence
+Its two-scene description cites [BG Wiki](https://www.bg-wiki.com/ffxi/The_Battle_of_Xarcabard_%28Mission%29) revision 667260. Independent evidence
 for the full sequence remains open.
 
 - Packet `566b3c56480bc9bbb4f82e29d2ee54a49da9ab8b2d01173abb8c78e77df45b61`
@@ -177,7 +177,7 @@ The wiki references lack revision IDs. Turret targeting, message
 
 ### 10-11. [What Price Loyalty](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/quests/crystalWar/WOTG_BAS_10_What_Price_Loyalty.lua#L214) and [The Truth Lies Hid](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/quests/crystalWar/WOTG_BAS_11_The_Truth_Lies_Hid.lua#L89)
 
-BG Wiki 729040 supplies the day and rezone requirements after a
+[BG Wiki](https://www.bg-wiki.com/ffxi/The_Truth_Lies_Hid) revision 729040 supplies the day and rezone requirements after a
 successful reward. Observations 38823, 44446, 52468 and 60108 give
 the imp selectors. Sequence 60101 supports retaining the Elixir.
 [Tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L1051) cover inventory failure, prerequisites, both trade
@@ -193,7 +193,7 @@ The [predecessor instance](https://github.com/Hokuten85/lsb-server/blob/f8880c15
 18520 and 18538 place event 32004 between Klara's defeat and Amon's
 activation. Sequences 25893-26714 tie quest advancement to victory
 event 32001 finishing. [Zeid](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Throne_Room_%5BS%5D/mobs/Zeid.lua#L8) acted against Klara only.
-[FFXIclopedia 1792399](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/battlefields/Throne_Room_%5BS%5D/bonds_of_mythril.lua#L10) supplies the ally death rule. [Tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L1224)
+[FFXIclopedia](https://ffxiclopedia.fandom.com/wiki/Bonds_of_Mythril) revision 1792399 supplies the ally death rule. [Tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L1224)
 check actor identity, phases and advancement. Opening positions,
 Rosary and Doom mechanics need fresh evidence.
 
@@ -208,8 +208,8 @@ Rosary and Doom mechanics need fresh evidence.
 
 The log starts during event 15 and covers events 16-18, three key
 items, [Cait Sith in battlefield 388](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/battlefields/Walk_of_Echoes/champion_of_the_dawn.lua#L5), the 15-minute limit
-and option 2 granting Nesanica Ring. [BG Wiki 759846](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/quests/crystalWar/Champion_of_the_Dawn.lua#L17) and the quest
-list supply the prerequisite and title. [Tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L1261) check
+and option 2 granting Nesanica Ring. [BG Wiki](https://www.bg-wiki.com/ffxi/Champion_of_the_Dawn) revision 759846 and the quest
+list give A Token of Troth as the prerequisite and Light of Dawn as the title. [Tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L1261) check
 option 1 leaves progress intact and option 2 completes the quest.
 The start trigger, failure costs and rewards for 1 and 3 remain open.
 
@@ -222,9 +222,9 @@ The start trigger, failure costs and rewards for 1 and 3 remain open.
 Events 123 and 124 lead to the key and [battle](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/battlefields/Walk_of_Echoes/a_forbidden_reunion.lua#L5). Entry consumes
 the key and removes Shell and Protect. The log places victory after
 both enemies fall, followed by event 127, Atomos and Cipher Lilisette. The
-[SQL mapping](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/sql/bcnm_info.sql#L158) infers 389 from menu index 3 beside 388. BG Wiki
-748994 supplies prerequisites, retries, helper eligibility and the
-ally loss rule. [Tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L1340) include victory and Lilisette's death.
+[SQL mapping](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/sql/bcnm_info.sql#L158) infers 389 from menu index 3 beside 388. [BG Wiki](https://www.bg-wiki.com/ffxi/A_Forbidden_Reunion) revision 748994 supplies prerequisites, retries, helper eligibility and the
+ally loss rule. The listed prerequisites include Champion of the Dawn
+and a Trust permit. The listed title is Heir of Eternity. [Tests](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/tests/missions/wotg.lua#L1340) include victory and Lilisette's death.
 Her transformation and Gloomscale's aura need further evidence.
 
 Recheck the [unlock message](https://github.com/Hokuten85/lsb-server/blob/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b/scripts/zones/Walk_of_Echoes/IDs.lua#L32) against the current client.

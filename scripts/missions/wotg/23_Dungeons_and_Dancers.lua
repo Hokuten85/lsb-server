@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- Dungeons and Dancers
 -- Wings of the Goddess Mission 23

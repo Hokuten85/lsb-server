@@ -31,7 +31,7 @@ Test descriptions cover assertions in the source. No tests ran for this guide.
   removing buffs on entry.
 - The quest requires completion of Royal Painter Escort. The quest and
   instance share `AshuTalifDailyLockout`, set for 24 hours at completion.
-  The source cites BG Wiki revision 705855 and FFXIclopedia for the shared
+  The source cites [BG Wiki](https://www.bg-wiki.com/ffxi/Targeting_the_Captain) revision 705855 and FFXIclopedia for the shared
   rule. Full progression through the three quests remains unverified.
 
 ### Combat, lockboxes and departure

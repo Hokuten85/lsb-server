@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/assault.md#breaking-morale
 -----------------------------------
 -- Assault: Breaking Morale
 -- Instance: 6603

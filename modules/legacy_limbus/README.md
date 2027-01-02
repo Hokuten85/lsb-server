@@ -92,7 +92,7 @@ Proto-Ultima, and their Homam/Nashira component rewards.
 The implementation is based on LandSandBoat's preserved historical Limbus tree, the playable
 local restoration derived from pinned Phoenix work, historical packet captures, and community
 documentation. Useful behavior guidance includes BG Wiki's
-[Original Limbus overview](https://www.bg-wiki.com/index.php?title=Category:Limbus/Original&oldid=749871)
+[Original Limbus overview](https://www.bg-wiki.com/ffxi/Category:Limbus/Original) (page 154917, revision 749871)
 and FFXIclopedia's [Limbus archive](https://ffxiclopedia.fandom.com/wiki/Limbus/Archive). Wiki
 claims guide test cases; packet captures and reproducible server behavior remain the standard
 for exact event parameters, message IDs, probabilities, and timing.

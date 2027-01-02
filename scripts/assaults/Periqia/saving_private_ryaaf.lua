@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/assault.md#saving-private-ryaaf
 -----------------------------------
 -- Assault: Saving Private Ryaaf
 -- Instance: 5603

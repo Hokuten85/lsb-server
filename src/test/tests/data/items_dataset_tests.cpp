@@ -57,8 +57,6 @@ TEST_CASE("items: usable blocks carry targets and timings", "[data][item]")
     CHECK(potion.Stack == 1);
 }
 
-// Evidence: docs/retail-evidence/dat-item-18095.md
-// DAT-derived interval between uses, independent of the animation ID.
 TEST_CASE("items: Dispel Couse reuse interval", "[data][item]")
 {
     const auto& couse = item(xi::Item::DispelCouse);
@@ -70,8 +68,6 @@ TEST_CASE("items: Dispel Couse reuse interval", "[data][item]")
     CHECK(couse.Usable->Charges == 50);
 }
 
-// Evidence: docs/retail-evidence/dat-item-10902.md
-// DAT-derived base modifiers for item 10902.
 TEST_CASE("items: Euxine Hat base modifiers", "[data][item]")
 {
     const auto& armor = item(xi::Item::EuxineHat);
@@ -120,8 +116,6 @@ TEST_CASE("items: job lists become the equipment job mask", "[data][item]")
     CHECK(cesti.Weapon->Hits == 1);
 }
 
-// Evidence: docs/retail-evidence/dat-item-11868.md
-// DAT-derived base vitality and defense for item 11868.
 TEST_CASE("items: Mekira Meikogai vitality and defense", "[data][item]")
 {
     const auto& armor = item(xi::Item::MekiraMeikogai);
@@ -141,8 +135,6 @@ TEST_CASE("items: pet mods group by pet", "[data][item]")
     CHECK(automaton.at(xi::Mod::MACC) == 3);
 }
 
-// Evidence: docs/retail-evidence/dat-item-11907.md
-// DAT-derived base modifiers for item 11907.
 TEST_CASE("items: Torrid Gages base modifiers", "[data][item]")
 {
     const auto& armor = item(xi::Item::TorridGages);
@@ -199,8 +191,6 @@ TEST_CASE("items: named latent params become ids", "[data][item]")
     CHECK_THROWS(ItemsDataset::decode(text("condition: hp_under_percent, param: nin")));
 }
 
-// Evidence: docs/retail-evidence/dat-item-26324.md
-// DAT-derived base modifiers for item 26324.
 TEST_CASE("items: Latria Sash base modifiers", "[data][item]")
 {
     const auto& armor = item(xi::Item::LatriaSash);

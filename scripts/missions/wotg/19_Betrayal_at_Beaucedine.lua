@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- Betrayal at Beaucedine
 -- Wings of the Goddess Mission 19

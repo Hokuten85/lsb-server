@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/assault.md#wamoura-farm-raid
 -----------------------------------
 -- Eclosion
 -- Morphs a Wamouracampa into a Wamoura

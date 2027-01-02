@@ -235,7 +235,6 @@ end
 -----------------------------------
 
 -- Search first for eligible assaults. If failed search instead for eligible instances
--- Evidence: docs/retail-evidence/assault.md#runic-seal-entry
 xi.assault.onRunicTrigger = function(player, npc, zone)
     local mission = player:getCurrentAssault()
     local name    = xi.assault.instanceNames[mission]

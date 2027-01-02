@@ -33,8 +33,10 @@ These revisions supply the citations required for the static
 description policy. They do not establish independent authorship
 or measure an effect on a live character.
 
-- [BG Wiki page 65139, revision 649432](https://www.bg-wiki.com/index.php?oldid=649432) has body SHA-256 `23640cae93e4a488f3138a67431448f7e2993e8b7dade4837feeb67fc6c8a633`.
-- [FFXIclopedia page 182049, revision 1780151](https://ffxiclopedia.fandom.com/wiki/Torrid_Gages?oldid=1780151) has body SHA-256 `096b59ea8325a6a1a07e88b88316c639efdad2c533779cf9046349603dbca3e6`.
+Links open current pages. The recorded revisions identify the snapshots.
+
+- [BG Wiki](https://www.bg-wiki.com/ffxi/Torrid_Gages) page 65139, snapshot revision 649432, body SHA-256 `23640cae93e4a488f3138a67431448f7e2993e8b7dade4837feeb67fc6c8a633`.
+- [FFXIclopedia](https://ffxiclopedia.fandom.com/wiki/Torrid_Gages) page 182049, snapshot revision 1780151, body SHA-256 `096b59ea8325a6a1a07e88b88316c639efdad2c533779cf9046349603dbca3e6`.
 
 ## Scope of the check
 
