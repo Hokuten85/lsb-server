@@ -102,6 +102,16 @@ TEST_CASE("items: Prophetic weapon flags", "[data][item]")
     CHECK(std::to_underlying(item(xi::Item::Prophetica).Flags) == 0xF850U);
 }
 
+TEST_CASE("items: armor account flags", "[data][item]")
+{
+    CHECK(std::to_underlying(item(xi::Item::RecienteCoselete).Flags) == 0xF850U);
+    CHECK(std::to_underlying(item(xi::Item::MirceWardecors).Flags) == 0xF850U);
+    CHECK(std::to_underlying(item(xi::Item::NobleRedingote).Flags) == 0xF850U);
+    CHECK(std::to_underlying(item(xi::Item::AzimuthTurban).Flags) == 0xF840U);
+    CHECK(std::to_underlying(item(xi::Item::RuwaArmet).Flags) == 0xF850U);
+    CHECK(std::to_underlying(item(xi::Item::RuwaBreastplate).Flags) == 0xF850U);
+}
+
 TEST_CASE("items: jobs all is WAR through RUN", "[data][item]")
 {
     const auto& shirt = item(xi::Item::ChocoboShirt);
