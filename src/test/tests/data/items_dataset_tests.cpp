@@ -70,6 +70,18 @@ TEST_CASE("items: Dispel Couse reuse interval", "[data][item]")
     CHECK(couse.Usable->Charges == 50);
 }
 
+// Evidence: docs/retail-evidence/dat-item-10902.md
+// DAT-derived base modifiers for item 10902.
+TEST_CASE("items: Euxine Hat base modifiers", "[data][item]")
+{
+    const auto& armor = item(xi::Item::EuxineHat);
+
+    REQUIRE(armor.Equipment.has_value());
+    CHECK(armor.Equipment->Mods.at(xi::Mod::AGI) == 12);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::DEF) == 32);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::STR) == 5);
+}
+
 TEST_CASE("items: jobs all is WAR through RUN", "[data][item]")
 {
     const auto& shirt = item(xi::Item::ChocoboShirt);
