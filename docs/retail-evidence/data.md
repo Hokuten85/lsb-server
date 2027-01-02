@@ -16,6 +16,10 @@ add the exact path with its note or update the target of an existing row.
 - `data/items.yaml` [Equipment](server.md#equipment)
 - `scripts/tests/systems/items/equip.lua` [Equipment](server.md#equipment)
 
+## Torrid Gages
+
+- `data/items.yaml` [Torrid Gages base modifiers](dat-item-11907.md)
+
 ## Static armor modifiers
 
 - `data/items.yaml` [Item 11868 vitality](dat-item-11868.md)
