@@ -16,6 +16,11 @@ Each links one change to the corresponding note.
 - `data/items.yaml` [Dispel Couse reuse interval](dat-item-18095.md)
 - `src/test/tests/data/items_dataset_tests.cpp` [Dispel Couse dataset test](dat-item-18095.md)
 
+## Prophetic weapon flags
+
+- `data/items.yaml` [Prophetic weapon flags](dat-item-prophetic-weapon-flags.md)
+- `src/test/tests/data/items_dataset_tests.cpp` [Prophetic weapon dataset test](dat-item-prophetic-weapon-flags.md)
+
 ## Prophetica
 
 - `data/items.yaml` [Prophetica item flags](dat-item-22311.md)
