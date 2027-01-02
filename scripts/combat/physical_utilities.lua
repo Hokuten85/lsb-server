@@ -687,7 +687,7 @@ local function shouldApplySignetBonus(attacker, target)
         not attacker:isNM() and
         target:isPC() and
         target:checkDifficulty(attacker) <= xi.mobDifficulty.EVEN_MATCH and
-        target:getCurrentRegion() <= xi.region.LIMBUS
+        target:isInSignetArea()
     then
         local playerTarget = target:getTarget() -- Fetch their auto attack target
 
@@ -1521,11 +1521,10 @@ xi.combat.physical.isBlocked = function(defender, attacker)
             blocked = true
         end
 
-        -- Handle skill ups.
+        -- Unlike parry and guard, shield skill only rises on a block.
         if
-            defender:isPC() and
-            (blocked or                                  -- We blocked
-            not xi.settings.map.DEFENSIVE_OLD_SKILLUP_STYLE) -- Old style skillup is not enabled
+            blocked and
+            defender:isPC()
         then
             defender:trySkillUp(xi.skill.SHIELD, attacker:getMainLvl())
         end

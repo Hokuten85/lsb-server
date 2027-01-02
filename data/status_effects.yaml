@@ -124,7 +124,6 @@ status_effects:
   stun:
     id: 10
     flags:
-      - erasable
       - death
       - no_cancel
     overwrite:           never
@@ -1490,6 +1489,7 @@ status_effects:
     flags:
       - erasable
       - death
+      - on_zone
       - waltzable
       - no_cancel
     remove:  max_hp_boost
@@ -1500,6 +1500,7 @@ status_effects:
     flags:
       - erasable
       - death
+      - on_zone
       - waltzable
       - no_cancel
     remove:  max_mp_boost
@@ -1552,7 +1553,6 @@ status_effects:
   physical_shield:
     id: 150
     flags:
-      - dispelable
       - empathy
       - death
       - on_level_sync
@@ -1568,7 +1568,6 @@ status_effects:
   magic_shield:
     id: 152
     flags:
-      - dispelable
       - empathy
       - death
       - on_level_sync
@@ -1700,6 +1699,7 @@ status_effects:
   inhibit_tp:
     id: 168
     flags:
+      - erasable
       - death
       - no_cancel
     element: dark
@@ -1852,6 +1852,7 @@ status_effects:
   helix:
     id: 186
     flags:
+      - erasable
       - death
       - no_cancel
 
@@ -1859,7 +1860,6 @@ status_effects:
     id: 187
     flags:
       - death
-      - on_zone
       - on_jobchange
       - no_cancel
       - hide_timer
@@ -2227,6 +2227,7 @@ status_effects:
   threnody:
     id: 217
     flags:
+      - erasable
       - empathy
       - death
       - on_zone
@@ -2817,6 +2818,7 @@ status_effects:
     id: 289
     flags:
       - death
+      - on_zone
       - on_level_sync
     element: fire
 
@@ -3782,6 +3784,7 @@ status_effects:
   drain_daze:
     id: 378
     flags:
+      - erasable
       - death
       - no_cancel
 
@@ -3794,6 +3797,7 @@ status_effects:
   haste_daze:
     id: 380
     flags:
+      - erasable
       - death
       - no_cancel
 
@@ -3880,30 +3884,35 @@ status_effects:
   sluggish_daze_1:
     id: 391
     flags:
+      - erasable
       - death
       - no_cancel
 
   sluggish_daze_2:
     id: 392
     flags:
+      - erasable
       - death
       - no_cancel
 
   sluggish_daze_3:
     id: 393
     flags:
+      - erasable
       - death
       - no_cancel
 
   sluggish_daze_4:
     id: 394
     flags:
+      - erasable
       - death
       - no_cancel
 
   sluggish_daze_5:
     id: 395
     flags:
+      - erasable
       - death
       - no_cancel
 
@@ -5326,6 +5335,7 @@ status_effects:
   avoidance_down:
     id: 572
     flags:
+      - erasable
       - death
       - no_cancel
 
@@ -5344,6 +5354,7 @@ status_effects:
     id: 574
     flags:
       - death
+      - on_zone
       - on_level_sync
 
   gestation:

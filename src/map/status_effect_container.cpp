@@ -949,10 +949,7 @@ auto CStatusEffectContainer::HealingWaltz() -> xi::StatusEffect
     std::vector<CStatusEffect*> waltzableList;
     for (const auto& PStatusEffect : m_StatusEffectSet)
     {
-        if ((PStatusEffect->HasEffectFlag(xi::StatusEffectFlag::Waltzable) ||
-             PStatusEffect->HasEffectFlag(xi::StatusEffectFlag::Erasable)) &&
-            PStatusEffect->GetDuration() > 0s &&
-            !PStatusEffect->isDeleted())
+        if (PStatusEffect->HasEffectFlag(xi::StatusEffectFlag::Waltzable) && PStatusEffect->GetDuration() > 0s && !PStatusEffect->isDeleted())
         {
             waltzableList.emplace_back(PStatusEffect.get());
         }
@@ -1083,7 +1080,7 @@ auto CStatusEffectContainer::ApplyBardEffect(CStatusEffect* PStatusEffect, uint8
                 PStatusEffect->SetEffectSlot(ExistingStatusEffect->GetEffectSlot()); // use same slot as the one it replaces
                 DelStatusEffectByTier(PStatusEffect->GetStatusID(), PStatusEffect->GetTier());
             }
-            if (ExistingStatusEffect->GetSubID() == PStatusEffect->GetSubID())
+            else if (ExistingStatusEffect->GetSubID() == PStatusEffect->GetSubID())
             { // YOUR BRD effect
                 numOfEffects++;
                 if (!oldestSong ||
