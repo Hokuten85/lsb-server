@@ -101484,7 +101484,9 @@ items:
       mods:
         def:                  16
         hp:                  100
-        mp:                   80
+        # DAT-derived. Static base modifier.
+        # Evidence: docs/retail-evidence/dat-item-11907.md
+        mp:                  -80
         vit:                   7
         agi:                  -4
         equipment_only_race: 128
