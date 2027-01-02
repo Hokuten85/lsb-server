@@ -283132,7 +283132,7 @@ items:
     id:    22311
     names: {jp: プロフェテカ}
     type:  weapon
-    flags: [no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
+    flags: [can_send_account, no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
     equipment: # TODO: model
       level: 99
       jobs:  all
