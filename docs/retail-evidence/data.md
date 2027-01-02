@@ -5,6 +5,10 @@ that touched each path through `f8880c15b9`. Each link identifies the relevant
 evidence or the limits of the historical migration. For later data changes,
 add the exact path with its note or update the target of an existing row.
 
+## Weapon timers
+
+- `data/items.yaml` [Dispel Couse reuse interval](dat-item-18095.md)
+
 ## Equipment migration
 
 [Merge 7d0617e6eb](https://github.com/Hokuten85/lsb-server/commit/7d0617e6ebd1563e4a7f29279f8fd4ab31b3c28f)
