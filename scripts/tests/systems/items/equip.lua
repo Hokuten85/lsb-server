@@ -51,6 +51,37 @@ describe('Equipment', function()
         assert(player:getMod(xi.mod.ENMITY) == enmityBefore + 15)
     end)
 
+    it('uses the equipped main weapon magic accuracy skill', function()
+        local cases =
+        {
+            { id = xi.item.BLURRED_KNIFE, job = xi.job.THF, skill = 242, macc = 188, su = 2 },
+            { id = xi.item.BLURRED_KNIFE_P1, job = xi.job.THF, skill = 242, macc = 188, su = 2 },
+            { id = xi.item.LEISILONU_P1, job = xi.job.THF, skill = 162, macc = 126, su = 0 },
+            { id = xi.item.ENRICHING_SWORD, job = xi.job.RDM, skill = 242, macc = 201, su = 2 },
+            { id = xi.item.ODIUM, job = xi.job.THF, skill = 242, macc = 188, su = 0 },
+            { id = xi.item.APHOTIC_KUKRI, job = xi.job.THF, skill = 162, macc = 126, su = 0 },
+            { id = xi.item.HEPATIZON_RAPIER, job = xi.job.RDM, skill = 242, macc = 201, su = 2 },
+        }
+
+        for _, case in ipairs(cases) do
+            player = xi.test.world:spawnPlayer(
+                { job = case.job, level = 99, zone = xi.zone.SOUTHERN_SAN_DORIA })
+            assert(player:addItem(case.id))
+            if case.su > 0 then
+                player:setMod(xi.mod.SUPERIOR_LEVEL, case.su)
+            end
+
+            player:equipItem(case.id, nil, xi.slot.MAIN)
+            local equipped = player:getEquippedItem(xi.slot.MAIN)
+            assert(equipped and equipped:getID() == case.id)
+            assert(player:getILvlSkill() == case.skill)
+            assert(player:getILvlParry() == case.skill)
+            local macc = player:getILvlMacc()
+            assert(macc == case.macc, string.format(
+                'weapon item %d magic accuracy skill expected %d, got %d', case.id, case.macc, macc))
+        end
+    end)
+
     -- BEGIN RETAIL-AUDIT GENERATED WEAPON PROMOTIONS
     it('loads evidence-generated retail weapon skills', function()
         -- plan semantic: 7fa14782490e66f07047564d5a5ea2001714bdb9704ae5af06d2d466f08d42c5
