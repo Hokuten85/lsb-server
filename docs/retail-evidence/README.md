@@ -1,9 +1,10 @@
 # Retail evidence
 
-Start with the [path index](data.md). It records all 413 changed paths
+Start with the [path index](data.md). It includes the 413 historical paths
 between upstream `85756b9e3291691d7b1a3de1692ab84cd81bbb7b` and
 [the reviewed server snapshot](https://github.com/Hokuten85/lsb-server/tree/f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b).
-Its scope is migration provenance. A row alone cannot establish retail behavior.
+The index also links later changes and their tests to individual notes.
+A path alone cannot establish retail behavior.
 
 - [Assault](assault.md) documents five missions and Runic Seal dispatch.
 - [Other Treasures of Aht Urhgan encounters](toau.md) covers the Captain, Salvage and Einherjar.
@@ -13,16 +14,16 @@ Its scope is migration provenance. A row alone cannot establish retail behavior.
 
 ## Adding a change
 
-Leave a comment near the implementation pointing to the smallest relevant
-section. Use a repository-relative path that stays valid across branches.
+Keep provenance in the documentation. Add an entry in [data.md](data.md)
+for each changed source, data and test path. Use the exact repository path
+and a relative link to the relevant note or heading. When a file carries
+several changes, retain one row for each distinct note. For example, the
+[Torrid Gages note](dat-item-11907.md) covers both the item definition and
+its test. Put citations, evidence labels and hashes in that note. Reserve
+source comments for explanations that help maintain the code.
 
-```lua
--- Evidence: docs/retail-evidence/assault.md#wamoura-farm-raid
-```
-
-Use `//` for C++ and `#` for Python. For data files, record the exact
-path and link in [data.md](data.md). Keep original digests and citations.
-Include these details in the linked note.
+Link to the regular wiki article and record the snapshot's page ID,
+revision and digest separately. Include the following in the note.
 
 1. State the decision and which path or record it affects.
 2. Identify the evidence and its scope. Cite an immutable Git revision,
@@ -45,8 +46,8 @@ python -B tools/test_retail_evidence.py
 python -B tools/retail_evidence.py
 ```
 
-The default comparison starts at the reviewed snapshot above. To check
-one branch against a newer parent, pass its full commit to `--base`.
-Run the default check as well when moving or renaming notes. A reference
-check can detect a missing note or heading. A reviewer must still read
-the evidence and verify that it supports the claim.
+The default comparison starts at [the upstream baseline](https://github.com/LandSandBoat/server/commit/179f0024075f398ccf9803b5bc87e3d7abf6aa55).
+For another integration, pass its exact upstream commit to `--base`. Run the
+full check after editing the index. The checker resolves each changed
+path and every note and heading it cites. A reviewer still verifies what
+the sources establish.

@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/assault.md#troll-fugitives
 -----------------------------------
 -- Assault: Troll Fugitives
 -- Instance: 6302

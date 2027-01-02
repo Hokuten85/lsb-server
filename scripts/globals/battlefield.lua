@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/server.md#shared-behavior
 -----------------------------------
 -- Battlefield Functions
 -----------------------------------

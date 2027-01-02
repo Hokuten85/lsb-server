@@ -1,5 +1,4 @@
-# Evidence: docs/retail-evidence/README.md#checking-references
-"""Check local evidence references for changes to the retail feature sources."""
+"""Check the documentation index for changed retail feature paths."""
 
 import argparse
 import os
@@ -10,24 +9,17 @@ from collections import defaultdict
 from pathlib import Path
 
 
-BASE = 'f8880c15b90ac5bf3eb8836fbe58c7b5b1f19b6b'
+BASE = '179f0024075f398ccf9803b5bc87e3d7abf6aa55'
 SCOPE = (
     'scripts/', 'src/', 'settings/', 'sql/', 'data/', 'modules/',
     'tools/tests/assault/', 'tools/retail_evidence.py', 'tools/test_retail_evidence.py',
 )
 NOTES = 'docs/retail-evidence/'
 NOTE_LINK = re.compile(r'([A-Za-z0-9][A-Za-z0-9_.-]*\.md)(?:#([a-z0-9][a-z0-9_-]*))?')
-MARKER = re.compile(r'^\s*(--|//|#)\s*Evidence:[ \t]*(.*)$')
 SIDECAR_ROW = re.compile(r'^- `([^`]+)`(?: (.*))?$')
 SIDECAR_LINK = re.compile(r'\[[^\[\]]+\]\(([^()]+)\)')
 FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
 HEADING = re.compile(r'^ {0,3}#{1,6}[ \t]+(.+?)\s*$')
-SOURCE_COMMENTS = {
-    '.lua': '--', '.sql': '--', '.c': '//', '.cc': '//', '.cpp': '//', '.cxx': '//',
-    '.h': '//', '.hh': '//', '.hpp': '//', '.hxx': '//', '.inl': '//',
-    '.py': '#', '.cmake': '#', '.sh': '#', '.ps1': '#',
-}
-DATA_SUFFIXES = {'.yaml', '.yml', '.json', '.jsonc', '.ini', '.cfg', '.conf', '.toml', '.csv', '.tsv', '.xml'}
 
 
 def _git(root, *args):
@@ -52,10 +44,9 @@ def changed_paths(root, base):
     return sorted(path for path in paths if Path(path).suffix.lower() != '.md')
 
 
-def _headings(text):
-    anchors = set()
+def _prose(text):
     fence = ''
-    for line in text.splitlines():
+    for number, line in enumerate(text.splitlines(), 1):
         delimiter = FENCE.match(line)
         if fence:
             if delimiter and delimiter[1].startswith(fence) and not delimiter[2].strip():
@@ -64,6 +55,12 @@ def _headings(text):
         if delimiter:
             fence = delimiter[1]
             continue
+        yield number, line
+
+
+def _headings(text):
+    anchors = set()
+    for _, line in _prose(text):
         heading = HEADING.match(line)
         if heading:
             title = re.sub(r'[ \t]+#+$', '', heading[1]).lower()
@@ -80,7 +77,7 @@ def _link_error(root, link, notes):
     if name not in notes:
         path = root / NOTES / name
         try:
-            if not path.resolve().is_relative_to(root / NOTES):
+            if path.resolve(strict=True) != path:
                 return f'evidence note leaves {NOTES}: {name}'
             notes[name] = _headings(path.read_text(encoding='utf-8-sig'))
         except (OSError, RuntimeError, UnicodeError):
@@ -90,72 +87,52 @@ def _link_error(root, link, notes):
     return None
 
 
+def _index(root):
+    path = root / NOTES / 'data.md'
+    if path.resolve(strict=True) != path:
+        raise ValueError('invalid index path')
+    links = defaultdict(list)
+    for number, line in _prose(path.read_text(encoding='utf-8-sig')):
+        row = SIDECAR_ROW.fullmatch(line)
+        if row:
+            link = SIDECAR_LINK.fullmatch(row[2] or '')
+            links[row[1]].append((number, link[1] if link else ''))
+    return links
+
+
 def check(root, paths):
-    """Return diagnostic strings for the given paths in the current worktree."""
+    """Check every note for each changed path. Several records can share one dataset."""
     root = Path(root).resolve()
     errors = []
     notes = {}
-    sidecar = None
+    index = None
     for name in sorted(set(paths)):
         path = root / name
         if path.suffix.lower() == '.md':
             continue
         try:
-            if not path.resolve().is_relative_to(root):
-                errors.append(f'{name}: path leaves the repository')
+            if not path.resolve().is_relative_to(root) or path.is_symlink():
+                errors.append(f'{name}: invalid source path')
                 continue
-            if not path.exists() and not path.is_symlink():
-                continue  # Removed paths have no current source to annotate.
-            text = path.read_text(encoding='utf-8-sig')
-        except (OSError, RuntimeError, UnicodeError):
-            errors.append(f'{name}: cannot read changed file as UTF-8')
+            if not path.exists():
+                continue
+            if index is None:
+                index = _index(root)
+        except (OSError, RuntimeError, UnicodeError, ValueError):
+            errors.append(f'{name}: cannot resolve path or read {NOTES}data.md')
             continue
 
-        source_comment = SOURCE_COMMENTS.get(path.suffix.lower())
-        if path.name == 'CMakeLists.txt':
-            source_comment = '#'
-        if name.lower().endswith('.sql.legacy'):
-            source_comment = '--'
-
-        links = []
-        for number, line in enumerate(text.splitlines(), 1):
-            mark = MARKER.match(line)
-            if mark:
-                if source_comment and mark[1] != source_comment:
-                    errors.append(f'{name}:{number}: use {source_comment} for evidence comments')
-                    continue
-                target = mark[2].strip()
-                if not target.startswith(NOTES):
-                    errors.append(f'{name}:{number}: evidence link must start with {NOTES}')
-                    continue
-                links.append((f'{name}:{number}', target[len(NOTES):]))
-
-        if path.suffix.lower() in DATA_SUFFIXES:
-            if sidecar is None:
-                sidecar = defaultdict(list)
-                sidecar_path = root / NOTES / 'data.md'
-                try:
-                    if not sidecar_path.resolve().is_relative_to(root / NOTES):
-                        raise ValueError('data sidecar leaves the evidence directory')
-                    sidecar_text = sidecar_path.read_text(encoding='utf-8-sig')
-                except FileNotFoundError:
-                    sidecar_text = ''
-                except (OSError, RuntimeError, UnicodeError, ValueError):
-                    errors.append(f'{NOTES}data.md: cannot read data sidecar')
-                    sidecar_text = ''
-                for number, line in enumerate(sidecar_text.splitlines(), 1):
-                    row = SIDECAR_ROW.fullmatch(line)
-                    if row:
-                        link = SIDECAR_LINK.fullmatch(row[2] or '')
-                        sidecar[row[1]].append((f'{NOTES}data.md:{number}', link[1] if link else ''))
-            links.extend(sidecar.get(name, ()))
-
+        links = index.get(name)
         if not links:
-            errors.append(f'{name}: missing evidence reference')
-        for location, link in links:
-            error = _link_error(root, link, notes)
+            errors.append(f'{name}: missing entry in {NOTES}data.md')
+            continue
+
+        seen = set()
+        for number, link in links:
+            error = 'duplicate path and note' if link in seen else _link_error(root, link, notes)
             if error:
-                errors.append(f'{location}: {error}')
+                errors.append(f'{NOTES}data.md:{number}: {name}: {error}')
+            seen.add(link)
     return errors
 
 

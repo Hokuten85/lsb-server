@@ -12,11 +12,6 @@ end
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     local power = 1
 
-    -- The pinned Level ? Holy page proves Light-element AoE damage, roll-based
-    -- scaling, and the target-level divisibility rule:
-    -- https://ffxiclopedia.fandom.com/wiki/Level_%3F_Holy?oldid=1505307
-    -- Exact Ceithir base damage, fTP, stat scaling, and shadow interaction have not
-    -- been captured.  These parameters are provisional copies of the player-pet move.
     local params =
     {
         baseDamage       = mob:getMainLvl(),

@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- The Scent of Battle
 -- Wings of the Goddess Mission 27

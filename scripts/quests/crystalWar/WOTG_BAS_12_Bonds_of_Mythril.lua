@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/wotg.md#bastok-quests
 -----------------------------------
 -- Bonds of Mythril (WOTG Nation Quests - Bastok 12)
 -----------------------------------

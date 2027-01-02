@@ -14,8 +14,8 @@ The following lines use one-based numbering in the verified revision bodies. Off
 
 | Page and revision | Field | Line | Offset | Body SHA-256 |
 | --- | --- | --- | --- | --- |
-| [BG-Wiki, Cait Sith (Avatar), page 109765, revision 785213](https://www.bg-wiki.com/ffxi/Cait_Sith_%28Avatar%29?oldid=785213) | Summoning cost in MP | 21 | 676 | `136adf3656ee20144c458a02654021eb8fdbaadd4a1af67d04f359c9868f2aef` |
-| [FFXIclopedia, Cait Sith, page 205308, revision 1716439](https://ffxiclopedia.fandom.com/wiki/Cait_Sith?oldid=1716439) | Spell MP | 8 | 251 | `b61e06b979bfafe41949b95c7e8beeb59eaab88b6f951170722aed707e9762c9` |
+| [BG-Wiki, Cait Sith (Avatar)](https://www.bg-wiki.com/ffxi/Cait_Sith_%28Avatar%29), page 109765, snapshot revision 785213 | Summoning cost in MP | 21 | 676 | `136adf3656ee20144c458a02654021eb8fdbaadd4a1af67d04f359c9868f2aef` |
+| [FFXIclopedia, Cait Sith](https://ffxiclopedia.fandom.com/wiki/Cait_Sith), page 205308, snapshot revision 1716439 | Spell MP | 8 | 251 | `b61e06b979bfafe41949b95c7e8beeb59eaab88b6f951170722aed707e9762c9` |
 
 The BG-Wiki value has an MP suffix and a trailing HTML comment. The archived release lists an older revision, 689107, as history. This comparison uses the frozen catalog's revision 785213. The wiki pages disagree on timing. Neither page measures the net expenditure of a particular cast.
 

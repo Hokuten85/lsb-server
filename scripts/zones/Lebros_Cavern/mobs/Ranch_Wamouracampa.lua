@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/assault.md#wamoura-farm-raid
 -----------------------------------
 -- Area: Lebros Cavern (Wamoura Farm Raid)
 --  Mob: Ranch Wamouracampa

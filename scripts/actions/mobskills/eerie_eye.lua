@@ -11,13 +11,6 @@ mobskillObject.onMobSkillCheck = function(target, mob, skill)
 end
 
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
-    -- Both effects and the gaze requirement are documented by the pinned page:
-    -- https://ffxiclopedia.fandom.com/wiki/Cait_Sith_Ceithir?oldid=1715884
-    -- A 2021-01-06 historical action capture confirms skill 2450/animation 1688,
-    -- including SKILL_ENFEEB (message 243) with Amnesia and SKILL_NO_EFFECT (189).
-    -- The 30-second Light-based Silence, 10-second Fire-based Amnesia, and CHR
-    -- resistance model are inherited from the existing player-pet implementation
-    -- and remain capture leads.
     if
         not target:isFacing(mob) or
         not mob:isInfront(target)

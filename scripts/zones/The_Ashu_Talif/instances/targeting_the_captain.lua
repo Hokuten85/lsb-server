@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/toau.md#targeting-the-captain
 -----------------------------------
 -- Quest: Targeting the Captain
 -- !instance 6004

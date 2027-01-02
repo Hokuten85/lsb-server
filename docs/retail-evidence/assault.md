@@ -38,8 +38,10 @@ exercise first use. A warm registry can satisfy the native test too.
 describes the transition. The local July 19 analysis for `30c0d4aa` matched
 `21d26ebbad3037e2ce5b52562b8df4b34895b09ac287e5a96a29c06de56dc305`.
 The observed Eclosion, replacement actor and retirement sequence support
-the transition. The first timer and its distribution were not measured.
-BG Wiki revision 718265 supports 17 objectives. Other walkthroughs report 16.
+the transition. The retiring actor had status 7. Its broader meaning
+is unresolved. The [upstream status definition](https://github.com/LandSandBoat/server/blob/179f0024075f398ccf9803b5bc87e3d7abf6aa55/data/enums/status.yaml)
+was restored byte for byte. The first timer and its distribution were not measured.
+[BG Wiki](https://www.bg-wiki.com/ffxi/Wamoura_Farm_Raid) revision 718265 supports 17 objectives. Other walkthroughs report 16.
 
 **Compatibility defect.** [Upstream change 52ab4630](https://github.com/LandSandBoat/server/commit/52ab4630b1bad85a1fcf9753ee0730cb7be9fbea)
 removed scheduling from the family mixin. The old Ranch script reset

@@ -84994,8 +84994,6 @@ items:
       mods:
         def: 32
         str:  5
-        # DAT-derived. Static base modifier.
-        # Evidence: docs/retail-evidence/dat-item-10902.md
         agi: 12
 
   euxine_hat_p1:
@@ -100801,8 +100799,6 @@ items:
       model: 303
       mods:
         def:   70
-        # DAT-derived. Unconditional vitality bonus.
-        # Evidence: docs/retail-evidence/dat-item-11868.md
         vit:   17
         dmg: -800
 
@@ -101486,8 +101482,6 @@ items:
       mods:
         def:                  16
         hp:                  100
-        # DAT-derived. Static base modifier.
-        # Evidence: docs/retail-evidence/dat-item-11907.md
         mp:                  -80
         vit:                   7
         agi:                  -4
@@ -211309,8 +211303,6 @@ items:
       animation:   10
       charges:     50
       equip_delay: 30
-      # DAT-derived. Reuse in seconds after a charge is consumed.
-      # Evidence: docs/retail-evidence/dat-item-18095.md
       recast_time: 30
     equipment:
       level: 60
@@ -322372,16 +322364,10 @@ items:
       slots: [waist]
       mods:
         str: 7
-        # DAT-derived. Static base modifier.
-        # Evidence: docs/retail-evidence/dat-item-26324.md
         dex: 5
         vit: 7
-        # DAT-derived. Static base modifier.
-        # Evidence: docs/retail-evidence/dat-item-26324.md
         agi: 5
         int: 7
-        # DAT-derived. Static base modifier.
-        # Evidence: docs/retail-evidence/dat-item-26324.md
         mnd: 5
         chr: 7
 

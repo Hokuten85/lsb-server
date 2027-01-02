@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- A Nation on the Brink
 -- Wings of the Goddess Mission 14

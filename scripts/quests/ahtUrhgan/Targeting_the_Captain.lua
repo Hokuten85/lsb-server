@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/toau.md#targeting-the-captain
 -----------------------------------
 -- Targeting the Captain
 -- !addquest 6 103

@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/assault.md#breaking-morale
 -----------------------------------
 -- Zone: Mamool_Ja_Training_Grounds
 -----------------------------------

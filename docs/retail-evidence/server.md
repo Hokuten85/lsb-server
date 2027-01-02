@@ -63,6 +63,24 @@ Where individual actions lack observations, effectiveness, timing and
 selection remain unverified. Never extend an encounter-specific observation
 to the whole family without a separate review.
 
+### Cait Sith Ceithir actions
+
+The [Ceithir article](https://ffxiclopedia.fandom.com/wiki/Cait_Sith_Ceithir)
+(page 115439, revision 1715884) describes the effects. The
+[Level ? Holy article](https://ffxiclopedia.fandom.com/wiki/Level_%3F_Holy)
+(page 137958, revision 1505307) describes the area, Light element, roll
+and divisibility rule. These are community hypotheses. The following
+observations come from the [inherited action notes](https://github.com/Hokuten85/lsb-server/tree/304efbc6736b12b03da297eecc983b243bf8fb86/scripts/actions/mobskills).
+The recordings still need independent replay.
+
+| Action | Historical result | Still provisional |
+| --- | --- | --- |
+| Regal Scratch | January 6, 2021. Skill 2448, animation 1686, message 31 for shadow absorption. | Hit count and fTP. |
+| Mewing Lullaby | January 6, 2021. Skill 2449, animation 1687. Message 362 with value zero reports the TP reset as the primary result. | Secondary Sleep behavior and its interaction with resistance. |
+| Eerie Eye | January 6, 2021. Skill 2450, animation 1688. Message 243 for Amnesia and 189 for no effect. | Gaze condition, 30-second Light Silence, 10-second Fire Amnesia and CHR resistance. |
+| Divine Favor | February 22, 2021. Skill 2451, animation 1689. Message 189 with no removable effects, 405 with counts of three and four. | Whether every eligible status can be removed. |
+| Level 1 through 6 Holy | No Ceithir-specific measurements in these notes. | The pet implementation supplies provisional base damage, fTP, stat scaling and shadow behavior. |
+
 ## Disabled archive
 
 See the [legacy profile evidence index](../../modules/legacy_limbus/README.md).

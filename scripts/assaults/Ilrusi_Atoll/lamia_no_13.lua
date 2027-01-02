@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/assault.md#lamia-no-13
 -----------------------------------
 -- Assault: Lamia No.13
 -- Instance: 5501

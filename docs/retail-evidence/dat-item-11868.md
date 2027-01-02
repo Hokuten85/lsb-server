@@ -26,11 +26,11 @@ Both hashes cover stored bytes before decoding.
 ## Community references
 
 Both selected revisions in the 2026.12.16 archive give the same pair before
-conditional bonuses. [BG Wiki](https://www.bg-wiki.com/index.php?oldid=750454)
-page 83065 includes both numeric item references. Body SHA-256
+conditional bonuses. [BG Wiki](https://www.bg-wiki.com/ffxi/Mekira_Meikogai)
+page 83065, revision 750454, includes both numeric item references. Body SHA-256
 `24519c3e0afbbec0150470d265322ffb63639985fd0a7cf44ead9b0b3d92c211`.
-[FFXIclopedia](https://ffxiclopedia.fandom.com/wiki/Mekira_Meikogai?oldid=1799552)
-page 188994 matches the English display name, level, slot and icon ID.
+[FFXIclopedia](https://ffxiclopedia.fandom.com/wiki/Mekira_Meikogai)
+page 188994, revision 1799552, matches the English display name, level, slot and icon ID.
 Body SHA-256 `9fdf87ee39b8702457f47b53a7626e76557cbd93a74ee2afec4f524552e64266`.
 Neither independent authorship nor separate retail measurements are established.
 

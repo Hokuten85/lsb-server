@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/wotg.md#bastok-quests
 -----------------------------------
 -- The Truth Lies Hid (WOTG Nation Quests - Bastok 11)
 -----------------------------------

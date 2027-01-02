@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/wotg.md#mission-progression-and-encounters
 -----------------------------------
 -- A Hawk in Repose
 -- Wings of the Goddess Mission 29

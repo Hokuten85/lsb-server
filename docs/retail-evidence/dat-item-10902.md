@@ -33,8 +33,10 @@ These revisions supply the citations required for the static
 description policy. They do not establish independent authorship
 or measure an effect on a live character.
 
-- [BG Wiki page 87533, revision 713734](https://www.bg-wiki.com/index.php?oldid=713734) has body SHA-256 `96475c3f99b3421b248016c415735988ba6b62cfd5333c058f4a302a5dee1c71`.
-- [FFXIclopedia page 253717, revision 1805520](https://ffxiclopedia.fandom.com/wiki/Euxine_Hat?oldid=1805520) has body SHA-256 `6f88084c42e3422514d32001ab401fe6dea510c11b5819241acd4e4b9e227bb9`.
+Links open current pages. The recorded revisions identify the snapshots.
+
+- [BG Wiki](https://www.bg-wiki.com/ffxi/Euxine_Hat) page 87533, snapshot revision 713734, body SHA-256 `96475c3f99b3421b248016c415735988ba6b62cfd5333c058f4a302a5dee1c71`.
+- [FFXIclopedia](https://ffxiclopedia.fandom.com/wiki/Euxine_Hat) page 253717, snapshot revision 1805520, body SHA-256 `6f88084c42e3422514d32001ab401fe6dea510c11b5819241acd4e4b9e227bb9`.
 
 ## Scope of the check
 

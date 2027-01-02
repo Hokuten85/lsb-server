@@ -12,8 +12,6 @@ end
 mobskillObject.onMobWeaponSkill = function(mob, target, skill, action)
     local power = 2
 
-    -- Evidence and provisional formula scope: see level-1-holy.lua.  The pinned
-    -- source is https://ffxiclopedia.fandom.com/wiki/Level_%3F_Holy?oldid=1505307.
     if target:getMainLvl() % power ~= 0 then
         skill:setMsg(xi.msg.basic.SKILL_NO_EFFECT)
         return 0

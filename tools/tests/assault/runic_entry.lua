@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/assault.md#runic-seal-entry
 -- Run with Lua 5.1 from the repository root. Only the native API is stubbed.
 xi =
 {

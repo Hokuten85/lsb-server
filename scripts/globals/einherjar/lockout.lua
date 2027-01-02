@@ -1,4 +1,3 @@
--- Evidence: docs/retail-evidence/toau.md#einherjar-siegrune-entry
 -----------------------------------
 -- Einherjar: Player lockout
 -----------------------------------
