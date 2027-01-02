@@ -78,6 +78,18 @@ TEST_CASE("items: Euxine Hat base modifiers", "[data][item]")
     CHECK(armor.Equipment->Mods.at(xi::Mod::STR) == 5);
 }
 
+TEST_CASE("items: Prophetica item flags", "[data][item]")
+{
+    const auto& ammo = item(xi::Item::Prophetica);
+
+    CHECK(std::to_underlying(ammo.Flags) == 0xF850U);
+    CHECK(std::to_underlying(item(xi::Item::FenrirsStone).Flags) == 0xF840U);
+    CHECK(std::to_underlying(item(xi::Item::HappyEgg).Flags) == 0xF850U);
+    REQUIRE(ammo.Equipment.has_value());
+    CHECK(ammo.Equipment->Slots == xi::EquipSlotFlag::Ammo);
+    CHECK(ammo.Equipment->Level == 99);
+}
+
 TEST_CASE("items: jobs all is WAR through RUN", "[data][item]")
 {
     const auto& shirt = item(xi::Item::ChocoboShirt);
