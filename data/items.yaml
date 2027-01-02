@@ -322368,11 +322368,17 @@ items:
       slots: [waist]
       mods:
         str: 7
-        dex: 7
+        # DAT-derived. Static base modifier.
+        # Evidence: docs/retail-evidence/dat-item-26324.md
+        dex: 5
         vit: 7
-        agi: 7
+        # DAT-derived. Static base modifier.
+        # Evidence: docs/retail-evidence/dat-item-26324.md
+        agi: 5
         int: 7
-        mnd: 7
+        # DAT-derived. Static base modifier.
+        # Evidence: docs/retail-evidence/dat-item-26324.md
+        mnd: 5
         chr: 7
 
   refoccilation_stone:

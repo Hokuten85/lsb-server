@@ -173,6 +173,22 @@ TEST_CASE("items: named latent params become ids", "[data][item]")
     CHECK_THROWS(ItemsDataset::decode(text("condition: hp_under_percent, param: nin")));
 }
 
+// Evidence: docs/retail-evidence/dat-item-26324.md
+// DAT-derived base modifiers for item 26324.
+TEST_CASE("items: Latria Sash base modifiers", "[data][item]")
+{
+    const auto& armor = item(xi::Item::LatriaSash);
+
+    REQUIRE(armor.Equipment.has_value());
+    CHECK(armor.Equipment->Mods.at(xi::Mod::AGI) == 5);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::DEX) == 5);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::MND) == 5);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::CHR) == 7);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::INT) == 7);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::STR) == 7);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::VIT) == 7);
+}
+
 TEST_CASE("items: sub ids and jug pets are named", "[data][item]")
 {
     CHECK(item(xi::Item::ScrollOfCure).SubId == 1);
