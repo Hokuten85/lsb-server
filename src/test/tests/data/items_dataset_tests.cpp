@@ -141,6 +141,20 @@ TEST_CASE("items: pet mods group by pet", "[data][item]")
     CHECK(automaton.at(xi::Mod::MACC) == 3);
 }
 
+// Evidence: docs/retail-evidence/dat-item-11907.md
+// DAT-derived base modifiers for item 11907.
+TEST_CASE("items: Torrid Gages base modifiers", "[data][item]")
+{
+    const auto& armor = item(xi::Item::TorridGages);
+
+    REQUIRE(armor.Equipment.has_value());
+    CHECK(armor.Equipment->Mods.at(xi::Mod::MP) == -80);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::AGI) == -4);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::DEF) == 16);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::HP) == 100);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::VIT) == 7);
+}
+
 TEST_CASE("items: puppet elements pack one nibble per element", "[data][item]")
 {
     const auto& head = item(xi::Item::HarlequinHead);
