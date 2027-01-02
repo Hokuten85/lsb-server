@@ -95,6 +95,17 @@ TEST_CASE("items: job lists become the equipment job mask", "[data][item]")
     CHECK(cesti.Weapon->Hits == 1);
 }
 
+// Evidence: docs/retail-evidence/dat-item-11868.md
+// DAT-derived base vitality and defense for item 11868.
+TEST_CASE("items: Mekira Meikogai vitality and defense", "[data][item]")
+{
+    const auto& armor = item(xi::Item::MekiraMeikogai);
+
+    REQUIRE(armor.Equipment.has_value());
+    CHECK(armor.Equipment->Mods.at(xi::Mod::VIT) == 17);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::DEF) == 70);
+}
+
 TEST_CASE("items: pet mods group by pet", "[data][item]")
 {
     const auto& earring = item(xi::Item::CharivariEarring);

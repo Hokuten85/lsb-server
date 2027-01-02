@@ -100799,7 +100799,9 @@ items:
       model: 303
       mods:
         def:   70
-        vit:   70
+        # DAT-derived. Unconditional vitality bonus.
+        # Evidence: docs/retail-evidence/dat-item-11868.md
+        vit:   17
         dmg: -800
 
   ocelomeh_harness_p1:
