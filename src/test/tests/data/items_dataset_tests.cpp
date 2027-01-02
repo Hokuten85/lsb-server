@@ -57,6 +57,19 @@ TEST_CASE("items: usable blocks carry targets and timings", "[data][item]")
     CHECK(potion.Stack == 1);
 }
 
+// Evidence: docs/retail-evidence/dat-item-18095.md
+// DAT-derived interval between uses, independent of the animation ID.
+TEST_CASE("items: Dispel Couse reuse interval", "[data][item]")
+{
+    const auto& couse = item(xi::Item::DispelCouse);
+
+    REQUIRE(couse.Usable.has_value());
+    CHECK(couse.Usable->RecastTime == std::chrono::seconds(30));
+    CHECK(couse.Usable->EquipDelay == std::chrono::seconds(30));
+    CHECK(couse.Usable->Animation == 10);
+    CHECK(couse.Usable->Charges == 50);
+}
+
 TEST_CASE("items: jobs all is WAR through RUN", "[data][item]")
 {
     const auto& shirt = item(xi::Item::ChocoboShirt);
