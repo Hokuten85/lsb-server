@@ -16,6 +16,11 @@ Each links one change to the corresponding note.
 - `data/items.yaml` [Dispel Couse reuse interval](dat-item-18095.md)
 - `src/test/tests/data/items_dataset_tests.cpp` [Dispel Couse dataset test](dat-item-18095.md)
 
+## Prophetica
+
+- `data/items.yaml` [Prophetica item flags](dat-item-22311.md)
+- `src/test/tests/data/items_dataset_tests.cpp` [Prophetica dataset test](dat-item-22311.md)
+
 ## Euxine Hat
 
 - `data/items.yaml` [Euxine Hat base modifiers](dat-item-10902.md)
