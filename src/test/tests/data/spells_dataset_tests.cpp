@@ -85,6 +85,13 @@ TEST_CASE("spells: fields read from data/spells.yaml", "[data][spell]")
     CHECK(fire.CastTime == 500ms);
     CHECK(fire.MobCastTime == 2250ms);
 
+    // Evidence: docs/retail-evidence/dat-spell-307.md
+    // DAT-derived base cost before any player or status adjustments.
+    const auto& caitSith = find(spells, xi::Spell::CaitSith);
+    CHECK(caitSith.Group == xi::SpellGroup::Summoning);
+    CHECK(caitSith.JobLevels.at(xi::Job::SMN) == 1);
+    CHECK(caitSith.MpCost == 5);
+
     CHECK(find(spells, xi::Spell::Protectra).Aoe == xi::SpellAoe::Radial);
     CHECK(find(spells, xi::Spell::Protectra).Radius == 10.0f);
     CHECK(find(spells, xi::Spell::ValorMinuet).Aoe == xi::SpellAoe::Pianissimo);
