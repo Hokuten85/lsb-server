@@ -84994,7 +84994,9 @@ items:
       mods:
         def: 32
         str:  5
-        agi:  5
+        # DAT-derived. Static base modifier.
+        # Evidence: docs/retail-evidence/dat-item-10902.md
+        agi: 12
 
   euxine_hat_p1:
     id:    10903
