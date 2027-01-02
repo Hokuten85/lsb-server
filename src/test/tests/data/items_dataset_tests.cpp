@@ -57,6 +57,19 @@ TEST_CASE("items: usable blocks carry targets and timings", "[data][item]")
     CHECK(potion.Stack == 1);
 }
 
+// Evidence: docs/retail-evidence/dat-item-18095.md
+// DAT-derived interval between uses, independent of the animation ID.
+TEST_CASE("items: Dispel Couse reuse interval", "[data][item]")
+{
+    const auto& couse = item(xi::Item::DispelCouse);
+
+    REQUIRE(couse.Usable.has_value());
+    CHECK(couse.Usable->RecastTime == std::chrono::seconds(30));
+    CHECK(couse.Usable->EquipDelay == std::chrono::seconds(30));
+    CHECK(couse.Usable->Animation == 10);
+    CHECK(couse.Usable->Charges == 50);
+}
+
 TEST_CASE("items: jobs all is WAR through RUN", "[data][item]")
 {
     const auto& shirt = item(xi::Item::ChocoboShirt);
@@ -93,6 +106,17 @@ TEST_CASE("items: job lists become the equipment job mask", "[data][item]")
     CHECK(cesti.Weapon->Delay == 528);
     CHECK(cesti.Weapon->Damage == 1);
     CHECK(cesti.Weapon->Hits == 1);
+}
+
+// Evidence: docs/retail-evidence/dat-item-11868.md
+// DAT-derived base vitality and defense for item 11868.
+TEST_CASE("items: Mekira Meikogai vitality and defense", "[data][item]")
+{
+    const auto& armor = item(xi::Item::MekiraMeikogai);
+
+    REQUIRE(armor.Equipment.has_value());
+    CHECK(armor.Equipment->Mods.at(xi::Mod::VIT) == 17);
+    CHECK(armor.Equipment->Mods.at(xi::Mod::DEF) == 70);
 }
 
 TEST_CASE("items: pet mods group by pet", "[data][item]")

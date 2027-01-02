@@ -5,12 +5,20 @@ that touched each path through `f8880c15b9`. Each link identifies the relevant
 evidence or the limits of the historical migration. For later data changes,
 add the exact path with its note or update the target of an existing row.
 
+## Weapon timers
+
+- `data/items.yaml` [Dispel Couse reuse interval](dat-item-18095.md)
+
 ## Equipment migration
 
 [Merge 7d0617e6eb](https://github.com/Hokuten85/lsb-server/commit/7d0617e6ebd1563e4a7f29279f8fd4ab31b3c28f)
 
 - `data/items.yaml` [Equipment](server.md#equipment)
 - `scripts/tests/systems/items/equip.lua` [Equipment](server.md#equipment)
+
+## Static armor modifiers
+
+- `data/items.yaml` [Item 11868 vitality](dat-item-11868.md)
 
 ## Mob actions and lists
 
@@ -62,6 +70,10 @@ add the exact path with its note or update the target of an existing row.
 - `src/map/lua/luautils.cpp` [Shared behavior](server.md#shared-behavior)
 - `src/map/packets/s2c/0x00a_login.cpp` [Instances](server.md#instances)
 - `src/test/tests/data/zones/instances_tests.cpp` [Instances](server.md#instances)
+
+## Summoning costs
+
+- `data/spells.yaml` [Cait Sith base MP cost](dat-spell-307.md)
 
 ## Native zone data
 

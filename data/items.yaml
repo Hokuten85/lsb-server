@@ -100799,7 +100799,9 @@ items:
       model: 303
       mods:
         def:   70
-        vit:   70
+        # DAT-derived. Unconditional vitality bonus.
+        # Evidence: docs/retail-evidence/dat-item-11868.md
+        vit:   17
         dmg: -800
 
   ocelomeh_harness_p1:
@@ -211303,7 +211305,9 @@ items:
       animation:   10
       charges:     50
       equip_delay: 30
-      recast_time: 10
+      # DAT-derived. Reuse in seconds after a charge is consumed.
+      # Evidence: docs/retail-evidence/dat-item-18095.md
+      recast_time: 30
     equipment:
       level: 60
       jobs:  [war, sam, drg]

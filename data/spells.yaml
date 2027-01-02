@@ -5395,6 +5395,9 @@ spells:
     skill:       summoning_magic
     jobs:        {smn: 1}
     content:     soa
+    # DAT-derived. Base summoning cost in MP.
+    # Evidence: docs/retail-evidence/dat-spell-307.md
+    mp_cost:     5
     cast_time:   5
     recast_time: 60
     targets:     [self]
