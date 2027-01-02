@@ -249629,7 +249629,7 @@ items:
       damage_type:       piercing
       delay:             196
       damage:            109
-      item_level_skills: {weapon: 242, parrying: 242, magic_accuracy: 118}
+      item_level_skills: {weapon: 242, parrying: 242, magic_accuracy: 188}
 
   blurred_knife_p1:
     id:      20602
@@ -249653,7 +249653,7 @@ items:
       hits:              2
       delay:             189
       damage:            93
-      item_level_skills: {weapon: 242, parrying: 242, magic_accuracy: 118}
+      item_level_skills: {weapon: 242, parrying: 242, magic_accuracy: 188}
 
   ternion_dagger:
     id:    20603
@@ -250348,7 +250348,7 @@ items:
       damage_type:       piercing
       delay:             183
       damage:            75
-      item_level_skills: {weapon: 162, parrying: 162, magic_accuracy: 128}
+      item_level_skills: {weapon: 162, parrying: 162, magic_accuracy: 126}
 
   forefront_dagger:
     id:    20635
@@ -269401,7 +269401,7 @@ items:
       damage_type:       slashing
       delay:             240
       damage:            156
-      item_level_skills: {weapon: 242, parrying: 242, magic_accuracy: 188}
+      item_level_skills: {weapon: 242, parrying: 242, magic_accuracy: 201}
 
   enriching_sword_p1:
     id:      21607

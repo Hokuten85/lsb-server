@@ -16,6 +16,12 @@ Each links one change to the corresponding note.
 - `data/items.yaml` [Dispel Couse reuse interval](dat-item-18095.md)
 - `src/test/tests/data/items_dataset_tests.cpp` [Dispel Couse dataset test](dat-item-18095.md)
 
+## Weapon item-level magic accuracy
+
+- `data/items.yaml` [Weapon item-level magic accuracy](dat-item-weapon-levels.md)
+- `src/test/tests/data/items_dataset_tests.cpp` [Weapon skill dataset test](dat-item-weapon-levels.md)
+- `scripts/tests/systems/items/equip.lua` [Main-hand equipment test](dat-item-weapon-levels.md)
+
 ## Armor account flags
 
 - `data/items.yaml` [Armor account flags](dat-item-armor-account-flags.md)

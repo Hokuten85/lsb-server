@@ -102,6 +102,51 @@ TEST_CASE("items: Prophetic weapon flags", "[data][item]")
     CHECK(std::to_underlying(item(xi::Item::Prophetica).Flags) == 0xF850U);
 }
 
+TEST_CASE("items: weapon item level magic accuracy", "[data][item]")
+{
+    const auto& blurredKnife = item(xi::Item::BlurredKnife).Weapon;
+    REQUIRE(blurredKnife.has_value());
+    CHECK(blurredKnife->ItemLevelSkill == 242);
+    CHECK(blurredKnife->ItemLevelParry == 242);
+    CHECK(blurredKnife->ItemLevelMagicAccuracy == 188);
+
+    const auto& blurredKnifeP1 = item(xi::Item::BlurredKnifeP1).Weapon;
+    REQUIRE(blurredKnifeP1.has_value());
+    CHECK(blurredKnifeP1->ItemLevelSkill == 242);
+    CHECK(blurredKnifeP1->ItemLevelParry == 242);
+    CHECK(blurredKnifeP1->ItemLevelMagicAccuracy == 188);
+
+    const auto& leisilonuP1 = item(xi::Item::LeisilonuP1).Weapon;
+    REQUIRE(leisilonuP1.has_value());
+    CHECK(leisilonuP1->ItemLevelSkill == 162);
+    CHECK(leisilonuP1->ItemLevelParry == 162);
+    CHECK(leisilonuP1->ItemLevelMagicAccuracy == 126);
+
+    const auto& enrichingSword = item(xi::Item::EnrichingSword).Weapon;
+    REQUIRE(enrichingSword.has_value());
+    CHECK(enrichingSword->ItemLevelSkill == 242);
+    CHECK(enrichingSword->ItemLevelParry == 242);
+    CHECK(enrichingSword->ItemLevelMagicAccuracy == 201);
+
+    const auto& odium = item(xi::Item::Odium).Weapon;
+    REQUIRE(odium.has_value());
+    CHECK(odium->ItemLevelSkill == 242);
+    CHECK(odium->ItemLevelParry == 242);
+    CHECK(odium->ItemLevelMagicAccuracy == 188);
+
+    const auto& aphoticKukri = item(xi::Item::AphoticKukri).Weapon;
+    REQUIRE(aphoticKukri.has_value());
+    CHECK(aphoticKukri->ItemLevelSkill == 162);
+    CHECK(aphoticKukri->ItemLevelParry == 162);
+    CHECK(aphoticKukri->ItemLevelMagicAccuracy == 126);
+
+    const auto& hepatizonRapier = item(xi::Item::HepatizonRapier).Weapon;
+    REQUIRE(hepatizonRapier.has_value());
+    CHECK(hepatizonRapier->ItemLevelSkill == 242);
+    CHECK(hepatizonRapier->ItemLevelParry == 242);
+    CHECK(hepatizonRapier->ItemLevelMagicAccuracy == 201);
+}
+
 TEST_CASE("items: armor account flags", "[data][item]")
 {
     CHECK(std::to_underlying(item(xi::Item::RecienteCoselete).Flags) == 0xF850U);
