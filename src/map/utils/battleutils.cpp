@@ -4679,30 +4679,6 @@ void HandleAfflatusMiseryDamage(CBattleEntity* PDefender, int32 damage)
     }
 }
 
-void HandleTacticalParry(CBattleEntity* PEntity)
-{
-    if (CCharEntity* PChar = dynamic_cast<CCharEntity*>(PEntity))
-    {
-        if (charutils::hasTrait(PChar, xi::Trait::TacticalParry))
-        {
-            int16 tpBonus = PChar->getMod(xi::Mod::TACTICAL_PARRY);
-            PChar->addTP(tpBonus);
-        }
-    }
-}
-
-void HandleTacticalGuard(CBattleEntity* PEntity)
-{
-    if (CCharEntity* PChar = dynamic_cast<CCharEntity*>(PEntity))
-    {
-        if (charutils::hasTrait(PChar, xi::Trait::TacticalGuard))
-        {
-            int16 tpBonus = PChar->getMod(xi::Mod::TACTICAL_GUARD);
-            PChar->addTP(tpBonus);
-        }
-    }
-}
-
 auto HandleTranquilHeart(CBattleEntity* PEntity) -> float
 {
     float reductionPercent = 0.0f;
