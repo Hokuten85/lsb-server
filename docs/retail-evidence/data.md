@@ -63,6 +63,10 @@ add the exact path with its note or update the target of an existing row.
 - `src/map/packets/s2c/0x00a_login.cpp` [Instances](server.md#instances)
 - `src/test/tests/data/zones/instances_tests.cpp` [Instances](server.md#instances)
 
+## Summoning costs
+
+- `data/spells.yaml` [Cait Sith base MP cost](dat-spell-307.md)
+
 ## Native zone data
 
 [Merge 79f5119152](https://github.com/Hokuten85/lsb-server/commit/79f51191526c987d1be87ab56ff059dacf0756be)
