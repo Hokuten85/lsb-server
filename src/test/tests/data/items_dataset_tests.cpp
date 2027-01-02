@@ -90,6 +90,18 @@ TEST_CASE("items: Prophetica item flags", "[data][item]")
     CHECK(ammo.Equipment->Level == 99);
 }
 
+TEST_CASE("items: Prophetic weapon flags", "[data][item]")
+{
+    CHECK(std::to_underlying(item(xi::Item::PropheticKnife).Flags) == 0xF850U);
+    CHECK(std::to_underlying(item(xi::Item::PropheticAxe).Flags) == 0xF850U);
+    CHECK(std::to_underlying(item(xi::Item::PropheticSword).Flags) == 0xF850U);
+    CHECK(std::to_underlying(item(xi::Item::PropheticClub).Flags) == 0xF850U);
+    CHECK(std::to_underlying(item(xi::Item::TelopanosKnife).Flags) == 0xF840U);
+    CHECK(std::to_underlying(item(xi::Item::TelopanosAxe).Flags) == 0xF840U);
+    CHECK(std::to_underlying(item(xi::Item::TelopanosSaber).Flags) == 0xF840U);
+    CHECK(std::to_underlying(item(xi::Item::Prophetica).Flags) == 0xF850U);
+}
+
 TEST_CASE("items: jobs all is WAR through RUN", "[data][item]")
 {
     const auto& shirt = item(xi::Item::ChocoboShirt);

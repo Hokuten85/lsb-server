@@ -269266,7 +269266,7 @@ items:
     id:    21600
     names: {jp: プロフェテクナイフ}
     type:  weapon
-    flags: [no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
+    flags: [can_send_account, no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
     equipment: # TODO: model
       level:      99
       item_level: 119
@@ -272196,7 +272196,7 @@ items:
     id:    21739
     names: {jp: プロフェテクアクス}
     type:  weapon
-    flags: [no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
+    flags: [can_send_account, no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
     equipment: # TODO: model
       level:      99
       item_level: 119
@@ -281263,7 +281263,7 @@ items:
     id:    22189
     names: {jp: プロフェテクソード}
     type:  weapon
-    flags: [no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
+    flags: [can_send_account, no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
     equipment: # TODO: model
       level:      99
       item_level: 119
@@ -281279,7 +281279,7 @@ items:
     id:    22190
     names: {jp: プロフェテククラブ}
     type:  weapon
-    flags: [no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
+    flags: [can_send_account, no_auction, can_equip, no_sale, no_delivery, exclusive, rare]
     equipment: # TODO: model
       level:      99
       item_level: 119
