@@ -28,6 +28,10 @@ add the exact path with its note or update the target of an existing row.
 
 - `data/items.yaml` [Item 11868 vitality](dat-item-11868.md)
 
+## Latria Sash
+
+- `data/items.yaml` [Latria Sash base modifiers](dat-item-26324.md)
+
 ## Mob actions and lists
 
 [Merge eb4b9e426b](https://github.com/Hokuten85/lsb-server/commit/eb4b9e426bfcdd909a2a505a9c8c051b63166a8b)
