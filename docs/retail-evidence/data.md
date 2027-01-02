@@ -9,6 +9,10 @@ add the exact path with its note or update the target of an existing row.
 
 - `data/items.yaml` [Dispel Couse reuse interval](dat-item-18095.md)
 
+## Euxine Hat
+
+- `data/items.yaml` [Euxine Hat base modifiers](dat-item-10902.md)
+
 ## Equipment migration
 
 [Merge 7d0617e6eb](https://github.com/Hokuten85/lsb-server/commit/7d0617e6ebd1563e4a7f29279f8fd4ab31b3c28f)
